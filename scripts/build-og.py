@@ -4,7 +4,7 @@ and point og:image / twitter:image at them (pages that have a real poster keep i
 Usage: python3 scripts/build-og.py [--force] [slug ...]
 Needs Pillow; fonts: Liberation Serif, DejaVu Sans Mono (falls back to PIL default)."""
 import re, sys, os, json, glob, hashlib, html
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BG = ROOT + '/scripts/og-bg/'
@@ -74,9 +74,15 @@ def pick(slug, idx):
     return _assign[slug]
 
 def make(slug, en, ru, year, bgname, label='РЕЦЕНЗИЯ  /  REVIEW'):
-    bg = Image.open(BG + bgname + '.jpg').convert('RGB')
-    y0 = 150
-    im = bg.crop((0, y0, W, y0 + H)).convert('RGBA')
+    # Per-review editorial artwork overrides the reusable mood pool.
+    individual = os.path.join(BG, 'individual', slug + '.jpg')
+    if os.path.isfile(individual):
+        with Image.open(individual) as bg:
+            im = ImageOps.fit(bg.convert('RGB'), (W, H), method=Image.Resampling.LANCZOS).convert('RGBA')
+    else:
+        bg = Image.open(BG + bgname + '.jpg').convert('RGB')
+        y0 = 150
+        im = bg.crop((0, y0, W, y0 + H)).convert('RGBA')
     # readability gradients
     g1 = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g1)
     for x in range(0, 860):
