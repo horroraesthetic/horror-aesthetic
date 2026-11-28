@@ -1,30 +1,49 @@
 name: rebuild-indexes
-# When a review or article is added or edited, regenerate the archive, search index, daily list and review feed automatically.
+# Generate and validate derived content; never push directly to the public branch.
 on:
   push:
     branches: [main]
     paths:
       - 'reviews/**'
       - 'articles/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'reviews/**'
+      - 'articles/**'
+      - 'scripts/build-*.py'
+      - 'scripts/build-catalogue.mjs'
+      - 'scripts/check-rebuild-diff.py'
+      - 'scripts/test-check-rebuild-diff.py'
+      - '.github/workflows/rebuild.yml'
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: rebuild-indexes
+  group: rebuild-indexes-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   rebuild:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      changed: ${{ steps.package.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Test rebuild safety guard
+        run: python3 scripts/test-check-rebuild-diff.py
       - name: Rebuild generated files
         run: |
           python3 scripts/build-archive.py
@@ -37,14 +56,80 @@ jobs:
           pip install -q pillow
           python3 scripts/build-og.py
           python3 scripts/build-feed.py
-      - name: Commit changes if any
+      - name: Validate generated files
         run: |
-          if [ -n "$(git status --porcelain)" ]; then
+          git add -N -- .
+          python3 scripts/check-rebuild-diff.py
+          git diff --check HEAD
+          node scripts/build-catalogue.mjs --check
+          node scripts/site-audit.mjs
+      - name: Package validated changes
+        id: package
+        run: |
+          if git diff --quiet HEAD; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --binary HEAD > "$RUNNER_TEMP/rebuild.patch"
+          fi
+      - name: Upload generated patch
+        if: steps.package.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-index-patch
+          path: ${{ runner.temp }}/rebuild.patch
+          retention-days: 7
+
+  propose:
+    # PR branches (including untrusted forks) never receive write permissions.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.rebuild.outputs.changed == 'true'
+    needs: rebuild
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: generated-index-patch
+          path: ${{ runner.temp }}
+      - name: Create draft PR without changing main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch origin main
+          if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
+            echo "::error::Main advanced during rebuild; rerun on the latest main."
+            exit 1
+          fi
+          git apply --check --index "$RUNNER_TEMP/rebuild.patch"
+          git apply --index "$RUNNER_TEMP/rebuild.patch"
+          python3 scripts/check-rebuild-diff.py
+          git diff --cached --check
+          branch="automation/rebuild-${GITHUB_SHA:0:12}"
+          if git ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null; then
+            git fetch origin "refs/heads/$branch:refs/remotes/origin/$branch"
+            if [ "$(git write-tree)" != "$(git rev-parse "origin/$branch^{tree}")" ]; then
+              echo "::error::An existing rebuild branch has different contents; review it without overwriting."
+              exit 1
+            fi
+          else
             git config user.name "github-actions"
             git config user.email "actions@github.com"
-            git add -A
-            git commit -m "Auto-rebuild indexes [skip ci]"
-            git push
-          else
-            echo "Nothing to rebuild"
+            git commit -m "Rebuild generated indexes for ${GITHUB_SHA:0:12}"
+            git push origin "HEAD:refs/heads/$branch"
           fi
+          if [ -n "$(gh pr list --state open --head "$branch" --json url --jq '.[].url')" ]; then
+            echo "Rebuild PR already exists."
+            exit 0
+          fi
+          # If repository policy disallows token-created PRs, the branch remains
+          # available for authorized maintenance to open and validate manually.
+          gh pr create --draft --base main --head "$branch" \
+            --title "Rebuild generated indexes for ${GITHUB_SHA:0:12}" \
+            --body "Generated from tested source $GITHUB_SHA. Build and static audit passed. Do not merge before independent required CI checks and performance validation. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
