@@ -1,0 +1,13 @@
+{
+  "name": "horror-aesthetic-site-quality",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "lighthouse": "lighthouse"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "lighthouse": "13.6.0"
+  }
+}
