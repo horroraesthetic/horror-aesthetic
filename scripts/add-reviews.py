@@ -44,6 +44,15 @@ def page(r, st, lang, existing):
         if sl in existing:
             ru_t, en_t, yy = existing[sl]
             rel += '<li><a href="/horror-aesthetic/reviews/%s.html"><span class="l-ru">%s</span><span class="l-en">%s</span></a> (%s)</li>' % (sl, E(ru_t), E(en_t), yy)
+    sources = ''
+    if r.get('sources'):
+        from urllib.parse import urlparse
+        links = ''.join('<li><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></li>' %
+                        (E(u), E(urlparse(u).netloc)) for u in r['sources'] if urlparse(u).scheme == 'https')
+        sources = ('<div class="rel"><b><span class="l-ru">Источники сведений о фильме</span>'
+                   '<span class="l-en">Film information sources</span></b><ul>%s</ul>'
+                   '<p><span class="l-ru">Редакционный материал на основе открытых сведений; оценки предварительные.</span>'
+                   '<span class="l-en">Editorial analysis based on public film information; ratings are provisional.</span></p></div>') % links
     A = lambda e: e.replace('"', '&quot;')
     return ('<!doctype html><html lang="en" data-l="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s"><meta name="theme-color" content="%s">\n'
@@ -55,12 +64,12 @@ def page(r, st, lang, existing):
       '<p class="m"><span class="l-ru">Режиссёр: %s · %s</span><span class="l-en">Director: %s · %s</span></p>\n'
       '<div class="sc"><span>&#9733;<b>%s / 5</b></span><span>Gore<b>%d / 5</b></span></div>%s\n'
       '<p class="dek"><span class="l-ru">%s</span><span class="l-en">%s</span></p>\n'
-      '<div class="body l-ru" lang="ru">%s</div><div class="body l-en" lang="en">%s</div></article>\n'
+      '<div class="body l-ru" lang="ru">%s</div><div class="body l-en" lang="en">%s</div></article>%s\n'
       '<div class="rel"><b><span class="l-ru">Ещё рецензии</span><span class="l-en">More reviews</span></b><ul>%s</ul><p><a href="/horror-aesthetic/#reviews"><span class="l-ru">Все рецензии на сайте</span><span class="l-en">All reviews on the site</span></a> · <a href="/horror-aesthetic/reviews/"><span class="l-ru">Указатель</span><span class="l-en">Index</span></a> · <a href="/horror-aesthetic/feed.xml">RSS</a></p></div></div></body></html>\n') % (
       E(title), A(E(desc)), url, theme, E(title), A(E(desc)), url, og, og, css,
       json.dumps(ld, ensure_ascii=False), json.dumps(bc, ensure_ascii=False), lang,
       E(ru), E(en), y, E(r['dir_ru']), E(r['tags_ru']), E(r['dir_en']), E(r['tags_en']),
-      ('%g' % r['r']), r['g'], warn, E(r['dek_ru']), E(r['dek_en']), body_ru, body_en, rel)
+      ('%g' % r['r']), r['g'], warn, E(r['dek_ru']), E(r['dek_en']), body_ru, body_en, sources, rel)
 
 def main():
     batch = json.load(open(sys.argv[1], encoding='utf-8'))

@@ -1,0 +1,938 @@
+[
+  {
+    "id": "ring-2-1999",
+    "ru": "Звонок 2",
+    "en": "Ring 2",
+    "year": 1999,
+    "dir_ru": "Хидэо Наката",
+    "dir_en": "Hideo Nakata",
+    "tags_ru": "японский хоррор · проклятие",
+    "tags_en": "J-horror · curse",
+    "tone": "teal",
+    "h": 176,
+    "r": 3.5,
+    "g": 1,
+    "gn": [
+      "supernatural",
+      "jhorror"
+    ],
+    "dek_ru": "Проклятие переживает собственное объяснение.",
+    "dek_en": "The curse outlives its own explanation.",
+    "related": [
+      "ringu",
+      "darkwater",
+      "one-missed-call"
+    ],
+    "sources": [
+      "https://globalcinema.kadokawa.co.jp/library/entry-3503.html"
+    ],
+    "ru_p": [
+      "Продолжение Накаты не принимает разгадку первого «Звонка» за победу. Май пытается разобраться в случившемся, а ребёнок, оказавшийся рядом с тайной Садако, становится связующим звеном между прошлой катастрофой и новым кошмаром.",
+      "Интерес фильма — в конфликте между методом и суеверием: желание измерить невозможное, понять его физические свойства и тем самым обезвредить. Но проклятие не становится менее опасным от того, что теперь ему пытаются дать научное объяснение.",
+      "Вместо изящной простоты первой части здесь появляется более запутанная мифология. Это местами ослабляет напряжение, однако делает продолжение любопытным исследованием наследуемого страха: особенно страшна не сама кассета, а невозможность гарантировать, что история закончилась."
+    ],
+    "en_p": [
+      "Nakata's sequel refuses to treat the solution of the first Ring as a victory. Mai investigates what happened, while a child caught up in Sadako's mystery becomes a bridge between the earlier disaster and a new nightmare.",
+      "The intriguing conflict is between method and superstition: the desire to measure the impossible, identify its physical properties and thereby render it harmless. Giving the curse a scientific vocabulary does not, however, make its consequences any safer.",
+      "The elegant simplicity of the original gives way to a more complicated mythology. That can blunt the suspense, but it also makes the sequel a fascinating study of inherited fear: the most disturbing thing is not the tape itself, but the absence of any guarantee that the story is over."
+    ]
+  },
+  {
+    "id": "ring-0-birthday-2000",
+    "ru": "Звонок 0: Рождение",
+    "en": "Ring 0: Birthday",
+    "year": 2000,
+    "dir_ru": "Норио Цурута",
+    "dir_en": "Norio Tsuruta",
+    "tags_ru": "японский хоррор · трагедия",
+    "tags_en": "J-horror · tragedy",
+    "tone": "teal",
+    "h": 176,
+    "r": 4,
+    "g": 1,
+    "gn": [
+      "supernatural",
+      "jhorror"
+    ],
+    "dek_ru": "История о том, как человек становится городской легендой.",
+    "dek_en": "A tragedy about a person becoming an urban legend.",
+    "related": [
+      "ringu",
+      "juon",
+      "tomie"
+    ],
+    "sources": [
+      "https://globalcinema.kadokawa.co.jp/library/entry-3502.html"
+    ],
+    "ru_p": [
+      "Приквел обращает внимание на Садако до того, как её образ стал синонимом телевизионного ужаса. Молодая участница театральной труппы оказывается в центре пугающих происшествий, и страх окружающих постепенно превращается в обвинение.",
+      "Выбор театра особенно выразителен: репетиция требует умения владеть вниманием зрителя, тогда как Садако не в состоянии контролировать взгляд людей за сценой. Публичность, подозрение и стремление коллектива найти виновного оказываются столь же опасными, как сверхъестественная сила.",
+      "Трагическая перспектива не обещает той же механики саспенса, что оригинал. Сильная сторона Цуруты в другом: известный заранее исход заставляет замечать хрупкие моменты человеческой близости. Ужас вырастает из противоречия между сочувствием к героине и знанием её будущего."
+    ],
+    "en_p": [
+      "The prequel looks at Sadako before her image became synonymous with television horror. A young member of a theatrical company finds herself at the centre of disturbing incidents, and the fear of those around her gradually hardens into accusation.",
+      "The theatrical setting is especially apt: a rehearsal demands control over an audience's attention, while Sadako cannot control how people look at her offstage. Exposure, suspicion and a group's desire to identify a culprit become as dangerous as supernatural power.",
+      "This tragic perspective does not promise the same suspense mechanism as the original. Tsuruta's strength lies elsewhere: knowing the destination in advance makes the fragile moments of human connection especially poignant. The horror grows from the contradiction between compassion for the heroine and knowledge of her future."
+    ]
+  },
+  {
+    "id": "ju-on-the-curse-2000",
+    "ru": "Проклятие (видео)",
+    "en": "Ju-On: The Curse",
+    "year": 2000,
+    "dir_ru": "Такаси Симидзу",
+    "dir_en": "Takashi Shimizu",
+    "tags_ru": "японский хоррор · дом с призраками",
+    "tags_en": "J-horror · haunted house",
+    "tone": "teal",
+    "h": 176,
+    "r": 4,
+    "g": 2,
+    "gn": [
+      "supernatural",
+      "jhorror"
+    ],
+    "dek_ru": "Дом, из которого невозможно вынести невредимой даже повседневность.",
+    "dek_en": "A house from which even ordinary life cannot escape unharmed.",
+    "related": [
+      "juon",
+      "marebito",
+      "ringu"
+    ],
+    "sources": [
+      "https://www.arrowfilms.com/blog/features/ju-on-the-curse-and-four-other-y2k-j-horror-movies-you-may-have-missed/"
+    ],
+    "ru_p": [
+      "Ранний видеофильм Симидзу строится не вокруг одного героя, а вокруг места и следов оставленной в нём смерти. Люди входят в историю Каяко и Тосио с разных сторон; порядок эпизодов нарушает привычную уверенность в причинности.",
+      "Бытовой интерьер здесь важнее готического декора. Коридор, лестница и комната сохраняют узнаваемые очертания даже тогда, когда становятся источниками угрозы. Скромные средства производства придают происходящему неприятную непосредственность: кошмару не требуется монументальная сцена.",
+      "Отрывочная структура может потребовать внимания к именам и временным переходам. Зато она превращает проклятие в повторяющийся рисунок, а не в загадку, решаемую единственным героем. Именно отсутствие безопасной точки зрения делает этот камерный вариант особенно беспощадным."
+    ],
+    "en_p": [
+      "Shimizu's early video production is built around a place and the traces of death left within it rather than a single protagonist. People enter Kayako and Toshio's story from different directions; the order of the episodes disrupts our usual confidence in cause and effect.",
+      "Ordinary interiors matter more than Gothic decoration. A corridor, staircase and room remain recognisable even as they become sources of danger. Modest production resources give the proceedings an unsettling immediacy: the nightmare does not require a monumental stage.",
+      "The fragmented structure can demand close attention to names and shifts in time. In return it makes the curse a recurring pattern rather than a puzzle for one hero to solve. Its refusal to provide a safe point of view gives this intimate version of the story a particular cruelty."
+    ]
+  },
+  {
+    "id": "ju-on-the-grudge-2-2003",
+    "ru": "Проклятие 2",
+    "en": "Ju-On: The Grudge 2",
+    "year": 2003,
+    "dir_ru": "Такаси Симидзу",
+    "dir_en": "Takashi Shimizu",
+    "tags_ru": "японский хоррор · призраки",
+    "tags_en": "J-horror · ghosts",
+    "tone": "teal",
+    "h": 176,
+    "r": 3.5,
+    "g": 2,
+    "gn": [
+      "supernatural",
+      "jhorror"
+    ],
+    "dek_ru": "Съёмка ужаса превращается в его продолжение.",
+    "dek_en": "Filming horror becomes a continuation of the horror itself.",
+    "related": [
+      "juon",
+      "grudge",
+      "marebito"
+    ],
+    "sources": [
+      "https://globalcinema.kadokawa.co.jp/library/entry-3229.html"
+    ],
+    "ru_p": [
+      "Актриса Кёко участвует в передаче о сверхъестественном, но профессиональная дистанция между изображением ужаса и реальным страхом быстро исчезает. Симидзу снова связывает несколько судеб с одним проклятием, позволяя последствиям проникать за пределы исходного дома.",
+      "Идея телевизионной съёмки особенно органична в этой вселенной. Участники привыкли превращать пугающее событие в управляемый кадр, однако записанное или увиденное не становится доказательством безопасности. Привычный инструмент контроля начинает работать против тех, кто им пользуется.",
+      "Повторение знакомых мотивов неизбежно уменьшает свежесть сюрпризов. Интерес сохраняется благодаря фрагментированной композиции: знание одного эпизода меняет смысл другого. Продолжение страшнее всего там, где стирается различие между последствием и его предчувствием."
+    ],
+    "en_p": [
+      "Horror actress Kyoko participates in a programme about the supernatural, but the professional distance between representing fear and experiencing it rapidly disappears. Shimizu once again connects several lives through a single curse, allowing its consequences to reach beyond the original house.",
+      "A television shoot is a particularly apt premise for this universe. Its participants are accustomed to transforming disturbing events into controllable images, yet neither witnessing nor recording something guarantees their safety. A familiar instrument of control begins to work against its users.",
+      "The repetition of established motifs inevitably reduces the element of surprise. Interest persists through the fragmented composition: knowledge of one episode alters the meaning of another. The sequel is most disturbing when the distinction between an aftermath and its anticipation disappears."
+    ]
+  },
+  {
+    "id": "goke-body-snatcher-from-hell-1968",
+    "ru": "Гокэ — похититель тел из ада",
+    "en": "Goke, Body Snatcher from Hell",
+    "year": 1968,
+    "dir_ru": "Хадзимэ Сато",
+    "dir_en": "Hajime Sato",
+    "tags_ru": "фантастический хоррор · апокалипсис",
+    "tags_en": "sci-fi horror · apocalypse",
+    "tone": "red",
+    "h": 14,
+    "r": 4,
+    "g": 2,
+    "gn": [
+      "scifi",
+      "creature",
+      "body"
+    ],
+    "dek_ru": "Инопланетное вторжение как испытание человеческой солидарности.",
+    "dek_en": "Alien invasion as a test of human solidarity.",
+    "related": [
+      "thing",
+      "alien",
+      "tetsuo"
+    ],
+    "sources": [
+      "https://www.criterion.com/films/27720-goke-body-snatcher-from-hell"
+    ],
+    "ru_p": [
+      "После крушения самолёта группа выживших сталкивается с инопланетной силой, способной подчинять человеческие тела. Сато соединяет фантастическую катастрофу с камерным конфликтом: угроза приходит извне, но условия для распада сообщества уже существуют.",
+      "Визуальная эксцентрика — насыщенные цвета, необычный образ захвата тела, открытая искусственность фантастики — превращает недоверие в почти плакатный кошмар. Реализм здесь не главная цель; важнее ощущение мира, в котором человеческое лицо перестаёт служить знаком безопасности.",
+      "Политическая тревога эпохи прорывается сквозь жанровую оболочку. Фильм не столько предлагает привычный рецепт спасения от захватчиков, сколько ставит под сомнение способность людей действовать сообща. Преувеличенный тон может показаться резким, но именно эта резкость придаёт финальной перспективе мрачную силу."
+    ],
+    "en_p": [
+      "After a plane crash, a group of survivors encounters an alien force capable of taking control of human bodies. Sato combines speculative catastrophe with an intimate conflict: the danger arrives from outside, but the conditions for the group's collapse are already present.",
+      "Visual eccentricity, saturated colours, an unusual image of bodily invasion and the overt artifice of the science fiction turn mistrust into a near-poster-like nightmare. Realism is not the chief goal; what matters is a world in which a human face ceases to signal safety.",
+      "The political anxieties of the era break through the genre's surface. Rather than provide a conventional recipe for escaping invaders, the film questions people's ability to act together. Its exaggerated register may seem abrasive, but that very abrasiveness gives the final perspective its bleak power."
+    ]
+  },
+  {
+    "id": "the-living-skeleton-1968",
+    "ru": "Живой скелет",
+    "en": "The Living Skeleton",
+    "year": 1968,
+    "dir_ru": "Хироси Мацуно",
+    "dir_en": "Hiroshi Matsuno",
+    "tags_ru": "кайдан · готика",
+    "tags_en": "kaidan · Gothic horror",
+    "tone": "teal",
+    "h": 176,
+    "r": 4,
+    "g": 2,
+    "gn": [
+      "supernatural",
+      "jhorror"
+    ],
+    "dek_ru": "Морская готика, в которой прошлое возвращается вместе с приливом.",
+    "dek_en": "Maritime Gothic in which the past returns with the tide.",
+    "related": [
+      "kuroneko",
+      "kwaidan",
+      "ugetsu"
+    ],
+    "sources": [
+      "https://www.criterion.com/boxsets/928-eclipse-series-37-when-horror-came-to-shochiku"
+    ],
+    "ru_p": [
+      "Морское преступление и история женщины, живущей у побережья, связываются в повествование о призрачном возмездии. Вода здесь не обещает забвения: то, что было погребено далеко от берега, возвращает себе место в настоящем.",
+      "Чёрно-белое широкоформатное изображение даёт Мацуно необычную свободу в работе с пустотой. Морская даль и фигура в ней могут одновременно означать потерю и приближение угрозы. Мотив двойника заставляет сомневаться не только в увиденном, но и в самой возможности узнать человека.",
+      "Мелодраматические и криминальные элементы соседствуют с традицией кайдана. Хрупкость этого сочетания составляет особую привлекательность картины: она не обязана выбирать между человеческим преступлением и сверхъестественным ответом на него. Прошлое здесь невозможно отредактировать или похоронить повторно."
+    ],
+    "en_p": [
+      "A crime at sea and the story of a woman living on the coast intertwine in a narrative of ghostly retribution. Water offers no promise of oblivion: what was buried far offshore returns to claim a place in the present.",
+      "Matsuno's widescreen black-and-white photography offers unusual freedom in working with emptiness. The distant sea and a figure within it can signify loss and an approaching threat at once. The motif of the double introduces doubt not merely about what has been seen, but about whether a person can be recognised at all.",
+      "Melodrama and crime fiction sit alongside the kaidan tradition. The fragility of that mixture is part of the film's particular appeal: it need not choose between a human crime and a supernatural answer to it. The past cannot be revised or buried a second time."
+    ]
+  },
+  {
+    "id": "genocide-1968",
+    "ru": "Геноцид",
+    "en": "Genocide",
+    "year": 1968,
+    "dir_ru": "Кадзуи Нихонмацу",
+    "dir_en": "Kazui Nihonmatsu",
+    "tags_ru": "экохоррор · фантастика",
+    "tags_en": "eco-horror · sci-fi",
+    "tone": "red",
+    "h": 14,
+    "r": 3.5,
+    "g": 2,
+    "gn": [
+      "creature",
+      "scifi"
+    ],
+    "dek_ru": "Насекомые становятся обвинением миру, вооружившемуся против самого себя.",
+    "dek_en": "Insects become an accusation against a world armed against itself.",
+    "related": [
+      "alien",
+      "birds",
+      "thing"
+    ],
+    "sources": [
+      "https://www.criterion.com/boxsets/928-eclipse-series-37-when-horror-came-to-shochiku"
+    ],
+    "ru_p": [
+      "Военный самолёт с водородной бомбой терпит катастрофу после столкновения с роем насекомых. Примечательно, что фантастическая опасность не заменяет человеческую: угроза массового уничтожения встроена в исходную ситуацию ещё до появления роя.",
+      "Нихонмацу соединяет научно-фантастический триллер с тревогой перед природой, которая больше не подчиняется привычной иерархии. Малое и обычно незаметное приобретает власть над огромными военными машинами. Этот контраст работает как выразительная инверсия идеи человеческого господства.",
+      "Мотивы холодной войны и экологической расплаты делают картину содержательнее простой истории о смертоносных насекомых. Пульповая условность может нарушать психологическое правдоподобие, но не отменяет неприятного вопроса фильма: действительно ли источник катастрофы находится за пределами человеческого общества?"
+    ],
+    "en_p": [
+      "A military plane carrying a hydrogen bomb crashes after encountering a swarm of insects. The important detail is that the speculative menace does not replace a human one: the possibility of mass destruction is already built into the situation before the swarm appears.",
+      "Nihonmatsu mixes a science-fiction thriller with anxiety about a natural world that no longer accepts the established hierarchy. Small and usually inconspicuous creatures gain power over enormous military machines. The contrast works as a vivid inversion of the idea of human mastery.",
+      "Cold War anxieties and ecological retribution make the film richer than a simple tale of killer insects. Its pulp conventions can strain psychological credibility, but they do not cancel its uncomfortable question: does the source of the catastrophe really lie outside human society?"
+    ]
+  },
+  {
+    "id": "snake-girl-silver-haired-witch-1968",
+    "ru": "Девочка-змея и седовласая ведьма",
+    "en": "The Snake Girl and the Silver-Haired Witch",
+    "year": 1968,
+    "dir_ru": "Нориаки Юаса",
+    "dir_en": "Noriaki Yuasa",
+    "tags_ru": "готика · японский фолк-хоррор",
+    "tags_en": "Gothic · Japanese horror",
+    "tone": "teal",
+    "h": 176,
+    "r": 4,
+    "g": 1,
+    "gn": [
+      "supernatural",
+      "creature",
+      "jhorror"
+    ],
+    "dek_ru": "Семейный дом становится лабиринтом детской тревоги.",
+    "dek_en": "A family home becomes a labyrinth of childhood anxiety.",
+    "related": [
+      "hausu",
+      "uzumaki",
+      "tomie"
+    ],
+    "sources": [
+      "https://www.arrowfilms.com/p/the-snake-girl-and-the-silver-haired-witch-blu-ray/13170502/"
+    ],
+    "ru_p": [
+      "Саюри возвращается из приюта к семье, но долгожданный дом оказывается местом скрытых тайн. Мать страдает потерей памяти, отец изучает змей, а присутствие загадочной сестры превращает историю в тревожную вариацию на тему обретённой семьи.",
+      "Адаптация манги Кадзуо Умэдзу сохраняет логику детского страха: взрослые знают больше, чем объясняют, комнаты обладают запретным смыслом, а привычное животное становится образом возможного превращения. Чёрно-белая стилизация помогает этой логике существовать без оправдания бытовым реализмом.",
+      "Особая привлекательность фильма — в сочетании нарочитой сказочности и серьёзности переживания героини. Не каждое сюжетное открытие одинаково убедительно, но странность образов и атмосфера небезопасного родства удерживают цельность. Страшно прежде всего невозможностью понять правила собственного дома."
+    ],
+    "en_p": [
+      "Sayuri returns from an orphanage to her family, but the long-awaited home proves to be a place of concealed secrets. Her mother suffers from memory loss, her father studies snakes, and a mysterious sister turns the story into an anxious variation on finding a family.",
+      "The adaptation of Kazuo Umezu's manga preserves the logic of childhood fear: adults know more than they explain, rooms acquire forbidden significance, and a familiar animal becomes an image of possible transformation. The black-and-white stylisation allows this logic to exist without the justification of domestic realism.",
+      "The film's special appeal lies in its combination of deliberate fairy-tale qualities and the seriousness of the heroine's experience. Not every revelation is equally convincing, yet the strange imagery and atmosphere of unsafe kinship sustain its unity. The terror lies above all in not understanding the rules of one's own home."
+    ]
+  },
+  {
+    "id": "hiruko-the-goblin-1991",
+    "ru": "Хируко-гоблин",
+    "en": "Hiruko the Goblin",
+    "year": 1991,
+    "dir_ru": "Синъя Цукамото",
+    "dir_en": "Shinya Tsukamoto",
+    "tags_ru": "фолк-хоррор · монстры",
+    "tags_en": "folk horror · monsters",
+    "tone": "red",
+    "h": 14,
+    "r": 4,
+    "g": 3,
+    "gn": [
+      "creature",
+      "body",
+      "jhorror",
+      "comedy"
+    ],
+    "dek_ru": "Школьные коридоры становятся входом в архаический кошмар.",
+    "dek_en": "School corridors become the entrance to an archaic nightmare.",
+    "related": [
+      "tetsuo",
+      "hausu",
+      "meatball"
+    ],
+    "sources": [
+      "https://www.arrowfilms.com/p/blu-ray/hiruko-the-goblin/14844152/"
+    ],
+    "ru_p": [
+      "Археолог Хиэда и школьник Масао пытаются понять исчезновения, связанные со школой и древним погребением. Современное учреждение становится оболочкой подземного мира, чьи правила не помещаются в объяснения рационального расследования.",
+      "Цукамото соединяет энергичную фантастику, гротеск телесного хоррора и мотивы местной мифологии. Практические эффекты и оживлённые чудовища обладают собственным обаянием: их рукотворность не скрывается, а становится частью стремительного, почти комиксового ритма.",
+      "В сравнении с аскетичным индустриальным кошмаром «Тэцуо» этот фильм заметно ближе к приключению. Смена жуткого и смешного рискует нарушать напряжение, зато позволяет воспринимать распад привычной школьной архитектуры как радостно изобретательный жанровый эксперимент, не лишённый мрачной сердцевины."
+    ],
+    "en_p": [
+      "Archaeologist Hieda and schoolboy Masao investigate disappearances connected with a school and an ancient burial site. The modern institution becomes the shell of an underground world whose rules cannot be contained by the explanations of a rational investigation.",
+      "Tsukamoto combines vigorous fantasy, grotesque body horror and motifs from local mythology. Practical effects and animated monsters have a charm of their own: their handmade quality is not concealed but becomes part of a brisk, almost comic-book rhythm.",
+      "Compared with the austere industrial nightmare of Tetsuo, this film is much closer to an adventure. The alternation between horror and humour risks disrupting the tension, but makes the breakdown of familiar school architecture a wonderfully inventive genre experiment with a dark core."
+    ]
+  },
+  {
+    "id": "creepy-2016",
+    "ru": "Жуткий сосед",
+    "en": "Creepy",
+    "year": 2016,
+    "dir_ru": "Киёси Куросава",
+    "dir_en": "Kiyoshi Kurosawa",
+    "tags_ru": "психологический триллер · домашний ужас",
+    "tags_en": "psychological thriller · domestic horror",
+    "tone": "teal",
+    "h": 176,
+    "r": 4,
+    "g": 2,
+    "gn": [
+      "thriller",
+      "jhorror"
+    ],
+    "dek_ru": "Вежливость становится инструментом вторжения в чужую жизнь.",
+    "dek_en": "Politeness becomes an instrument of intrusion into another life.",
+    "related": [
+      "cure",
+      "ringu",
+      "retribution"
+    ],
+    "sources": [
+      "https://jfdb.jp/en/title/6368"
+    ],
+    "ru_p": [
+      "Бывший криминальный психолог Такакура возвращается к делу об исчезнувшей семье одновременно с попыткой устроить спокойную жизнь на новом месте. Странное поведение соседа связывает профессиональную привычку объяснять преступления с личной уязвимостью.",
+      "Куросаве особенно интересен не внезапный взрыв насилия, а социальное пространство перед ним. Обмен приветствиями, желание не показаться грубым, попытка поддерживать нормальные отношения — всё это может заставить человека терпеть ситуацию, которая уже перестала быть нормальной.",
+      "Некоторые повороты требуют принять намеренную неестественность поведения персонажей. Если воспринимать фильм как буквально точную детективную реконструкцию, это мешает; как кошмар о манипуляции, напротив, работает. Дом становится страшным тогда, когда границы между доверием и принуждением стираются."
+    ],
+    "en_p": [
+      "Former criminal psychologist Takakura returns to the case of a missing family while attempting to establish a quieter life in a new neighbourhood. A neighbour's strange behaviour links his professional habit of explaining crime with his personal vulnerability.",
+      "Kurosawa is especially interested not in the sudden eruption of violence but in the social space preceding it. Exchanging greetings, trying not to seem rude and wishing to maintain ordinary relations can all compel someone to tolerate a situation that has already ceased to be normal.",
+      "Certain developments require accepting deliberately unnatural behaviour. That can be distracting if the film is treated as a strictly plausible detective reconstruction; as a nightmare about manipulation, it works. Home becomes terrifying when the boundaries between trust and coercion disappear."
+    ]
+  },
+  {
+    "id": "chime-2024",
+    "ru": "Перезвон",
+    "en": "Chime",
+    "year": 2024,
+    "dir_ru": "Киёси Куросава",
+    "dir_en": "Kiyoshi Kurosawa",
+    "tags_ru": "японский хоррор · психологический",
+    "tags_en": "J-horror · psychological",
+    "tone": "teal",
+    "h": 176,
+    "r": 4.5,
+    "g": 2,
+    "gn": [
+      "thriller",
+      "supernatural",
+      "jhorror"
+    ],
+    "dek_ru": "Обыденный звук нарушает саму возможность объяснить происходящее.",
+    "dek_en": "An ordinary sound ruptures the very possibility of explanation.",
+    "related": [
+      "cure",
+      "retribution",
+      "occult"
+    ],
+    "sources": [
+      "https://jfdb.jp/en/title/10200"
+    ],
+    "ru_p": [
+      "Инструктор кулинарных занятий Мацуока сталкивается с учеником, который утверждает, что слышит сигнал, а часть его мозга устроена механически. Необычное признание становится трещиной в будничном мире, где объяснение не приходит на смену шоку.",
+      "Среднеметражный формат помогает Куросаве сосредоточиться на звуке, паузе и дистанции между людьми. Обычные помещения не нуждаются в очевидных знаках беды: ощущение неладного способно возникнуть из самого несовпадения привычного социального жеста и необъяснимого действия.",
+      "Отказ от исчерпывающей мифологии может разочаровать зрителя, ищущего правила проклятия. Но именно неопределённость составляет художественный принцип картины. Сигнал важен не как сообщение с готовой расшифровкой, а как возможность того, что внешняя нормальность больше ничего не говорит о внутреннем состоянии человека."
+    ],
+    "en_p": [
+      "Cooking instructor Matsuoka encounters a student who claims to hear a signal and insists that part of his brain is mechanical. The unusual confession opens a crack in an everyday world where explanation does not arrive to replace shock.",
+      "The medium-length format allows Kurosawa to concentrate on sound, pauses and the distance between people. Ordinary spaces require no obvious signs of danger: unease can arise simply from the discrepancy between a familiar social gesture and an inexplicable action.",
+      "The refusal of an exhaustive mythology may frustrate viewers looking for the rules of a curse. Yet uncertainty constitutes the film's artistic principle. The signal matters less as a message with a ready-made decoding than as the possibility that outward normality no longer tells us anything about a person's inner condition."
+    ]
+  },
+  {
+    "id": "loft-2005",
+    "ru": "Лофт",
+    "en": "Loft",
+    "year": 2005,
+    "dir_ru": "Киёси Куросава",
+    "dir_en": "Kiyoshi Kurosawa",
+    "tags_ru": "готика · японский хоррор",
+    "tags_en": "Gothic · J-horror",
+    "tone": "teal",
+    "h": 176,
+    "r": 3.5,
+    "g": 1,
+    "gn": [
+      "supernatural",
+      "thriller",
+      "jhorror"
+    ],
+    "dek_ru": "Писательница оказывается между вымыслом и прошлым, которое не желает молчать.",
+    "dek_en": "A writer is caught between fiction and a past that refuses to stay silent.",
+    "related": [
+      "cure",
+      "retribution",
+      "darkwater"
+    ],
+    "sources": [
+      "https://jfdb.jp/en/title/607"
+    ],
+    "ru_p": [
+      "Писательница Рэйко уезжает в уединённый район, где сталкивается с археологом и тайной древней мумии, извлечённой из болота. Фильм, представленный на фестивале в 2005 году и выпущенный в Японии в 2006-м, связывает творческий кризис с возвращением погребённого прошлого.",
+      "Загородный пейзаж важен не как красивый фон, а как пространство, в котором события теряют ясную последовательность. Вымысел, память и материальное свидетельство начинают пересекаться; профессиональная привычка героини создавать истории не обеспечивает ей власти над собственной историей.",
+      "Переходы между мистикой, мелодрамой и детективом менее строги, чем в самых известных картинах Куросавы. Их неровность одновременно недостаток и источник своеобразия. «Лофт» интересен как готическая история о невозможности надёжно отделить найденный след от смысла, который мы сами ему приписываем."
+    ],
+    "en_p": [
+      "Writer Reiko moves to a secluded area, where she encounters an archaeologist and the mystery of an ancient mummy recovered from a swamp. Premiered at a festival in 2005 and released in Japan in 2006, the film connects a creative crisis with the return of a buried past.",
+      "The rural landscape matters not as picturesque scenery but as a space in which events lose their clear sequence. Fiction, memory and material evidence begin to overlap; the heroine's professional habit of creating stories gives her little control over her own story.",
+      "The shifts between supernatural mystery, melodrama and detection are less rigorous than in Kurosawa's best-known films. Their unevenness is both a weakness and a source of singularity. Loft is compelling as a Gothic tale about the difficulty of separating a discovered trace from the meaning we ourselves assign to it."
+    ]
+  },
+  {
+    "id": "exhuma-2024",
+    "ru": "Проклятие гробницы",
+    "en": "Exhuma",
+    "year": 2024,
+    "dir_ru": "Чан Джэ-хён",
+    "dir_en": "Jang Jae-hyun",
+    "tags_ru": "оккультный хоррор · фольклор",
+    "tags_en": "occult horror · folklore",
+    "tone": "red",
+    "h": 14,
+    "r": 4.5,
+    "g": 3,
+    "gn": [
+      "supernatural",
+      "thriller"
+    ],
+    "dek_ru": "Погребальный обряд открывает не только могилу, но и пласт исторической памяти.",
+    "dek_en": "A burial ritual opens a layer of historical memory as well as a grave.",
+    "related": [
+      "wailing",
+      "themedium",
+      "kuroneko"
+    ],
+    "sources": [
+      "https://koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20234675",
+      "https://koreanfilm.or.kr/eng/news/newfilm.jsp?blbdComCd=601011&mode=VIEW&pageIndex=1&returnUrl=&searchKeyword=&seq=547"
+    ],
+    "ru_p": [
+      "Шаманка Хва-рим и её напарник Бон-гиль помогают семье, которую преследует несчастье, связанное с могилой предка. Расследование Чана интересно тем, что сверхъестественное становится предметом коллективной работы нескольких специалистов, а не исключительно личной тайной одного избранного героя.",
+      "Ритуальные действия обладают собственной драматургией: инструменты, земля, тела и последовательность действий создают материальное ощущение опасности. Различие компетенций участников позволяет строить напряжение на том, что каждый понимает только часть происходящего.",
+      "По мере расширения масштаба история становится более зрелищной и менее камерной. Это не просто наращивание угрозы: погребение приобретает исторический смысл, а тревога связывается с памятью о насилии и колониальном прошлом Кореи. Сочетание жанрового мастерства и памяти места придаёт фильму особую глубину."
+    ],
+    "en_p": [
+      "Shaman Hwa-rim and her partner Bong-gil assist a family plagued by misfortune linked to an ancestral grave. Jang's investigation is compelling because the supernatural becomes the collective work of several specialists rather than the private mystery of a single chosen hero.",
+      "Ritual actions have their own dramaturgy: instruments, soil, bodies and sequences of actions give the danger a material presence. The distinct expertise of the participants allows suspense to emerge from the fact that each understands only a part of what is happening.",
+      "As the scale expands, the story becomes more spectacular and less intimate. This is not simply an escalation of the threat: the burial acquires historical significance, connecting anxiety with memories of violence and Korea's colonial past. Genre craftsmanship and the memory of place give the film its particular depth."
+    ]
+  },
+  {
+    "id": "sleep-2023",
+    "ru": "Сон",
+    "en": "Sleep",
+    "year": 2023,
+    "dir_ru": "Джейсон Ю",
+    "dir_en": "Jason Yu",
+    "tags_ru": "психологический хоррор · семья",
+    "tags_en": "psychological horror · family",
+    "tone": "teal",
+    "h": 176,
+    "r": 4,
+    "g": 2,
+    "gn": [
+      "thriller",
+      "supernatural"
+    ],
+    "dek_ru": "Ночь превращает супружескую близость в испытание доверием.",
+    "dek_en": "Night turns marital intimacy into a test of trust.",
+    "related": [
+      "tale2sisters",
+      "babadook",
+      "hereditary"
+    ],
+    "sources": [
+      "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20224667"
+    ],
+    "ru_p": [
+      "Жизнь молодой супружеской пары меняется, когда ночное поведение мужа становится странным и потенциально опасным. У жены появляется причина опасаться человека, которому она привыкла доверять, а дом перестаёт быть местом совместного отдыха.",
+      "Ю выстраивает угрозу вокруг бытового ритма. Сон нельзя отменить навсегда, а значит, герои не могут просто уклониться от повторения ситуации. Медицинская и мистическая гипотезы предлагают разные способы вернуть контроль, однако каждая способна обострить конфликт между тревогой и доверием.",
+      "Камерность фильма — его главное преимущество. Масштаб страха измеряется не числом чудовищ, а тем, насколько трудно оставаться рядом с близким человеком, когда его поведение невозможно предсказать. Неопределённость сохраняет моральную сложность истории и не сводит её к простой проверке того, существует ли призрак."
+    ],
+    "en_p": [
+      "A young married couple's life changes when the husband's nocturnal behaviour becomes strange and potentially dangerous. His wife has a reason to fear the person she has learned to trust, and home ceases to be a place of shared rest.",
+      "Yu builds the threat around a domestic rhythm. Sleep cannot be avoided indefinitely, so the characters cannot simply escape a repetition of the situation. Medical and supernatural hypotheses offer different means of regaining control, yet each can intensify the conflict between anxiety and trust.",
+      "The film's intimacy is its greatest advantage. The scale of fear is measured not in the number of monsters but in how difficult it becomes to stay beside someone whose behaviour cannot be predicted. Uncertainty preserves the story's moral complexity instead of reducing it to a simple test of whether a ghost exists."
+    ]
+  },
+  {
+    "id": "the-red-shoes-2005",
+    "ru": "Красные туфельки",
+    "en": "The Red Shoes",
+    "year": 2005,
+    "dir_ru": "Ким Ён-гюн",
+    "dir_en": "Kim Yong-gyun",
+    "tags_ru": "корейский хоррор · проклятые вещи",
+    "tags_en": "Korean horror · cursed objects",
+    "tone": "red",
+    "h": 14,
+    "r": 3.5,
+    "g": 3,
+    "gn": [
+      "supernatural",
+      "thriller"
+    ],
+    "dek_ru": "Красота вещи становится опасным обещанием новой жизни.",
+    "dek_en": "The beauty of an object becomes a dangerous promise of a new life.",
+    "related": [
+      "tale2sisters",
+      "whispering-corridors-1998",
+      "tomie"
+    ],
+    "sources": [
+      "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20050135"
+    ],
+    "ru_p": [
+      "Врач-офтальмолог Сон-джэ находит в метро красивую пару туфель, и привлекательная вещь постепенно становится центром конфликта между желанием, материнством и страхом. Сказочный мотив запретного предмета переносится в узнаваемую городскую современность.",
+      "Цвет здесь работает не только как знак крови или опасности. Туфли обещают героине возможность заново определить себя, поэтому ужас связан с ценой желания обладать. Профессиональная тема зрения добавляет этому мотиву иронию: способность видеть предмет ещё не означает способности правильно его оценить.",
+      "Плотная мистическая интрига местами перегружает психологический портрет и отступает от простоты исходной сказочной идеи. Однако визуальный акцент на притягательном объекте остаётся убедительным. Картина интересна как пример хоррора, в котором проклятие неотделимо от потребности человека изменить собственную жизнь."
+    ],
+    "en_p": [
+      "Ophthalmologist Sun-jae finds a beautiful pair of shoes on the subway, and the attractive object gradually becomes the centre of a conflict between desire, motherhood and fear. A fairy-tale motif of a forbidden object moves into a recognisable contemporary city.",
+      "Colour functions as more than an indication of blood or danger. The shoes promise the heroine a chance to redefine herself, so the horror is bound to the price of possession. Her profession adds irony to the theme of sight: being able to see an object does not mean being able to judge it accurately.",
+      "The dense supernatural mystery sometimes overwhelms the psychological portrait and departs from the simplicity of the fairy-tale premise. Nevertheless, the visual emphasis on a desirable object remains effective. The film is interesting as horror in which a curse cannot be separated from the desire to change one's own life."
+    ]
+  },
+  {
+    "id": "the-mimic-2017",
+    "ru": "Подражатель",
+    "en": "The Mimic",
+    "year": 2017,
+    "dir_ru": "Хо Джон",
+    "dir_en": "Huh Jung",
+    "tags_ru": "фолк-хоррор · сверхъестественное",
+    "tags_en": "folk horror · supernatural",
+    "tone": "teal",
+    "h": 176,
+    "r": 4,
+    "g": 2,
+    "gn": [
+      "supernatural",
+      "creature",
+      "thriller"
+    ],
+    "dek_ru": "Голос близкого человека перестаёт быть доказательством его присутствия.",
+    "dek_en": "A familiar voice ceases to prove that they are present.",
+    "related": [
+      "wailing",
+      "themedium",
+      "darkwater"
+    ],
+    "sources": [
+      "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20151003"
+    ],
+    "ru_p": [
+      "Семья, переживающая исчезновение ребёнка, встречает странную девочку неподалёку от горы Чан. Её способность подражать чужому голосу связывает фольклорный мотив опасного существа с очень человеческой уязвимостью: желанием снова услышать того, кого не хватает.",
+      "В отличие от хоррора, где угроза распознаётся по внешнему облику, здесь ключевым становится слух. Знакомый голос вызывает доверие раньше, чем человек успевает проверить источник звука. Механика подражания позволяет превращать сочувствие и надежду в часть самой опасности.",
+      "Фильм не всегда избегает знакомых приёмов семейного мистического триллера, но его основная идея достаточно выразительна, чтобы не зависеть от количества скримеров. Печаль героев важна не как удобный предлог для появления монстра, а как причина того, что граница между осторожностью и любовью становится болезненно тонкой."
+    ],
+    "en_p": [
+      "A family living with the disappearance of a child encounters a mysterious girl near Mount Jang. Her ability to imitate another person's voice connects a folkloric creature with a profoundly human vulnerability: the wish to hear someone who is missing again.",
+      "Unlike horror in which a threat can be recognised by its appearance, hearing becomes central here. A familiar voice invites trust before a person can verify the source of the sound. The mechanism of imitation turns sympathy and hope into part of the danger itself.",
+      "The film does not always avoid familiar devices of the supernatural family thriller, but the central idea is expressive enough not to depend on the number of jump scares. The characters' grief matters not as a convenient excuse for a creature, but as the reason the boundary between caution and love becomes painfully thin."
+    ]
+  },
+  {
+    "id": "the-closet-2020",
+    "ru": "Шкаф",
+    "en": "The Closet",
+    "year": 2020,
+    "dir_ru": "Ким Кван-бин",
+    "dir_en": "Kim Kwang-bin",
+    "tags_ru": "сверхъестественное · семейный хоррор",
+    "tags_en": "supernatural · family horror",
+    "tone": "teal",
+    "h": 176,
+    "r": 3.5,
+    "g": 2,
+    "gn": [
+      "supernatural",
+      "thriller"
+    ],
+    "dek_ru": "За дверью шкафа скрывается не только призрак, но и невысказанное горе.",
+    "dek_en": "Behind the closet door lies unspoken grief as well as a ghost.",
+    "related": [
+      "tale2sisters",
+      "juon",
+      "darkwater"
+    ],
+    "sources": [
+      "https://www.koreanfilm.or.kr/eng/news/newfilm.jsp?mode=VIEW&seq=386"
+    ],
+    "ru_p": [
+      "Недавно овдовевший отец переезжает вместе с дочерью, которая вскоре таинственно исчезает. В поисках ребёнка он обращается к специалисту по сверхъестественным явлениям; обычный предмет домашней мебели неожиданно приобретает значение границы между мирами.",
+      "Образ шкафа хорош именно своей простотой. Это пространство, в которое взрослый может заглянуть и закрыть дверцу, тогда как ребёнок воспринимает его иначе. Несоответствие взглядов связывает мистический сюжет с разрывом общения внутри семьи: страх растёт там, где родители не замечают переживаний детей.",
+      "По мере развития расследования фильм делает акцент на правилах потустороннего мира и зрелище. Это несколько ослабляет камерный ужас первых событий, но сохраняет эмоциональную основу. История убедительнее всего тогда, когда поиски причины исчезновения требуют от отца признать собственную ответственность, а не только победить внешнюю силу."
+    ],
+    "en_p": [
+      "A recently widowed father moves with his daughter, who soon mysteriously disappears. In his search for the child, he turns to a specialist in supernatural phenomena; an ordinary piece of furniture unexpectedly acquires the significance of a boundary between worlds.",
+      "The closet is effective precisely because of its simplicity. An adult can look inside and close the door, while a child may experience its space quite differently. This discrepancy of viewpoints links the supernatural plot to a breakdown of communication in the family: fear grows where parents fail to notice what children are experiencing.",
+      "As the investigation develops, the film emphasises the rules of the otherworld and spectacle. That somewhat weakens the early domestic horror, but preserves its emotional foundation. The story is most convincing when searching for the cause of the disappearance demands that the father acknowledge his own responsibility rather than merely defeat an external force."
+    ]
+  },
+  {
+    "id": "the-piper-2015",
+    "ru": "Крысолов",
+    "en": "The Piper",
+    "year": 2015,
+    "dir_ru": "Ким Гван-тхэ",
+    "dir_en": "Kim Gwang-tae",
+    "tags_ru": "фолк-хоррор · месть",
+    "tags_en": "folk horror · revenge",
+    "tone": "red",
+    "h": 14,
+    "r": 4,
+    "g": 3,
+    "gn": [
+      "thriller",
+      "supernatural",
+      "creature"
+    ],
+    "dek_ru": "Знакомая сказка превращается в суровую притчу о нарушенном договоре.",
+    "dek_en": "A familiar tale becomes a harsh parable of a broken promise.",
+    "related": [
+      "wailing",
+      "wickerman",
+      "witch"
+    ],
+    "sources": [
+      "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20148844"
+    ],
+    "ru_p": [
+      "В послевоенной Корее странствующий музыкант и его сын оказываются в деревне, страдающей от нашествия крыс. Сделка, которая кажется взаимовыгодным обменом, становится поводом для конфликта между чужаком и замкнутым сообществом.",
+      "Перенесение легенды о крысолове в конкретную историческую обстановку меняет её акценты. Сказочный мотив невыполненного обещания соединяется с недоверием к приезжим и страхом общества, пережившего войну. Угроза не сводится к крысам: коллективная способность исключать человека из круга тех, кому положено сострадание, оказывается не менее страшной.",
+      "Мрачная притчевость делает развитие конфликта предсказуемым, особенно для знакомых с первоисточником зрителей. Но предсказуемость здесь усиливает ощущение неизбежности. Жестокость фильма значима как результат человеческих решений, а не как произвольная жанровая награда за ожидание."
+    ],
+    "en_p": [
+      "In postwar Korea, a wandering musician and his son arrive in a village suffering from an infestation of rats. What appears to be a mutually beneficial bargain becomes the occasion for a conflict between an outsider and a closed community.",
+      "Transplanting the Pied Piper legend into a particular historical setting changes its emphasis. The fairy-tale motif of a broken promise meets distrust of strangers and the fears of a society that has survived war. The threat is not confined to rats: the collective power to exclude a person from the circle of those deserving compassion is equally frightening.",
+      "The dark parable makes the direction of the conflict predictable, especially for viewers familiar with its source. Yet predictability intensifies the sense of inevitability. The film's brutality matters as a consequence of human decisions rather than an arbitrary genre reward for waiting."
+    ]
+  },
+  {
+    "id": "laddaland-2011",
+    "ru": "Ладдалэнд",
+    "en": "Laddaland",
+    "year": 2011,
+    "dir_ru": "Софон Сакдаписит",
+    "dir_en": "Sophon Sakdaphisit",
+    "tags_ru": "тайский хоррор · дом с призраками",
+    "tags_en": "Thai horror · haunted house",
+    "tone": "teal",
+    "h": 176,
+    "r": 4,
+    "g": 2,
+    "gn": [
+      "supernatural",
+      "thriller"
+    ],
+    "dek_ru": "Мечта о благополучном доме превращается в ловушку социального давления.",
+    "dek_en": "The dream of a prosperous home turns into a trap of social pressure.",
+    "related": [
+      "shutter",
+      "themedium",
+      "darkwater"
+    ],
+    "sources": [
+      "https://www.biff.kr/eng/html/archive/arc_history_view.asp?kind=history&m_idx=16011&page=1&pyear=2011&sec=35",
+      "https://www.netflix.com/title/70241607"
+    ],
+    "ru_p": [
+      "Семья переезжает в жилой комплекс в Чиангмае в надежде на более благополучную жизнь. Однако насилие и слухи о призраках нарушают обещание безопасного района, а желание сохранить приобретённый статус мешает сразу отказаться от мечты.",
+      "Сакдаписит использует архитектуру жилого комплекса как образ социального стандарта: соседние дома обещают одинаковый комфорт и одновременно заставляют сравнивать себя с окружающими. Призрачный ужас становится особенно выразительным на фоне финансовых забот, семейных разногласий и гордости человека, который хочет доказать, что способен всех защитить.",
+      "Картина сочетает непосредственные сверхъестественные испуги с семейной мелодрамой. Иногда второе начало заметно сильнее первого, но именно оно объясняет, почему оставаться в пугающем месте может казаться героям необходимым. Самым страшным приобретением оказывается не дом, а обязательство считать его символом успеха."
+    ],
+    "en_p": [
+      "A family moves to a housing development in Chiang Mai in the hope of a more prosperous life. Violence and rumours of ghosts disrupt the promise of a safe neighbourhood, while the desire to preserve their newly acquired status prevents an immediate abandonment of the dream.",
+      "Sakdaphisit uses the development's architecture as an image of a social standard: neighbouring houses promise identical comfort while encouraging comparison with everyone else. Supernatural horror is especially expressive against the background of financial concerns, family disagreements and the pride of someone who wants to prove he can protect everyone.",
+      "The film combines immediate supernatural shocks with family melodrama. Sometimes the latter is noticeably stronger, but it explains why staying in a frightening place may seem necessary to the characters. The most frightening acquisition is not the house itself, but the obligation to regard it as a symbol of success."
+    ]
+  },
+  {
+    "id": "ghost-lab-2021",
+    "ru": "Лаборатория призраков",
+    "en": "Ghost Lab",
+    "year": 2021,
+    "dir_ru": "Павин Пуриджитпанья",
+    "dir_en": "Paween Purijitpanya",
+    "tags_ru": "тайский хоррор · эксперимент",
+    "tags_en": "Thai horror · experiment",
+    "tone": "teal",
+    "h": 176,
+    "r": 3.5,
+    "g": 2,
+    "gn": [
+      "supernatural",
+      "scifi",
+      "thriller"
+    ],
+    "dek_ru": "Желание доказать существование призраков становится этической катастрофой.",
+    "dek_en": "The desire to prove ghosts exist becomes an ethical catastrophe.",
+    "related": [
+      "ringu",
+      "marebito",
+      "shutter"
+    ],
+    "sources": [
+      "https://about.netflix.com/en/news/netflix-premieres-ghost-lab"
+    ],
+    "ru_p": [
+      "Двое врачей становятся свидетелями необычного явления и пытаются получить убедительное научное доказательство существования жизни после смерти. Профессиональная вера в эксперимент превращает встречу с необъяснимым в программу действий, в которой постепенно исчезают безопасные ограничения.",
+      "В этой истории важно различать любопытство и одержимость. Больница уже является местом, где вопросы тела, смерти и наблюдения связаны между собой; сверхъестественная гипотеза добавляет искушение воспринимать любой человеческий опыт как данные будущего открытия.",
+      "Фильм меняет интонацию от исследовательского азарта к более прямолинейной эмоциональной драме, и этот переход не всегда плавен. Тем не менее идея эксперимента удерживает конфликт: если цель объявлена исключительной, легко забыть о людях, за счёт которых её пытаются достичь. Призрак становится проверкой не знаний, а границ ответственности."
+    ],
+    "en_p": [
+      "Two doctors witness an unusual phenomenon and attempt to obtain convincing scientific evidence of life after death. Their professional faith in experimentation turns an encounter with the inexplicable into a programme of action in which safe limits gradually disappear.",
+      "The story depends on distinguishing curiosity from obsession. A hospital is already a place where questions of bodies, death and observation are closely connected; the supernatural hypothesis adds the temptation to regard every human experience as data for a future discovery.",
+      "The film shifts from the excitement of research toward more overt emotional drama, and the transition is not always smooth. Nevertheless, the experimental premise sustains the conflict: once a goal is declared exceptional, it becomes easy to forget the people at whose expense it is pursued. The ghost becomes a test of responsibility rather than knowledge."
+    ]
+  },
+  {
+    "id": "may-the-devil-take-you-2018",
+    "ru": "Пусть дьявол заберёт тебя",
+    "en": "May the Devil Take You",
+    "year": 2018,
+    "dir_ru": "Тимо Тьяджанто",
+    "dir_en": "Timo Tjahjanto",
+    "tags_ru": "индонезийский хоррор · одержимость",
+    "tags_en": "Indonesian horror · possession",
+    "tone": "red",
+    "h": 14,
+    "r": 4,
+    "g": 4,
+    "gn": [
+      "supernatural",
+      "gore",
+      "body"
+    ],
+    "dek_ru": "Семейная собственность оборачивается наследством, от которого невозможно отказаться.",
+    "dek_en": "Family property turns into an inheritance that cannot be refused.",
+    "related": [
+      "n2satanslaves17",
+      "n2impetigore19",
+      "evildead"
+    ],
+    "sources": [
+      "https://www.etrangefestival.com/2018/en/film/sebelum_iblis_menjemput",
+      "https://www.netflix.com/title/81030893"
+    ],
+    "ru_p": [
+      "Болезнь отца заставляет Альфи вернуться к семейным конфликтам, которые она предпочла бы оставить в прошлом. Загородная вилла связывает материальное наследство с чем-то гораздо более опасным: последствиями решений, принятых до того, как дети получили возможность влиять на судьбу семьи.",
+      "Тьяджанто использует одержимость как повод для физически агрессивного хоррора. Угроза приобретает телесную форму, а помещение, куда герои пришли за ответами, превращается в ограниченное пространство борьбы. Зрелищность здесь подчёркивает невозможность договориться с тем, что уже вторглось в семейные отношения.",
+      "Интенсивность и эффектность временами оставляют мало пространства для психологических оттенков. Однако стремительность жанрового действия хорошо сочетается с темой долгов, переходящих от родителей к детям. Это не тихая история о призраках, а яростный кошмар о цене благополучия, которую приходится платить другим."
+    ],
+    "en_p": [
+      "Her father's illness forces Alfie to return to family conflicts she would rather leave behind. A country villa connects material inheritance with something much more dangerous: the consequences of decisions made before the children had any chance to influence the family's fate.",
+      "Tjahjanto uses possession as the basis for physically aggressive horror. The threat takes bodily form, and the building the characters entered in search of answers becomes a confined arena of struggle. Spectacle underlines the impossibility of negotiating with something that has already invaded their family relationships.",
+      "The intensity and flamboyance sometimes leave little room for psychological shades. Nevertheless, the momentum of the genre action fits the theme of debts passed from parents to children. This is not a quiet ghost story but a furious nightmare about prosperity whose price must be paid by someone else."
+    ],
+    "warn_ru": "Жестокое насилие и выраженный телесный хоррор.",
+    "warn_en": "Graphic violence and strong body horror."
+  },
+  {
+    "id": "queen-of-black-magic-2019",
+    "ru": "Королева чёрной магии",
+    "en": "The Queen of Black Magic",
+    "year": 2019,
+    "dir_ru": "Кимо Стамбол",
+    "dir_en": "Kimo Stamboel",
+    "tags_ru": "индонезийский хоррор · месть",
+    "tags_en": "Indonesian horror · revenge",
+    "tone": "red",
+    "h": 14,
+    "r": 4,
+    "g": 5,
+    "gn": [
+      "gore",
+      "body",
+      "supernatural"
+    ],
+    "dek_ru": "Место, обещавшее детям защиту, становится пространством возвращённой травмы.",
+    "dek_en": "A place that promised children protection becomes a space of returning trauma.",
+    "related": [
+      "n2satanslaves17",
+      "n2impetigore19",
+      "inside"
+    ],
+    "sources": [
+      "https://sitgesfilmfestival.com/en/film/2020/queen-black-magic",
+      "https://www.overlookfilmfest.com/2020-program/"
+    ],
+    "ru_p": [
+      "Семья приезжает в приют, где вырос отец, чтобы навестить его старого руководителя. Встреча с прошлым постепенно превращается в столкновение с тайнами учреждения, а привычная ностальгия за детством уступает опасному осознанию того, что память могла сохранить не всю историю.",
+      "Сценарий Джоко Анвара и постановка Кимо Стамбола связывают возмездие с телесным ужасом. Гротескная физическая жестокость приобретает особый смысл в месте, которое должно было гарантировать детям безопасность: уязвимость тела отражает уязвимость человека перед властью взрослых.",
+      "Иногда изобилие натуралистических эффектов спорит с психологической тяжестью темы. Сильнее всего фильм там, где разрушение тел не заменяет вопрос об ответственности за прежние преступления. Это крайне жёсткий хоррор о памяти учреждения и цене коллективного молчания, а не просто набор проклятий."
+    ],
+    "en_p": [
+      "A family travels to the orphanage where the father grew up to visit its former director. An encounter with the past becomes a confrontation with the institution's secrets, and childhood nostalgia gives way to the dangerous realisation that memory may not have preserved the whole story.",
+      "Joko Anwar's screenplay and Kimo Stamboel's direction connect revenge with bodily horror. Grotesque physical cruelty carries particular significance in a place that was supposed to guarantee children's safety: the vulnerability of the body reflects a person's vulnerability to adult authority.",
+      "At times the abundance of graphic effects competes with the psychological weight of the subject. The film is strongest when the destruction of bodies does not replace the question of responsibility for earlier crimes. It is an exceptionally harsh horror film about institutional memory and the cost of collective silence, not merely a collection of curses."
+    ],
+    "warn_ru": "Жестокое насилие, телесный хоррор, насилие в отношении детей.",
+    "warn_en": "Graphic violence, body horror, violence involving children."
+  },
+  {
+    "id": "detention-2019",
+    "ru": "Задержание",
+    "en": "Detention",
+    "year": 2019,
+    "dir_ru": "Джон Сюй",
+    "dir_en": "John Hsu",
+    "tags_ru": "исторический хоррор · Тайвань",
+    "tags_en": "historical horror · Taiwan",
+    "tone": "teal",
+    "h": 176,
+    "r": 4.5,
+    "g": 2,
+    "gn": [
+      "supernatural",
+      "thriller"
+    ],
+    "dek_ru": "Школьный кошмар становится формой памяти о политическом насилии.",
+    "dek_en": "A school nightmare becomes a form of memory about political violence.",
+    "related": [
+      "whispering-corridors-1998",
+      "tale2sisters",
+      "devilsback"
+    ],
+    "sources": [
+      "https://iffr.com/en/iffr/2020/films/detention",
+      "https://www.criterionchannel.com/videos/detention"
+    ],
+    "ru_p": [
+      "Экранизация одноимённой игры переносит зрителя на Тайвань 1962 года, в эпоху Белого террора. Школьная история запретного литературного кружка связывается с кошмарной версией учреждения, где нельзя отделить личные воспоминания от политического преследования.",
+      "Школа особенно выразительна как образ дисциплины. Расписание, надзор и правила чтения могут выглядеть нейтрально, однако в условиях репрессий даже обычное слово приобретает опасность. Мистическое пространство позволяет показать не только страх наказания, но и разрушение доверия между людьми.",
+      "Повествование требует терпения к возвращениям и переменам перспективы. Его смысл не сводится к разоблачению природы отдельных чудовищ: сверхъестественные образы существуют рядом с вполне реальной историей насилия. Сильная сторона фильма в том, что он предлагает воспринимать ужас как вопрос памяти, а не как замену самой истории."
+    ],
+    "en_p": [
+      "The adaptation of the game of the same name transports viewers to Taiwan in 1962, during the White Terror. A school story about a forbidden literary group connects with a nightmarish version of the institution in which personal recollections cannot be separated from political persecution.",
+      "The school is especially expressive as an image of discipline. Timetables, supervision and rules about reading may appear neutral, but under repression even an ordinary word acquires danger. The supernatural space conveys not only fear of punishment but the destruction of trust between people.",
+      "The narrative requires patience with repetitions and changing perspectives. Its meaning is not exhausted by identifying the nature of individual monsters: supernatural images exist beside a very real history of violence. Its strength is the way it presents horror as a question of memory rather than a replacement for history itself."
+    ],
+    "warn_ru": "Политическое преследование и насилие.",
+    "warn_en": "Political persecution and violence."
+  },
+  {
+    "id": "the-bridge-curse-2020",
+    "ru": "Проклятие моста",
+    "en": "The Bridge Curse",
+    "year": 2020,
+    "dir_ru": "Лестер Сюй",
+    "dir_en": "Lester Hsi",
+    "tags_ru": "городская легенда · призраки",
+    "tags_en": "urban legend · ghosts",
+    "tone": "teal",
+    "h": 176,
+    "r": 3.5,
+    "g": 2,
+    "gn": [
+      "supernatural",
+      "thriller",
+      "foundfootage"
+    ],
+    "dek_ru": "Испытание храбрости превращается в историю, которую невозможно контролировать.",
+    "dek_en": "A test of courage becomes a story nobody can control.",
+    "related": [
+      "incantation",
+      "shutter",
+      "gonjiam"
+    ],
+    "sources": [
+      "https://damou.com.tw/title/thebridgecurse/",
+      "https://www.netflix.com/title/81224632"
+    ],
+    "ru_p": [
+      "Группа студентов решает проверить местное предание о призраке на университетском мосту. Коллективное испытание смелости постепенно становится частью самой легенды: то, что должно было доказать её безвредность, оказывается очередным звеном в цепочке пугающих событий.",
+      "Фильм интересен пересечением городского фольклора и современной культуры записи. Камера способна зафиксировать поступок, но не гарантирует понимания того, что произошло; желание показать друзьям собственную бесстрашность превращается в дополнительный источник давления на участников.",
+      "Жанровые повороты и способы внезапного испуга довольно знакомы, поэтому оригинальность картины стоит искать не в отдельных скримерах, а в организации групповой истории и возвращении к прежним событиям. Мост работает как удачный образ перехода: пройти его физически ещё не означает выйти за пределы легенды."
+    ],
+    "en_p": [
+      "A group of students decide to test a local legend about a ghost on a university bridge. Their collective challenge gradually becomes part of the legend itself: an attempt to prove its harmlessness turns into another link in a chain of disturbing events.",
+      "The intersection of urban folklore and modern recording culture is particularly interesting. A camera can document an action without guaranteeing an understanding of what took place; the wish to demonstrate fearlessness to friends becomes an additional source of pressure on the participants.",
+      "The genre twists and sudden scares are familiar, so the film's originality is better sought in the organisation of the group narrative and its return to earlier events than in individual shocks. The bridge works as an image of passage: crossing it physically does not necessarily mean escaping the confines of the legend."
+    ]
+  }
+]
