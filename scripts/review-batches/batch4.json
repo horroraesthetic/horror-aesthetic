@@ -1,0 +1,705 @@
+[
+ {
+  "id": "godzilla-1954",
+  "ru": "Годзилла",
+  "en": "Godzilla",
+  "year": 1954,
+  "dir_ru": "Исиро Хонда",
+  "dir_en": "Ishiro Honda",
+  "tags_ru": "Кайдзю, Классика, Ядерный страх",
+  "tags_en": "Kaiju, Classic, Nuclear dread",
+  "tone": "teal",
+  "h": 40,
+  "r": 4.5,
+  "g": 1,
+  "gn": [
+   "creature",
+   "scifi"
+  ],
+  "dek_ru": "Из глубин после ядерных испытаний поднимается чудовище и идёт на Токио.",
+  "dek_en": "A monster rises after nuclear tests and walks toward Tokyo.",
+  "ru_p": [
+   "Рыбацкие суда гибнут в океане, на острове Одо находят следы огромного существа, и учёные понимают, что водородные бомбы разбудили нечто древнее. Дальше фильм следит за тем, как оно выходит на берег и движется к столице.",
+   "Хонда и мастер спецэффектов Эдзи Цубурая делают ставку на вес и масштаб: человек в резиновом костюме, макеты, дым, ночные кадры, в которых Токио горит. Музыка Акиры Ифукубэ с её тяжёлым маршем стала частью самого монстра.",
+   "Фильм вышел в 1954 году, спустя недели после инцидента с рыболовецким судном «Счастливый дракон № 5», и это чувствуется. Это не просто кайдзю-приключение, а траурная картина о городе, который снова горит, и о людях, которым негде скрыться.",
+   "Смотреть стоит оригинал, а не американскую версию с Реймондом Бёрром. Эффекты старые, но серьёзность интонации не устарела."
+  ],
+  "en_p": [
+   "Fishing boats are lost at sea, giant tracks are found on Odo Island, and scientists realise hydrogen bombs have awakened something ancient. The film then follows it as it comes ashore and moves toward the capital.",
+   "Honda and effects master Eiji Tsuburaya bet on weight and scale: a man in a rubber suit, miniatures, smoke, night shots of Tokyo on fire. Akira Ifukube's heavy marching score became part of the monster itself.",
+   "It came out in 1954, within months of the Lucky Dragon No. 5 fishing boat incident, and you can feel it. This is not just a kaiju adventure but a mourning picture about a city burning again and people with nowhere to hide.",
+   "Watch the original, not the American cut with Raymond Burr. The effects are dated, but the seriousness of tone has not aged."
+  ],
+  "related": [
+   "alien",
+   "thing",
+   "jaws",
+   "the-host-2006",
+   "tgp",
+   "trollhunter-2010"
+  ]
+ },
+ {
+  "id": "tetsuo-ii-body-hammer-1992",
+  "ru": "Тэцуо 2: Молот тела",
+  "en": "Tetsuo II: Body Hammer",
+  "year": 1992,
+  "dir_ru": "Синъя Цукамото",
+  "dir_en": "Shinya Tsukamoto",
+  "tags_ru": "Киберпанк, Телесный хоррор, Индастриал",
+  "tags_en": "Cyberpunk, Body horror, Industrial",
+  "tone": "teal",
+  "h": 205,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "body",
+   "scifi",
+   "splatterpunk"
+  ],
+  "warn_ru": "Насилие, стробоскопические вспышки",
+  "warn_en": "Violence, strobing flashes",
+  "dek_ru": "Тихий служащий и отец семьи обнаруживает, что внутри него живёт металлическая ярость.",
+  "dek_en": "A mild office worker and father discovers a metallic rage living inside him.",
+  "ru_p": [
+   "Танигути, служащий и отец, пережил в детстве тяжёлую травму, и теперь после нападения скинхедов на его семью в нём просыпается нечто другое. Тело начинает превращаться в оружие из металла и проводов.",
+   "Цукамото возвращается к своей чёрно-белой культовой работе, но теперь снимает в цвете и с бюджетом побольше. Монтаж рваный, камера безумная, а индустриальный саундтрек перемалывает всё, что попадает в кадр.",
+   "Это не ремейк, а скорее вариация на тему первой картины: тот же образ человека, сросшегося с машиной, но с акцентом на насилие, семью и подавленный гнев. Фильм остаётся важной частью японского киберпанка.",
+   "Тем, кто не видел первую часть, лучше начать с неё. Фильм утомителен по ритму и агрессивен по звуку, но визуально по-прежнему не имеет аналогов."
+  ],
+  "en_p": [
+   "Taniguchi, an office worker and father, carries a childhood trauma, and after skinheads attack his family something else wakes inside him. His body begins to turn into a weapon of metal and wire.",
+   "Tsukamoto returns to his black-and-white cult work, but now shoots in colour with a larger budget. The editing is jagged, the camera frantic, and the industrial soundtrack grinds up everything that enters the frame.",
+   "It is not a remake but a variation on the first film: the same image of a man fused with a machine, now focused on violence, family and suppressed anger. The film remains a key part of Japanese cyberpunk.",
+   "Those who have not seen the first Tetsuo should begin there. The rhythm is exhausting and the sound aggressive, but visually it still has no equal."
+  ],
+  "related": [
+   "tetsuo",
+   "videodrome",
+   "meatball",
+   "eraserhead",
+   "crash",
+   "shivers"
+  ]
+ },
+ {
+  "id": "creepy-2016",
+  "ru": "Криппи: Ложный сосед",
+  "en": "Creepy",
+  "year": 2016,
+  "dir_ru": "Киёси Куросава",
+  "dir_en": "Kiyoshi Kurosawa",
+  "tags_ru": "Триллер, Психологический",
+  "tags_en": "Thriller, Psychological",
+  "tone": "teal",
+  "h": 160,
+  "r": 4,
+  "g": 2,
+  "gn": [
+   "thriller",
+   "shock"
+  ],
+  "warn_ru": "Насилие, психологическое давление",
+  "warn_en": "Violence, psychological pressure",
+  "dek_ru": "Бывший детектив переезжает в тихий пригород, где сосед ведёт себя слишком странно.",
+  "dek_en": "A former detective moves to a quiet suburb where his neighbour behaves far too strangely.",
+  "ru_p": [
+   "Бывший полицейский Такакура после неудачного дела становится преподавателем криминологии и переезжает с женой в тихий район. Сосед Нисино вежлив, но слишком любопытен, а Такакуру тем временем затягивает старое нераскрытое дело об исчезнувшей семье.",
+   "Куросава снимает пригород как место, где дома стоят слишком близко и слишком далеко одновременно. Светлые, плоские кадры, спокойная камера, постепенно нарастающее ощущение, что обычная жизнь просто маскирует что-то страшное.",
+   "Фильм основан на романе Ютаки Маэкавы и сочетает полицейский триллер с хоррором. Это один из самых доступных фильмов режиссёра: меньше метафизики, больше конкретной жути.",
+   "Подойдёт тем, кому интересен медленный триллер с одним по-настоящему зловещим злодеем. Финал немного скатывается в условность, но первые две трети держат в напряжении."
+  ],
+  "en_p": [
+   "Former policeman Takakura, after a failed case, becomes a criminology lecturer and moves with his wife to a quiet area. His neighbour Nishino is polite but too curious, while Takakura is drawn back into an old unsolved case of a vanished family.",
+   "Kurosawa films the suburb as a place where houses stand too close and too far at once. Bright, flat frames, a calm camera, and a growing sense that ordinary life merely masks something terrible.",
+   "The film is based on a novel by Yutaka Maekawa and mixes police thriller with horror. It is one of the director's more accessible works: less metaphysics, more concrete dread.",
+   "It suits anyone who likes a slow thriller with one genuinely sinister villain. The ending slides a little into convention, but the first two thirds hold the tension."
+  ],
+  "related": [
+   "cure",
+   "silence",
+   "retribution",
+   "n2se7en95",
+   "funnygames",
+   "kisaragi-station"
+  ]
+ },
+ {
+  "id": "strange-circus-2005",
+  "ru": "Странный цирк",
+  "en": "Strange Circus",
+  "year": 2005,
+  "dir_ru": "Сион Соно",
+  "dir_en": "Sion Sono",
+  "tags_ru": "Психологический, Экстрим, Готика",
+  "tags_en": "Psychological, Extreme, Gothic",
+  "tone": "teal",
+  "h": 330,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "shock",
+   "extreme",
+   "thriller"
+  ],
+  "warn_ru": "Сексуальное насилие над ребёнком (в контексте сюжета), кровь",
+  "warn_en": "Sexual abuse of a child (within the plot), blood",
+  "dek_ru": "Писательница рассказывает историю девочки, чьё детство превратилось в цирк кошмаров.",
+  "dek_en": "A novelist tells of a girl whose childhood turned into a circus of nightmares.",
+  "ru_p": [
+   "Девочка Юкико растёт в строгой семье, где отец и мать скрывают нечто страшное, а в доме живёт чувство, что любовь здесь измеряется болью. Параллельно мы видим писательницу и её молодого редактора, чьи отношения всё больше запутываются.",
+   "Соно собирает картину как лабиринт зеркал: слои реальностей, пересекающиеся истории, красный цирковой занавес, играющий роль безжалостного символа. Музыка и яркая операторская работа делают картину одновременно красивой и невыносимой.",
+   "Это один из самых провокационных фильмов режиссёра, но не просто эпатаж: тема травмы, передающейся поколениями, остаётся в центре. Вдохновение берёт у Рампо и Ёсико Симады, но получается собственный стиль Соно.",
+   "Сложный и тяжёлый фильм для подготовленного зрителя. Если вы чувствительны к теме насилия над детьми, лучше не начинать."
+  ],
+  "en_p": [
+   "A girl named Yukiko grows up in a strict household where her father and mother hide something terrible, and the home feels like a place where love is measured by pain. In parallel we follow a novelist and her young editor, whose relationship grows steadily tangled.",
+   "Sono builds the film like a hall of mirrors: layers of reality, intersecting stories, a red circus curtain as a merciless symbol. The music and vivid cinematography make the picture both beautiful and unbearable.",
+   "It is one of the director's most provocative films, but not mere shock: the theme of trauma passed between generations stays at the centre. It draws on Edogawa Rampo's atmosphere, but the result is Sono's own style.",
+   "A difficult, heavy film for a prepared viewer. If you are sensitive to depictions of child abuse, do not begin."
+  ],
+  "related": [
+   "suicide-club-2001",
+   "audition",
+   "noriko-dinner-table-2005",
+   "blind-beast",
+   "visitor-q-2001",
+   "martyrs"
+  ]
+ },
+ {
+  "id": "the-happiness-of-the-katakuris-2001",
+  "ru": "Счастье семьи Катакури",
+  "en": "The Happiness of the Katakuris",
+  "year": 2001,
+  "dir_ru": "Такаси Миике",
+  "dir_en": "Takashi Miike",
+  "tags_ru": "Хоррор-комедия, Мюзикл",
+  "tags_en": "Horror comedy, Musical",
+  "tone": "teal",
+  "h": 55,
+  "r": 4,
+  "g": 2,
+  "gn": [
+   "comedy",
+   "supernatural"
+  ],
+  "dek_ru": "Семья открывает горный пансионат, а постояльцы упорно умирают.",
+  "dek_en": "A family opens a mountain guesthouse, and the guests keep dying.",
+  "ru_p": [
+   "Катакури всей семьёй вкладываются в мечту: пансионат у подножия вулкана, о котором никто не знает. Первый постоялец умирает, и чтобы не портить репутацию, семья решает тихо закопать тело. Дальше трупов становится всё больше.",
+   "Миике превращает это в мюзикл: герои внезапно поют и танцуют, глиняная анимация иллюстрирует кошмары и воспоминания, а жанровые границы размываются. Тон прыгает от сентиментального до дурацкого и снова к трогательному.",
+   "Фильм является ремейком корейской чёрной комедии «Тихая семья» Ким Чжи Уна 1998 года, но Миике делает его совершенно собственным. Это ярчайший пример того, насколько разнообразным может быть режиссёр, известный также жёсткими «Ичи-киллером» и «Прослушиванием».",
+   "Рекомендуется тем, кто готов к абсурду и не ждёт настоящего ужаса. Кому-то покажется затянутым и странным, но он редкий по обаянию."
+  ],
+  "en_p": [
+   "The Katakuris put the whole family into a dream: a guesthouse at the foot of a volcano that nobody knows about. The first guest dies, and to protect their reputation the family quietly buries the body. The corpses keep multiplying.",
+   "Miike turns this into a musical: characters suddenly sing and dance, clay animation illustrates dreams and memories, and genre borders dissolve. The tone swings from sentimental to silly and back to touching.",
+   "It is a remake of Kim Jee-woon's 1998 Korean black comedy The Quiet Family, yet Miike makes it entirely his own. It shows how varied a director can be who is also known for the harsh Ichi the Killer and Audition.",
+   "Recommended for those ready for absurdity and not expecting real terror. Some will find it long and strange, but its charm is rare."
+  ],
+  "related": [
+   "ichi",
+   "audition",
+   "gozu-2003",
+   "braindead",
+   "shaun",
+   "one-cut-of-the-dead"
+  ]
+ },
+ {
+  "id": "imprint-2006",
+  "ru": "Отпечаток",
+  "en": "Imprint",
+  "year": 2006,
+  "dir_ru": "Такаси Миике",
+  "dir_en": "Takashi Miike",
+  "tags_ru": "Экстрим, Телевидение, Готика",
+  "tags_en": "Extreme, Television, Gothic",
+  "tone": "teal",
+  "h": 20,
+  "r": 3.5,
+  "g": 5,
+  "gn": [
+   "extreme",
+   "shock",
+   "supernatural"
+  ],
+  "warn_ru": "Жестокие пытки, насилие над женщинами и детьми, сцены с очень тяжёлым содержанием",
+  "warn_en": "Brutal torture, violence against women and children, extremely heavy content",
+  "dek_ru": "Американец на острове публичных домов ищет женщину, которую обещал вернуть.",
+  "dek_en": "An American on an island of brothels seeks the woman he once promised to return for.",
+  "ru_p": [
+   "Американский журналист Кристофер в XIX веке прибывает на отдалённый японский остров и ищет проститутку, которую знал много лет назад. Местная девушка с изуродованным лицом рассказывает ему свою историю, и каждая новая версия оказывается страшнее предыдущей.",
+   "Миике ставит всё в виде театральной сцены: тесные комнаты, приглушённые цвета, длинные диалоги, а затем сцены пыток, снятые безжалостно и слишком долго. Билли Драго играет героя с лихорадочной ломкостью.",
+   "Фильм снят для сериала «Мастера ужасов» американского канала Showtime, но телеканал отказался его показывать из-за содержания. Он вышел позже на видео и в фестивальных показах и до сих пор остаётся одной из самых шокирующих работ Миике.",
+   "Подходит тем, кто хочет увидеть предел жестокости. Это не развлечение, а испытание, и пересказ ради впечатления лучше не слушать."
+  ],
+  "en_p": [
+   "An American journalist, Christopher, arrives on a remote Japanese island in the nineteenth century looking for a prostitute he knew years before. A local girl with a disfigured face tells him her story, and each new version proves worse than the last.",
+   "Miike stages it like a theatre piece: cramped rooms, muted colours, long conversations, and then torture scenes shot mercilessly and for too long. Billy Drago plays the hero with a feverish brittleness.",
+   "It was made for the Masters of Horror series on the US channel Showtime, but the network refused to air it because of the content. It later appeared on video and at festivals and remains one of Miike's most shocking works.",
+   "It suits those who want to see the limit of cruelty. This is not entertainment but an ordeal, and it is better to enter without spoilers."
+  ],
+  "related": [
+   "audition",
+   "ichi",
+   "martyrs",
+   "salo",
+   "serbian",
+   "blind-beast"
+  ]
+ },
+ {
+  "id": "versus-2000",
+  "ru": "Версус",
+  "en": "Versus",
+  "year": 2000,
+  "dir_ru": "Рюхэй Китамура",
+  "dir_en": "Ryuhei Kitamura",
+  "tags_ru": "Боевик, Зомби, Трэш",
+  "tags_en": "Action, Zombies, Trash",
+  "tone": "teal",
+  "h": 85,
+  "r": 3,
+  "g": 4,
+  "gn": [
+   "gore",
+   "trash",
+   "supernatural"
+  ],
+  "dek_ru": "Беглый зэк и девушка попадают в лес, где мёртвые не остаются мёртвыми.",
+  "dek_en": "An escaped convict and a girl wander into a forest where the dead don't stay dead.",
+  "ru_p": [
+   "Двое беглых заключённых встречаются в лесу с якудза, которые привезли туда похищенную девушку. Сначала это обычная перестрелка, но лес оказывается одним из шестисот шестидесяти шести порталов в мир мёртвых, и убитые начинают вставать.",
+   "Китамура делает упор на скорость: мечи, пистолеты, акробатические драки и литры крови. Тэк Сакагути в главной роли выглядит одновременно мрачным героем и безумным мультяшным персонажем. Камера летает, монтаж дерзкий, бюджет заметно скромный.",
+   "Фильм был снят независимо и быстро стал культовым на фестивалях, принеся режиссёру международную известность. Он дышит влиянием Сэма Рэйми и гонконгских боевиков, но остаётся яркой японской вариацией на тему зомби.",
+   "Рекомендуется тем, кто любит безумие и не ищет глубины. Сюжет путаный, актёрская игра преувеличенная, зато азарта хватает."
+  ],
+  "en_p": [
+   "Two escaped convicts run into yakuza in a forest who have brought a kidnapped girl there. At first it is an ordinary shoot-out, but the forest turns out to be one of 666 portals to the world of the dead, and the slain begin to rise.",
+   "Kitamura emphasises speed: swords, pistols, acrobatic fights and litres of blood. Tak Sakaguchi in the lead looks at once a grim hero and a mad cartoon figure. The camera flies, the editing is bold, the budget visibly modest.",
+   "The film was made independently and quickly became a festival cult item, bringing the director international attention. It breathes the influence of Sam Raimi and Hong Kong action but remains a vivid Japanese riff on the zombie theme.",
+   "Recommended for those who love madness and do not seek depth. The plot is muddled and the acting exaggerated, but there is plenty of zest."
+  ],
+  "related": [
+   "evildead",
+   "evil2",
+   "braindead",
+   "armydark",
+   "machinegirl",
+   "helldriver"
+  ]
+ },
+ {
+  "id": "kaidan-2007",
+  "ru": "Кайдан",
+  "en": "Kaidan",
+  "year": 2007,
+  "dir_ru": "Хидэо Наката",
+  "dir_en": "Hideo Nakata",
+  "tags_ru": "J-Horror, Призраки, Классика",
+  "tags_en": "J-Horror, Ghosts, Classic tale",
+  "tone": "teal",
+  "h": 220,
+  "r": 3.5,
+  "g": 2,
+  "gn": [
+   "supernatural",
+   "jhorror"
+  ],
+  "dek_ru": "Классическая история о проклятии, пережившем смерть и поколения.",
+  "dek_en": "A classic story of a curse that outlives death and generations.",
+  "ru_p": [
+   "В эпоху Эдо молодой самурай связывается с певицей, а затем совершает поступок, который тянет за собой проклятие. Спустя годы их дети оказываются втянуты в историю, где прошлое возвращается неумолимо и последовательно.",
+   "Наката ставит старинный сюжет неторопливо и сдержанно: снега, лунный свет, глухие комнаты, тёмная вода. Ужасы здесь не вспыхивают, а накапливаются, и призрак появляется реже, чем можно ожидать от режиссёра «Звонка».",
+   "Фильм основан на знаменитой истории Санъютэя Энтё, мастера рассказов раку-го, и вписывается в долгую традицию кайданов, к которой относятся «Кваидан» и «Призрак Ёцуя». Это возвращение Накаты к корням после успеха современных ужасов.",
+   "Подходит тем, кто любит костюмный хоррор и неторопливое повествование. Тем, кто ждёт острых ощущений в духе «Звонка», он может показаться чересчур сдержанным."
+  ],
+  "en_p": [
+   "In the Edo period a young samurai becomes involved with a singer and then commits an act that draws a curse behind it. Years later their children are pulled into a story where the past returns relentlessly and methodically.",
+   "Nakata stages the old tale slowly and with restraint: snow, moonlight, muffled rooms, dark water. Horror here does not flare but accumulates, and the ghost appears less often than one might expect from the director of Ringu.",
+   "The film is based on a famous story by Sanyutei Encho, a master of rakugo storytelling, and joins the long tradition of kaidan that includes Kwaidan and The Ghost of Yotsuya. It is Nakata's return to roots after the success of modern horror.",
+   "It suits those who love costume horror and unhurried narrative. Those expecting sharp thrills in the vein of Ringu may find it too restrained."
+  ],
+  "related": [
+   "kwaidan",
+   "yotsuya",
+   "kuroneko",
+   "onibaba",
+   "ringu",
+   "darkwater"
+  ]
+ },
+ {
+  "id": "wicked-city-1987",
+  "ru": "Порочный город",
+  "en": "Wicked City",
+  "year": 1987,
+  "dir_ru": "Ёсиаки Кавадзири",
+  "dir_en": "Yoshiaki Kawajiri",
+  "tags_ru": "Аниме, Демоны, Нуар",
+  "tags_en": "Anime, Demons, Noir",
+  "tone": "teal",
+  "h": 300,
+  "r": 3.5,
+  "g": 4,
+  "gn": [
+   "supernatural",
+   "gore",
+   "scifi"
+  ],
+  "warn_ru": "Сексуальное насилие, жестокость",
+  "warn_en": "Sexual violence, cruelty",
+  "dek_ru": "Мир людей и мир демонов подписывают договор, а Токио заполняют твари из соседнего измерения.",
+  "dek_en": "The human and demon worlds sign a treaty while Tokyo fills with creatures from the other realm.",
+  "ru_p": [
+   "Люди давно живут рядом с параллельным миром демонов, и сейчас готовится продление мирного договора. Секретный отряд «Чёрная стража» защищает обе стороны от радикалов, и агент-человек получает задание охранять дипломата, который накануне подписания оказывается в опасности.",
+   "Кавадзири делает кислотный неон-нуар: дождливые улицы, стекло и металл, мерзкая плоть, превращения и множество сцен, где эротика и ужас смешаны намеренно и беспощадно. Анимация детальная для своего времени и по-прежнему действует.",
+   "Фильм основан на романе Хидэюки Кикути и стал одним из знаковых OVA-проектов 1980-х, определивших мрачный образ японской анимации для взрослых на Западе. Для режиссёра это шаг к более известным «Ninja Scroll» и «Vampire Hunter D: Bloodlust».",
+   "Подходит поклонникам взрослого аниме и демонического нуара. Сюжет местами прямолинеен, а отношение к женским образам сегодня выглядит проблематичным."
+  ],
+  "en_p": [
+   "Humans have long lived beside a parallel demon world, and a peace treaty is about to be renewed. A secret unit called the Black Guard protects both sides from radicals, and a human agent is assigned to guard a diplomat who finds himself in danger on the eve of signing.",
+   "Kawajiri makes acid neon noir: rainy streets, glass and metal, foul flesh, transformations and many scenes where eroticism and horror are mixed deliberately and ruthlessly. The animation is detailed for its time and still works.",
+   "The film is based on a novel by Hideyuki Kikuchi and became one of the landmark 1980s adult anime projects, defining the dark image of Japanese animation for grown-ups in the West. For its director it was a step toward the better-known Ninja Scroll and Vampire Hunter D: Bloodlust.",
+   "It suits fans of adult anime and demonic noir. The plot is sometimes blunt, and its treatment of women looks problematic today."
+  ],
+  "related": [
+   "tgp",
+   "tetsuo",
+   "meatball",
+   "demons",
+   "videodrome",
+   "hellraiser"
+  ]
+ },
+ {
+  "id": "blood-the-last-vampire-2000",
+  "ru": "Кровь: Последний вампир",
+  "en": "Blood: The Last Vampire",
+  "year": 2000,
+  "dir_ru": "Хироюки Китакубо",
+  "dir_en": "Hiroyuki Kitakubo",
+  "tags_ru": "Аниме, Вампиры",
+  "tags_en": "Anime, Vampires",
+  "tone": "teal",
+  "h": 355,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "vampire",
+   "gore",
+   "supernatural"
+  ],
+  "dek_ru": "Девушка с самурайским мечом охотится на демонов на американской базе в Японии.",
+  "dek_en": "A girl with a samurai sword hunts demons on an American airbase in Japan.",
+  "ru_p": [
+   "Японская база ВВС США, 1966 год, вокруг Вьетнамская война. Девушка в школьной форме по имени Сая прибывает туда по заданию тайной организации, чтобы уничтожить существ, которые выдают себя за людей. Охота начинается с первой же ночи.",
+   "Фильм идёт всего около сорока восьми минут, и это его сила: нет ни лишнего диалога, ни лишней сцены. Студия Production I.G. сочетает рисованную анимацию с цифровым фоном, а резкая работа со светом и звуком создаёт напряжённую, немного клаустрофобную атмосферу.",
+   "Картина стала мощной заявкой Японии на цифровую анимацию в начале 2000-х и породила целую франшизу сериалов и фильмов. Здесь лучше всего получилась именно концентрированная версия.",
+   "Подойдёт тем, кто любит стильный динамичный ужас и не ждёт подробной мифологии. Это скорее эскиз большой истории, чем законченная драма."
+  ],
+  "en_p": [
+   "A US Air Force base in Japan, 1966, with the Vietnam War all around. A girl in school uniform named Saya arrives on a secret organisation's orders to destroy creatures that pass as humans. The hunt begins on the first night.",
+   "The film runs only about forty-eight minutes, and that is its strength: not one line of dialogue or scene is wasted. Production I.G. combines hand-drawn animation with digital backgrounds, and sharp work with light and sound creates a tense, slightly claustrophobic atmosphere.",
+   "The picture was a powerful statement of Japan's digital animation in the early 2000s and spawned a whole franchise of series and films. The concentrated version here is the one that works best.",
+   "It suits those who like stylish, fast horror and do not expect detailed mythology. It is more a sketch of a larger story than a completed drama."
+  ],
+  "related": [
+   "lostboys",
+   "fright",
+   "n2interview94",
+   "thirst",
+   "letmein",
+   "tgp"
+  ]
+ },
+ {
+  "id": "matango-1963",
+  "ru": "Матанго",
+  "en": "Matango",
+  "year": 1963,
+  "dir_ru": "Исиро Хонда",
+  "dir_en": "Ishiro Honda",
+  "tags_ru": "Классика, Монстры, Трэш",
+  "tags_en": "Classic, Monsters, Pulp",
+  "tone": "teal",
+  "h": 130,
+  "r": 4,
+  "g": 1,
+  "gn": [
+   "creature",
+   "supernatural"
+  ],
+  "dek_ru": "Яхта терпит крушение у острова, где растут слишком странные грибы.",
+  "dek_en": "A yacht is wrecked off an island where the mushrooms grow all too strangely.",
+  "ru_p": [
+   "Группа богатых людей выходит в море на яхте, попадает в шторм и оказывается на острове, окутанном туманом. Продуктов мало, на острове брошенный корабль, а единственная еда — грибы, которые они упорно не хотят пробовать.",
+   "Хонда и мастер спецэффектов Эйдзи Цубурая делают ставку на цвет и жуть: ядовитые краски грибов, вязкий туман, скользкие пещеры и существа, от вида которых по спине бежит холод. Старомодная картинка здесь только помогает.",
+   "Фильм вдохновлён рассказом Уильяма Хоупа Ходжсона «Голос в ночи» и в Японии давно воспринимается как важная работа создателя «Годзиллы». Здесь хорошо видно, что режиссёр умеет делать не только катастрофы, но и камерную психологическую драму.",
+   "Подойдёт тем, кто любит ретро-хоррор и мрачные притчи. Некоторые персонажи схематичны, но атмосфера и финал действуют до сих пор."
+  ],
+  "en_p": [
+   "A group of wealthy people sail out on a yacht, are caught in a storm and end up on an island wrapped in fog. Supplies are low, there is an abandoned ship, and the only food is mushrooms they stubbornly refuse to try.",
+   "Honda and effects master Eiji Tsuburaya bet on colour and creepiness: poisonous fungal hues, thick fog, slippery caves and creatures whose sight sends cold down the spine. The old-fashioned look only helps here.",
+   "The film was inspired by William Hope Hodgson's story The Voice in the Night and has long been regarded in Japan as an important work by the creator of Godzilla. It shows that the director could do more than disasters: he could do chamber psychological drama.",
+   "It suits those who love retro horror and grim parables. Some characters are schematic, but the atmosphere and the ending still work."
+  ],
+  "related": [
+   "godzilla-1954",
+   "thing",
+   "lostsouls",
+   "mummy",
+   "alien"
+  ]
+ },
+ {
+  "id": "goke-body-snatcher-from-hell-1968",
+  "ru": "Гокэ — похититель тел из ада",
+  "en": "Goke, Body Snatcher from Hell",
+  "year": 1968,
+  "dir_ru": "Хадзимэ Сато",
+  "dir_en": "Hajime Sato",
+  "tags_ru": "Научная фантастика, Вампиры, Культовое",
+  "tags_en": "Sci-fi, Vampires, Cult",
+  "tone": "teal",
+  "h": 25,
+  "r": 3.5,
+  "g": 2,
+  "gn": [
+   "vampire",
+   "scifi",
+   "creature"
+  ],
+  "dek_ru": "Самолёт падает в пустыне, а из странного НЛО выходит кровожадный пришелец.",
+  "dek_en": "A plane crashes in the wilderness, and a bloodthirsty alien emerges from a strange UFO.",
+  "ru_p": [
+   "Пассажирский самолёт терпит крушение в безлюдной местности, и выжившие пытаются понять, как спастись. Среди них самые разные люди, от политика до убийцы, а рядом то ли с небес, то ли из-под земли появляется нечто, меняющее людей.",
+   "Сато снимает в красных, ядовитых тонах, с кричащими цветами неба и резким монтажом. Спецэффекты бедные, но они придают фильму странный лихорадочный шарм: небо будто само дышит угрозой, а герои ссорятся на грани истерики.",
+   "Картина вышла на студии «Сётику» в конце шестидесятых, когда японское кино искало новые формы, и сочетает научную фантастику, вампирский хоррор и антивоенный подтекст. Позже она стала культовым открытием для зарубежных зрителей.",
+   "Подойдёт любителям эксплуатационной классики и странных жанровых гибридов. Персонажи грубо очерчены, но фильм энергичный и в целом не скучный."
+  ],
+  "en_p": [
+   "A passenger plane crashes in an uninhabited area and survivors try to work out how to escape. Among them are people of every kind, from a politician to a killer, while something that changes people emerges from either the heavens or the earth.",
+   "Sato shoots in poisonous reds, with garish sky colours and abrupt editing. The effects are cheap, but they give the film a strange feverish charm: the sky seems to breathe menace itself, and the characters quarrel on the edge of hysteria.",
+   "The picture came from Shochiku in the late sixties, when Japanese cinema was seeking new forms, and mixes science fiction, vampire horror and anti-war subtext. It later became a cult discovery for audiences abroad.",
+   "It suits lovers of exploitation classics and strange genre hybrids. The characters are roughly drawn, but the film is energetic and rarely dull."
+  ],
+  "related": [
+   "night-of-the-demon-1957",
+   "quatermass-and-the-pit-1967",
+   "birds",
+   "alien",
+   "plan9",
+   "kuroneko"
+  ]
+ },
+ {
+  "id": "horrors-of-malformed-men-1969",
+  "ru": "Ужасы уродливых людей",
+  "en": "Horrors of Malformed Men",
+  "year": 1969,
+  "dir_ru": "Теруо Исии",
+  "dir_en": "Teruo Ishii",
+  "tags_ru": "Эксплуатация, Готика, Рампо",
+  "tags_en": "Exploitation, Gothic, Rampo",
+  "tone": "teal",
+  "h": 310,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "exploit",
+   "shock",
+   "body"
+  ],
+  "warn_ru": "Сцены насилия, изображение физических уродств",
+  "warn_en": "Violent scenes, depictions of physical deformity",
+  "dek_ru": "Беглец оказывается на острове безумного доктора, создающего чудовищ.",
+  "dek_en": "A fugitive lands on the island of a mad doctor who creates monsters.",
+  "ru_p": [
+   "Молодой человек сбегает из психиатрической клиники и обнаруживает, что его двойник связан с таинственным островом. Он отправляется туда, чтобы найти ответ, и попадает в мир, где безумный учёный создаёт искалеченных людей по своей жуткой задумке.",
+   "Исии превращает мотивы Эдогавы Рампо в психоделическую оргию: резкие краски, театральные декорации, абсурдные костюмы и тревожный музыкальный фон. В фильме появляется и танцовщик Тацуми Хидзиката, основатель буто, что придаёт сценам странную серьёзность.",
+   "Картина принадлежит к традиции «эро-гуро» (эротико-гротескного кино) и долгое время была практически недоступна из-за темы физических отклонений. Сегодня её воспринимают как вызывающий памятник контркультуры конца шестидесятых.",
+   "Подойдёт тем, кто интересуется японским андеграундом и кислотной эксплуатацией. Это неровный, местами вульгарный фильм, но с уникальной эстетикой."
+  ],
+  "en_p": [
+   "A young man escapes a psychiatric clinic and discovers that his double is tied to a mysterious island. He travels there to find answers and enters a world where a mad scientist creates mutilated people according to his horrific design.",
+   "Ishii turns Edogawa Rampo's motifs into a psychedelic orgy: harsh colours, theatrical sets, absurd costumes and an unsettling musical backdrop. The dancer Tatsumi Hijikata, founder of butoh, appears in the film, lending certain scenes a strange gravity.",
+   "The picture belongs to the ero-guro (erotic-grotesque) tradition and for a long time was nearly unavailable because of its theme of physical deformity. Today it is seen as a defiant monument to late-sixties counterculture.",
+   "It suits those interested in the Japanese underground and acid exploitation. It is an uneven, at times vulgar film, but with a unique aesthetic."
+  ],
+  "related": [
+   "blind-beast",
+   "jigoku",
+   "freaks",
+   "lostsouls",
+   "eyeswithout",
+   "woman-in-the-dunes"
+  ]
+ },
+ {
+  "id": "lesson-of-the-evil-2012",
+  "ru": "Урок зла",
+  "en": "Lesson of the Evil",
+  "year": 2012,
+  "dir_ru": "Такаси Миике",
+  "dir_en": "Takashi Miike",
+  "tags_ru": "Слэшер, Психопат, Школа",
+  "tags_en": "Slasher, Psychopath, School",
+  "tone": "teal",
+  "h": 75,
+  "r": 3,
+  "g": 5,
+  "gn": [
+   "slasher",
+   "gore",
+   "shock"
+  ],
+  "warn_ru": "Массовое убийство школьников, жестокое насилие",
+  "warn_en": "Mass killing of students, extreme violence",
+  "dek_ru": "Любимый школьниками учитель оказывается совсем не тем, кем кажется.",
+  "dek_en": "A teacher beloved by students turns out to be nothing of the kind.",
+  "ru_p": [
+   "Хасуми молод, обаятелен и пользуется любовью школьников и коллег. Он разбирается с травлей, решает проблемы родителей и производит впечатление идеального учителя. Но под этой маской скрывается человек, для которого убийство давно стало решением любых трудностей.",
+   "Первая половина фильма выглядит как школьная драма с лёгкой дозой тревоги. Затем Миике резко меняет регистр, и картина переходит в затяжную, почти механическую бойню, снятую с чёрным юмором и неприятной точностью.",
+   "Фильм основан на романе Юскэ Киси и показывает режиссёра в его самом провокационном настроении. Хидэаки Ито играет Хасуми холодно и привлекательно, и именно это делает картину тревожной.",
+   "Не для случайных зрителей: вторая половина крайне жестока и нарочито шокирует. Если вы знакомы с «Королевской битвой», ждите схожей, но более мрачной интонации."
+  ],
+  "en_p": [
+   "Hasumi is young, charming and loved by students and colleagues. He deals with bullying, solves parents' problems and gives the impression of an ideal teacher. But behind the mask is a man for whom murder has long been the answer to any difficulty.",
+   "The first half looks like a school drama with a light dose of unease. Then Miike abruptly changes register, and the film turns into a prolonged, almost mechanical massacre shot with black humour and unpleasant precision.",
+   "The film is based on a novel by Yusuke Kishi and shows the director in his most provocative mood. Hideaki Ito plays Hasumi coldly and attractively, and that is exactly what makes the picture disturbing.",
+   "Not for casual viewers: the second half is extremely violent and deliberately shocking. If you know Battle Royale, expect a similar but bleaker tone."
+  ],
+  "related": [
+   "battleroyale",
+   "audition",
+   "ichi",
+   "scream",
+   "halloween",
+   "isawdevil"
+  ]
+ },
+ {
+  "id": "spiral-1998",
+  "ru": "Спираль",
+  "en": "Spiral (Rasen)",
+  "year": 1998,
+  "dir_ru": "Дзёдзи Иида",
+  "dir_en": "Joji Iida",
+  "tags_ru": "J-Horror, Научная фантастика, Продолжение",
+  "tags_en": "J-Horror, Sci-fi, Sequel",
+  "tone": "teal",
+  "h": 175,
+  "r": 2.5,
+  "g": 1,
+  "gn": [
+   "supernatural",
+   "jhorror",
+   "scifi"
+  ],
+  "dek_ru": "Патологоанатом вскрывает тело жертвы проклятой видеокассеты и находит нечто невозможное.",
+  "dek_en": "A pathologist autopsies a victim of the cursed videotape and finds something impossible.",
+  "ru_p": [
+   "Врач-патологоанатом получает на вскрытие тело молодого человека, умершего загадочной смертью. Расследуя причины, он выходит на историю проклятой видеокассеты и обнаруживает, что дело уходит в территорию биологии, вируса и очень странных знаков.",
+   "Иида выбирает другой путь, чем «Звонок»: вместо призрачной атмосферы здесь медицинская строгость и научно-фантастическая логика. Фильм холоднее и суше, а страшные сцены встречаются реже и действуют слабее.",
+   "Картина вышла одновременно с «Звонком» Хидэо Накаты в двойной программе и экранизирует роман Кодзи Судзуки «Спираль», продолжение «Звонка». Позже серию продолжил «Звонок 2», игнорирующий этот сюжет.",
+   "Рекомендуется скорее тем, кто уже знает «Звонок» и хочет увидеть альтернативное развитие. Новичкам лучше начать с оригинала: эта часть слабее и местами скучна."
+  ],
+  "en_p": [
+   "A pathologist receives the body of a young man who died mysteriously. Investigating the cause, he follows the story of the cursed videotape and discovers that the matter reaches into biology, a virus and very strange signs.",
+   "Iida takes a different path than Ringu: instead of ghostly atmosphere there is medical rigour and science-fiction logic. The film is colder and drier, and frightening scenes are rarer and weaker.",
+   "The picture was released alongside Hideo Nakata's Ringu as a double bill and adapts Koji Suzuki's novel Spiral, the sequel to Ring. The series was later continued by Ringu 2, which ignores this storyline.",
+   "Recommended mainly to those who already know Ringu and want an alternative development. Newcomers should begin with the original: this part is weaker and at times dull."
+  ],
+  "related": [
+   "ringu",
+   "thering02",
+   "juon",
+   "cure",
+   "scanners"
+  ]
+ },
+ {
+  "id": "loft-2005",
+  "ru": "Лофт",
+  "en": "Loft",
+  "year": 2005,
+  "dir_ru": "Киёси Куросава",
+  "dir_en": "Kiyoshi Kurosawa",
+  "tags_ru": "J-Horror, Призраки, Мистика",
+  "tags_en": "J-Horror, Ghosts, Mystery",
+  "tone": "teal",
+  "h": 195,
+  "r": 3.5,
+  "g": 1,
+  "gn": [
+   "supernatural",
+   "jhorror"
+  ],
+  "dek_ru": "Писательница переезжает в загородный дом, а по соседству учёный возится с древней мумией.",
+  "dek_en": "A novelist moves to a country house while a nearby scholar tinkers with an ancient mummy.",
+  "ru_p": [
+   "Писательница Рэйко, страдающая творческим кризисом, переезжает в уединённый дом за городом, где надеется спокойно закончить роман. Однако рядом находится здание, где археолог хранит найденную мумию, а в самом доме по ночам появляется странная женская фигура.",
+   "Куросава снова работает с пустыми пространствами и тихим светом: почти нет музыки, нет резких эффектов, зато есть ощущение чужого присутствия в соседней комнате. Фильм ближе к жанру мистической драмы, чем к классическому ужасу.",
+   "Картина вышла вскоре после «Пульса», и в ней заметно желание смешать любовную историю, детектив и призрачную легенду. Не все линии выдерживают нагрузку, но в лучших сценах фильм по-настоящему пугает.",
+   "Подойдёт зрителям, которые любят странные, неопределённые сюжеты и готовы мириться с шероховатостями. Тем, кто хочет прямой страх, лучше выбрать «Пульс»."
+  ],
+  "en_p": [
+   "Novelist Reiko, in a creative crisis, moves to a secluded house outside the city where she hopes to finish her book in peace. Next door, however, is a building where an archaeologist keeps a mummy he has found, and at night a strange female figure appears in the house itself.",
+   "Kurosawa again works with empty spaces and quiet light: almost no music, no sharp effects, but a sense of someone else's presence in the next room. The film is closer to mystical drama than to classic horror.",
+   "It came soon after Pulse and shows a desire to mix love story, detective plot and ghost legend. Not every thread bears the load, but in its best scenes the film is genuinely frightening.",
+   "It suits viewers who like strange, undefined stories and can tolerate rough edges. Those wanting direct fear should choose Pulse."
+  ],
+  "related": [
+   "cure",
+   "pulse-2001",
+   "ringu",
+   "reincarnation",
+   "innocents",
+   "the-orphanage-2007"
+  ]
+ },
+ {
+  "id": "nightmare-detective-2006",
+  "ru": "Детектив кошмаров",
+  "en": "Nightmare Detective",
+  "year": 2006,
+  "dir_ru": "Синъя Цукамото",
+  "dir_en": "Shinya Tsukamoto",
+  "tags_ru": "Триллер, Сны, Мистика",
+  "tags_en": "Thriller, Dreams, Supernatural",
+  "tone": "teal",
+  "h": 245,
+  "r": 3,
+  "g": 3,
+  "gn": [
+   "thriller",
+   "supernatural",
+   "shock"
+  ],
+  "dek_ru": "Одинокий юноша, умеющий входить в чужие сны, помогает полиции искать убийцу.",
+  "dek_en": "A lonely young man who can enter other people's dreams helps police track a killer.",
+  "ru_p": [
+   "В Токио происходит серия загадочных смертей: жертвы звонят по телефону незнакомому абоненту и затем убивают себя. Следователь сначала не верит в мистику, но вскоре обращается к странному юноше Кагэнума, который умеет входить в чужие сны.",
+   "Цукамото берётся за городской детектив, но привносит в него фирменную нервную энергию: рваный монтаж, шум, дрожащая камера. Сны выглядят как индустриальные кошмары, а реальность почти не уступает им в мрачности.",
+   "Рюхэй Мацуда играет героя с болезненной замкнутостью, и это одна из удач фильма. Картина стоит рядом с «Лекарством» и «Звонком» в ряду японских городских триллеров с налётом мистики, но обладает собственной грубой эстетикой.",
+   "Подойдёт тем, кто любит стиль Цукамото и не ждёт сложной драматургии. Сюжет прост и местами мелодраматичен, но настроение держится."
+  ],
+  "en_p": [
+   "A series of mysterious deaths strikes Tokyo: victims receive a call from an unknown number and then kill themselves. The detective at first disbelieves any supernatural cause, but soon turns to a strange young man, Kagenuma, who can enter other people's dreams.",
+   "Tsukamoto takes on a city detective story but brings his trademark nervous energy: jagged editing, noise, a shaking camera. The dreams look like industrial nightmares, and reality is hardly less grim.",
+   "Ryuhei Matsuda plays the hero with painful reserve, one of the film's successes. The picture stands beside Cure and Ringu among Japanese urban thrillers with a mystical tinge, but has its own rough aesthetic.",
+   "It suits those who like Tsukamoto's style and do not expect complex drama. The plot is simple and at times melodramatic, but the mood holds."
+  ],
+  "related": [
+   "nightmare",
+   "cure",
+   "ringu",
+   "tetsuo",
+   "one-missed-call",
+   "possessor"
+  ]
+ }
+]
