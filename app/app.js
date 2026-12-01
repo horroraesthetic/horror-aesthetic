@@ -3,6 +3,7 @@
  var root=document.documentElement,$=function(s){return document.querySelector(s)},A=$("#app"),D=window.HA_DIARY;
  var NIGHT=null,shownDay="",GR={},PO={},FD=null,COLS=null,FILMS=[],BY=Object.create(null),recent=[],shown=60,filt={g:"",q:"",dec:"",set:"",sort:"rating"};
  var clearMatcher=null;
+ var finderPromise=null,findReviews=null,searchState={query:"",genre:"",gore:""};
  try{if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("/horror-aesthetic/sw.js").catch(function(){})}catch(e){}
  function lang(){return root.dataset.l==="ru"?"ru":"en"}
  function T(ru,en){return lang()==="ru"?ru:en}
@@ -47,6 +48,55 @@
  function pushHist(sl){try{var h=hist().filter(function(x){return x!==sl});h.unshift(sl);localStorage.setItem("ha-hist",JSON.stringify(h.slice(0,24)))}catch(e){}}
  function loadFD(){return FD?Promise.resolve(FD):fetch("../data/films.json").then(function(r){return r.json()}).then(function(j){FD=j;return j})}
  function loadCols(){return COLS?Promise.resolve(COLS):fetch("../data/collections.json").then(function(r){return r.json()}).then(function(j){COLS=j;return j})}
+ function loadFinder(){
+  if(!finderPromise){
+   finderPromise=Promise.all([import("../film-finder.js?v=1"),import("../similar-films.js?v=4"),loadCols().catch(function(){return {}})])
+    .then(function(parts){
+     findReviews=parts[0].createFinder(parts[1].createFilmIndex(FILMS,parts[2],PO,GR));
+     return parts[0];
+    }).catch(function(error){finderPromise=null;throw error});
+  }
+  return finderPromise;
+ }
+ function searchEntry(){
+  return '<a class="app-search-entry" href="#search"><span class="hf-loupe" aria-hidden="true"></span>'+
+   '<span>'+T("Поиск фильмов","Search films")+'</span><span class="app-arrow" aria-hidden="true"></span></a>';
+ }
+ function fillSearch(){
+  var host=$("#app-finder");
+  loadFinder().then(function(module){
+   if(!host.isConnected)return;
+   var input=module.mountFilmFinder(host,{
+    find:findReviews,language:lang(),state:searchState,linkFor:function(film){return "#film/"+encodeURIComponent(film.id)},
+    secondary:function(film){
+     if(D.status(D.get(film.id))==="seen"){
+      var badge=document.createElement("span");badge.className="hf-seen";badge.textContent=T("Просмотрено","Watched");return badge;
+     }
+     var button=document.createElement("button");button.type="button";button.className="hf-secondary";
+     function paint(){
+      var state=D.status(D.get(film.id)),saved=state==="want";
+      button.disabled=state==="seen";
+      button.textContent=button.disabled?T("Просмотрено","Watched"):saved?T("В списке","Watchlisted"):T("Хочу","Watchlist");
+      button.setAttribute("aria-label",button.textContent+" · "+(lang()==="ru"?film.ru:film.en));
+      button.setAttribute("aria-pressed",String(saved));
+     }
+     button.addEventListener("click",function(){
+      var state=D.status(D.get(film.id));
+      if(state!=="seen")D.set(film.id,{wl:state==="want"?0:1});
+      paint();
+     });
+     paint();
+     return button;
+    }
+   });
+   input.focus({preventScroll:true});
+  }).catch(function(){
+   if(!host.isConnected)return;
+   host.innerHTML='<p class="hf-count" role="status">'+T("Не удалось загрузить поиск.","Could not load search.")+
+    '</p><button class="hf-more" type="button">'+T("Повторить","Try again")+'</button>';
+   host.querySelector("button").addEventListener("click",fillSearch,{once:true});
+  });
+ }
  function stars(r){
   var out="";
   for(var i=1;i<=5;i++){
@@ -89,7 +139,8 @@
   var urls=["./","../folklore/","../data/daily.json","../data/films.json","../data/collections.json","../data/posters.json","../data/gore.json",
    "night-data/rituals.json?v=1","night-data/stories.json?v=1","night-data/yokai.webp?v=1","night-data/challenge.webp?v=1",
    "../yokai.js?v=9","../yokai-hd.js?v=9","../yokai.css?v=4",
-   "film-matcher.js?v=1","../similar-films.js?v=3","../similar/ai-picker.js?v=2",...(NIGHT?.storyAssets||[])];
+   "film-matcher.js?v=1","../similar-films.js?v=3","../similar/ai-picker.js?v=2",
+   "../film-finder.js?v=1","../film-library.js?v=2","../similar-films.js?v=4","../film-finder.css?v=1",...(NIGHT?.storyAssets||[])];
   FILMS.forEach(function(f){urls.push("../reviews/"+f[0]+".html")});
   Object.values(PO).forEach(function(path){urls.push("../img/posters/"+encodeURI(path))});
   urls=[...new Set(urls.map(function(url){return new URL(url,location.href).href}))];
@@ -115,7 +166,7 @@
  function vHome(){
   var f=pickTonight(),d=D.all(),wl=savedFilms(d).filter(function(x){return D.status(d[x[0]])==="want"}),top=FILMS.filter(function(x){return +x[5]>=4.5}).sort(function(a,b){return b[5]-a[5]||a[3]-b[3]}).slice(0,14);
   var rec=recent.map(function(s){return BY[s]}).filter(Boolean).slice(0,14);
-  return '<section class="hero"><div class="hero-content"><span class="hero-tag">EXTREME J-HORROR</span>'+
+  return searchEntry()+'<section class="hero"><div class="hero-content"><span class="hero-tag">EXTREME J-HORROR</span>'+
    '<div class="hero-copy"><p class="eyebrow">'+T("Фильм ночи","Film of the night")+'</p><h1>'+esc(filmTitle(f))+'</h1>'+
    '<p class="hero-meta">'+esc(f[3])+(f[4]?" · "+esc(f[4]):"")+(f[5]?" · ★ "+esc(f[5]):"")+'</p></div>'+
    '<div class="hero-actions"><a class="go primary" href="#film/'+esc(f[0])+'">'+T("Открыть фильм","Open film")+' <span class="app-arrow" aria-hidden="true"></span></a><a class="go" href="#random">'+T("Случайный","Random")+' <span aria-hidden="true">↻</span></a></div></div></section>'+
@@ -130,8 +181,10 @@
   '<h2 class="sh">'+T("Подборки","Collections")+'<a href="#lists">'+T("все","all")+'</a></h2><div class="chips">'+COLL.slice(0,6).map(function(c){return '<button type="button" onclick="location.hash=\'#collection/'+c[0]+'\'">'+c[1]+" "+esc(T(c[2],c[3]))+'</button>'}).join("")+'</div>'+
   '<h2 class="sh">'+T("Крипипасты и журнал","Stories and magazine")+'</h2><div class="lst"><a href="'+(NIGHT?'#stories':'../creepypasta/')+'"><span>怖い話</span><b>'+T("Крипипасты","Creepypastas")+'</b></a><a href="../magazine/"><span>№1</span><b>'+T("Журнал","The journal")+'</b></a><a href="#yokai"><span>妖怪</span><b>'+T("Ёкаи","Yōkai")+'</b></a></div>'}
  function filtered(){
-  var d=D.all(),q=filt.q.trim().toLowerCase(),L=FILMS.filter(function(f){
-   if(q&&(f[1]+" "+f[2]+" "+f[4]).toLowerCase().indexOf(q)<0)return false;
+  var d=D.all(),q=filt.q.trim().toLowerCase();
+  var source=q&&findReviews?findReviews({query:q}).map(function(f){return BY[f.id]}):FILMS;
+  var L=source.filter(function(f){
+   if(q&&!findReviews&&(f[1]+" "+f[2]+" "+f[3]+" "+f[4]+" "+(f[9]||"")).toLowerCase().indexOf(q)<0)return false;
    if(filt.dec){var y=+f[3];if(!(y>=+filt.dec&&y<+filt.dec+10))return false}
    var gv=GR[f[0]];if(filt.g==='low'&&!(gv<=2))return false;if(filt.g==='high'&&!(gv>=4))return false;
    var e=d[f[0]]||{};if(filt.set==="unseen"&&e.w)return false;if(filt.set==="seen"&&!e.w)return false;if(filt.set==="liked"&&!e.l)return false;if(filt.set==="wl"&&D.status(e)!=="want")return false;return true});
@@ -147,9 +200,10 @@
    }).join("")+'</select></label>';
   }
   var activeFilters=filt.dec||filt.g||filt.sort!=="rating";
-  var searchHint=T("Название или режиссёр","Title or director");
+  var searchHint=T("Название, год или режиссёр","Title, year or director");
   return pageTitle(T("Каталог фильмов","Film archive"))+'<div class="archive-controls"><label class="search-field">'+
    '<input class="search" id="q" type="search" aria-label="'+searchHint+'" placeholder="'+searchHint+'" value="'+esc(filt.q)+'"></label>'+
+   '<a class="app-finder-link" href="#search">'+T("Поиск по поджанру и жести","Search by subgenre and gore")+'</a>'+
    '<div class="chips film-sets">'+sets.map(function(s){return '<button type="button" data-set="'+s[0]+'" aria-pressed="'+(filt.set===s[0])+'">'+T(s[1],s[2])+'</button>'}).join("")+'</div>'+
    '<details class="film-filters"'+(activeFilters?' open':'')+'><summary>'+T("Фильтры и сортировка","Filters and sorting")+'</summary>'+
    '<div class="filter-fields">'+select("dec",T("Десятилетие","Decade"),decs)+select("g",T("Жестокость","Gore"),gore)+
@@ -295,13 +349,20 @@
   var parts=(location.hash||"#home").slice(1).split("/"),v=parts[0],arg=parts[1]||"";
   if(v==="random"){var r=FILMS[Math.floor(Math.random()*FILMS.length)];location.replace("#film/"+r[0]);return}
   if(v==="pick"){pick(arg);return}
-  var main={home:1,films:1,diary:1,lists:1,me:1};var sub=["film","collection","yokai","yokai-card","challenge","stories","story","review"].includes(v);if(!main[v]&&!sub)v="home";
+  var main={home:1,films:1,diary:1,lists:1,me:1};var sub=["search","film","collection","yokai","yokai-card","challenge","stories","story","review"].includes(v);if(!main[v]&&!sub)v="home";
   if(v!=="story"&&v!=="review")NIGHT?.stopSound();
   $("#ab-b").hidden=!sub;
   $("#ab-b").setAttribute("aria-label",T("Назад","Back"));
+  $("#ab-s").setAttribute("aria-label",T("Поиск фильмов","Search films"));
+  if(v==="search")$("#ab-s").setAttribute("aria-current","page");else $("#ab-s").removeAttribute("aria-current");
   $("#ab-l").textContent=lang()==="ru"?"EN":"RU";
   $("#ab-l").setAttribute("aria-label",T("Switch to English","Переключить на русский"));
   if(v==="film"){A.innerHTML=vFilm(arg);fillFilm(arg)}
+  else if(v==="search"){
+   A.innerHTML=pageTitle(T("Поиск фильмов","Search films"))+'<div id="app-finder" class="hf-finder"><p class="hf-count" role="status">'+
+    T("Загружаем фильмы…","Loading films…")+'</p></div>';
+   fillSearch();
+  }
   else if(v==="collection"){A.innerHTML=vCollection(arg);fillCollection(arg)}
   else if(v==="review"){A.innerHTML=reviewPage(arg);if($("#review-text"))fillReview(arg,$("#review-text"))}
   else if(v==="yokai"){
@@ -313,7 +374,7 @@
   else if((v==="stories"||v==="story")&&NIGHT)A.innerHTML=NIGHT.storiesPage(v==="story"?arg:"");
   else if(sub)A.innerHTML='<div class="empty">'+T("Раздел недоступен.","Section unavailable.")+'</div>';
   else A.innerHTML=({home:vHome,films:vFilms,diary:vDiary,lists:vLists,me:vMe})[v]();
-  if(v==="films")fillFilms();
+  if(v==="films"){fillFilms();if(!findReviews)loadFinder().then(fillFilms).catch(function(){})}
   shownDay=D.today();
   window.scrollTo(0,0)}
  A.addEventListener("input",function(e){if(e.target.id==="q"){filt.q=e.target.value;shown=60;fillFilms()}});

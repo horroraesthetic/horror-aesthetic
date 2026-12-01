@@ -8,6 +8,7 @@ const aliases = {
   juon: ['Дзю-он', 'The Grudge', '呪怨'],
   cat42: ['Люди кошки'],
 };
+export const filmAliases = id => Object.hasOwn(aliases, id) ? aliases[id] : [];
 
 export function normalize(value) {
   return String(value ?? '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
@@ -25,7 +26,7 @@ export function loadCatalogue() {
     catalogue = Promise.all([read('catalogue.json'), read('updates.json').catch(() => ({}))])
       .then(([rows, updates]) => {
         const films = new Map(rows.map(([id, en, ru, year, review, director]) => [
-          id, {id, en, ru, year, review, director, aliases: aliases[id] || []},
+          id, {id, en, ru, year, review, director, aliases: filmAliases(id)},
         ]));
         for (const {id, ru, en, y} of updates.films || []) {
           if (!id || !en || !y || films.has(id)) continue;

@@ -110,12 +110,12 @@ export function createFilmIndex(rows, collections = {}, posters = {}, gore = {})
       memberships.get(id).push(rule);
     }
   }
-  return new Map(rows.map(([id, en, ru, year, director, rating, tags = [], logline = '', reviewGore]) => {
+  return new Map(rows.map(([id, en, ru, year, director, rating, tags = [], logline = '', reviewGore, directorRu]) => {
     const tagText = tags.concat(additionalTags[id] || []).join(' · ');
     const synopsis = logline.toLowerCase();
     const names = [...new Set([en, ru, id.replace(/-\d{4}$/, '')].map(normalize).filter(Boolean))];
     const film = {
-      id, en, ru: ru || en, year: Number(year), director,
+      id, en, ru: ru || en, year: Number(year), director, directorRu: directorRu || director,
       rating: Number(rating), poster: posters[id], gore: gore[id], reviewGore: reviewGore ?? gore[id],
       names, tags, logline, remake: tags.includes('remake'),
       directors: (director || '').split(/\s*(?:,|&|\band\b)\s*/i).map(normalize).filter(Boolean),

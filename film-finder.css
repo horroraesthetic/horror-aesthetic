@@ -1,0 +1,145 @@
+.hf-loupe {
+  position: relative;
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 1.6px solid currentColor;
+  border-radius: 50%;
+}
+.hf-loupe::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 1.6px;
+  top: 11px;
+  left: 10px;
+  background: currentColor;
+  transform: rotate(45deg);
+  transform-origin: left center;
+}
+.hf-finder {
+  --hf-ink: #100a10;
+  --hf-paper: #f1e4dc;
+  --hf-accent: #f0a3ab;
+  --hf-muted: #c1aab2;
+  --hf-line: #51343f;
+  --hf-head: var(--f-head, var(--similar-display, Georgia, serif));
+  --hf-mono: var(--f-mono, var(--similar-mono, monospace));
+}
+.hf-finder *, .hf-site-intro * { box-sizing: border-box; }
+.hf-finder [hidden] { display: none; }
+.hf-site-intro {
+  padding: clamp(18px, 5vw, 42px);
+  border: 1px solid var(--similar-line);
+  background: linear-gradient(90deg, #180e15 34%, rgba(12, 8, 13, .70)),
+    url("img/mag/tv-vcr.webp") 70% 48% / cover, var(--similar-ink);
+}
+.hf-site-intro h1 {
+  margin: 0;
+  font: 900 clamp(29px, 6vw, 68px)/1.07 var(--similar-display);
+  overflow-wrap: anywhere;
+}
+.hf-site-intro nav { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+.hf-site-intro nav a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 6px 12px;
+  border: 1px solid var(--similar-line);
+  color: var(--similar-bone);
+  background: #140c13;
+  font: 650 12px/1.3 var(--similar-mono);
+  text-decoration: none;
+}
+.hf-site-intro + .hf-finder { margin-top: 14px; }
+.hf-controls {
+  padding: 14px;
+  border: 1px solid var(--hf-line);
+  border-radius: 3px;
+  background: linear-gradient(135deg, #24121c, #151016);
+}
+.hf-label {
+  display: block;
+  color: var(--hf-accent);
+  font: 650 11px/1.45 var(--hf-mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.hf-controls input, .hf-controls select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 5px;
+  padding: 8px 10px;
+  border: 1px solid #6d434f;
+  border-radius: 3px;
+  background: var(--hf-ink);
+  color: var(--hf-paper);
+  font-family: system-ui, sans-serif;
+  font-size: 15px;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.hf-controls input { font-size: 16px; }
+.hf-controls input::placeholder { color: var(--hf-muted); }
+.hf-facets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 11px; }
+.hf-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+.hf-random, .hf-reset, .hf-more, .hf-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--hf-line);
+  border-radius: 3px;
+  background: #1d1119;
+  color: var(--hf-paper);
+  font: 650 12px/1.25 var(--hf-mono);
+  text-decoration: none;
+  cursor: pointer;
+}
+.hf-random { border-color: #9c4759; background: #421a28; }
+.hf-random:hover, .hf-reset:hover, .hf-more:hover, .hf-secondary:hover, .hf-site-intro nav a:hover { border-color: #d0808d; }
+.hf-secondary[aria-pressed="true"] { border-color: #9c4759; color: var(--hf-accent); }
+.hf-count { margin: 13px 0 8px; color: var(--hf-muted); font: 600 12px/1.45 var(--hf-mono); }
+.hf-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.hf-result {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  padding: 8px;
+  border: 1px solid var(--hf-line);
+  background: #161017;
+  color: var(--hf-paper);
+}
+.hf-film {
+  display: grid;
+  flex: 1 1 165px;
+  min-width: 0;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  color: inherit;
+  text-decoration: none;
+}
+.hf-film:hover strong { color: var(--hf-accent); }
+.hf-finder .ha-similar-poster { aspect-ratio: 2 / 3; overflow: hidden; background: #251723; }
+.hf-finder .ha-similar-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hf-meta { display: grid; gap: 3px; overflow-wrap: anywhere; }
+.hf-meta strong { font: 800 17px/1.2 var(--hf-head); }
+.hf-details, .hf-signals, .hf-seen { color: var(--hf-muted); font: 500 11px/1.38 var(--hf-mono); }
+.hf-signals { color: var(--hf-accent); }
+.hf-seen { align-self: center; padding: 5px; }
+.hf-secondary { align-self: center; }
+.hf-more { width: 100%; justify-content: center; margin-top: 10px; }
+@media (min-width: 850px) {
+  .ha-similar-page .hf-results { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

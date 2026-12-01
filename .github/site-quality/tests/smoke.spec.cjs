@@ -166,6 +166,39 @@ test('the app recommends films and runs the AI picker inside the selected film s
   await expect(matcher.getByRole('heading', {name:'Похожие фильмы'})).toBeVisible();
 });
 
+test('app header search finds a specific release and preserves the watchlist on return', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('ha-lang', 'ru'));
+  await page.goto('./app/#home', {waitUntil:'domcontentloaded'});
+  await page.locator('#ab-s').click();
+  await expect(page).toHaveURL(/\/app\/#search$/);
+  const search = page.getByRole('searchbox');
+  await search.fill('Капля 1988');
+  const result = page.locator('.hf-result');
+  await expect(result).toHaveCount(1);
+  await expect(result).toContainText('1988');
+  const save = result.locator('.hf-secondary');
+  await save.click();
+  await expect(save).toHaveAttribute('aria-pressed', 'true');
+  await result.locator('.hf-film').click();
+  await expect(page).toHaveURL(/#film\/the-blob-1988$/);
+  await page.goBack();
+  await expect(page.getByRole('searchbox')).toHaveValue('Капля 1988');
+  await expect(page.locator('.hf-secondary')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('site finder combines title aliases, subgenre and gore and links to connections', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('ha-lang', 'ru'));
+  await page.goto('./find/', {waitUntil:'domcontentloaded'});
+  await page.getByRole('combobox', {name:'Поджанр'}).selectOption('techno');
+  await page.getByRole('combobox', {name:'Уровень жести'}).selectOption('0-1');
+  await page.getByRole('searchbox').fill('Кайро 2001');
+  const result = page.locator('.hf-result');
+  await expect(result).toHaveCount(1);
+  await expect(result).toContainText('Жесть 1/5');
+  await result.getByRole('link', {name:'Карта связей'}).click();
+  await expect(page).toHaveURL(/connections\/\?film=kairo$/);
+});
+
 test('mobile homepage does not have horizontal document overflow', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'Mobile viewport check only');
   await page.goto('./', { waitUntil: 'domcontentloaded' });

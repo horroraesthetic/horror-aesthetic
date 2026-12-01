@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080609">
+  <title>Поиск хорроров / Horror Film Finder | HORROR AESTHETIC</title>
+  <meta name="description" content="Поиск фильмов ужасов по названию, режиссёру, году, поджанру и уровню жести в архиве HORROR AESTHETIC.">
+  <link rel="canonical" href="https://horroraesthetic.github.io/horror-aesthetic/find/">
+  <link rel="icon" href="../favicon-48.png">
+  <link rel="stylesheet" href="../cinema-system.css?v=2">
+  <link rel="stylesheet" href="../similar-films.css?v=3">
+  <link rel="stylesheet" href="../film-finder.css?v=1">
+  <script type="module" src="picker.js?v=1"></script>
+</head>
+<body class="ha-similar-page">
+  <header class="ha-similar-top">
+    <a class="ha-similar-brand" href="../"><span aria-hidden="true">★</span> HORROR AESTHETIC</a>
+    <nav aria-label="Horror Aesthetic">
+      <a href="../reviews/"><span lang="ru">Рецензии</span><span lang="en">Reviews</span></a>
+      <button type="button" data-language="ru" aria-label="Русский" aria-pressed="true">RU</button>
+      <button type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+    </nav>
+  </header>
+  <main>
+    <header class="hf-site-intro">
+      <h1><span lang="ru">Поиск хорроров</span><span lang="en">Find horror films</span></h1>
+      <nav aria-label="Horror discovery">
+        <a href="../similar/?mode=ai"><span lang="ru">ИИ-подбор</span><span lang="en">AI picks</span></a>
+        <a href="../blind/"><span lang="ru">Слепой сеанс</span><span lang="en">Blind screening</span></a>
+        <a href="../connections/"><span lang="ru">Карта связей</span><span lang="en">Film connections</span></a>
+      </nav>
+    </header>
+    <div id="hf-host" class="hf-finder">
+      <p class="hf-count" role="status"><span lang="ru">Загружаем фильмы…</span><span lang="en">Loading films…</span></p>
+    </div>
+    <noscript><p>Для поиска включите JavaScript. / Enable JavaScript to search.</p></noscript>
+  </main>
+</body>
+</html>
