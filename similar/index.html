@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080609">
+  <title>Похожие фильмы ужасов / Similar horror films | Horror Aesthetic</title>
+  <meta name="description" content="Найдите фильмы ужасов, похожие на любимый фильм. Explore horror films with related themes, subgenres and directors.">
+  <link rel="canonical" href="https://horroraesthetic.github.io/horror-aesthetic/similar/">
+  <link rel="icon" href="../favicon-48.png">
+  <link rel="stylesheet" href="../cinema-system.css?v=2">
+  <link rel="stylesheet" href="../similar-films.css?v=1">
+  <script type="module" src="picker.js?v=1"></script>
+</head>
+<body class="ha-similar-page">
+  <header class="ha-similar-top">
+    <a class="ha-similar-brand" href="../"><span aria-hidden="true">★</span> HORROR AESTHETIC</a>
+    <nav aria-label="Horror Aesthetic">
+      <a href="../reviews/"><span lang="ru">Рецензии</span><span lang="en">Reviews</span></a>
+      <button type="button" data-language="ru" aria-label="Русский" aria-pressed="true">RU</button>
+      <button type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+    </nav>
+  </header>
+  <main>
+    <div class="ha-similar-hero">
+      <h1><span lang="ru">Похожие фильмы</span><span lang="en">Similar films</span></h1>
+      <p><span lang="ru">Выберите любимый хоррор и найдите фильмы с похожими сюжетами, мотивами и поджанрами.</span><span lang="en">Pick a horror film you love and find others with related stories, themes and subgenres.</span></p>
+      <form class="ha-similar-search" role="search">
+        <label for="similar-search"><span lang="ru">Поиск фильма</span><span lang="en">Find a film</span></label>
+        <input id="similar-search" type="search" autocomplete="off" disabled>
+      </form>
+      <p id="similar-status" class="ha-similar-status" role="status"><span lang="ru">Загружаем фильмы…</span><span lang="en">Loading films…</span></p>
+      <button type="button" id="similar-retry" class="ha-similar-action" hidden><span lang="ru">Повторить</span><span lang="en">Try again</span></button>
+      <ul id="similar-choices" class="ha-similar-choices"></ul>
+      <noscript><p>Для подбора фильмов включите JavaScript. / Enable JavaScript to find similar films.</p></noscript>
+    </div>
+    <section id="similar-results" class="ha-similar-results" aria-labelledby="similar-heading" hidden></section>
+  </main>
+</body>
+</html>
