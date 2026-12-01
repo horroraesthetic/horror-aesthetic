@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080609">
+  <title>Двойной сеанс / Double Feature | HORROR AESTHETIC</title>
+  <meta name="description" content="Готовые пары хорроров на вечер. Выберите тему и уровень жести, узнайте порядок просмотра и сохраните два фильма в свой список.">
+  <link rel="canonical" href="https://horroraesthetic.github.io/horror-aesthetic/double-feature/">
+  <link rel="icon" href="../favicon-48.png">
+  <link rel="stylesheet" href="../cinema-system.css?v=2">
+  <link rel="stylesheet" href="../similar-films.css?v=3">
+  <link rel="stylesheet" href="double-feature.css?v=1">
+  <script defer src="../diary.js?v=8"></script>
+  <script type="module" src="page.js?v=1"></script>
+</head>
+<body class="ha-similar-page">
+  <header class="ha-similar-top">
+    <a class="ha-similar-brand" href="../"><span aria-hidden="true">★</span> HORROR AESTHETIC</a>
+    <nav aria-label="Horror Aesthetic">
+      <a href="../blind/"><span lang="ru">Слепой сеанс</span><span lang="en">Blind screening</span></a>
+      <a href="../my-lists/"><span lang="ru">Мои списки</span><span lang="en">My lists</span></a>
+      <button type="button" data-language="ru" aria-label="Русский" aria-pressed="true">RU</button>
+      <button type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+    </nav>
+  </header>
+  <main>
+    <div class="df-hero">
+      <h1><span lang="ru">Двойной сеанс</span><span lang="en">Double feature</span></h1>
+      <p><span lang="ru">Два хоррора на вечер. У каждой пары свой порядок и причина смотреть её вместе.</span><span lang="en">Two horror films for tonight. Every pairing has a viewing order and a reason to watch them together.</span></p>
+    </div>
+
+    <fieldset id="df-filters" class="df-filters" disabled>
+      <legend class="df-sr"><span lang="ru">Настройки сеанса</span><span lang="en">Screening filters</span></legend>
+      <div class="df-select">
+        <label for="df-theme"><span lang="ru">Тема</span><span lang="en">Theme</span></label>
+        <select id="df-theme"></select>
+      </div>
+      <div class="df-select">
+        <label for="df-gore"><span lang="ru">Уровень жести</span><span lang="en">Gore level</span></label>
+        <select id="df-gore"></select>
+      </div>
+      <label class="df-check">
+        <input type="checkbox" id="df-unseen">
+        <span lang="ru">Только непросмотренное</span><span lang="en">Unwatched only</span>
+      </label>
+      <button type="button" id="df-next" class="ha-similar-action">
+        <span lang="ru">Другая пара</span><span lang="en">Another pair</span>
+      </button>
+    </fieldset>
+
+    <p id="df-status" class="df-status" role="status"><span lang="ru">Загружаем сеансы…</span><span lang="en">Loading screenings…</span></p>
+    <button type="button" id="df-retry" class="ha-similar-action" hidden>
+      <span lang="ru">Повторить</span><span lang="en">Try again</span>
+    </button>
+    <section id="df-result" aria-labelledby="df-title" hidden></section>
+    <noscript><p>Для подбора включите JavaScript. / Enable JavaScript to choose a double feature.</p></noscript>
+  </main>
+</body>
+</html>
