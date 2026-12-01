@@ -252,6 +252,43 @@ test('a film from a site review can be added to an existing personal list', asyn
   );
 });
 
+test('double features filter both films and save the viewing order', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('ha-lang', 'ru'));
+  await page.goto('./', {waitUntil:'domcontentloaded'});
+  await page.getByRole('link', {name:'Двойной сеанс', exact:true}).click();
+  await expect(page.getByRole('heading', {name:'После помех'})).toBeVisible();
+  await expect(page.locator('.df-film h3')).toHaveText(['Звонок', 'Пульс']);
+  await expect(page.getByRole('heading', {name:'Почему в таком порядке'})).toBeVisible();
+  await page.getByRole('combobox', {name:'Тема', exact:true}).selectOption('body');
+  await page.getByRole('combobox', {name:'Уровень жести'}).selectOption('low');
+  await expect(page.getByRole('status')).toHaveText('Нет пар с такими настройками.');
+  await page.getByRole('combobox', {name:'Уровень жести'}).selectOption('extreme');
+  await expect(page.getByRole('heading', {name:'Один эксперимент'})).toBeVisible();
+  await page.getByRole('button', {name:'Другая пара'}).click();
+  await expect(page).toHaveURL(/\/double-feature\/\?pair=faces-and-mirrors$/);
+  const links = page.locator('.df-film a');
+  await expect(links.first()).toHaveAttribute('href', /\/reviews\/eyeswithout\.html$/);
+  await expect(links.last()).toHaveAttribute('href', /\/reviews\/substance\.html$/);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await expect(page.getByRole('heading', {name:'Лицо в зеркале'})).toBeVisible();
+  await page.getByRole('button', {name:'Сохранить в мои списки'}).click();
+  await expect(page).toHaveURL(/\/my-lists\/\?list=[a-f0-9]{24}$/);
+  await expect(page.locator('.fl-film-link').first()).toHaveAttribute('href', /\/reviews\/eyeswithout\.html$/);
+  await expect(page.locator('.fl-film-link').last()).toHaveAttribute('href', /\/reviews\/substance\.html$/);
+});
+
+test('double features can skip a pair with a watched film', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('ha-lang', 'en'));
+  await page.goto('./double-feature/?pair=after-the-static', {waitUntil:'domcontentloaded'});
+  await expect(page.getByRole('heading', {name:'After the Static'})).toBeVisible();
+  await page.evaluate(() => window.HA_DIARY.set('kairo', {w:'2026-11-30'}));
+  await page.getByRole('checkbox', {name:'Unwatched only'}).check();
+  await expect(page.getByRole('heading', {name:'Flesh and Frequency'})).toBeVisible();
+  await expect(page.locator('.df-film h3')).toHaveText(['Videodrome', 'Tetsuo: The Iron Man']);
+  const width = await page.evaluate(() => ({content:document.documentElement.scrollWidth, viewport:document.documentElement.clientWidth}));
+  expect(width.content).toBeLessThanOrEqual(width.viewport);
+});
+
 test('mobile homepage does not have horizontal document overflow', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'Mobile viewport check only');
   await page.goto('./', { waitUntil: 'domcontentloaded' });

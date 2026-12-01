@@ -1,5 +1,5 @@
 /* HORROR AESTHETIC — offline-first shell, network-first pages */
-const CACHE_VERSION = 'ha-v321';
+const CACHE_VERSION = 'ha-v322';
 const MAX_RUNTIME_ENTRIES = 180;
 const BASE = '/horror-aesthetic/';
 const OFFLINE_URL = BASE + 'offline.html';
@@ -35,6 +35,8 @@ const SHELL = [
   BASE + 'my-lists/', BASE + 'my-lists/index.html', BASE + 'my-lists/page.js?v=1',
   BASE + 'film-lists.js?v=1', BASE + 'film-list-store.js?v=1', BASE + 'film-lists.css?v=1', BASE + 'cinema-system.css?v=2',
   BASE + 'blind/', BASE + 'connections/', BASE + 'connections/index.html',
+  BASE + 'double-feature/', BASE + 'double-feature/index.html', BASE + 'double-feature/page.js?v=1',
+  BASE + 'double-feature/pairs.js?v=1', BASE + 'double-feature/double-feature.css?v=1', BASE + 'img/mag/red-chair.webp',
   BASE + 'discovery.js?v=1', BASE + 'discovery-data.js?v=1', BASE + 'discovery.css?v=1',
   ...[
     'archives/','directors/','timeline/','library/','folklore/','reviews/','articles/',
@@ -111,7 +113,8 @@ self.addEventListener('fetch', event => {
           const cataloguePage = await caches.match(BASE);
           if (cataloguePage) return cataloguePage;
         }
-        if (url.search && ['reviews/', 'archives/', 'similar/', 'similar/index.html', 'connections/', 'connections/index.html', 'my-lists/', 'my-lists/index.html']
+        if (url.search && ['reviews/', 'archives/', 'similar/', 'similar/index.html', 'connections/', 'connections/index.html',
+          'my-lists/', 'my-lists/index.html', 'double-feature/', 'double-feature/index.html']
           .some(path => url.pathname === BASE + path)) {
           const indexPage = await caches.match(url.pathname);
           if (indexPage) return indexPage;
