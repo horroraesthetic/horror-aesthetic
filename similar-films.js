@@ -97,7 +97,7 @@ const additionalTags = {
   wickerman: 'folk horror · cult rituals',
 };
 
-function normalize(value) {
+export function normalize(value) {
   return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
@@ -110,14 +110,14 @@ export function createFilmIndex(rows, collections = {}, posters = {}, gore = {})
       memberships.get(id).push(rule);
     }
   }
-  return new Map(rows.map(([id, en, ru, year, director, rating, tags = [], logline = '']) => {
+  return new Map(rows.map(([id, en, ru, year, director, rating, tags = [], logline = '', reviewGore]) => {
     const tagText = tags.concat(additionalTags[id] || []).join(' · ');
     const synopsis = logline.toLowerCase();
     const names = [...new Set([en, ru, id.replace(/-\d{4}$/, '')].map(normalize).filter(Boolean))];
     const film = {
       id, en, ru: ru || en, year: Number(year), director,
-      rating: Number(rating), poster: posters[id], gore: gore[id],
-      names, remake: tags.includes('remake'),
+      rating: Number(rating), poster: posters[id], gore: gore[id], reviewGore: reviewGore ?? gore[id],
+      names, tags, logline, remake: tags.includes('remake'),
       directors: (director || '').split(/\s*(?:,|&|\band\b)\s*/i).map(normalize).filter(Boolean),
       features: featureRules.filter(([, , , tag, motif]) => tag.test(tagText) || motif?.test(synopsis)),
       collections: memberships.get(id) || [],
@@ -263,7 +263,7 @@ export function mountReviewRecommendations(anchor, id) {
 
   const stylesheet = element('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('similar-films.css?v=1', base);
+  stylesheet.href = new URL('similar-films.css?v=2', base);
   document.head.append(stylesheet);
 
   const root = document.documentElement;

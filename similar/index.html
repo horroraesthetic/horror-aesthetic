@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080609">
   <title>Похожие фильмы ужасов / Similar horror films | Horror Aesthetic</title>
-  <meta name="description" content="Найдите фильмы ужасов, похожие на любимый фильм. Explore horror films with related themes, subgenres and directors.">
+  <meta name="description" content="Найдите похожие хорроры по названию или опишите, что хочется посмотреть, для подбора с ИИ. Find similar horror films or describe what you want to watch.">
   <link rel="canonical" href="https://horroraesthetic.github.io/horror-aesthetic/similar/">
   <link rel="icon" href="../favicon-48.png">
   <link rel="stylesheet" href="../cinema-system.css?v=2">
-  <link rel="stylesheet" href="../similar-films.css?v=1">
-  <script type="module" src="picker.js?v=1"></script>
+  <link rel="stylesheet" href="../similar-films.css?v=2">
+  <script type="module" src="picker.js?v=2"></script>
 </head>
 <body class="ha-similar-page">
   <header class="ha-similar-top">
@@ -24,17 +24,39 @@
   <main>
     <div class="ha-similar-hero">
       <h1><span lang="ru">Похожие фильмы</span><span lang="en">Similar films</span></h1>
-      <p><span lang="ru">Выберите любимый хоррор и найдите фильмы с похожими сюжетами, мотивами и поджанрами.</span><span lang="en">Pick a horror film you love and find others with related stories, themes and subgenres.</span></p>
-      <form class="ha-similar-search" role="search">
-        <label for="similar-search"><span lang="ru">Поиск фильма</span><span lang="en">Find a film</span></label>
-        <input id="similar-search" type="search" autocomplete="off" disabled>
-      </form>
-      <p id="similar-status" class="ha-similar-status" role="status"><span lang="ru">Загружаем фильмы…</span><span lang="en">Loading films…</span></p>
+      <p><span lang="ru">Выберите любимый фильм или опишите, какой хоррор хочется посмотреть.</span><span lang="en">Pick a film you love or describe what you want to watch.</span></p>
+      <div id="similar-modes" class="ha-similar-modes" role="group" aria-label="Режим подбора" hidden>
+        <button type="button" data-mode="film" aria-controls="similar-film-panel" aria-pressed="true"><span lang="ru">По фильму</span><span lang="en">By film</span></button>
+        <button type="button" data-mode="ai" aria-controls="similar-ai-panel" aria-pressed="false"><span lang="ru">ИИ-подбор</span><span lang="en">AI picks</span></button>
+      </div>
+      <div id="similar-film-panel">
+        <form class="ha-similar-search" role="search">
+          <label for="similar-search"><span lang="ru">Поиск фильма</span><span lang="en">Find a film</span></label>
+          <input id="similar-search" type="search" autocomplete="off" disabled>
+        </form>
+        <p id="similar-status" class="ha-similar-status" role="status"><span lang="ru">Загружаем фильмы…</span><span lang="en">Loading films…</span></p>
+        <ul id="similar-choices" class="ha-similar-choices"></ul>
+      </div>
+      <div id="similar-ai-panel" hidden>
+        <form class="ha-similar-search" id="similar-ai-form">
+          <label for="similar-ai-query"><span lang="ru">Что хочется посмотреть?</span><span lang="en">What are you in the mood for?</span></label>
+          <textarea id="similar-ai-query" rows="3" maxlength="240" required></textarea>
+          <label class="ha-similar-source" id="similar-ai-source" hidden>
+            <input id="similar-ai-use-source" type="checkbox" checked>
+            <span id="similar-ai-source-name"></span>
+          </label>
+          <button type="submit" class="ha-similar-action ha-similar-ai-send" id="similar-ai-send" disabled><span lang="ru">Подобрать с ИИ</span><span lang="en">Find films with AI</span></button>
+        </form>
+        <p id="similar-ai-status" class="ha-similar-status" role="status"></p>
+      </div>
       <button type="button" id="similar-retry" class="ha-similar-action" hidden><span lang="ru">Повторить</span><span lang="en">Try again</span></button>
-      <ul id="similar-choices" class="ha-similar-choices"></ul>
       <noscript><p>Для подбора фильмов включите JavaScript. / Enable JavaScript to find similar films.</p></noscript>
     </div>
     <section id="similar-results" class="ha-similar-results" aria-labelledby="similar-heading" hidden></section>
+    <section id="similar-ai-results" class="ha-similar-results" aria-labelledby="similar-ai-heading" hidden>
+      <h2 id="similar-ai-heading"></h2>
+      <div id="similar-ai-cards"></div>
+    </section>
   </main>
 </body>
 </html>

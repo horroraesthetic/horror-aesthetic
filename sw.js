@@ -1,5 +1,5 @@
 /* HORROR AESTHETIC — offline-first shell, network-first pages */
-const CACHE_VERSION = 'ha-v316';
+const CACHE_VERSION = 'ha-v317';
 const MAX_RUNTIME_ENTRIES = 180;
 const BASE = '/horror-aesthetic/';
 const OFFLINE_URL = BASE + 'offline.html';
@@ -27,7 +27,8 @@ const SHELL = [
   BASE + 'screening-room/screening-room.js?v=1',
   BASE + 'data/poster-rights.json', BASE + 'data/film-strip.json',
   BASE + 'review-tools.js', BASE + 'review-tools.js?v=2', BASE + 'reviews-index.js?v=2',
-  BASE + 'similar/', BASE + 'similar/index.html', BASE + 'similar/picker.js?v=1', BASE + 'similar-films.js?v=1', BASE + 'similar-films.css?v=1',
+  BASE + 'similar/', BASE + 'similar/index.html', BASE + 'similar/picker.js?v=2', BASE + 'similar/ai-picker.js?v=1',
+  BASE + 'similar-films.js?v=2', BASE + 'similar-films.css?v=2',
   ...[
     'archives/','directors/','timeline/','library/','folklore/','reviews/','articles/',
     'culture/','j-horror/','games/','visual-archive/','creepypasta/','team/','database/',
