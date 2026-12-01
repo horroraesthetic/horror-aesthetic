@@ -49,9 +49,12 @@ self.addEventListener('install', event => {
     const cache = await caches.open(CACHE_VERSION);
     // Cache each shell entry independently: one missing optional page must
     // not prevent the new worker from installing.
-    await Promise.all(SHELL.map(url =>
-      cache.add(url).catch(() => null)
-    ));
+    await Promise.all(SHELL.map(url => {
+      // These URLs keep their names while their contents change with the film matcher.
+      const needsRefresh = url === BASE + 'data/daily.json' || url.startsWith(BASE + 'review-tools.js');
+      const request = needsRefresh ? new Request(url, {cache: 'reload'}) : url;
+      return cache.add(request).catch(() => null);
+    }));
     await self.skipWaiting();
   })());
 });
