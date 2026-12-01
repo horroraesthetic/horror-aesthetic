@@ -1,0 +1,809 @@
+[
+ {
+  "id": "rigor-mortis-2013",
+  "ru": "Ригор мортис",
+  "en": "Rigor Mortis",
+  "year": 2013,
+  "dir_ru": "Джуно Мак",
+  "dir_en": "Juno Mak",
+  "tags_ru": "Гонконгский хоррор, Призраки, Цзянши",
+  "tags_en": "Hong Kong horror, Ghosts, Jiangshi",
+  "tone": "teal",
+  "h": 38,
+  "r": 3.5,
+  "g": 2,
+  "gn": [
+   "supernatural",
+   "shock"
+  ],
+  "dek_ru": "Бывший киноактёр селится в мрачной гонконгской многоэтажке, где призраки и вампиры давно чувствуют себя как дома.",
+  "dek_en": "A washed-up film actor moves into a gloomy Hong Kong tenement where ghosts and vampires are long-term residents.",
+  "ru_p": [
+   "Бывший актёр, потерявший семью и карьеру, снимает квартиру в обветшалой гонконгской многоэтажке. Дом живёт по своим правилам: соседи странно себя ведут, коридоры пахнут сыростью, а за стенами происходит что-то нехорошее.",
+   "Дебют Джуно Мака выглядит как дорогая открытка из заброшенного мира: приглушённые зелёно-серые тона, мокрый бетон, тесные лестницы. Картинка важнее сюжета, и порой хочется, чтобы история была чуть собраннее.",
+   "Фильм задуман как почтительный привет гонконгским комедиям о цзянши 1980-х, только вместо смеха здесь меланхолия и тяжёлый воздух. Знание жанра не обязательно, но помогает оценить, откуда растут корни этой странной элегии.",
+   "Стоит смотреть тем, кто любит атмосферу и визуальный стиль больше динамики. Нетерпеливым зрителям будет скучновато, зато эстетам есть чем полюбоваться."
+  ],
+  "en_p": [
+   "A former actor who has lost his family and his career rents a flat in a decaying Hong Kong tower block. The building runs by its own rules: the neighbours behave oddly, the corridors smell of damp, and something unpleasant goes on behind the walls.",
+   "Juno Mak's debut looks like an expensive postcard from an abandoned world: muted green-grey tones, wet concrete, cramped stairwells. The image matters more than the plot, and at times you wish the story were a little tighter.",
+   "The film is conceived as a respectful nod to the Hong Kong jiangshi comedies of the 1980s, only here the laughter is replaced by melancholy and heavy air. You do not need to know the genre, but it helps you see where this strange elegy has its roots.",
+   "Worth watching for those who prize atmosphere and visual style over momentum. Impatient viewers will be bored, but aesthetes will have plenty to look at."
+  ],
+  "related": [
+   "theeye02",
+   "memento-mori-1999",
+   "kuroneko",
+   "juon",
+   "tale2sisters"
+  ]
+ },
+ {
+  "id": "mr-vampire-1985",
+  "ru": "Мистер Вампир",
+  "en": "Mr. Vampire",
+  "year": 1985,
+  "dir_ru": "Рики Лау",
+  "dir_en": "Ricky Lau",
+  "tags_ru": "Гонконгский хоррор, Цзянши, Хоррор-комедия",
+  "tags_en": "Hong Kong horror, Jiangshi, Horror comedy",
+  "tone": "teal",
+  "h": 172,
+  "r": 4,
+  "g": 1,
+  "gn": [
+   "supernatural",
+   "comedy",
+   "creature"
+  ],
+  "dek_ru": "Даосский мастер и двое неумёх-учеников против прыгающих вампиров цзянши.",
+  "dek_en": "A Taoist master and his two bumbling apprentices face hopping jiangshi vampires.",
+  "ru_p": [
+   "Даосский священник берётся перезахоронить покойного, но церемония идёт не по плану, и мёртвые начинают прыгать по округе. Наставнику приходится спасать деревню вместе с двумя учениками, которые способны испортить любой ритуал.",
+   "Здесь ужас и комедия работают как единый механизм: сцена только что пугала, а через секунду вы смеётесь. Боевая хореография, яркие красные и жёлтые тона, бумажные талисманы и клейкий рис против нечисти превращают фильм в настоящий фольклорный аттракцион.",
+   "Картина стала одним из главных столпов гонконгского жанра о цзянши и породила целую волну подражаний и продолжений. Она хорошо показывает, как в восьмидесятые Гонконг смешивал фольклор, кунг-фу и юмор.",
+   "Смотреть стоит ради обаяния и находчивости, а не ради страха. Если вы ждёте серьёзного хоррора, будете разочарованы, а вот любителям лёгкого, изобретательного кино он придётся по душе."
+  ],
+  "en_p": [
+   "A Taoist priest agrees to rebury a corpse, but the ceremony goes wrong and the dead start hopping around the district. The master has to save the village with the help of two apprentices who can ruin any ritual.",
+   "Horror and comedy work here as one mechanism: a scene frightens you and a second later you are laughing. Fight choreography, bright reds and yellows, paper talismans and sticky rice against the undead turn it into a proper folkloric funfair.",
+   "The film became one of the pillars of the Hong Kong jiangshi genre and spawned a whole wave of imitations and sequels. It shows well how Hong Kong in the eighties mixed folklore, kung fu and humour.",
+   "Watch it for charm and inventiveness rather than fear. If you want serious horror you will be disappointed, but fans of light, ingenious cinema will enjoy it."
+  ],
+  "related": [
+   "kuroneko",
+   "evil2",
+   "armydark",
+   "the-happiness-of-the-katakuris-2001",
+   "shaun"
+  ]
+ },
+ {
+  "id": "a-chinese-ghost-story-1987",
+  "ru": "Китайская история призраков",
+  "en": "A Chinese Ghost Story",
+  "year": 1987,
+  "dir_ru": "Чинг Сиу-тунг",
+  "dir_en": "Ching Siu-tung",
+  "tags_ru": "Гонконгский хоррор, Призраки, Фэнтези",
+  "tags_en": "Hong Kong horror, Ghosts, Fantasy",
+  "tone": "teal",
+  "h": 96,
+  "r": 4,
+  "g": 1,
+  "gn": [
+   "supernatural",
+   "creature"
+  ],
+  "dek_ru": "Простодушный сборщик налогов ночует в заброшенном храме и влюбляется в призрак.",
+  "dek_en": "A naive tax collector spends the night in a haunted temple and falls for a ghost.",
+  "ru_p": [
+   "Скромный сборщик налогов вынужден заночевать в заброшенном храме, о котором в округе ходят дурные слухи. Там он встречает красивую девушку и понимает, что она не из мира живых, а за ней стоит куда более опасная сила.",
+   "Фильм сочетает романтику, фехтование и жуткую фантасмагорию. Туман, развевающиеся ткани, трюковые съёмки с проволокой и гротескные образы нечисти создают сказочный мир, где красота и кошмар живут рядом.",
+   "Основой послужила классическая китайская литературная новелла, а продюсером выступил Цуй Харк. Картина стала образцом гонконгского фэнтези конца восьмидесятых и повлияла на множество последующих фильмов с призраками и мечниками.",
+   "Лучше всего смотреть как сказку с мрачным привкусом, а не как настоящий хоррор. Спецэффекты, разумеется, состарились, но шарм и настроение остались."
+  ],
+  "en_p": [
+   "A modest tax collector is forced to spend the night in an abandoned temple with a bad local reputation. There he meets a beautiful young woman and learns that she does not belong to the living, and that a far more dangerous power stands behind her.",
+   "The film mixes romance, swordplay and eerie phantasmagoria. Mist, billowing fabric, wire stunts and grotesque spectres create a fairy-tale world where beauty and nightmare live side by side.",
+   "It draws on a classic Chinese literary tale and was produced by Tsui Hark. The picture became a model of late-eighties Hong Kong fantasy and influenced many later films about ghosts and swordsmen.",
+   "It is best taken as a fairy tale with a dark aftertaste rather than as true horror. The effects have naturally aged, but the charm and mood remain."
+  ],
+  "related": [
+   "kuroneko",
+   "kwaidan",
+   "ugetsu",
+   "onibaba",
+   "yotsuya"
+  ]
+ },
+ {
+  "id": "the-tag-along-2015",
+  "ru": "Хвост",
+  "en": "The Tag-Along",
+  "year": 2015,
+  "dir_ru": "Чэн Вэйхао",
+  "dir_en": "Cheng Wei-hao",
+  "tags_ru": "Тайваньский хоррор, Городские легенды, Призраки",
+  "tags_en": "Taiwanese horror, Urban legend, Ghosts",
+  "tone": "teal",
+  "h": 61,
+  "r": 3.5,
+  "g": 2,
+  "gn": [
+   "supernatural",
+   "shock"
+  ],
+  "dek_ru": "Тайваньская легенда о девочке в красном находит жертву в современном городе.",
+  "dek_en": "A Taiwanese legend about a little girl in red finds a victim in the modern city.",
+  "ru_p": [
+   "Фильм опирается на тайваньскую городскую легенду о маленькой девочке в красном, которая появляется в горах и заманивает людей. Героиня сталкивается с её историей, когда в её семье происходит несчастье и привычная жизнь рушится.",
+   "Режиссёр строит страх на бытовых деталях: тусклых лестничных клетках, тёмных квартирах, случайных отражениях. Монтаж довольно жёсткий, а кульминации не торопятся, зато нужные сцены остаются в памяти надолго.",
+   "Картина стала одним из заметных тайваньских хорроров десятых годов и положила начало небольшой франшизе. Легенда у неё местная, а механика страха вполне универсальная.",
+   "Рекомендую тем, кому нравятся азиатские фильмы с призраками, но хочется чего-то менее знакомого, чем японская классика. Минус один: не все повороты сюжета одинаково убедительны."
+  ],
+  "en_p": [
+   "The film is built on a Taiwanese urban legend about a little girl in red who appears in the mountains and lures people away. The heroine encounters her story when misfortune strikes her family and ordinary life collapses.",
+   "The director builds fear out of everyday details: dim stairwells, dark flats, chance reflections. The editing is fairly sharp and the climaxes are in no hurry, but the key scenes stay in the memory for a long time.",
+   "It became one of the notable Taiwanese horror films of the 2010s and started a small franchise. The legend is local, but the mechanics of fear are quite universal.",
+   "Recommended for those who like Asian ghost films but want something less familiar than the Japanese classics. One drawback: not every plot turn is equally convincing."
+  ],
+  "related": [
+   "ringu",
+   "juon",
+   "shutter",
+   "incantation",
+   "kairo"
+  ]
+ },
+ {
+  "id": "dream-home-2010",
+  "ru": "Дом мечты",
+  "en": "Dream Home",
+  "year": 2010,
+  "dir_ru": "Пан Хо-чён",
+  "dir_en": "Pang Ho-cheung",
+  "tags_ru": "Гонконгский хоррор, Слэшер, Сатира",
+  "tags_en": "Hong Kong horror, Slasher, Satire",
+  "tone": "red",
+  "h": 205,
+  "r": 3.5,
+  "g": 5,
+  "gn": [
+   "slasher",
+   "gore",
+   "thriller",
+   "comedy"
+  ],
+  "warn_ru": "Очень жестокие сцены убийств",
+  "warn_en": "Very graphic murder scenes",
+  "dek_ru": "Женщина мечтает о квартире с видом на гавань, и цена этой мечты растёт слишком быстро.",
+  "dek_en": "A woman dreams of a flat with a harbour view, and the price of that dream climbs too fast.",
+  "ru_p": [
+   "Героиня с детства мечтает о собственной квартире с видом на гавань, но цены на недвижимость в Гонконге уходят всё выше. Фильм прыгает между её прошлым и одной кровавой ночью в высотке, где мечта превращается в навязчивую идею.",
+   "Пан Хо-чён соединяет социальную сатиру с жёстким слэшером. Убийства сняты изобретательно и почти издевательски, а резкий монтаж не даёт расслабиться и ловко сталкивает чёрный юмор с настоящей жестокостью.",
+   "Это холодный, злой комментарий к гонконгскому рынку жилья: страшнее маньяка здесь оказывается сама система, в которой простому человеку негде жить. Но не стоит ждать глубокой драмы, фильм всё же остаётся жанровым аттракционом.",
+   "Смотреть стоит тем, кто не боится крови и любит социальный подтекст в жанровой обёртке. Чувствительным зрителям лучше пропустить."
+  ],
+  "en_p": [
+   "Since childhood the heroine has dreamed of her own flat with a harbour view, but Hong Kong property prices keep climbing. The film jumps between her past and one bloody night in a tower block, where the dream turns into an obsession.",
+   "Pang Ho-cheung joins social satire to a hard-edged slasher. The killings are staged inventively and almost mockingly, while sharp editing gives no chance to relax and skilfully collides black humour with real brutality.",
+   "It is a cold, angry comment on the Hong Kong housing market: scarier than the killer here is the system in which an ordinary person has nowhere to live. Do not expect deep drama, though; it is still a genre attraction.",
+   "Worth watching for those who do not fear blood and like social subtext in a genre wrapper. Sensitive viewers should skip it."
+  ],
+  "related": [
+   "hautetension",
+   "inside",
+   "frontiers",
+   "ichi",
+   "audition",
+   "cold-fish-2010"
+  ]
+ },
+ {
+  "id": "phone-2002",
+  "ru": "Телефон",
+  "en": "Phone",
+  "year": 2002,
+  "dir_ru": "Ан Бён-ги",
+  "dir_en": "Ahn Byeong-ki",
+  "tags_ru": "Корейский хоррор, Призраки, Проклятие",
+  "tags_en": "Korean horror, Ghosts, Curse",
+  "tone": "teal",
+  "h": 134,
+  "r": 3.5,
+  "g": 1,
+  "gn": [
+   "supernatural",
+   "thriller"
+  ],
+  "dek_ru": "Журналистка меняет номер телефона, но странные звонки продолжаются.",
+  "dek_en": "A journalist changes her phone number, but the strange calls keep coming.",
+  "ru_p": [
+   "Журналистка после череды угроз меняет номер и переезжает в новую квартиру, но вскоре на её телефон снова приходят жуткие звонки. Выясняется, что дело не просто в чьём-то розыгрыше, а в прошлом, которое отказывается уходить.",
+   "Режиссёр аккуратно использует бытовую технику как источник тревоги: гудки, помехи, звонки среди ночи. Страх строится на звуке и ожидании, а не на спецэффектах, и именно поэтому фильм работает лучше всего в тишине и темноте.",
+   "Картина вышла в начале 2000-х, когда корейский хоррор набирал обороты после «Шёпота стен», и стала заметной частью этой волны. Сюжет временами путается и слегка запаздывает с объяснениями, но атмосфера держится уверенно.",
+   "Рекомендую поклонникам «Звонка» и других азиатских историй о проклятой технике, а также тем, кто ценит неторопливый, сдержанный страх."
+  ],
+  "en_p": [
+   "After a series of threats a journalist changes her number and moves to a new flat, but soon eerie calls start arriving on her phone again. It turns out this is not just somebody's prank but a past that refuses to leave.",
+   "The director carefully uses household technology as a source of unease: dial tones, static, calls in the middle of the night. The fear is built on sound and anticipation rather than effects, which is why the film works best in silence and darkness.",
+   "It appeared in the early 2000s, when Korean horror was gathering pace after Whispering Corridors, and became a visible part of that wave. The plot sometimes tangles and explains itself a little late, but the atmosphere holds firm.",
+   "Recommended for fans of Ringu and other Asian tales about cursed technology, and for those who value slow, restrained fear."
+  ],
+  "related": [
+   "ringu",
+   "one-missed-call",
+   "whispering-corridors-1998",
+   "tale2sisters",
+   "kairo",
+   "thering02"
+  ]
+ },
+ {
+  "id": "the-closet-2020",
+  "ru": "Шкаф",
+  "en": "The Closet",
+  "year": 2020,
+  "dir_ru": "Ким Кван-бин",
+  "dir_en": "Kim Kwang-bin",
+  "tags_ru": "Корейский хоррор, Одержимость, Семья",
+  "tags_en": "Korean horror, Possession, Family",
+  "tone": "teal",
+  "h": 77,
+  "r": 3,
+  "g": 1,
+  "gn": [
+   "supernatural",
+   "shock"
+  ],
+  "dek_ru": "После переезда в новый дом дочь пропадает, а ответ скрыт в шкафу.",
+  "dek_en": "After the move to a new house a daughter vanishes, and the answer lies in the closet.",
+  "ru_p": [
+   "Отец переезжает с маленькой дочерью в новый дом. Девочка начинает рассказывать про что-то, что прячется в шкафу, и вскоре пропадает. Герой пытается разобраться в случившемся с помощью загадочного человека, который знает о подобных вещах больше, чем хочет показать.",
+   "Картина выстроена как сочетание семейной драмы и классического ужаса про вторжение в дом. Тёмные комнаты, тусклый свет и густые тени работают на атмосферу, а сам шкаф становится удивительно давящим предметом.",
+   "По фильму видно, что режиссёр хорошо знает правила жанра. Он не стремится удивить, а аккуратно воспроизводит знакомую модель, и в целом ему это удаётся, хотя развязка выглядит немного предсказуемой.",
+   "Хороший выбор на вечер для тех, кому нравятся истории про одержимость и потерянных детей. Новизны ждать не стоит, но смотреть интересно."
+  ],
+  "en_p": [
+   "A father moves into a new house with his young daughter. The girl starts talking about something hiding in the closet and soon vanishes. The hero tries to make sense of it with the help of a mysterious man who knows more about such things than he cares to show.",
+   "The film combines family drama with classic home-invasion dread. Dark rooms, dim light and thick shadows serve the atmosphere, and the closet itself becomes a strangely oppressive object.",
+   "The film shows that the director knows the rules of the genre well. He does not try to surprise and carefully reproduces a familiar model, which mostly works, although the ending looks slightly predictable.",
+   "A good evening pick for those who like stories of possession and lost children. Do not expect novelty, but it is engaging to watch."
+  ],
+  "related": [
+   "the-orphanage-2007",
+   "insidious",
+   "conjuring",
+   "poltergeist",
+   "wailing",
+   "mama"
+  ]
+ },
+ {
+  "id": "exhuma-2024",
+  "ru": "Эксгума",
+  "en": "Exhuma",
+  "year": 2024,
+  "dir_ru": "Чан Джэ-хён",
+  "dir_en": "Jang Jae-hyun",
+  "tags_ru": "Корейский хоррор, Шаманизм, Оккультное",
+  "tags_en": "Korean horror, Shamanism, Occult",
+  "tone": "teal",
+  "h": 187,
+  "r": 4,
+  "g": 2,
+  "gn": [
+   "supernatural",
+   "thriller"
+  ],
+  "dek_ru": "Шаманы и мастер фэн-шуй берутся перенести могилу, которую лучше было не трогать.",
+  "dek_en": "Shamans and a feng shui master agree to move a grave that should have been left alone.",
+  "ru_p": [
+   "Богатая семья обращается к двум шаманам, мастеру фэн-шуй и гробовщику: у них из поколения в поколение происходят беды, и причина кроется в могиле предка. Профессионалы соглашаются на перенос захоронения, хотя понимают, что дело нечисто.",
+   "Режиссёр выстраивает фильм как ряд глав, где каждая сгущает мрак и расширяет историю. Ритуалы, камлания и тонкие детали церемоний показаны так подробно и убедительно, что корейский колорит ощущается почти физически.",
+   "Это один из заметных корейских хитов середины 2020-х, продолжающий линию мрачных оккультных историй вроде корейского «The Wailing». Вторая половина уходит в более масштабное и мифологическое русло, и не всем это придётся по вкусу.",
+   "Рекомендую тем, кто ценит неторопливое нагнетание и культурный контекст. Зрителям, ждущим частых скримеров, стоит быть осторожнее."
+  ],
+  "en_p": [
+   "A wealthy family turns to two shamans, a feng shui master and an undertaker: misfortune has followed them through generations, and the cause lies in an ancestor's grave. The professionals agree to relocate the burial, though they sense something is wrong.",
+   "The director structures the film as a series of chapters, each thickening the gloom and widening the story. Rituals, chanting and the fine details of ceremonies are shown so thoroughly and convincingly that the Korean setting is almost physically felt.",
+   "It is one of the notable Korean hits of the mid-2020s, continuing the line of dark occult stories such as the Korean The Wailing. The second half moves into a bigger, more mythological register, and not everyone will like that.",
+   "Recommended for those who value slow-building dread and cultural context. Viewers expecting frequent jump scares should be careful."
+  ],
+  "related": [
+   "wailing",
+   "themedium",
+   "incantation",
+   "isawdevil",
+   "exorcist",
+   "omen"
+  ]
+ },
+ {
+  "id": "alone-2007",
+  "ru": "Одна",
+  "en": "Alone",
+  "year": 2007,
+  "dir_ru": "Банджонг Писанаяк, Паркпум Вонгпум",
+  "dir_en": "Banjong Pisanthanakun, Parkpoom Wongpoom",
+  "tags_ru": "Тайский хоррор, Призраки, Близнецы",
+  "tags_en": "Thai horror, Ghosts, Twins",
+  "tone": "teal",
+  "h": 112,
+  "r": 3.5,
+  "g": 2,
+  "gn": [
+   "supernatural",
+   "body",
+   "shock"
+  ],
+  "dek_ru": "Женщина возвращается в Бангкок и встречает призрак сестры, с которой её когда-то разделили.",
+  "dek_en": "A woman returns to Bangkok and meets the ghost of the sister she was once separated from.",
+  "ru_p": [
+   "Пим живёт в Корее, но возвращается в Бангкок, когда у её матери случается беда. В родном доме её настигают воспоминания о сестре-близняшке, с которой она в детстве была неразрывно связана, и вскоре эти воспоминания обретают облик.",
+   "Режиссёры строят страх на детали и тишине: полутёмные комнаты, скрип, отражения. Они хорошо чувствуют, что самое страшное часто происходит в углу кадра, и не пытаются перегрузить сцену лишним шумом.",
+   "Это работа авторов «Шаттера», и в ней виден их фирменный почерк, хотя до уровня «Шаттера» она не дотягивает. Сюжет довольно предсказуем, но подаётся аккуратно и с настроением.",
+   "Подойдёт тем, кто любит азиатские истории о призраках с семейной подоплёкой. Ждите скорее мрачной меланхолии, чем безумного ужаса."
+  ],
+  "en_p": [
+   "Pim lives in Korea but returns to Bangkok when misfortune strikes her mother. In her old home she is overtaken by memories of the twin sister to whom she was inseparably bound as a child, and soon those memories take shape.",
+   "The directors build fear from detail and silence: half-lit rooms, creaks, reflections. They understand that the scariest thing often happens at the edge of the frame and do not overload a scene with extra noise.",
+   "It is a work by the makers of Shutter and shows their signature style, though it does not reach the level of Shutter. The plot is fairly predictable but delivered carefully and with mood.",
+   "Suitable for those who like Asian ghost stories with a family backdrop. Expect gloomy melancholy rather than wild terror."
+  ],
+  "related": [
+   "shutter",
+   "theeye02",
+   "tale2sisters",
+   "juon",
+   "darkwater"
+  ]
+ },
+ {
+  "id": "pee-mak-2013",
+  "ru": "Пи Мак",
+  "en": "Pee Mak",
+  "year": 2013,
+  "dir_ru": "Банджонг Писанаяк",
+  "dir_en": "Banjong Pisanthanakun",
+  "tags_ru": "Тайский хоррор, Хоррор-комедия, Призраки",
+  "tags_en": "Thai horror, Horror comedy, Ghosts",
+  "tone": "teal",
+  "h": 23,
+  "r": 4,
+  "g": 1,
+  "gn": [
+   "supernatural",
+   "comedy"
+  ],
+  "dek_ru": "Солдат вернулся с войны к жене, а друзья подозревают, что она призрак.",
+  "dek_en": "A soldier comes home from war to his wife, and his friends suspect she is a ghost.",
+  "ru_p": [
+   "Мак возвращается с войны в родную деревню, где его ждёт беременная жена Нак. Друзья-солдаты, поселившиеся рядом, замечают странности и всё сильнее подозревают, что жена товарища не из мира живых.",
+   "Фильм пересказывает известную тайскую легенду о призраке Мае Нак, но делает это с юмором. Шутки сыплются почти без остановки, при этом режиссёр не забывает о настоящих пугающих моментах и о неожиданно трогательной истории любви.",
+   "Это одна из самых популярных тайских комедий-хорроров, и её успех показал, что в местном кино можно смешивать жанры без потери теплоты. Для зрителя, не знакомого с легендой, она даёт и ликбез, и повод посмеяться.",
+   "Рекомендую всем, кому хочется лёгкого вечера. Тем, кто ищет суровый ужас, придётся подождать: здесь больше смеха, чем страха."
+  ],
+  "en_p": [
+   "Mak returns from the war to his home village, where his pregnant wife Nak awaits him. His soldier friends, who settle nearby, notice oddities and grow ever more suspicious that their comrade's wife does not belong to the living.",
+   "The film retells the famous Thai legend of the ghost Mae Nak, but does so with humour. Jokes come almost without pause, yet the director does not forget real frightening moments and a surprisingly touching love story.",
+   "It is one of the most popular Thai horror comedies, and its success showed that local cinema can mix genres without losing warmth. For a viewer unfamiliar with the legend, it offers both an introduction and a reason to laugh.",
+   "Recommended for anyone who wants a light evening. Those seeking harsh terror will have to wait: there is more laughter than fear here."
+  ],
+  "related": [
+   "shutter",
+   "shaun",
+   "the-happiness-of-the-katakuris-2001",
+   "kuroneko",
+   "evil2"
+  ]
+ },
+ {
+  "id": "macabre-2009",
+  "ru": "Макабр",
+  "en": "Macabre",
+  "year": 2009,
+  "dir_ru": "Кимо Стамбоел, Тимо Тджахджанто",
+  "dir_en": "Kimo Stamboel, Timo Tjahjanto (The Mo Brothers)",
+  "tags_ru": "Индонезийский хоррор, Слэшер, Каннибализм",
+  "tags_en": "Indonesian horror, Slasher, Cannibalism",
+  "tone": "red",
+  "h": 149,
+  "r": 3.5,
+  "g": 5,
+  "gn": [
+   "slasher",
+   "gore",
+   "extreme"
+  ],
+  "warn_ru": "Крайне жестокое насилие",
+  "warn_en": "Extremely graphic violence",
+  "dek_ru": "Компания друзей застревает в дороге, и радушная хозяйка приглашает их в дом.",
+  "dek_en": "A group of friends is stranded on the road and a welcoming hostess invites them into her house.",
+  "ru_p": [
+   "Молодая компания едет на машине по глухим дорогам, и в пути случается поломка. Загадочная женщина предлагает ночлег в доме, где живёт её семья, и очень скоро становится ясно, что гостеприимство здесь опасная вещь.",
+   "Это жёсткий слэшер с культом выразительной крови: расчленёнка, кровавые сцены, садизм. Режиссёры без стеснения используют все приёмы жанра и всё же умеют держать темп так, что напряжение не падает ни на минуту.",
+   "Фильм стал заметным дебютом братьев Мо и помог принести индонезийскому хоррору международную известность. Влияние американского и французского экстрима очевидно, но местный колорит и безудержный энтузиазм придают картине собственное лицо.",
+   "Рекомендую только тем, у кого крепкие нервы и желудок. Если ищете утончённый ужас, это не ваш вариант."
+  ],
+  "en_p": [
+   "A group of young people is driving along remote roads when their car breaks down. A mysterious woman offers a night's shelter in the house where her family lives, and it soon becomes clear that hospitality here is a dangerous thing.",
+   "This is a hard slasher with a cult of expressive blood: dismemberment, bloody scenes, sadism. The directors use every trick of the genre without embarrassment and still keep the pace so that tension never drops for a minute.",
+   "The film was a notable debut for the Mo Brothers and helped bring Indonesian horror international attention. The influence of American and French extremity is obvious, but local colour and unbridled enthusiasm give the picture its own face.",
+   "Recommended only for those with strong nerves and stomachs. If you want refined horror, this is not for you."
+  ],
+  "related": [
+   "frontiers",
+   "inside",
+   "hautetension",
+   "martyrs",
+   "tcm",
+   "hostel"
+  ]
+ },
+ {
+  "id": "may-the-devil-take-you-2018",
+  "ru": "Да заберёт тебя дьявол",
+  "en": "May the Devil Take You",
+  "year": 2018,
+  "dir_ru": "Тимо Тджахджанто",
+  "dir_en": "Timo Tjahjanto",
+  "tags_ru": "Индонезийский хоррор, Оккультное, Одержимость",
+  "tags_en": "Indonesian horror, Occult, Possession",
+  "tone": "red",
+  "h": 91,
+  "r": 3.5,
+  "g": 4,
+  "gn": [
+   "supernatural",
+   "gore",
+   "shock"
+  ],
+  "warn_ru": "Жестокие сцены",
+  "warn_en": "Graphic violence",
+  "dek_ru": "Отец-богач заключил сделку с тёмными силами, и платить придётся его детям.",
+  "dek_en": "A rich father made a pact with dark forces, and his children will have to pay.",
+  "ru_p": [
+   "Богатый отец обращался к тёмной магии и теперь лежит при смерти. Дети, которые не слишком ладят между собой, приезжают в старый семейный дом и обнаруживают, что долг по старой сделке придётся оплатить им.",
+   "Это буйный оккультный ужас с щедрыми порциями крови и скримеров. Режиссёр любит яркие, кричащие образы, от одержимых тел до залитых красным коридоров, и не особенно заботится о тонкостях, зато темп держит уверенно.",
+   "Фильм продолжает линию индонезийского жанрового кино, где народная мистика встречается с западной школой «Зловещих мертвецов». Это не самый оригинальный сюжет, но он собран энергично и с очевидным удовольствием от процесса.",
+   "Подходит любителям шумных, кровавых аттракционов. Тем, кому дороже атмосфера и недосказанность, лучше выбрать что-нибудь потише."
+  ],
+  "en_p": [
+   "A wealthy father dabbled in dark magic and now lies dying. His children, who do not get along, come to the old family house and discover that the debt of an old bargain will have to be paid by them.",
+   "This is raucous occult horror with generous helpings of blood and jump scares. The director loves bright, screaming imagery, from possessed bodies to red-drenched corridors, and cares little for subtlety, but he keeps the pace confidently.",
+   "The film continues a line of Indonesian genre cinema where folk mysticism meets the Western school of The Evil Dead. It is not the most original story, but it is assembled energetically and with obvious enjoyment of the process.",
+   "Suits fans of loud, bloody attractions. Those who prize atmosphere and understatement should pick something quieter."
+  ],
+  "related": [
+   "evildead",
+   "evil2",
+   "n2impetigore19",
+   "n2satanslaves17",
+   "insidious",
+   "hellraiser"
+  ]
+ },
+ {
+  "id": "the-queen-of-black-magic-2019",
+  "ru": "Королева чёрной магии",
+  "en": "The Queen of Black Magic",
+  "year": 2019,
+  "dir_ru": "Кимо Стамбоел",
+  "dir_en": "Kimo Stamboel",
+  "tags_ru": "Индонезийский хоррор, Чёрная магия, Месть",
+  "tags_en": "Indonesian horror, Black magic, Revenge",
+  "tone": "red",
+  "h": 55,
+  "r": 3,
+  "g": 4,
+  "gn": [
+   "supernatural",
+   "gore",
+   "shock"
+  ],
+  "warn_ru": "Жестокие сцены",
+  "warn_en": "Graphic violence",
+  "dek_ru": "Бывшие воспитанники приюта собираются у постели больного опекуна, и старая вражда оживает.",
+  "dek_en": "Former orphans gather at their ailing guardian's bedside, and an old grudge comes alive.",
+  "ru_p": [
+   "Супружеская пара с детьми приезжает в сельский приют, где вырос муж: его старый опекун тяжело болен, и все хотят проститься. Но вскоре выясняется, что в прошлом обитателей скрыта тёмная тайна, и колдовство отвечает на старые обиды.",
+   "Фильм делает ставку на грубый, телесный ужас и мрачную чертовщину. Режиссёр не жалеет эффектов и использует яркие цвета и густые тени, чтобы превратить старое здание в настоящий дом кошмаров.",
+   "Это переосмысление индонезийского хоррора прошлых десятилетий, и его очевидно поставили ради удовольствия от крови и грязи, а не ради глубины. Сюжет не блещет оригинальностью, однако по ходу динамика заметно набирает.",
+   "Подойдёт любителям эффектного индонезийского кино и фанатам тел-хоррора. Зрителям, которым нужна тонкая работа с атмосферой, фильм может показаться чересчур прямолинейным."
+  ],
+  "en_p": [
+   "A married couple with children comes to the rural orphanage where the husband grew up: his old guardian is gravely ill and everyone wants to say goodbye. But it soon emerges that the residents' past hides a dark secret and sorcery answers old grievances.",
+   "The film bets on crude, bodily horror and grim sorcery. The director spares no effects and uses vivid colours and thick shadows to turn the old building into a proper house of nightmares.",
+   "It is a reworking of Indonesian horror from earlier decades, clearly made for the pleasure of blood and filth rather than depth. The plot is not original, but momentum picks up noticeably as it goes.",
+   "Suits fans of flashy Indonesian cinema and body-horror enthusiasts. Viewers who need delicate work with atmosphere may find it too blunt."
+  ],
+  "related": [
+   "n2impetigore19",
+   "n2satanslaves17",
+   "evil2",
+   "demons",
+   "braindead",
+   "hellraiser"
+  ]
+ },
+ {
+  "id": "roh-2019",
+  "ru": "Рох",
+  "en": "Roh",
+  "year": 2019,
+  "dir_ru": "Эмир Эзван",
+  "dir_en": "Emir Ezwan",
+  "tags_ru": "Малайзийский хоррор, Фольклор, Духи",
+  "tags_en": "Malaysian horror, Folklore, Spirits",
+  "tone": "teal",
+  "h": 130,
+  "r": 4,
+  "g": 2,
+  "gn": [
+   "supernatural",
+   "shock"
+  ],
+  "dek_ru": "Семья живёт в лесной глуши, и туда приходит таинственный ребёнок.",
+  "dek_en": "A family lives deep in the forest, and a mysterious child comes to their door.",
+  "ru_p": [
+   "Мать с детьми живёт в уединённой хижине посреди малайзийского леса. Однажды к ним приходит незнакомый ребёнок, и вместе с этим гостем в семью проникает нечто, о чём в округе не принято говорить вслух.",
+   "Режиссёр работает скупо: мало диалогов, много тишины, лес как давящая декорация. Фольклорные мотивы вплетены в сюжет без объяснений, и именно эта недосказанность делает происходящее тревожнее, чем иные громкие приёмы.",
+   "Картина была выдвинута Малайзией на «Оскар» как лучший международный фильм, что редко случается с хоррором. Это тихий, сосредоточенный и по-настоящему авторский взгляд на местные поверья.",
+   "Рекомендую тем, кто устал от скримеров и хочет медленного, мрачного ужаса из другой культуры. Нетерпеливым зрителям придётся запастись терпением."
+  ],
+  "en_p": [
+   "A mother and her children live in a secluded hut in the middle of a Malaysian forest. One day an unfamiliar child comes to them, and with her something enters the family that people in the area do not speak of aloud.",
+   "The director works sparingly: little dialogue, much silence, the forest as an oppressive backdrop. Folkloric motifs are woven into the story without explanation, and that understatement makes events more unsettling than louder tricks.",
+   "The film was submitted by Malaysia for the Oscar for best international feature, which rarely happens with a horror picture. It is a quiet, focused and genuinely personal view of local beliefs.",
+   "Recommended for those tired of jump scares who want slow, gloomy horror from another culture. Impatient viewers will need to be patient."
+  ],
+  "related": [
+   "hagazussa-2017",
+   "witch",
+   "tumbbad-2018",
+   "wailing",
+   "kuroneko",
+   "n2impetigore19"
+  ]
+ },
+ {
+  "id": "feng-shui-2004",
+  "ru": "Фэн-шуй",
+  "en": "Feng Shui",
+  "year": 2004,
+  "dir_ru": "Чито Роньо",
+  "dir_en": "Chito S. Roño",
+  "tags_ru": "Филиппинский хоррор, Проклятие, Зеркала",
+  "tags_en": "Filipino horror, Curse, Mirrors",
+  "tone": "teal",
+  "h": 17,
+  "r": 3.5,
+  "g": 2,
+  "gn": [
+   "supernatural",
+   "shock"
+  ],
+  "dek_ru": "Старое зеркало багуа приносит удачу, но берёт за неё цену.",
+  "dek_en": "An old bagua mirror brings luck, but takes a price for it.",
+  "ru_p": [
+   "Молодая женщина получает старинное зеркало багуа, и вскоре в её жизни начинают происходить удивительные совпадения. Удача идёт в руки, а вместе с ней приходит мрачное предчувствие, что за дары придётся платить.",
+   "Режиссёр использует зеркало как главный источник страха: отражения, мерцающий свет, внезапные появления в стекле. Постановка простая, но эффективная, и один-два эпизода действительно цепляют.",
+   "Фильм стал заметным событием для филиппинского кино середины 2000-х и вызвал интерес к местному хоррору за пределами страны. Он удачно сочетает азиатскую мистику с филиппинским бытовым колоритом.",
+   "Рекомендую любителям историй о проклятых предметах и тем, кто хочет познакомиться с хоррором Юго-Восточной Азии за пределами таиландской и индонезийской волны."
+  ],
+  "en_p": [
+   "A young woman receives an antique bagua mirror and soon remarkable coincidences start happening in her life. Luck comes easily, and with it a grim foreboding that the gifts will have to be paid for.",
+   "The director uses the mirror as the main source of fear: reflections, flickering light, sudden appearances in the glass. The staging is simple but effective, and an episode or two really grips.",
+   "The film was a notable event for Filipino cinema of the mid-2000s and raised interest in local horror beyond the country. It neatly combines Asian mysticism with Filipino domestic colour.",
+   "Recommended for fans of cursed-object stories and for those who want to meet Southeast Asian horror beyond the Thai and Indonesian wave."
+  ],
+  "related": [
+   "theeye02",
+   "shutter",
+   "oculus-2013",
+   "ringu",
+   "kairo"
+  ]
+ },
+ {
+  "id": "the-housemaid-2016",
+  "ru": "Горничная",
+  "en": "The Housemaid",
+  "year": 2016,
+  "dir_ru": "Дерек Нгуен",
+  "dir_en": "Derek Nguyen",
+  "tags_ru": "Вьетнамский хоррор, Готика, Призраки",
+  "tags_en": "Vietnamese horror, Gothic, Ghosts",
+  "tone": "teal",
+  "h": 163,
+  "r": 3.5,
+  "g": 1,
+  "gn": [
+   "supernatural",
+   "thriller"
+  ],
+  "dek_ru": "В колониальном Индокитае юная служанка попадает в дом, где тени оживают.",
+  "dek_en": "In colonial Indochina a young maid enters a house where the shadows come alive.",
+  "ru_p": [
+   "Индокитай пятидесятых годов. Юная вьетнамка устраивается горничной в старый особняк на плантации, которым управляет французский офицер. Дом хранит память о тёмных событиях, и вскоре девушка замечает, что в нём она не одна.",
+   "Фильм сочетает готическую мелодраму и призрачную историю. Особняк снят с любовью к деталям: резные ставни, тяжёлые шторы, свет свечей. Камера медленно скользит по коридорам и создаёт ощущение спокойной, но неуклонной угрозы.",
+   "Это один из заметных вьетнамских фильмов ужасов последних лет, снятый с хорошим вкусом и вниманием к колониальной эпохе. История идёт по знакомым рельсам, но декорации и актёрская игра делают её убедительной.",
+   "Рекомендую тем, кто любит классические готические сюжеты и красивую картинку. Не стоит ждать много страшного, это скорее мрачный романтический триллер."
+  ],
+  "en_p": [
+   "Indochina in the 1950s. A young Vietnamese woman takes a job as a maid in an old plantation mansion run by a French officer. The house holds the memory of dark events, and soon the girl notices she is not alone in it.",
+   "The film combines gothic melodrama with a ghost story. The mansion is shot with love for detail: carved shutters, heavy curtains, candlelight. The camera glides slowly down the corridors and creates a sense of calm but relentless threat.",
+   "It is one of the notable Vietnamese horror films of recent years, made with good taste and attention to the colonial era. The story runs on familiar rails, but the sets and performances make it convincing.",
+   "Recommended for those who like classic gothic plots and a beautiful picture. Do not expect much fright; it is rather a dark romantic thriller."
+  ],
+  "related": [
+   "innocents",
+   "the-orphanage-2007",
+   "devilsback",
+   "haunting63",
+   "others",
+   "panslab"
+  ]
+ },
+ {
+  "id": "bhoot-2003",
+  "ru": "Бхут",
+  "en": "Bhoot",
+  "year": 2003,
+  "dir_ru": "Рам Гопал Варма",
+  "dir_en": "Ram Gopal Varma",
+  "tags_ru": "Индийский хоррор, Призраки, Болливуд",
+  "tags_en": "Indian horror, Ghosts, Bollywood",
+  "tone": "red",
+  "h": 33,
+  "r": 3.5,
+  "g": 1,
+  "gn": [
+   "supernatural",
+   "thriller"
+  ],
+  "dek_ru": "Молодая пара въезжает в квартиру в мумбайской высотке, и дом начинает вести себя странно.",
+  "dek_en": "A young couple moves into a Mumbai high-rise flat, and the house starts acting strangely.",
+  "ru_p": [
+   "Молодая пара переезжает в квартиру в многоэтажке Мумбаи. Жена вскоре замечает, что с жильём что-то не так: тени двигаются, звуки раздаются там, где никого нет, а соседи как-то уклончиво отвечают на вопросы о прежних жильцах.",
+   "Режиссёр превращает обычный городской дом в источник тревоги. Он много работает со звуком, подвижной камерой и необычными ракурсами, а шумный мегаполис за окном лишь подчёркивает одиночество героини.",
+   "Рам Гопал Варма известен жанровыми экспериментами, и «Бхут» стал одним из самых заметных хорроров в индийском кино начала 2000-х. Он не лишён недостатков, но интересен как попытка снять современное хоррор-кино с индийским колоритом.",
+   "Рекомендую тем, кто хочет увидеть, как выглядит индийский хоррор нового века, а также поклонникам историй о призраках в обычном доме. Ждите сдержанного напряжения, а не крови."
+  ],
+  "en_p": [
+   "A young couple moves into a flat in a Mumbai high-rise. The wife soon notices that something is wrong with the place: shadows move, sounds come where nobody is, and the neighbours answer questions about previous tenants evasively.",
+   "The director turns an ordinary city building into a source of unease. He works a lot with sound, a restless camera and unusual angles, and the noisy metropolis outside the window only underlines the heroine's loneliness.",
+   "Ram Gopal Varma is known for genre experiments, and Bhoot became one of the most visible horror films in Indian cinema of the early 2000s. It is not without flaws but is interesting as an attempt at modern horror with Indian colour.",
+   "Recommended for those who want to see what Indian horror of the new century looked like, and for fans of ghost stories in an ordinary home. Expect restrained tension rather than blood."
+  ],
+  "related": [
+   "poltergeist",
+   "the-orphanage-2007",
+   "insidious",
+   "mama",
+   "darkwater",
+   "conjuring"
+  ]
+ },
+ {
+  "id": "bhramayugam-2024",
+  "ru": "Брамаюгам",
+  "en": "Bhramayugam",
+  "year": 2024,
+  "dir_ru": "Рахул Садашиван",
+  "dir_en": "Rahul Sadasivan",
+  "tags_ru": "Индийский хоррор, Малаялам, Фольклор",
+  "tags_en": "Indian horror, Malayalam cinema, Folklore",
+  "tone": "red",
+  "h": 200,
+  "r": 4.5,
+  "g": 1,
+  "gn": [
+   "supernatural",
+   "thriller"
+  ],
+  "dek_ru": "Странствующий певец находит приют в обветшалом особняке и не может уйти.",
+  "dek_en": "A wandering singer finds shelter in a decaying mansion and cannot leave.",
+  "ru_p": [
+   "Керала, XVII век. Странствующий певец ищет убежище в заброшенном особняке и находит там хозяина и повара. Гостеприимство постепенно оборачивается ловушкой, а старый дом, кажется, помнит гораздо больше, чем готов рассказать.",
+   "Фильм снят в чёрно-белом изображении, и это не стилизация ради моды: тени, фактура дерева и морщины на лицах работают как главные средства выразительности. Камера почти не спешит, а диалоги звучат как заклинания.",
+   "Фильм снят на малаялам, и роль хозяина исполняет Маммутти. Режиссёр Рахул Садашиван ранее снимал хорроры, и здесь он сочетает фольклор и политическую притчу о власти, не превращая её в лекцию.",
+   "Рекомендую всем, кто любит камерное, изысканное кино с мрачной атмосферой. Нужны терпение и готовность следить за словом, иначе часть смысла ускользнёт."
+  ],
+  "en_p": [
+   "Kerala, seventeenth century. A wandering singer seeks shelter in an abandoned mansion and finds a master and a cook there. Hospitality gradually turns into a trap, and the old house seems to remember much more than it is willing to tell.",
+   "The film is shot in black and white, and this is not stylisation for fashion's sake: shadows, the texture of wood and the lines on faces serve as the main means of expression. The camera hardly hurries, and the dialogue sounds like incantations.",
+   "It is made in Malayalam, and the master is played by Mammootty. Director Rahul Sadasivan has made horror before, and here he combines folklore with a political parable about power without turning it into a lecture.",
+   "Recommended for anyone who likes chamber-sized, refined cinema with gloomy atmosphere. It takes patience and a readiness to follow the words, or part of the meaning will slip away."
+  ],
+  "related": [
+   "tumbbad-2018",
+   "witch",
+   "lighthouse",
+   "hagazussa-2017",
+   "nightofhunter",
+   "haxan"
+  ]
+ },
+ {
+  "id": "stree-2018",
+  "ru": "Стри",
+  "en": "Stree",
+  "year": 2018,
+  "dir_ru": "Амар Каушик",
+  "dir_en": "Amar Kaushik",
+  "tags_ru": "Индийский хоррор, Хоррор-комедия, Фольклор",
+  "tags_en": "Indian horror, Horror comedy, Folklore",
+  "tone": "red",
+  "h": 72,
+  "r": 3.5,
+  "g": 0,
+  "gn": [
+   "supernatural",
+   "comedy"
+  ],
+  "dek_ru": "Каждый год во время праздника по городку бродит женщина-призрак, и мужчины боятся выходить на улицу.",
+  "dek_en": "Every year during the festival a ghostly woman roams a small town, and the men are afraid to go outside.",
+  "ru_p": [
+   "В маленьком городке в дни ежегодного праздника ночью по улицам ходит женщина-призрак и похищает мужчин. Жители рисуют на стенах предостерегающие надписи, а трое друзей решают выяснить, что за история стоит за этой легендой.",
+   "Это комедия, где страх служит поводом для шутки, и наоборот. Диалоги живые, ситуации изобретательные, а песенные вставки хорошо вписаны в атмосферу городка. Хоррор-часть скромна, но вполне уместна и не мешает веселью.",
+   "Фильм стал большим успехом в Индии и положил начало целой серии. Он ловко играет с местным фольклором и чуть иронично переворачивает привычные стереотипы о призраках и мужском страхе.",
+   "Подойдёт зрителям, которым нужна лёгкая, весёлая история с фольклорным налётом. Тем, кто хочет настоящего ужаса, это не подойдёт."
+  ],
+  "en_p": [
+   "In a small town, on the nights of an annual festival, a ghostly woman walks the streets and abducts men. Residents paint warning messages on their walls, and three friends decide to find out what story lies behind the legend.",
+   "It is a comedy in which fear serves as the excuse for a joke and vice versa. The dialogue is lively, the situations inventive, and the song numbers fit well into the small-town atmosphere. The horror part is modest but suitable and does not get in the way of the fun.",
+   "The film was a big success in India and started a whole series. It plays neatly with local folklore and gently turns familiar stereotypes about ghosts and male fear upside down.",
+   "Suits viewers who want a light, cheerful story with a folkloric tinge. Those who want real horror should look elsewhere."
+  ],
+  "related": [
+   "shaun",
+   "the-happiness-of-the-katakuris-2001",
+   "gremlins",
+   "evil2",
+   "tumbbad-2018"
+  ]
+ },
+ {
+  "id": "under-the-shadow-2016",
+  "ru": "Под тенью",
+  "en": "Under the Shadow",
+  "year": 2016,
+  "dir_ru": "Бабак Анвари",
+  "dir_en": "Babak Anvari",
+  "tags_ru": "Иранский хоррор, Джинны, Война",
+  "tags_en": "Iranian horror, Djinn, War",
+  "tone": "red",
+  "h": 103,
+  "r": 4.5,
+  "g": 1,
+  "gn": [
+   "supernatural",
+   "thriller"
+  ],
+  "dek_ru": "Мать и дочь остаются одни в осаждённом Тегеране, и в доме появляется нечто.",
+  "dek_en": "A mother and daughter are left alone in besieged Tehran, and something appears in the house.",
+  "ru_p": [
+   "Тегеран восьмидесятых, идёт война с Ираком. Мать с маленькой дочерью остаются в доме, пока муж уходит на службу. Ракетные обстрелы разрушают привычный мир, а потом в жилище, кажется, поселяется кто-то ещё.",
+   "Режиссёр соединяет бытовую драму и сверхъестественный ужас. Бомбёжки и тревожные сирены создают постоянный фон, который не отпускает ни на минуту, а скромные средства, вроде развевающегося платка и тёмных коридоров, работают точнее, чем любые спецэффекты.",
+   "Фильм говорит о женщине, которой общество отводит узкую роль, и о страхе, у которого есть как реальная, так и мистическая сторона. Метафоры не навязываются, и жанр остаётся жанром.",
+   "Рекомендую всем, кто ценит умный, камерный хоррор с социальным содержанием. Это сдержанная, напряжённая картина, где страх идёт рядом с реальностью."
+  ],
+  "en_p": [
+   "Tehran in the eighties, during the war with Iraq. A mother and her young daughter stay in their apartment while the father goes off to serve. Missile strikes shatter the familiar world, and then someone else seems to move into the home.",
+   "The director fuses domestic drama with supernatural horror. Bombings and warning sirens provide a constant background that does not let go for a minute, and modest means, such as a billowing scarf and dark corridors, work more precisely than any effects.",
+   "The film speaks of a woman to whom society assigns a narrow role, and of a fear that has both a real and a mystical side. The metaphors are not forced on you, and the genre remains a genre.",
+   "Recommended for anyone who values smart, chamber-scale horror with social content. It is a restrained, tense picture in which fear walks alongside reality."
+  ],
+  "related": [
+   "babadook",
+   "mama",
+   "darkwater",
+   "the-orphanage-2007",
+   "nighthouse",
+   "relic-2020"
+  ]
+ }
+]
