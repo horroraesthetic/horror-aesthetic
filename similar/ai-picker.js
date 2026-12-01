@@ -1,4 +1,4 @@
-import { filmName, normalize, recommendationCards, recommendFilms } from '../similar-films.js?v=2';
+import { filmName, normalize, recommendationCards, recommendFilms } from '../similar-films.js?v=3';
 
 // Use the site's existing Guide endpoint. It receives a short public catalogue excerpt.
 const guideURL = 'https://horror-guide.phenomenonevil.workers.dev/';
@@ -150,6 +150,29 @@ async function askGuide(payload, candidates, signal) {
   return typeof reply === 'string' ? readGuideChoices(reply, candidates) : [];
 }
 
+export async function resolveGuideFilms(index, query, selectedId, language, signal) {
+  const {candidates, reference} = shortlistFilms(index, query, selectedId);
+  if (!candidates.length) return {outcome: 'empty', matches: []};
+  const controller = new AbortController();
+  const abort = () => controller.abort();
+  if (signal?.aborted) abort();
+  else signal?.addEventListener('abort', abort, {once: true});
+  const timeout = setTimeout(abort, 12000);
+  let picks = [];
+  try {
+    if (navigator.onLine !== false && !controller.signal.aborted) {
+      picks = await askGuide(promptFor(index, reference, candidates, query, language), candidates, controller.signal);
+    }
+  } catch (_) {
+    // The local archive selection is available if the model times out or is offline.
+  } finally {
+    clearTimeout(timeout);
+    signal?.removeEventListener('abort', abort);
+  }
+  return picks.length ? {outcome: 'ai', matches: picks} :
+    {outcome: 'fallback', matches: candidates.slice(0, resultLimit)};
+}
+
 export function mountAiPicker(choose) {
   const form = document.getElementById('similar-ai-form');
   const input = document.getElementById('similar-ai-query');
@@ -197,33 +220,15 @@ export function mountAiPicker(choose) {
     event.preventDefault();
     const query = input.value.trim().slice(0, 240);
     if (!query || !state.index || request) return;
-    const {candidates, reference} = shortlistFilms(state.index, query, useSource.checked ? state.selectedId : null);
-    if (!candidates.length) {
-      matches = [];
-      outcome = 'empty';
-      render();
-      return;
-    }
     matches = [];
     outcome = 'busy';
     const controller = new AbortController();
     request = controller;
     render();
-    const timeout = setTimeout(() => controller.abort(), 12000);
-    let picks = [];
-    try {
-      if (navigator.onLine !== false) {
-        picks = await askGuide(promptFor(state.index, reference, candidates, query, state.language), candidates, controller.signal);
-      }
-    } catch (_) {
-      // The archive remains available if the model times out or is offline.
-    } finally {
-      clearTimeout(timeout);
-    }
+    const result = await resolveGuideFilms(state.index, query, useSource.checked ? state.selectedId : null, state.language, controller.signal);
     if (request !== controller) return;
     request = null;
-    matches = picks.length ? picks : candidates.slice(0, resultLimit);
-    outcome = picks.length ? 'ai' : 'fallback';
+    ({matches, outcome} = result);
     render();
   });
 
