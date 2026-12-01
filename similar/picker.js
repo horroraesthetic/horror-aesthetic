@@ -1,7 +1,8 @@
 import {
   element, filmName, filmPoster, findFilms, loadFilmIndex,
   recommendationCards, recommendFilms, reviewURL,
-} from '../similar-films.js?v=1';
+} from '../similar-films.js?v=2';
+import { mountAiPicker } from './ai-picker.js?v=1';
 
 const root = document.documentElement;
 const search = document.getElementById('similar-search');
@@ -10,6 +11,11 @@ const results = document.getElementById('similar-results');
 const status = document.getElementById('similar-status');
 const retry = document.getElementById('similar-retry');
 const languages = document.querySelectorAll('[data-language]');
+const modes = document.getElementById('similar-modes');
+const modeButtons = modes.querySelectorAll('[data-mode]');
+const filmPanel = document.getElementById('similar-film-panel');
+const aiPanel = document.getElementById('similar-ai-panel');
+const syncAi = mountAiPicker(choose);
 const examples = ['ringu', 'kairo', 'halloween', 'tetsuo', 'exhuma-2024'];
 let index;
 let visible = [];
@@ -22,18 +28,27 @@ try {
 
 const t = (ru, en) => language === 'ru' ? ru : en;
 const currentId = () => new URL(location.href).searchParams.get('film');
+const currentMode = () => new URL(location.href).searchParams.get('mode') === 'ai' ? 'ai' : 'film';
+
+function setMode(mode) {
+  const url = new URL(location.href);
+  if (mode === 'ai') url.searchParams.set('mode', 'ai');
+  else url.searchParams.delete('mode');
+  history.replaceState(null, '', url);
+  render();
+}
 
 function choose(id) {
   if (!index.has(id)) return;
   const url = new URL(location.href);
-  if (currentId() !== id) {
+  if (currentId() !== id || currentMode() === 'ai') {
     url.searchParams.set('film', id);
+    url.searchParams.delete('mode');
     history.pushState(null, '', url);
   }
   selectedId = id;
   search.value = '';
-  renderChoices();
-  renderResults();
+  render();
   document.getElementById('similar-heading')?.focus();
 }
 
@@ -68,7 +83,7 @@ function renderChoices() {
 }
 
 function renderResults() {
-  const film = index?.get(selectedId);
+  const film = currentMode() === 'film' && index?.get(selectedId);
   results.hidden = !film;
   results.replaceChildren();
   if (!film) return;
@@ -97,8 +112,15 @@ function render() {
   search.placeholder = t('Название или год выпуска', 'Film title or release year');
   choices.setAttribute('aria-label', t('Выбор фильма', 'Film choices'));
   languages.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === language)));
+  const mode = currentMode();
+  modes.hidden = false;
+  modes.setAttribute('aria-label', t('Режим подбора', 'Recommendation mode'));
+  modeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+  filmPanel.hidden = mode !== 'film';
+  aiPanel.hidden = mode !== 'ai';
   renderChoices();
   renderResults();
+  syncAi({ index, selectedId, language, loadFailed, active: mode === 'ai' });
 }
 
 function syncSelection() {
@@ -111,7 +133,7 @@ function syncSelection() {
 async function load() {
   loadFailed = false;
   retry.hidden = true;
-  renderChoices();
+  render();
   try {
     index = await loadFilmIndex();
     search.disabled = false;
@@ -119,7 +141,7 @@ async function load() {
   } catch (_) {
     loadFailed = true;
     retry.hidden = false;
-    renderChoices();
+    render();
   }
 }
 
@@ -133,6 +155,7 @@ languages.forEach(button => button.addEventListener('click', () => {
   try { localStorage.setItem('ha-lang', language); } catch (_) {}
   render();
 }));
+modeButtons.forEach(button => button.addEventListener('click', () => setMode(button.dataset.mode)));
 retry.addEventListener('click', load);
 window.addEventListener('popstate', syncSelection);
 if ('serviceWorker' in navigator) {

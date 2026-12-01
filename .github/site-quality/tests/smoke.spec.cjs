@@ -89,6 +89,32 @@ test('similar films retain the selected review and distinguish remakes by year',
   await expect(page.locator('.ha-similar-card').first()).toContainText('Original and remake');
 });
 
+test('AI picks use archive films and fall back when the guide is unavailable', async ({ page }) => {
+  let attempts = 0;
+  await page.route('https://horror-guide.phenomenonevil.workers.dev/', async route => {
+    const {q, ctx} = route.request().postDataJSON();
+    expect(q).toContain('без жести');
+    expect(ctx).not.toContain('Пульс (2001)');
+    const ratings = [...ctx.matchAll(/Gore (\d)\/5/g)];
+    expect(ratings.length).toBeGreaterThan(0);
+    expect(ratings.every(match => Number(match[1]) <= 1)).toBe(true);
+    expect(ctx.split('\n').every(row => row.includes('Японский хоррор'))).toBe(true);
+    await route.fulfill(++attempts === 1 ?
+      {json: {reply: 'F2, F2, F99 и выдуманное название.'}} :
+      {status: 502, json: {error:'unavailable'}});
+  });
+  await page.goto('./similar/?film=kairo&mode=ai', {waitUntil:'domcontentloaded'});
+  await expect(page.getByRole('checkbox')).toBeChecked();
+  await page.locator('#similar-ai-query').fill('Тихий японский хоррор без жести');
+  await page.locator('#similar-ai-send').click();
+  await expect(page.locator('#similar-ai-heading')).toHaveText('Выбор ИИ');
+  await expect(page.locator('#similar-ai-cards .ha-similar-card')).toHaveCount(1);
+  await expect(page.locator('#similar-ai-cards .ha-similar-review')).toHaveAttribute('href', /\/reviews\/.+\.html$/);
+  await page.locator('#similar-ai-send').click();
+  await expect(page.locator('#similar-ai-heading')).toHaveText('Подборка из архива');
+  await expect(page.locator('#similar-ai-cards .ha-similar-card')).toHaveCount(4);
+});
+
 test('mobile homepage does not have horizontal document overflow', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'Mobile viewport check only');
   await page.goto('./', { waitUntil: 'domcontentloaded' });
