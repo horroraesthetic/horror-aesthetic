@@ -144,7 +144,7 @@
     const slug = location.pathname.match(/\/reviews\/([a-z0-9_-]+)\.html$/)?.[1];
     const related = slug && wrap.querySelector('.rel');
     if (related) {
-      import('./similar-films.js?v=3').then(module => module.mountReviewRecommendations(related, slug)).catch(() => {});
+      import('./similar-films.js?v=5').then(module => module.mountReviewRecommendations(related, slug)).catch(() => {});
     }
     const list = wrap.querySelector('h1 + ul');
     if (list) list.classList.add('ha-article-list');

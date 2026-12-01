@@ -3,7 +3,7 @@
  var root=document.documentElement,$=function(s){return document.querySelector(s)},A=$("#app"),D=window.HA_DIARY;
  var NIGHT=null,shownDay="",GR={},PO={},FD=null,COLS=null,FILMS=[],BY=Object.create(null),recent=[],shown=60,filt={g:"",q:"",dec:"",set:"",sort:"rating"};
  var clearMatcher=null;
- var finderPromise=null,findReviews=null,searchState={query:"",genre:"",gore:""};
+ var finderPromise=null,findReviews=null,reviewIndex=null,searchState={query:"",genre:"",gore:""};
  try{if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("/horror-aesthetic/sw.js").catch(function(){})}catch(e){}
  function lang(){return root.dataset.l==="ru"?"ru":"en"}
  function T(ru,en){return lang()==="ru"?ru:en}
@@ -52,7 +52,8 @@
   if(!finderPromise){
    finderPromise=Promise.all([import("../film-finder.js?v=1"),import("../similar-films.js?v=4"),loadCols().catch(function(){return {}})])
     .then(function(parts){
-     findReviews=parts[0].createFinder(parts[1].createFilmIndex(FILMS,parts[2],PO,GR));
+     reviewIndex=parts[1].createFilmIndex(FILMS,parts[2],PO,GR);
+     findReviews=parts[0].createFinder(reviewIndex);
      return parts[0];
     }).catch(function(error){finderPromise=null;throw error});
   }
@@ -95,6 +96,17 @@
    host.innerHTML='<p class="hf-count" role="status">'+T("Не удалось загрузить поиск.","Could not load search.")+
     '</p><button class="hf-more" type="button">'+T("Повторить","Try again")+'</button>';
    host.querySelector("button").addEventListener("click",fillSearch,{once:true});
+  });
+ }
+ function fillUserLists(view){
+  var host=$("#app-user-lists");
+  Promise.all([loadFinder(),import("../film-lists.js?v=1")]).then(function(parts){
+   if(host.isConnected)return parts[1].mountLists(host,{index:reviewIndex,diary:D,language:lang(),app:true,view:view});
+  }).catch(function(){
+   if(!host.isConnected)return;
+   host.innerHTML='<p class="fl-status" role="status">'+T("Не удалось открыть списки.","Could not load lists.")+
+    '</p><button class="fl-action" type="button">'+T("Повторить","Try again")+'</button>';
+   host.querySelector("button").addEventListener("click",function(){fillUserLists(view)},{once:true});
   });
  }
  function stars(r){
@@ -140,7 +152,8 @@
    "night-data/rituals.json?v=1","night-data/stories.json?v=1","night-data/yokai.webp?v=1","night-data/challenge.webp?v=1",
    "../yokai.js?v=9","../yokai-hd.js?v=9","../yokai.css?v=4",
    "film-matcher.js?v=1","../similar-films.js?v=3","../similar/ai-picker.js?v=2",
-   "../film-finder.js?v=1","../film-library.js?v=2","../similar-films.js?v=4","../film-finder.css?v=1",...(NIGHT?.storyAssets||[])];
+   "../film-finder.js?v=1","../film-library.js?v=2","../similar-films.js?v=4","../film-finder.css?v=1",
+   "../film-lists.js?v=1","../film-list-store.js?v=1","../film-lists.css?v=1",...(NIGHT?.storyAssets||[])];
   FILMS.forEach(function(f){urls.push("../reviews/"+f[0]+".html")});
   Object.values(PO).forEach(function(path){urls.push("../img/posters/"+encodeURI(path))});
   urls=[...new Set(urls.map(function(url){return new URL(url,location.href).href}))];
@@ -234,7 +247,8 @@
  }
  function vLists(){
   var d=D.all(),wl=savedFilms(d).filter(function(f){return D.status(d[f[0]])==="want"}),lk=savedFilms(d).filter(function(f){return d[f[0]].l});
-  return pageTitle(T("Списки","Lists"))+'<h2 class="sh"><span>'+T("Хочу посмотреть","Watchlist")+' <small>'+wl.length+'</small></span>'+(wl.length>1?'<a href="#pick/wl">'+T("Выбрать за меня ↻","Pick for me ↻")+'</a>':'')+'</h2>'+(wl.length?'<div class="grid">'+cards(wl)+'</div>':'<div class="empty">'+T("Нажмите «Хочу» на странице фильма.","Tap Watchlist on a film page.")+'</div>')+
+  return pageTitle(T("Списки","Lists"))+'<a class="btn" href="#my-lists">'+T("Мои списки","My lists")+'</a>'+
+  '<h2 class="sh"><span>'+T("Хочу посмотреть","Watchlist")+' <small>'+wl.length+'</small></span>'+(wl.length>1?'<a href="#pick/wl">'+T("Выбрать за меня ↻","Pick for me ↻")+'</a>':'')+'</h2>'+(wl.length?'<div class="grid">'+cards(wl)+'</div>':'<div class="empty">'+T("Нажмите «Хочу» на странице фильма.","Tap Watchlist on a film page.")+'</div>')+
   '<h2 class="sh"><span>'+T("Нравится","Liked")+' <small>'+lk.length+'</small></span></h2>'+(lk.length?'<div class="grid">'+cards(lk)+'</div>':'<div class="empty">'+T("Нажмите ♥ на странице фильма.","Tap ♥ on a film page.")+'</div>')+
   '<h2 class="sh">'+T("Подборки","Collections")+'</h2><div class="lst collections">'+COLL.map(function(c){return '<a class="cv" style="--cv:url(cov/'+c[0]+'.webp)" href="#collection/'+c[0]+'"><span aria-hidden="true">'+c[1]+'</span><b>'+esc(T(c[2],c[3]))+'</b></a>'}).join("")+'</div>'}
  function apkCard(){
@@ -275,7 +289,8 @@
    '<small>'+esc(f[3])+(f[4]?" · "+esc(f[4]):"")+'</small>'+(lang()==="ru"&&f[1]!==title?'<small>'+esc(f[1])+'</small>':"")+
    '</div></div><div id="fact">'+actHTML(sl)+'</div>'+
    (record.note?'<p class="syn">'+esc(record.note)+'</p>':'')+
-   (BY[sl]?'<div id="film-synopsis"></div><section id="film-matcher" class="app-film-matcher" hidden></section>':'')+
+   (BY[sl]?'<a class="btn" href="#my-lists/add/'+encodeURIComponent(sl)+'">'+T("Добавить в список","Add to a list")+'</a>'+
+    '<div id="film-synopsis"></div><section id="film-matcher" class="app-film-matcher" hidden></section>':'')+
    '<div id="fd"></div>'}
  function fillFilm(sl){
   var el=$("#fd");
@@ -349,7 +364,7 @@
   var parts=(location.hash||"#home").slice(1).split("/"),v=parts[0],arg=parts[1]||"";
   if(v==="random"){var r=FILMS[Math.floor(Math.random()*FILMS.length)];location.replace("#film/"+r[0]);return}
   if(v==="pick"){pick(arg);return}
-  var main={home:1,films:1,diary:1,lists:1,me:1};var sub=["search","film","collection","yokai","yokai-card","challenge","stories","story","review"].includes(v);if(!main[v]&&!sub)v="home";
+  var main={home:1,films:1,diary:1,lists:1,me:1};var sub=["search","film","collection","my-lists","yokai","yokai-card","challenge","stories","story","review"].includes(v);if(!main[v]&&!sub)v="home";
   if(v!=="story"&&v!=="review")NIGHT?.stopSound();
   $("#ab-b").hidden=!sub;
   $("#ab-b").setAttribute("aria-label",T("Назад","Back"));
@@ -362,6 +377,11 @@
    A.innerHTML=pageTitle(T("Поиск фильмов","Search films"))+'<div id="app-finder" class="hf-finder"><p class="hf-count" role="status">'+
     T("Загружаем фильмы…","Loading films…")+'</p></div>';
    fillSearch();
+  }
+  else if(v==="my-lists"){
+   A.innerHTML='<div id="app-user-lists" class="fl-lists"><p class="fl-status" role="status">'+
+    T("Загружаем списки…","Loading lists…")+'</p></div>';
+   fillUserLists(arg==="share"?{shared:parts[2]}:arg==="add"?{film:parts[2]}:{id:arg});
   }
   else if(v==="collection"){A.innerHTML=vCollection(arg);fillCollection(arg)}
   else if(v==="review"){A.innerHTML=reviewPage(arg);if($("#review-text"))fillReview(arg,$("#review-text"))}

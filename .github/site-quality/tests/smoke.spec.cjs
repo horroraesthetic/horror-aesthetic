@@ -199,6 +199,59 @@ test('site finder combines title aliases, subgenre and gore and links to connect
   await expect(page).toHaveURL(/connections\/\?film=kairo$/);
 });
 
+test('a film list from the app keeps its order and can be copied from the site', async ({ page, browser }) => {
+  await page.addInitScript(() => localStorage.setItem('ha-lang', 'ru'));
+  await page.goto('./app/#film/ringu', {waitUntil:'domcontentloaded'});
+  await page.getByRole('link', {name:'Добавить в список', exact:true}).click();
+  await page.getByRole('textbox', {name:'Название списка'}).fill('Японские хорроры на ночь');
+  await page.getByRole('button', {name:'Создать список'}).click();
+  const list = page.locator('.fl-films');
+  await expect(list.locator('a')).toHaveAttribute('href', '#film/ringu');
+  await page.getByText('Добавить фильмы', {exact:true}).click();
+  await page.getByRole('searchbox').fill('Кайро 2001');
+  await page.locator('.fl-candidates button').first().click();
+  await list.getByRole('button', {name:/^Выше · /}).last().click();
+  await expect(list.locator('a').first()).toHaveAttribute('href', '#film/kairo');
+  await page.getByRole('link', {name:'Продолжить марафон'}).click();
+  await page.locator('#fact [data-fa="w"]').click();
+  await page.goBack();
+  await expect(page.getByText('Просмотрено 1 / 2', {exact:true})).toBeVisible();
+  await expect(page.getByRole('link', {name:'Продолжить марафон'})).toHaveAttribute('href', '#film/ringu');
+  await page.getByRole('button', {name:'Поделиться списком'}).click();
+  const share = page.getByRole('textbox', {name:'Ссылка на список'});
+  await expect(share).toHaveValue(/\/my-lists\/#list=[vz]1-/);
+  const recipient = await browser.newPage({serviceWorkers:'block'});
+  try {
+    await recipient.goto(await share.inputValue(), {waitUntil:'domcontentloaded'});
+    await expect(recipient.getByRole('heading', {name:'Японские хорроры на ночь'})).toBeVisible();
+    await expect(recipient.getByText('Просмотрено 0 / 2', {exact:true})).toBeVisible();
+    await expect(recipient.locator('.fl-film-link').first()).toHaveAttribute('href', /\/reviews\/kairo\.html$/);
+    await recipient.getByRole('button', {name:'Сохранить копию'}).click();
+    await expect(recipient).toHaveURL(/\/my-lists\/\?list=[a-f0-9]{24}$/);
+    await expect(recipient.getByRole('button', {name:'Поделиться списком'})).toBeVisible();
+    await expect(recipient.locator('.fl-film-link').first()).toHaveAttribute('href', /\/reviews\/kairo\.html$/);
+  } finally {
+    await recipient.close();
+  }
+});
+
+test('a film from a site review can be added to an existing personal list', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('ha-lang', 'ru'));
+  await page.goto('./my-lists/', {waitUntil:'domcontentloaded'});
+  await page.getByRole('textbox', {name:'Название списка'}).fill('Кассета на выходные');
+  await page.getByRole('button', {name:'Создать список'}).click();
+  await expect(page.getByRole('heading', {name:'Кассета на выходные'})).toBeVisible();
+  await page.goto('./reviews/ringu.html', {waitUntil:'domcontentloaded'});
+  await page.getByRole('link', {name:'Добавить в список', exact:true}).click();
+  await expect(page).toHaveURL(/\/my-lists\/\?film=ringu$/);
+  await page.getByRole('button', {name:'Добавить', exact:true}).click();
+  await expect(page.locator('.fl-film-link')).toHaveAttribute('href', /\/reviews\/ringu\.html$/);
+  await expect(page.getByRole('heading', {name:'Кассета на выходные'})).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  );
+});
+
 test('mobile homepage does not have horizontal document overflow', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'Mobile viewport check only');
   await page.goto('./', { waitUntil: 'domcontentloaded' });

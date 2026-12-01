@@ -12,7 +12,7 @@
   unicode-range: U+0400-052F;
 }
 
-.ha-similar-page, .ha-similar-embedded, .ha-similar-open-review, .ha-connection-open-review {
+.ha-similar-page, .ha-similar-embedded, .ha-similar-open-review, .ha-list-open-review, .ha-connection-open-review {
   --similar-ink: #100b10;
   --similar-bone: #eee5db;
   --similar-dim: #c3aeac;
@@ -216,7 +216,7 @@ html:lang(ru) .ha-similar-page [lang="en"], html:lang(en) .ha-similar-page [lang
   cursor: pointer;
 }
 .ha-similar-chain:hover { background: #341923; }
-.ha-similar-more, .ha-similar-open-review, .ha-connection-open-review {
+.ha-similar-more, .ha-similar-open-review, .ha-list-open-review, .ha-connection-open-review {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -224,13 +224,13 @@ html:lang(ru) .ha-similar-page [lang="en"], html:lang(en) .ha-similar-page [lang
   font: 600 12px/1.4 var(--similar-mono);
   text-underline-offset: 3px;
 }
-.ha-similar-open-review, .ha-connection-open-review {
+.ha-similar-open-review, .ha-list-open-review, .ha-connection-open-review {
   padding: 8px 13px;
   border: 1px solid var(--similar-line);
   background: var(--similar-ink);
   text-decoration: none;
 }
-.ha-similar-open-review:hover, .ha-connection-open-review:hover, .ha-similar-more:hover { color: var(--similar-bone); }
+.ha-similar-open-review:hover, .ha-list-open-review:hover, .ha-connection-open-review:hover, .ha-similar-more:hover { color: var(--similar-bone); }
 .ha-similar-review-links { display: flex; flex-wrap: wrap; gap: 7px; }
 .ha-similar-embedded { margin-top: 24px; padding-top: 10px; border-top: 1px solid var(--similar-line); }
 .ha-similar-panel-head {
