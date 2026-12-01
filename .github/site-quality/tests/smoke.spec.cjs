@@ -73,6 +73,22 @@ test('core archive routes and assets answer at the Pages base path', async ({ re
   }
 });
 
+test('similar films retain the selected review and distinguish remakes by year', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('ha-lang', 'en'));
+  await page.goto('./reviews/ringu.html', { waitUntil: 'domcontentloaded' });
+  await page.locator('.ha-similar-open-review').click();
+  await expect(page).toHaveURL(/similar\/\?film=ringu$/);
+  await expect(page.locator('#similar-heading')).toHaveText('Ringu');
+  await expect(page.locator('.ha-similar-card').first()).toContainText('Pulse');
+
+  await page.getByRole('searchbox').fill('The Blob');
+  const choices = page.locator('.ha-similar-choice');
+  await expect(choices.filter({ hasText: '1958' })).toBeVisible();
+  await choices.filter({ hasText: '1988' }).click();
+  await expect(page).toHaveURL(/similar\/\?film=the-blob-1988$/);
+  await expect(page.locator('.ha-similar-card').first()).toContainText('Original and remake');
+});
+
 test('mobile homepage does not have horizontal document overflow', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'Mobile viewport check only');
   await page.goto('./', { waitUntil: 'domcontentloaded' });

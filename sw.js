@@ -1,5 +1,5 @@
 /* HORROR AESTHETIC — offline-first shell, network-first pages */
-const CACHE_VERSION = 'ha-v315';
+const CACHE_VERSION = 'ha-v316';
 const MAX_RUNTIME_ENTRIES = 180;
 const BASE = '/horror-aesthetic/';
 const OFFLINE_URL = BASE + 'offline.html';
@@ -27,6 +27,7 @@ const SHELL = [
   BASE + 'screening-room/screening-room.js?v=1',
   BASE + 'data/poster-rights.json', BASE + 'data/film-strip.json',
   BASE + 'review-tools.js', BASE + 'review-tools.js?v=2', BASE + 'reviews-index.js?v=2',
+  BASE + 'similar/', BASE + 'similar/index.html', BASE + 'similar/picker.js?v=1', BASE + 'similar-films.js?v=1', BASE + 'similar-films.css?v=1',
   ...[
     'archives/','directors/','timeline/','library/','folklore/','reviews/','articles/',
     'culture/','j-horror/','games/','visual-archive/','creepypasta/','team/','database/',
@@ -48,9 +49,12 @@ self.addEventListener('install', event => {
     const cache = await caches.open(CACHE_VERSION);
     // Cache each shell entry independently: one missing optional page must
     // not prevent the new worker from installing.
-    await Promise.all(SHELL.map(url =>
-      cache.add(url).catch(() => null)
-    ));
+    await Promise.all(SHELL.map(url => {
+      // These URLs keep their names while their contents change with the film matcher.
+      const needsRefresh = url === BASE + 'data/daily.json' || url.startsWith(BASE + 'review-tools.js');
+      const request = needsRefresh ? new Request(url, {cache: 'reload'}) : url;
+      return cache.add(request).catch(() => null);
+    }));
     await self.skipWaiting();
   })());
 });
@@ -99,7 +103,7 @@ self.addEventListener('fetch', event => {
           const cataloguePage = await caches.match(BASE);
           if (cataloguePage) return cataloguePage;
         }
-        if (url.search && [BASE + 'reviews/', BASE + 'archives/'].includes(url.pathname)) {
+        if (url.search && [BASE + 'reviews/', BASE + 'archives/', BASE + 'similar/', BASE + 'similar/index.html'].includes(url.pathname)) {
           const indexPage = await caches.match(url.pathname);
           if (indexPage) return indexPage;
         }
