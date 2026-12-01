@@ -142,8 +142,22 @@ document.addEventListener('ha-account-data', event => { if (event.detail.lists &
 function showPublicLink(handle) {
   const link = byId('acc-public-link');
   link.hidden = !handle;
+  byId('acc-copy-profile').hidden = !handle;
+  byId('acc-share-url').hidden = true;
   if (handle) link.href = profileURL(handle);
 }
+byId('acc-copy-profile').addEventListener('click', async () => {
+  const field = byId('acc-share-url');
+  field.value = byId('acc-public-link').href;
+  try {
+    await navigator.clipboard.writeText(field.value);
+    profileStatus.textContent = t('Ссылка скопирована.', 'Link copied.');
+  } catch (_) {
+    field.hidden = false;
+    field.focus();
+    field.select();
+  }
+});
 
 async function memberView() {
   const user = account.user;
@@ -343,6 +357,7 @@ async function publicView(data) {
 
 function localize() {
   root.lang = language;
+  byId('acc-share-url').setAttribute('aria-label', t('Ссылка на профиль', 'Profile link'));
   for (const button of languages) button.setAttribute('aria-pressed', String(button.dataset.language === language));
 }
 for (const control of languages) control.addEventListener('click', () => {
