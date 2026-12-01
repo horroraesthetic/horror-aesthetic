@@ -115,6 +115,33 @@ test('AI picks use archive films and fall back when the guide is unavailable', a
   await expect(page.locator('#similar-ai-cards .ha-similar-card')).toHaveCount(4);
 });
 
+test('blind screening conceals the reviews and posters until a card is revealed', async ({ page }) => {
+  await page.goto('./blind/', {waitUntil:'domcontentloaded'});
+  const cards = page.locator('.ha-blind-card');
+  await expect(cards).toHaveCount(3);
+  await expect(page.locator('#blind-content img, #blind-content a')).toHaveCount(0);
+  await page.locator('#blind-level').selectOption('0-1');
+  await expect(cards.locator('.ha-blind-gore')).toHaveCount(3);
+  expect((await cards.locator('.ha-blind-gore').allTextContents()).every(text => /[01]\/5$/.test(text))).toBe(true);
+  await cards.first().getByRole('button').click();
+  await expect(page.locator('#blind-title')).toBeVisible();
+  await expect(page.locator('#blind-content img')).toHaveCount(1);
+  await expect(page.locator('#blind-content a[href*="reviews/"]')).toHaveCount(1);
+});
+
+test('film connections distinguish remakes, directors and motifs', async ({ page }) => {
+  await page.goto('./reviews/ringu.html', {waitUntil:'domcontentloaded'});
+  await page.locator('.ha-connection-open-review').click();
+  await expect(page).toHaveURL(/connections\/\?film=ringu$/);
+  await expect(page.locator('[data-kind="versions"] a[href$="film=thering02"]')).toBeVisible();
+  await expect(page.locator('[data-kind="directors"] a[href$="film=darkwater"]')).toContainText('Hideo Nakata');
+  await page.locator('[data-kind="motifs"] a[href$="film=kairo"]').click();
+  await expect(page).toHaveURL(/film=kairo$/);
+  await expect(page.locator('#connection-title')).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('#connection-title')).toHaveText(/Ringu|Звонок/);
+});
+
 test('mobile homepage does not have horizontal document overflow', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'Mobile viewport check only');
   await page.goto('./', { waitUntil: 'domcontentloaded' });

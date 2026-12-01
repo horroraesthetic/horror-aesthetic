@@ -254,16 +254,22 @@ export function mountReviewRecommendations(anchor, id) {
   href.searchParams.set('film', id);
   const jump = element('a', 'ha-similar-open-review');
   jump.href = href;
+  const map = new URL('connections/', base);
+  map.searchParams.set('film', id);
+  const connections = element('a', 'ha-connection-open-review');
+  connections.href = map;
+  const links = element('div', 'ha-similar-review-links');
+  links.append(jump, connections);
   const heading = anchor.parentElement.querySelector('h1');
   const synopsis = anchor.parentElement.querySelector('.dek');
-  (synopsis || heading)?.after(jump);
+  (synopsis || heading)?.after(links);
   const panel = element('section', 'ha-similar-embedded');
   panel.hidden = true;
   anchor.before(panel);
 
   const stylesheet = element('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('similar-films.css?v=2', base);
+  stylesheet.href = new URL('similar-films.css?v=3', base);
   document.head.append(stylesheet);
 
   const root = document.documentElement;
@@ -272,6 +278,7 @@ export function mountReviewRecommendations(anchor, id) {
     const language = (root.dataset.l || root.lang).startsWith('ru') ? 'ru' : 'en';
     const title = language === 'ru' ? 'Похожие фильмы' : 'Similar films';
     jump.textContent = title;
+    connections.textContent = language === 'ru' ? 'Карта связей' : 'Film connections';
     if (!matches.length) return;
     panel.setAttribute('aria-label', title);
     const more = element('a', 'ha-similar-more', language === 'ru' ? 'Открыть подбор' : 'Open film matcher');

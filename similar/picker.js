@@ -94,7 +94,13 @@ function renderResults() {
   const metadata = [film.year, film.director].filter(Boolean).join(' · ');
   const read = element('a', 'ha-similar-more', t('Читать рецензию', 'Read the review'));
   read.href = reviewURL(film.id);
-  info.append(heading, element('p', 'ha-similar-year', metadata), read);
+  const mapURL = new URL('../connections/', import.meta.url);
+  mapURL.searchParams.set('film', film.id);
+  const map = element('a', 'ha-similar-more', t('Карта связей', 'Film connections'));
+  map.href = mapURL;
+  const links = element('div', 'ha-similar-review-links');
+  links.append(read, map);
+  info.append(heading, element('p', 'ha-similar-year', metadata), links);
   const selection = element('div', 'ha-similar-selection');
   selection.append(filmPoster(film), info);
 
