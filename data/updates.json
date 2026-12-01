@@ -1,5 +1,6 @@
 {
-  "updated": "26.11.2026",
+  "updated": "01.12.2026",
+  "filmsAdded": "26.11.2026",
   "films": [
     {"id": "the_student_of_prague_1913", "ru": "Пражский студент", "en": "The Student of Prague", "y": 1913},
     {"id": "the_golem_how_he_came_into_the_world_1920", "ru": "Голем, как он пришёл в мир", "en": "The Golem: How He Came into the World", "y": 1920},
@@ -225,6 +226,13 @@
     {"id": "the_woman_in_the_yard_2025", "ru": "Женщина во дворе", "en": "The Woman in the Yard", "y": 2025}
   ],
   "news": [
+    {
+      "d": "30.11.2026",
+      "ru_t": "17 новых рецензий на японские хорроры",
+      "en_t": "17 new Japanese horror reviews",
+      "ru_p": "В выпуске «Годзилла» (1954), «Отпечаток» Такаси Миикэ, «Урок зла» и «Криппи: Ложный сосед».",
+      "en_p": "The new reviews include Godzilla (1954), Takashi Miike’s Imprint, Lesson of the Evil and Creepy."
+    },
     {
       "d": "26.11.2026",
       "ru_t": "44 рецензии и 233 фильмов в каталоге",

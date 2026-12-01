@@ -6,7 +6,7 @@ function T(x){return x[LANG]}
 
 var UI={sec_wiki:a("Энциклопедия","Encyclopedia"),h_wiki:a("Энциклопедия J-Horror","J-Horror Encyclopedia"),s_wiki:a("юрэй, кайдан, онрё, ёкай, легенды, кино","yūrei, kaidan, onryō, yōkai, legends, cinema"),
  warn:a("Психологический ужас. Смотрите в темноте и в одиночку, если не боитесь","Psychological horror. Best watched alone, in the dark"),
- upd:a("Обновлено 16.11.2026","Updated 16.11.2026"),
+ upd:a("Обновлено","Updated"),
  mast_p:a("Ужас всех поджанров: новинки, рецензии, подборки и всё, что страшно смотреть в одиночку.","Horror in every subgenre: new releases, reviews, shelves and everything that is too scary to watch alone."),
  h_about:a("Добро пожаловать","Welcome"),
  h_spot:a("Миры ужаса: главные франшизы и поджанры","Worlds of horror: key franchises and subgenres"),
@@ -4451,13 +4451,20 @@ try {
  function a2(ru,en){return {ru:ru||en,en:en||ru}}
  function apply(u){
   var changed=false;
-  try{(u.films||[]).forEach(function(f){if(!f||!f.id||!f.en||!f.y||F[f.id])return;F[f.id]={n:a2(f.ru,f.en),y:+f.y,add:u.updated||""};changed=true})}catch(e){}
+  var filmsAdded=u.filmsAdded||u.updated||"";
+  try{(u.films||[]).forEach(function(f){if(!f||!f.id||!f.en||!f.y||F[f.id])return;F[f.id]={n:a2(f.ru,f.en),y:+f.y,add:filmsAdded};changed=true})}catch(e){}
   try{(u.news||[]).slice().reverse().forEach(function(n){if(!n||!n.d||!(n.en_t||n.ru_t))return;
    var dup=NEWS.some(function(x){return x.d===n.d&&x.t&&x.t.en===(n.en_t||n.ru_t)});if(dup)return;
    NEWS.unshift({d:n.d,t:a2(n.ru_t,n.en_t),p:a2(n.ru_p,n.en_p)});changed=true})}catch(e){}
   try{(u.releases||[]).forEach(function(r){if(!r||!r.d||!r.t)return;if(RELEASES.some(function(x){return x.t===r.t&&x.d===r.d}))return;
    RELEASES.push({d:r.d,t:r.t,dir:a2(r.dir_ru,r.dir_en),gn:r.gn||[],st:a2("Ожидается","Upcoming"),soon:0,p:a2(r.ru,r.en)});changed=true})}catch(e){}
-  if(u.updated){try{UI.upd=a2("Обновлено "+u.updated,"Updated "+u.updated);changed=true}catch(e){}}
+  var date=/^(\d{2})\.(\d{2})\.(\d{4})$/.exec(u.updated);
+  var time=document.getElementById("site-updated");
+  if(time&&date){
+   time.dateTime=date[3]+"-"+date[2]+"-"+date[1];
+   time.textContent=date[0];
+   time.parentElement.hidden=false;
+  }
   if(changed){try{window.setLang(LANG)}catch(e){}}}
  window.HA_HOME_REVIEW_STATE.updates=fetch("data/updates.json",{cache:"no-cache"})
   .then(function(r){return r.ok?r.json():null}).then(function(u){if(u)apply(u)}).catch(function(){});
