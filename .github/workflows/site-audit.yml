@@ -35,5 +35,7 @@ jobs:
         run: node --check scripts/site-audit.mjs
       - name: Validate the generated film catalogue
         run: node scripts/build-catalogue.mjs --check
+      - name: Check account sync reconciliation
+        run: node --test scripts/account-sync.test.mjs
       - name: Validate sitemap, accessibility and HTML basics
         run: node scripts/site-audit.mjs

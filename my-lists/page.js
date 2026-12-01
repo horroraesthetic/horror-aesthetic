@@ -1,5 +1,5 @@
 import {element, loadFilmIndex} from '../similar-films.js?v=4';
-import {mountLists} from '../film-lists.js?v=1';
+import {mountLists} from '../film-lists.js?v=2';
 
 const root = document.documentElement;
 const host = document.getElementById('film-lists');
@@ -32,6 +32,9 @@ for (const button of languages) button.addEventListener('click', () => {
 window.addEventListener('hashchange', sync);
 window.addEventListener('popstate', sync);
 window.addEventListener('pageshow', event => { if (event.persisted) sync(); });
+document.addEventListener('ha-account-data', event => {
+  if (event.detail.scope || (event.detail.lists && !document.activeElement?.matches('#film-lists :is(input,textarea)'))) render();
+});
 
 async function load() {
   try {

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080609">
+  <meta name="robots" content="noindex">
+  <title>Аккаунт / Account | HORROR AESTHETIC</title>
+  <link rel="icon" href="../favicon-48.png">
+  <link rel="stylesheet" href="../cinema-system.css?v=2">
+  <link rel="stylesheet" href="../similar-films.css?v=3">
+  <link rel="stylesheet" href="account.css?v=1">
+  <script defer src="../diary.js?v=10"></script>
+  <script type="module" src="page.js?v=1"></script>
+</head>
+<body class="ha-similar-page">
+  <header class="ha-similar-top">
+    <a class="ha-similar-brand" href="../"><span aria-hidden="true">★</span> HORROR AESTHETIC</a>
+    <nav aria-label="Horror Aesthetic">
+      <a href="../screening-room/"><span lang="ru">Дневник</span><span lang="en">Diary</span></a>
+      <a href="../my-lists/"><span lang="ru">Мои списки</span><span lang="en">My lists</span></a>
+      <a id="acc-app" href="../app/#me" hidden><span lang="ru">Назад в приложение</span><span lang="en">Back to app</span></a>
+      <button type="button" data-language="ru" aria-label="Русский" aria-pressed="true">RU</button>
+      <button type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+    </nav>
+  </header>
+  <main class="acc-main">
+    <h1 id="acc-title"><span lang="ru">Аккаунт</span><span lang="en">Account</span></h1>
+    <p id="acc-status" role="status" class="acc-status"></p>
+
+    <section id="acc-auth" class="acc-panel acc-narrow" hidden>
+      <h2><span lang="ru">Войти в HORROR AESTHETIC</span><span lang="en">Sign in to HORROR AESTHETIC</span></h2>
+      <form id="acc-signin">
+        <label for="acc-email"><span lang="ru">Электронная почта</span><span lang="en">Email</span></label>
+        <input id="acc-email" type="email" name="email" autocomplete="email" required>
+        <label for="acc-password"><span lang="ru">Пароль</span><span lang="en">Password</span></label>
+        <input id="acc-password" type="password" name="password" autocomplete="current-password" required>
+        <div class="acc-actions">
+          <button type="submit" class="ha-similar-action acc-primary"><span lang="ru">Войти</span><span lang="en">Sign in</span></button>
+          <button type="button" id="acc-signup" class="ha-similar-action"><span lang="ru">Создать аккаунт</span><span lang="en">Create account</span></button>
+          <button type="button" id="acc-reset" class="ha-similar-action"><span lang="ru">Сбросить пароль</span><span lang="en">Reset password</span></button>
+        </div>
+      </form>
+    </section>
+
+    <section id="acc-recovery" class="acc-panel acc-narrow" hidden>
+      <h2><span lang="ru">Новый пароль</span><span lang="en">New password</span></h2>
+      <form id="acc-new-password">
+        <label for="acc-replacement"><span lang="ru">Пароль, от 8 символов</span><span lang="en">Password, at least 8 characters</span></label>
+        <input id="acc-replacement" type="password" name="password" minlength="8" autocomplete="new-password" required>
+        <button type="submit" class="ha-similar-action acc-primary"><span lang="ru">Сохранить пароль</span><span lang="en">Save password</span></button>
+      </form>
+    </section>
+
+    <section id="acc-member" hidden>
+      <div class="acc-panel acc-summary">
+        <div>
+          <h2 id="acc-member-email"></h2>
+          <p id="acc-sync-status" role="status" class="acc-status"></p>
+        </div>
+        <div class="acc-actions">
+          <button type="button" id="acc-transfer" class="ha-similar-action" hidden><span lang="ru">Перенести записи с устройства</span><span lang="en">Import from this device</span></button>
+          <button type="button" id="acc-sync" class="ha-similar-action"><span lang="ru">Синхронизировать</span><span lang="en">Sync now</span></button>
+          <button type="button" id="acc-signout" class="ha-similar-action"><span lang="ru">Выйти</span><span lang="en">Sign out</span></button>
+        </div>
+      </div>
+      <form id="acc-profile" class="acc-panel" hidden>
+        <h2><span lang="ru">Мой профиль</span><span lang="en">My profile</span></h2>
+        <div class="acc-identity">
+          <div>
+            <label for="acc-name"><span lang="ru">Имя в профиле</span><span lang="en">Display name</span></label>
+            <input id="acc-name" name="display_name" maxlength="60" autocomplete="nickname">
+          </div>
+          <div>
+            <label for="acc-handle"><span lang="ru">Имя для ссылки</span><span lang="en">Profile handle</span></label>
+            <input id="acc-handle" name="handle" pattern="[a-z0-9_]{3,24}" maxlength="24" autocapitalize="off" spellcheck="false" aria-describedby="acc-handle-help">
+            <small id="acc-handle-help"><span lang="ru">3–24 символа. Латиница в нижнем регистре, цифры и подчёркивание.</span><span lang="en">3–24 characters. Lowercase letters, digits and underscores.</span></small>
+          </div>
+        </div>
+        <fieldset>
+          <legend><span lang="ru">Четыре любимых хоррора</span><span lang="en">Four favorite horror films</span></legend>
+          <div id="acc-favorites"></div>
+        </fieldset>
+        <fieldset>
+          <legend><span lang="ru">Отзывы для профиля</span><span lang="en">Profile reviews</span></legend>
+          <p class="acc-help"><span lang="ru">До трёх отзывов. Заметки из дневника остаются личными.</span><span lang="en">Up to three reviews. Diary notes stay private.</span></p>
+          <div id="acc-reviews"></div>
+        </fieldset>
+        <fieldset>
+          <legend><span lang="ru">Списки для профиля</span><span lang="en">Profile lists</span></legend>
+          <p class="acc-help"><span lang="ru">До трёх списков. В профиль попадут название списка и порядок фильмов на момент сохранения.</span><span lang="en">Up to three lists. The profile shows their titles and film order at the time you save.</span></p>
+          <div id="acc-lists"></div>
+        </fieldset>
+        <label class="acc-check">
+          <input type="checkbox" name="is_public">
+          <span lang="ru">Показывать профиль всем по ссылке</span><span lang="en">Make the profile public</span>
+        </label>
+        <div class="acc-actions">
+          <button type="submit" class="ha-similar-action acc-primary"><span lang="ru">Сохранить профиль</span><span lang="en">Save profile</span></button>
+          <a id="acc-public-link" class="ha-similar-open-review" hidden><span lang="ru">Открыть публичный профиль</span><span lang="en">View public profile</span></a>
+        </div>
+        <p id="acc-profile-status" role="status" class="acc-status"></p>
+      </form>
+    </section>
+
+    <div id="acc-public" hidden></div>
+    <noscript><p>Для аккаунта включите JavaScript. / Enable JavaScript to use your account.</p></noscript>
+  </main>
+</body>
+</html>

@@ -1,6 +1,6 @@
 import {element, filmName, filmPoster, reviewURL} from './similar-films.js?v=4';
 import {createFinder} from './film-finder.js?v=1';
-import {addToList, createList, listLink, makeShareToken, readLists, readShareToken, updateList} from './film-list-store.js?v=1';
+import {addToList, createList, listLink, makeShareToken, readLists, readShareToken, updateList} from './film-list-store.js?v=2';
 
 const activeViews = new WeakMap();
 
