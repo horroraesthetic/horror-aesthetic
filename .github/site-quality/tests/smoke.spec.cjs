@@ -142,6 +142,30 @@ test('film connections distinguish remakes, directors and motifs', async ({ page
   await expect(page.locator('#connection-title')).toHaveText(/Ringu|Звонок/);
 });
 
+test('the app recommends films and runs the AI picker inside the selected film screen', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('ha-lang', 'ru'));
+  await page.route('https://horror-guide.phenomenonevil.workers.dev/', async route => {
+    const {q, ctx} = route.request().postDataJSON();
+    expect(q).toContain('Звонок (1998)');
+    expect(q.toLowerCase()).toContain('без жести');
+    expect(ctx).not.toContain('Звонок (1998)');
+    await route.fulfill({json: {reply: 'F1 и F99.'}});
+  });
+  await page.goto('./app/#film/ringu', {waitUntil:'domcontentloaded'});
+  const matcher = page.locator('#film-matcher');
+  await expect(matcher.getByRole('heading', {name:'Похожие фильмы'})).toBeVisible();
+  await expect(matcher.locator('a[href="#film/kairo"]')).toContainText('Техно-хоррор');
+  await matcher.getByRole('button', {name:'ИИ-подбор', exact:true}).click();
+  await matcher.getByRole('textbox').fill('Без жести');
+  await matcher.getByRole('button', {name:'Подобрать с ИИ'}).click();
+  const output = matcher.locator('.app-matcher-results');
+  await expect(output.getByRole('heading', {name:'Выбор ИИ'})).toBeVisible();
+  await expect(output.locator('a[href^="#film/"]')).toHaveCount(1);
+  await output.getByRole('link').click();
+  await expect(page).toHaveURL(/\/app\/#film\/(?!ringu$).+$/);
+  await expect(matcher.getByRole('heading', {name:'Похожие фильмы'})).toBeVisible();
+});
+
 test('mobile homepage does not have horizontal document overflow', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'Mobile viewport check only');
   await page.goto('./', { waitUntil: 'domcontentloaded' });

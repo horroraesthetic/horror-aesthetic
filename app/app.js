@@ -2,6 +2,7 @@
 (function(){
  var root=document.documentElement,$=function(s){return document.querySelector(s)},A=$("#app"),D=window.HA_DIARY;
  var NIGHT=null,shownDay="",GR={},PO={},FD=null,COLS=null,FILMS=[],BY=Object.create(null),recent=[],shown=60,filt={g:"",q:"",dec:"",set:"",sort:"rating"};
+ var clearMatcher=null;
  try{if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("/horror-aesthetic/sw.js").catch(function(){})}catch(e){}
  function lang(){return root.dataset.l==="ru"?"ru":"en"}
  function T(ru,en){return lang()==="ru"?ru:en}
@@ -22,7 +23,7 @@
  function savedFilms(data){
   return Object.keys(data).map(id=>filmInfo(id,data[id])).filter(Boolean);
  }
- function card(f){
+ function card(f,reason){
   var slug=f[0],e=D.get(slug),po=posterPath(slug),title=esc(filmTitle(f)),icons=window.HA_ICONS,marks="";
   function mark(icon,label){return '<span role="img" aria-label="'+esc(label)+'">'+icons[icon]+'</span>'}
   if(e.w)marks+=mark("eye",T("Просмотрено","Watched"));
@@ -32,9 +33,10 @@
    (po?posterImage(po,true):'<span class="pc-fallback" aria-hidden="true">'+title+'</span>')+
    (f[5]?'<span class="pr">★ '+esc(f[5])+'</span>':'')+
    (marks?'<span class="pm">'+marks+'</span>':'')+
-   '</span><span class="pt">'+title+'</span><span class="py">'+esc(f[3])+'</span></a>';
+   '</span><span class="pt">'+title+'</span><span class="py">'+esc(f[3])+'</span>'+
+   (reason?'<span class="pc-reason">'+esc(reason)+'</span>':'')+'</a>';
  }
- function cards(list){return list.map(card).join("")}
+ function cards(list){return list.map(function(f){return card(f)}).join("")}
  var COLL=[["haunted-houses","家","Проклятые дома","Haunted houses"],["cursed-objects","呪","Проклятые вещи","Cursed objects"],["forests-wilderness","森","Леса и глушь","Forests and wilderness"],["ghost-children","子","Дети и призраки","Children and ghosts"],["screens-and-tapes","画","Экраны и плёнки","Screens and tapes"],["folk-horror","村","Фолк-хоррор","Folk horror"],["water","水","Вода и глубина","Water and depth"],["mirrors-and-doubles","鏡","Зеркала и двойники","Mirrors and doubles"],["possession","憑","Одержимость","Possession"],["j-horror","日本","Японский хоррор","J-Horror and Japan"]];
  function pickTonight(){
   var day=Date.parse(D.today()+"T00:00:00Z")/864e5;
@@ -86,7 +88,8 @@
   if(!window.caches){status.textContent=T("Офлайн недоступен в этом браузере.","Offline is unavailable in this browser.");return}
   var urls=["./","../folklore/","../data/daily.json","../data/films.json","../data/collections.json","../data/posters.json","../data/gore.json",
    "night-data/rituals.json?v=1","night-data/stories.json?v=1","night-data/yokai.webp?v=1","night-data/challenge.webp?v=1",
-   "../yokai.js?v=9","../yokai-hd.js?v=9","../yokai.css?v=4",...(NIGHT?.storyAssets||[])];
+   "../yokai.js?v=9","../yokai-hd.js?v=9","../yokai.css?v=4",
+   "film-matcher.js?v=1","../similar-films.js?v=3","../similar/ai-picker.js?v=2",...(NIGHT?.storyAssets||[])];
   FILMS.forEach(function(f){urls.push("../reviews/"+f[0]+".html")});
   Object.values(PO).forEach(function(path){urls.push("../img/posters/"+encodeURI(path))});
   urls=[...new Set(urls.map(function(url){return new URL(url,location.href).href}))];
@@ -217,7 +220,9 @@
    '<div class="ft">'+(f[5]?'<div class="rt">★ '+esc(f[5])+' / 5</div>':"")+'<h1>'+esc(title)+'</h1>'+
    '<small>'+esc(f[3])+(f[4]?" · "+esc(f[4]):"")+'</small>'+(lang()==="ru"&&f[1]!==title?'<small>'+esc(f[1])+'</small>':"")+
    '</div></div><div id="fact">'+actHTML(sl)+'</div>'+
-   (record.note?'<p class="syn">'+esc(record.note)+'</p>':'')+'<div id="fd"></div>'}
+   (record.note?'<p class="syn">'+esc(record.note)+'</p>':'')+
+   (BY[sl]?'<div id="film-synopsis"></div><section id="film-matcher" class="app-film-matcher" hidden></section>':'')+
+   '<div id="fd"></div>'}
  function fillFilm(sl){
   var el=$("#fd");
   if(!el)return;
@@ -226,12 +231,23 @@
    if(film)el.innerHTML='<a class="btn" href="../?film='+encodeURIComponent(film.id)+'#catalog">'+T("Фильм в каталоге","Film in the catalogue")+'</a>';
    return;
   }
-  loadFD().then(function(J){var x=J[sl],f=BY[sl];if(!x||!el.isConnected||!f)return;
-   var same=FILMS.filter(function(o){return o[0]!==sl&&o[4]&&o[4]===f[4]}).slice(0,12);
-   if(same.length<6){var dc=Math.floor(f[3]/10);same=same.concat(FILMS.filter(function(o){return o[0]!==sl&&Math.floor(o[3]/10)===dc&&same.indexOf(o)<0}).sort(function(a,b){return b[5]-a[5]}).slice(0,12-same.length))}
-   el.innerHTML='<p class="syn">'+esc(T(x[1],x[0]))+'</p>'+(x[2]?'<h2 class="sh">'+T("Из рецензии","From the review")+'</h2><p class="ex">'+esc(T(x[3],x[2]))+'</p>':'')+(x[4]>=0?'<p class="gore">'+T("Жестокость","Gore")+': '+"●".repeat(x[4])+"○".repeat(5-x[4])+' '+x[4]+' / 5</p>':'')+
-   '<a class="btn" href="#review/'+esc(sl)+'">'+T("Читать полную рецензию","Read the full review")+'</a><button class="btn" type="button" id="share" data-sl="'+esc(sl)+'">'+T("Поделиться","Share")+'</button>'+
-   (same.length?'<h2 class="sh">'+(f[4]?T("Ещё это","More from this"):T("Похожие","Similar"))+'</h2><div class="row">'+cards(same)+'</div>':'')})}
+  var synopsis=$("#film-synopsis"),matcher=$("#film-matcher");
+  Promise.all([import("./film-matcher.js?v=1"),loadCols().catch(function(){return {}})]).then(function(result){
+   if(!matcher.isConnected)return;
+   clearMatcher=result[0].mountFilmMatcher(matcher,{
+    rows:FILMS,collections:result[1],posters:PO,gore:GR,id:sl,language:lang(),
+    card:function(id,reason){return BY[id]?card(BY[id],reason):""}
+   });
+  }).catch(function(){
+   if(!matcher.isConnected)return;
+   matcher.innerHTML='<h2 class="sh">'+T("Похожие фильмы","Similar films")+'</h2><p class="app-matcher-status">'+
+    T("Не удалось загрузить подбор.","Could not load recommendations.")+'</p>';
+   matcher.hidden=false;
+  });
+  loadFD().then(function(J){var x=J[sl];if(!x||!el.isConnected)return;
+   synopsis.innerHTML='<p class="syn">'+esc(T(x[1],x[0]))+'</p>';
+   el.innerHTML=(x[2]?'<h2 class="sh">'+T("Из рецензии","From the review")+'</h2><p class="ex">'+esc(T(x[3],x[2]))+'</p>':'')+(x[4]>=0?'<p class="gore">'+T("Жестокость","Gore")+': '+"●".repeat(x[4])+"○".repeat(5-x[4])+' '+x[4]+' / 5</p>':'')+
+   '<a class="btn" href="#review/'+esc(sl)+'">'+T("Читать полную рецензию","Read the full review")+'</a><button class="btn" type="button" id="share" data-sl="'+esc(sl)+'">'+T("Поделиться","Share")+'</button>'})}
  // Render the project's own review text inside the app, including from the offline bundle.
  async function fillReview(id, el){
   if(!BY[id]){el.textContent=T("Рецензия не найдена.","Review not found.");return}
@@ -275,6 +291,7 @@
  /* ---------- router ---------- */
  function route(){
   if(!FILMS.length)return;
+  if(clearMatcher){clearMatcher();clearMatcher=null}
   var parts=(location.hash||"#home").slice(1).split("/"),v=parts[0],arg=parts[1]||"";
   if(v==="random"){var r=FILMS[Math.floor(Math.random()*FILMS.length)];location.replace("#film/"+r[0]);return}
   if(v==="pick"){pick(arg);return}

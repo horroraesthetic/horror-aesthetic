@@ -1,8 +1,8 @@
 import {
   element, filmName, filmPoster, findFilms, loadFilmIndex,
   recommendationCards, recommendFilms, reviewURL,
-} from '../similar-films.js?v=2';
-import { mountAiPicker } from './ai-picker.js?v=1';
+} from '../similar-films.js?v=3';
+import { mountAiPicker } from './ai-picker.js?v=2';
 
 const root = document.documentElement;
 const search = document.getElementById('similar-search');
