@@ -1,7 +1,7 @@
 /* HORROR AESTHETIC — review and essay editorial helpers */
 (() => {
   'use strict';
-  if (!document.querySelector('script[src*="diary.js"]')) { const d = document.createElement('script'); d.defer = true; d.src = '/horror-aesthetic/diary.js?v=7'; document.head.appendChild(d); }
+  if (!document.querySelector('script[src*="diary.js"]')) { const d = document.createElement('script'); d.defer = true; d.src = '/horror-aesthetic/diary.js?v=9'; document.head.appendChild(d); }
   if (!document.querySelector('script[src*="listen.js"]')) { const s = document.createElement('script'); s.defer = true; s.src = '/horror-aesthetic/listen.js?v=1'; document.head.appendChild(s); }
   const paths = [
     {
@@ -104,6 +104,34 @@
     paint();
     new MutationObserver(paint).observe(document.documentElement, {attributes:true,attributeFilter:['lang','data-l']});
   };
+  function mountReviewLead(article, heading) {
+    const poster = article.querySelector(':scope > .hpst');
+    const synopsis = article.querySelector(':scope > .dek');
+    if (!poster || !synopsis || heading.parentElement !== article) return;
+    const card = document.createElement('header');
+    card.className = 'ha-review-lead';
+    const info = document.createElement('div');
+    info.className = 'ha-review-lead-info';
+    const children = [...article.children];
+    const fields = children.slice(0, children.indexOf(synopsis))
+      .filter(node => node.matches('.k, h1, .m, .sc, .ha-act, .ha-readtime, #ha-ctl'));
+    poster.before(card);
+    info.append(...fields);
+    card.append(poster, info);
+    document.body.classList.add('ha-review-layout');
+    const actions = ['.ha-cinema-toggle', '.ha-shelf-trigger', '.ha-command-trigger']
+      .map(selector => document.querySelector(selector)).filter(Boolean);
+    if (actions.length) {
+      const tools = document.createElement('div');
+      tools.className = 'ha-review-tools';
+      tools.append(...actions);
+      article.after(tools);
+    }
+    const stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = '/horror-aesthetic/review-layout.css?v=1';
+    document.head.append(stylesheet);
+  }
   const ready = () => {
     const wrap = document.querySelector('.w');
     if (!wrap) return;
@@ -116,6 +144,7 @@
       const links = [
         ['/horror-aesthetic/','HOME','ГЛАВНАЯ'],
         ['/horror-aesthetic/reviews/','REVIEWS','РЕЦЕНЗИИ'],
+        ['/horror-aesthetic/screening-room/','DIARY','ДНЕВНИК'],
         ['/horror-aesthetic/j-horror/','J-HORROR','J-HORROR'],
         ['/horror-aesthetic/folklore/','FOLKLORE','ФОЛЬКЛОР'],
         ['/horror-aesthetic/archives/','DARK ARCHIVE','АРХИВ'],
@@ -124,7 +153,13 @@
       links.forEach(([href,en,ru]) => {
         const a = document.createElement('a');
         a.href = href;
-        a.textContent = lang() === 'ru' ? ru : en;
+        const english = document.createElement('span');
+        english.className = 'l-en';
+        english.textContent = en;
+        const russian = document.createElement('span');
+        russian.className = 'l-ru';
+        russian.textContent = ru;
+        a.append(english, russian);
         nav.appendChild(a);
       });
       top.insertAdjacentElement('afterend', nav);
@@ -142,6 +177,7 @@
     }
     renderPaths(wrap, () => lang() === 'ru');
     const slug = location.pathname.match(/\/reviews\/([a-z0-9_-]+)\.html$/)?.[1];
+    if (slug && heading) mountReviewLead(article, heading);
     const related = slug && wrap.querySelector('.rel');
     if (related) {
       import('./similar-films.js?v=5').then(module => module.mountReviewRecommendations(related, slug)).catch(() => {});

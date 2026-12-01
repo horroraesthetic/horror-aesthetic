@@ -289,6 +289,61 @@ test('double features can skip a pair with a watched film', async ({ page }) => 
   expect(width.content).toBeLessThanOrEqual(width.viewport);
 });
 
+test('the catalogue opens a film and the diary preserves separate viewing dates', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('ha-lang', 'ru'));
+  await page.goto('./?film=ringu#catalog', {waitUntil:'domcontentloaded'});
+  const card = page.locator('#catg [data-card="ringu"]');
+  await expect(card.locator('img')).toHaveAttribute('src', /ringu-archive\.webp$/);
+  const want = card.getByRole('button', {name:'Хочу · Звонок'});
+  await want.click();
+  await expect(want).toHaveAttribute('aria-pressed', 'true');
+  await card.getByRole('link', {name:/^Звонок/}).click();
+  await expect(page).toHaveURL(/\/reviews\/ringu\.html$/);
+  await expect(page.locator('.ha-review-lead h1')).toContainText('Звонок');
+  expect(await page.locator('.ha-review-lead h1 .l-ru').evaluate(node => parseFloat(getComputedStyle(node).fontSize)))
+    .toBeGreaterThanOrEqual(24);
+  await expect(page.locator('.ha-review-tools .ha-cinema-toggle')).toHaveCSS('position', 'static');
+  await expect(page.locator('.ha-review-lead [data-a="wl"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('link', {name:'Записать просмотр', exact:true}).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.locator('#sr-date').fill('2024-01-03');
+  await page.locator('#sr-rating').selectOption('7');
+  await page.locator('#sr-note').fill('Первый просмотр');
+  await page.getByRole('button', {name:'Сохранить', exact:true}).click();
+  const entry = page.locator('.sr-card[data-id="ringu"]');
+  await expect(entry).toContainText('Первый просмотр');
+  await expect(page.locator('#sr-viewings')).toHaveText('1');
+  await entry.getByRole('button', {name:'Пересмотр'}).click();
+  await page.locator('#sr-date').fill('2024-01-08');
+  await page.locator('#sr-rating').selectOption('9');
+  await page.getByRole('button', {name:'Сохранить', exact:true}).click();
+  await page.reload({waitUntil:'domcontentloaded'});
+  await expect(page.locator('#sr-viewings')).toHaveText('2');
+  await expect(page.locator('#sr-seen')).toHaveText('1');
+  await expect(entry).toContainText('3.5/5');
+  await entry.getByRole('button', {name:'Изменить'}).click();
+  await expect(page.locator('#sr-dates')).toContainText('8 янв.');
+  await expect(page.locator('#sr-dates')).toContainText('3 янв.');
+});
+
+test('the film diary imports legacy screenings and keeps their notes and status', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('ha-lang', 'en'));
+  await page.goto('./screening-room/', {waitUntil:'domcontentloaded'});
+  await expect(page.locator('#sr-filters')).toBeEnabled();
+  await page.locator('#sr-file').setInputFiles({
+    name:'old-screenings.json',
+    mimeType:'application/json',
+    buffer:Buffer.from(JSON.stringify({version:2,items:[
+      {title:'Ringu', year:1998, status:'seen', watched:'2024-02-01', rating:4.5, note:'First watch'},
+      {title:'An unlisted horror', year:2020, status:'planned', note:'Find on disc'},
+    ]})),
+  });
+  await expect(page.locator('.sr-card[data-id="ringu"]')).toContainText('First watch');
+  await page.locator('#sr-filter').selectOption('planned');
+  await expect(page.locator('.sr-card')).toContainText('An unlisted horror');
+  await expect(page.locator('.sr-card')).toContainText('Find on disc');
+});
+
 test('mobile homepage does not have horizontal document overflow', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'Mobile viewport check only');
   await page.goto('./', { waitUntil: 'domcontentloaded' });

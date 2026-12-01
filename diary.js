@@ -21,6 +21,15 @@
  function safeId(id){return typeof id==="string"&&/^[a-z0-9_-]+$/i.test(id)}
  function key(id){return catalogue.get(id)?.review||id}
  function status(entry){return entry?.w?"seen":entry?.wl?"want":""}
+ function validDate(value){
+  if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+  const date=new Date(value+"T00:00:00Z");
+  return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===value;
+ }
+ function viewingDates(entry){
+  const saved=Array.isArray(entry?.viewings)?entry.viewings:[];
+  return [...new Set([entry?.w,...saved].filter(validDate))].sort();
+ }
  function merge(current,incoming){
   const rated = r => Number.isInteger(r)&&r>0&&r<=10?r:0;
   const rating=rated(current.r)||rated(incoming.r);
@@ -29,8 +38,11 @@
    (other===note?i<index:("\n\n"+other+"\n\n").includes("\n\n"+note+"\n\n"))));
   const prior=[...new Set([...(Array.isArray(current.priorRatings)?current.priorRatings:[]),
    ...(Array.isArray(incoming.priorRatings)?incoming.priorRatings:[]),incoming.r])];
-  const watched=[current.w,incoming.w].find(value=>typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value))||!!(current.w||incoming.w);
+  const historyDates=Array.isArray(current.viewings)||Array.isArray(incoming.viewings)?
+   [...new Set([...viewingDates(current),...viewingDates(incoming)])].sort():null;
+  const watched=current.w||incoming.w?historyDates?.at(-1)||[current.w,incoming.w].find(validDate)||true:false;
   return {...incoming,...current,w:watched,wl:current.wl||incoming.wl||0,
+   ...(historyDates?{viewings:historyDates}:{}),
    l:current.l||incoming.l||0,r:rating,note:history.join("\n\n"),
    priorRatings:prior.filter(value=>rated(value)&&value!==rating)};
  }
@@ -68,6 +80,7 @@
     r:Math.max(0,Math.min(10,Math.round((Number(item.rating)||0)*2))),
     note:typeof item.note==="string"?item.note:"",
     priorRatings:Array.isArray(item.priorRatings)?item.priorRatings.filter(r=>Number.isInteger(r)&&r>0&&r<=10):[],
+    ...(Array.isArray(item.viewings)?{viewings:item.viewings.filter(validDate)}:{}),
    };
    store[id]=merge(store[id]||{},incoming);
   }
@@ -108,7 +121,7 @@
  }
  function writeEntry(store,id,patch){
   const entry={...store[id],...patch};
-  if(entry.w||entry.l||entry.wl||entry.r||entry.note||entry.priorRatings?.length){
+  if(entry.w||entry.l||entry.wl||entry.r||entry.note||entry.priorRatings?.length||entry.viewings?.length){
    entry.t=Date.now();
    store[id]=entry;
   }else delete store[id];
@@ -117,12 +130,13 @@
   if(!entry||typeof entry!=="object"||Array.isArray(entry))return false;
   const flag=value=>value===undefined||typeof value==="boolean"||value===0||value===1;
   const rating=value=>Number.isInteger(value)&&value>=0&&value<=10;
-  return ["w","wl","l","r","note","priorRatings"].some(field=>Object.hasOwn(entry,field))&&
-   (flag(entry.w)||(typeof entry.w==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(entry.w)))&&
+  return ["w","wl","l","r","note","priorRatings","viewings"].some(field=>Object.hasOwn(entry,field))&&
+   (flag(entry.w)||validDate(entry.w))&&
    flag(entry.wl)&&flag(entry.l)&&(entry.r===undefined||rating(entry.r))&&
    (entry.note===undefined||typeof entry.note==="string")&&
    (entry.title===undefined||typeof entry.title==="string")&&
-   (entry.priorRatings===undefined||(Array.isArray(entry.priorRatings)&&entry.priorRatings.every(rating)));
+   (entry.priorRatings===undefined||(Array.isArray(entry.priorRatings)&&entry.priorRatings.every(rating)))&&
+   (entry.viewings===undefined||(Array.isArray(entry.viewings)&&entry.viewings.every(validDate)));
  }
  const D=window.HA_DIARY={
   ready:prepare,
@@ -139,6 +153,14 @@
    return data[canonical]||{};
   },
   status,
+  viewingDates,
+  recordViewing(id,date,rating,note){
+   if(!validDate(date)||date>today()||!Number.isInteger(rating)||rating<0||rating>10||typeof note!=="string")return false;
+   const entry=D.get(id),viewings=viewingDates({...entry,viewings:[...viewingDates(entry),date]});
+   const priorRatings=Array.isArray(entry.priorRatings)?entry.priorRatings:[];
+   const previous=[...new Set([...priorRatings,entry.r])].filter(value=>Number.isInteger(value)&&value>0&&value<=10&&value!==rating);
+   return D.set(id,{w:viewings.at(-1),wl:0,r:rating,note,viewings,priorRatings:previous});
+  },
   toggleStatus(id,next){
    if(next!=="seen"&&next!=="want")return false;
    const nextStatus=status(D.get(id))===next?"":next;
@@ -188,7 +210,7 @@
  window.addEventListener("storage",event=>{if(event.key===KEY||event.key===null)notify()});
  prepare();
  function css(){if(document.getElementById("ha-app-css"))return;var s=document.createElement("style");s.id="ha-app-css";
-  s.textContent=".ha-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 6px}.ha-act button{display:inline-flex;align-items:center;gap:7px;padding:10px 12px;font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:inherit;background:rgba(20,10,14,.6);border:1px solid #5a3a44;border-radius:2px;cursor:pointer}.ha-act button[aria-pressed=true]{border-color:#c4161f;background:#a50f1b;color:#fff}.ha-act svg{width:15px;height:15px}.ha-rate{display:inline-flex;align-items:center;gap:1px;margin-left:2px}.ha-rate .s{position:relative;width:26px;height:26px;display:inline-block;cursor:pointer;font-size:24px;line-height:26px;color:#4a3a40;user-select:none}.ha-rate .s i{position:absolute;left:0;top:0;overflow:hidden;width:0;color:#ff3a48;font-style:normal;white-space:nowrap}.ha-rate .s.f i{width:100%}.ha-rate .s.h i{width:50%}"+
+  s.textContent=".ha-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 6px}.ha-act button{display:inline-flex;align-items:center;gap:7px;padding:10px 12px;font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:inherit;background:rgba(20,10,14,.6);border:1px solid #5a3a44;border-radius:2px;cursor:pointer}.ha-act button[aria-pressed=true]{border-color:#c4161f;background:#a50f1b;color:#fff}.ha-act svg{width:15px;height:15px}"+
   ".ha-tabs{position:fixed;left:0;right:0;bottom:0;z-index:9000;display:flex;background:rgba(10,6,8,.96);border-top:1px solid #3a2128;padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(8px)}.ha-tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;color:#a89aa0;text-decoration:none;font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;-webkit-tap-highlight-color:transparent}.ha-tabs a svg{width:22px;height:22px}.ha-tabs a[aria-current=page]{color:#ff3a48}body.ha-has-tabs{padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}body.ha-has-tabs .ha-command-trigger,body.ha-has-tabs .ha-cinema-toggle,body.ha-has-tabs .ha-shelf-trigger{bottom:calc(74px + env(safe-area-inset-bottom))!important}";
   document.head.appendChild(s)}
  var IC={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',film:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>',book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>',list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>'};
@@ -198,28 +220,37 @@
   var m=location.pathname.match(/\/reviews\/([^\/]+)\.html$/);if(!m||m[1]==="index")return;var slug=m[1];
   var h=document.querySelector(".w h1")||document.querySelector("article h1")||document.querySelector("h1");if(!h||document.querySelector(".ha-act"))return;css();
   var bar=document.createElement("div");bar.className="ha-act";
-  bar.innerHTML='<button type="button" data-a="w">'+IC.eye+'<span></span></button><button type="button" data-a="l">'+IC.heart+'<span></span></button><button type="button" data-a="wl">'+IC.clock+'<span></span></button><span class="ha-rate" role="group"></span>';
+  bar.innerHTML='<button type="button" data-a="w">'+IC.eye+'<span></span></button><button type="button" data-a="l">'+IC.heart+'<span></span></button><button type="button" data-a="wl">'+IC.clock+'<span></span></button><a class="ha-log-view"></a><label class="ha-user-rating"><span></span><select></select></label>';
   h.parentNode.insertBefore(bar,h.nextSibling);
-  var rate=bar.querySelector(".ha-rate");
-  for(var i=1;i<=5;i++){var s=document.createElement("span");s.className="s";s.dataset.n=i;s.innerHTML="★<i>★</i>";rate.appendChild(s)}
+  var log=bar.querySelector(".ha-log-view"),rating=bar.querySelector("select");
+  log.href=BASE+"screening-room/?film="+encodeURIComponent(slug);
+  for(var i=0;i<=10;i++)rating.add(new Option(String(i/2)+" / 5",i));
   function paint(){
    var e=D.get(slug);
    bar.querySelector('[data-a=w] span').textContent=e.w?T("Просмотрено","Watched"):T("Смотрел","Watched");
    bar.querySelector('[data-a=l] span').textContent=T("Нравится","Like");
-   bar.querySelector('[data-a=wl] span').textContent=T("Хочу","Watchlist");
-   bar.querySelector('[data-a=w]').setAttribute("aria-pressed",e.w?"true":"false");
-   bar.querySelector('[data-a=l]').setAttribute("aria-pressed",e.l?"true":"false");
+   bar.querySelector('[data-a=wl] span').textContent=T("Хочу посмотреть","Watchlist");
+   bar.querySelector('[data-a=w]').setAttribute("aria-pressed",String(!!e.w));
+   bar.querySelector('[data-a=l]').setAttribute("aria-pressed",String(!!e.l));
    bar.querySelector('[data-a=wl]').setAttribute("aria-pressed",String(status(e)==="want"));
-   [].forEach.call(rate.children,function(s){var n=+s.dataset.n,r=e.r||0;s.className="s"+(r>=n*2?" f":r===n*2-1?" h":"")});
+   log.textContent=e.w?T("Записать пересмотр","Log rewatch"):T("Записать просмотр","Log viewing");
+   rating.previousElementSibling.textContent=T("Моя оценка","My rating");
+   rating.options[0].textContent=T("Без оценки","Unrated");
+   rating.value=e.r||0;
   }
-  bar.addEventListener("click",function(ev){
-   var b=ev.target.closest("button"),s=ev.target.closest(".s"),e=D.get(slug);
-   if(b){var a=b.dataset.a;
-    if(a==="l")D.set(slug,{l:e.l?0:1});
-    else D.toggleStatus(slug,a==="w"?"seen":"want")}
-   else if(s){var n=+s.dataset.n,rect=s.getBoundingClientRect(),half=(ev.clientX-rect.left)<rect.width/2,v=n*2-(half?1:0);
-    D.set(slug,{r:e.r===v?0:v,w:e.w||D.today(),wl:0})}
-   paint()});
+  bar.addEventListener("click",function(event){
+   var control=event.target.closest("[data-a]");
+   if(!control)return;
+   var e=D.get(slug),action=control.dataset.a;
+   if(action==="l")D.set(slug,{l:e.l?0:1});
+   else D.toggleStatus(slug,action==="w"?"seen":"want");
+   paint();
+  });
+  rating.addEventListener("change",function(){
+   var e=D.get(slug),r=Number(rating.value);
+   D.set(slug,{r,w:r?e.w||D.today():e.w,wl:r?0:e.wl});
+   paint();
+  });
   document.addEventListener("ha-diary",paint);
   new MutationObserver(paint).observe(root,{attributes:true,attributeFilter:["data-l","lang"]});paint()}
  /* ---- bottom tab bar ---- */

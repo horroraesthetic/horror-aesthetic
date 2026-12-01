@@ -102,3 +102,115 @@ footer{
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* Film navigation and catalogue */
+.ha-core-nav {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-block: 0 10px;
+}
+.ha-core-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 6px 3px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--bone);
+  font: 650 clamp(10px, 2.45vw, 13px)/1.2 var(--f-mono);
+  text-align: center;
+  text-decoration: none;
+}
+.ha-core-nav a:hover { border-color: var(--bt, #a34555); }
+.ha-core-nav .ic { flex-shrink: 0; }
+.ha-catalogue-links { display: flex; flex-wrap: wrap; gap: 5px 12px; }
+.ha-catalogue-links a { display: inline-flex; min-height: 44px; align-items: center; font-size: 13px; }
+.ha-catalogue-sort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-block: 4px 8px;
+  font: 650 12px/1.3 var(--f-mono);
+}
+.ha-catalogue-sort select {
+  min-height: 44px;
+  max-width: 100%;
+  padding-inline: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--bone);
+  font: 16px/1.3 system-ui, sans-serif;
+}
+#catg {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  gap: 8px;
+  border: 0;
+  background: none;
+}
+.ha-catalogue-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.ha-catalogue-film {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  color: var(--bone);
+  text-decoration: none;
+}
+a.ha-catalogue-film:hover b { color: var(--bt, #ef9a91); }
+.ha-catalogue-poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 70% 72%, #351922, #130e14 65%);
+}
+.ha-catalogue-poster img { display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; }
+.ha-catalogue-film b {
+  display: block;
+  padding: 8px 7px 3px;
+  font: 750 clamp(14px, 2vw, 18px)/1.2 var(--f-head);
+  overflow-wrap: anywhere;
+}
+.ha-catalogue-film small {
+  margin-top: auto;
+  padding: 2px 7px 8px;
+  color: var(--dim);
+  font: 650 11px/1.35 var(--f-mono);
+}
+.ha-catalogue-film .ha-catalogue-blurb { margin-top: 0; overflow-wrap: anywhere; }
+.ha-catalogue-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+#catg .ha-catalogue-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 44px;
+  padding: 4px 2px;
+  font: 650 10px/1.3 var(--f-mono);
+  text-align: center;
+  box-shadow: none;
+}
+#catg .ha-catalogue-actions button + button { border-left: 1px solid var(--line); }
+#catg .ha-catalogue-actions button[aria-pressed="true"] { background: #50222d; color: #fff1ea; }
+#catg .ha-catalogue-actions .ic { margin: 0; flex-shrink: 0; }
+@media (max-width: 600px) {
+  #catg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+}
+@media (max-width: 370px) {
+  .ha-core-nav .ic { display: none; }
+}

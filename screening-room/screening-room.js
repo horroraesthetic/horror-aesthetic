@@ -1,154 +1,263 @@
-(() => {
-  'use strict';
-  const diary = window.HA_DIARY;
-  const root = document.documentElement;
-  const byId = id => document.getElementById(id);
-  const esc = value => String(value ?? '').replace(/[&<>"']/g, char =>
-    ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[char]);
-  let ru = false;
-  try { ru = localStorage.getItem('ha-lang') === 'ru'; } catch (_) {}
-  const t = (en, translated) => ru ? translated : en;
-  const suggested = [
-['Ringu','1998','Hideo Nakata','Japan','J-Horror · supernatural','A cursed videotape turns ordinary domestic spaces into instruments of dread.'],['Ju-On: The Grudge','2002','Takashi Shimizu','Japan','J-Horror · haunted house','A curse born from violent death spreads through every person it touches.'],['Pulse','2001','Kiyoshi Kurosawa','Japan','J-Horror · existential','A quiet, desolate vision of loneliness leaking through the screens of modern life.'],['Dark Water','2002','Hideo Nakata','Japan','J-Horror · psychological','A mother and daughter move into an apartment haunted by a persistent presence.'],['Noroi: The Curse','2005','Kōji Shiraishi','Japan','Found footage · occult','A documentary filmmaker follows fragments of a disturbing supernatural pattern.'],['Audition','1999','Takashi Miike','Japan','Psychological · extreme','A seemingly ordinary audition conceals a deeply unsettling emotional labyrinth.'],['Onibaba','1964','Kaneto Shindō','Japan','Folk horror · historical','A stark tale of survival, desire and a demonic mask in the reeds.'],['Kwaidan','1964','Masaki Kobayashi','Japan','Anthology · folklore','Four meticulously composed ghost stories drawn from Japanese supernatural lore.'],['Cure','1997','Kiyoshi Kurosawa','Japan','Psychological · crime','A detective investigates a series of murders linked by an inexplicable blankness.'],['Tetsuo: The Iron Man','1989','Shinya Tsukamoto','Japan','Body horror · cyberpunk','A feverish transformation of flesh, metal and industrial anxiety.'],['House','1977','Nobuhiko Obayashi','Japan','Fantasy · haunted house','A group of schoolgirls encounter surreal horrors at a remote country house.'],['A Tale of Two Sisters','2003','Kim Jee-woon','South Korea','Psychological · gothic','A homecoming becomes a fractured puzzle of memory, grief and dread.'],['The Wailing','2016','Na Hong-jin','South Korea','Occult · folk horror','A village is consumed by suspicion after a mysterious stranger arrives.'],['Shutter','2004','Banjong Pisanthanakun, Parkpoom Wongpoom','Thailand','Supernatural · photography','A photographer discovers a disturbing presence in the images he develops.'],['The Eye','2002','Oxide Pang, Danny Pang','Hong Kong','Supernatural · vision','A transplant recipient begins seeing things that should not be visible.'],['The Medium','2021','Banjong Pisanthanakun','Thailand','Found footage · possession','A documentary crew follows a shamanic family and a terrifying inheritance.']
-];
-  const status = entry => entry.w ? 'seen' : entry.wl ? 'planned' : '';
-  const savedRows = () => Object.entries(diary.all()).map(([id, entry]) => {
-    const film = diary.film(id);
-    return {id, entry, en: film?.en || entry.title || id, ru: film?.ru || entry.title || id,
-      year: film?.year || entry.year || '', director: film?.director || '', review: film?.review};
+import {element, filmPoster, loadFilmIndex, reviewURL} from '../similar-films.js?v=4';
+import {catalogueLink} from '../film-library.js?v=2';
+
+const diary = window.HA_DIARY;
+const root = document.documentElement;
+const byId = id => document.getElementById(id);
+const grid = byId('sr-grid');
+const editor = byId('sr-editor');
+const form = byId('sr-form');
+const languages = document.querySelectorAll('[data-language]');
+const fields = form.elements;
+const status = byId('sr-status');
+const error = byId('sr-editor-error');
+let language = 'en';
+let index = new Map();
+let editing;
+
+try { if (localStorage.getItem('ha-lang') === 'ru') language = 'ru'; } catch (_) {}
+const t = (ru, en) => language === 'ru' ? ru : en;
+const format = (date, options) => new Intl.DateTimeFormat(language, {...options,timeZone:'UTC'}).format(date);
+const dateObject = date => new Date(date + 'T12:00:00Z');
+const dateLabel = date => format(dateObject(date), {year:'numeric', month:'short', day:'numeric'});
+const statusText = value => ({seen:t('Просмотрено', 'Watched'), want:t('Хочу посмотреть', 'Watchlist')})[value] ||
+  t('Без отметки', 'Unmarked');
+
+function rowFor(id, entry = diary.get(id)) {
+  const film = index.get(id);
+  const known = diary.film(id);
+  const name = film?.[language] || known?.[language] || entry.title || id;
+  const href = film || known?.review ? reviewURL(film?.id || known.review) : known && catalogueLink(known.id);
+  const dates = diary.viewingDates(entry);
+  return {id, entry, film, name, href, dates, year:film?.year || known?.year || entry.year, last:dates.at(-1)};
+}
+
+function editorFor(row, log) {
+  editing = row.id;
+  const entry = diary.get(row.id);
+  byId('sr-editor-title').textContent = row.name;
+  byId('sr-dates').textContent = row.dates.length ?
+    t('Даты просмотров', 'Viewing dates') + ' · ' + row.dates.slice().reverse().map(dateLabel).join(' · ') : '';
+  fields.state.value = log ? 'seen' : diary.status(entry);
+  fields.date.max = diary.today();
+  fields.date.value = log ? diary.today() : '';
+  fields.date.disabled = fields.state.value !== 'seen';
+  fields.rating.value = entry.r || 0;
+  fields.note.value = entry.note || '';
+  byId('sr-remove').hidden = !Object.keys(entry).length;
+  error.textContent = '';
+  editor.showModal();
+  (log ? fields.date : fields.state).focus();
+}
+
+function button(text, action, kind) {
+  const node = element('button', 'ha-similar-action', text);
+  node.type = 'button';
+  node.dataset.control = kind;
+  node.addEventListener('click', action);
+  return node;
+}
+
+function renderRow(row) {
+  const {entry, film, name, href, id, year} = row;
+  const card = element('article', 'sr-card');
+  card.dataset.id = id;
+  const heading = element('h3');
+  const label = element(href ? 'a' : 'span', '', name);
+  if (href) label.href = href;
+  heading.append(label);
+  const director = language === 'ru' ? film?.directorRu : film?.director;
+  const rating = entry.r ? new Intl.NumberFormat(language).format(entry.r / 2) + '/5' : '';
+  const count = entry.w ? t('Просмотров ', 'Viewings ') + Math.max(row.dates.length, 1) : '';
+  const date = entry.w && row.last ? dateLabel(row.last) : statusText(diary.status(entry));
+  const body = element('div');
+  body.append(heading, element('p', 'sr-meta', [year, director, date, rating, count].filter(Boolean).join(' · ')));
+  if (entry.note) body.append(element('p', 'sr-note', entry.note));
+  const previous = Array.isArray(entry.priorRatings) ? entry.priorRatings.filter(Number.isInteger) : [];
+  if (previous.length) body.append(element('p', 'sr-meta',
+    t('Прежние оценки', 'Previous ratings') + ' · ' + previous.map(value => value / 2 + '/5').join(', ')));
+  const controls = element('div', 'sr-card-actions');
+  controls.append(button(entry.w ? t('Пересмотр', 'Rewatch') : t('Записать просмотр', 'Log viewing'),
+    () => editorFor(row, true), 'log'));
+  controls.append(button(t('Изменить', 'Edit'), () => editorFor(row, false), 'edit'));
+  card.append(filmPoster(film || {}), body, controls);
+  return card;
+}
+
+function renderStats(rows) {
+  const watched = rows.filter(row => row.entry.w);
+  const rated = watched.filter(row => row.entry.r > 0);
+  const average = rated.length && rated.reduce((sum, row) => sum + row.entry.r, 0) / rated.length / 2;
+  byId('sr-seen').textContent = watched.length;
+  byId('sr-viewings').textContent = watched.reduce((sum, row) => sum + Math.max(1, row.dates.length), 0);
+  byId('sr-planned').textContent = rows.filter(row => diary.status(row.entry) === 'want').length;
+  byId('sr-average').textContent = rated.length ?
+    new Intl.NumberFormat(language, {minimumFractionDigits:1, maximumFractionDigits:1}).format(average) + ' / 5' : '—';
+
+  const tally = new Map();
+  for (const date of watched.flatMap(row => row.dates)) {
+    const month = date.slice(0, 7);
+    tally.set(month, (tally.get(month) || 0) + 1);
+  }
+  const now = new Date();
+  const recent = Array.from({length:6}, (_, i) => {
+    const date = new Date(Date.UTC(now.getFullYear(), now.getMonth() - 5 + i, 1));
+    return {date, count:tally.get(date.toISOString().slice(0, 7)) || 0};
   });
-  const title = row => t(row.en, row.ru);
-  const fallback = () => alert(t('Could not save to this browser.', 'Не удалось сохранить данные в браузере.'));
-  function set(id, patch) {
-    if (diary.set(id, patch) === false) fallback();
-  }
-  function render() {
-    const saved = savedRows();
-    const rows = new Map(saved.map(row => [row.id, row]));
-    for (const [en, year, director, country, genre, description] of suggested) {
-      const id = diary.identify({title: en, year});
-      const film = diary.film(id);
-      if (rows.has(id)) Object.assign(rows.get(id), {country, genre, description});
-      else rows.set(id, {id, en, ru:film?.ru || en, year, director, country, genre, description,
-        review:film?.review, entry:{}});
-    }
-    const query = byId('sr-search').value.trim().toLowerCase();
-    const filter = byId('sr-filter').value;
-    const sort = byId('sr-sort').value;
-    const visible = [...rows.values()].filter(row => (filter === 'all' || status(row.entry) === filter) &&
-      [row.en, row.ru, row.director, row.country, row.entry.note].join(' ').toLowerCase().includes(query));
-    visible.sort((a, b) => sort === 'year' ? Number(b.year) - Number(a.year) :
-      sort === 'rating' ? (b.entry.r || 0) - (a.entry.r || 0) : title(a).localeCompare(title(b)));
-    const seen = saved.filter(row => row.entry.w);
-    const rated = seen.filter(row => row.entry.r > 0);
-    byId('sr-total').textContent = saved.length;
-    byId('sr-planned').textContent = saved.filter(row => status(row.entry) === 'planned').length;
-    byId('sr-seen').textContent = seen.length;
-    byId('sr-average').textContent = rated.length ?
-      (rated.reduce((sum, row) => sum + row.entry.r, 0) / rated.length / 2).toFixed(1) : '—';
-    const grid = byId('sr-grid');
-    const focused = document.activeElement;
-    const focusedCard = grid.contains(focused) ? focused.closest('.sr-card')?.dataset.id : null;
-    const control = focusedCard && ['status', 'rating', 'note', 'remove'].find(name => focused.classList.contains(name));
-    grid.replaceChildren();
-    if (!visible.length) {
-      grid.innerHTML = '<p class="sr-empty">' + t('No films match this view.', 'Нет фильмов для выбранных условий.') + '</p>';
-      return;
-    }
-    for (const row of visible) {
-      const entry = row.entry;
-      const card = document.createElement('article');
-      card.className = 'sr-card';
-      card.dataset.id = row.id;
-      const link = row.review ? '../reviews/' + encodeURIComponent(row.review) + '.html' :
-        diary.film(row.id) ? '../?film=' + encodeURIComponent(diary.film(row.id).id) + '#catalog' : '';
-      const meta = [row.year, row.country, row.genre].filter(Boolean).join(' / ');
-      const labels = [['',t('Unmarked','Без отметки')],['planned',t('To watch','К просмотру')],['seen',t('Watched','Просмотрено')]];
-      card.innerHTML = (meta ? '<div class="sr-meta">'+esc(meta)+'</div>' : '')+
-        '<h2>'+(link ? '<a href="'+esc(link)+'">'+esc(title(row))+'</a>' : esc(title(row)))+'</h2>'+
-        (row.director ? '<small>'+t('DIRECTED BY ','РЕЖИССЁР ')+esc(row.director)+'</small>' : '')+
-        (row.description ? '<p>'+esc(row.description)+'</p>' : '')+
-        (entry.note ? '<p style="white-space:pre-wrap">'+esc(entry.note)+'</p>' : '')+
-        (entry.priorRatings?.length ? '<p>'+t('Previous ratings','Прежние оценки')+' · '+
-          esc(entry.priorRatings.map(value => value / 2 + '/5').join(', '))+'</p>' : '')+
-        '<div class="sr-card-foot"><select aria-label="'+t('Screening status','Статус просмотра')+'" class="status">'+
-        labels.map(([value, label]) => '<option value="'+value+'"'+(status(entry)===value?' selected':'')+'>'+label+'</option>').join('')+
-        '</select><select aria-label="'+t('Your rating','Ваша оценка')+'" class="rating">'+
-        Array.from({length:11}, (_, value) => '<option value="'+value+'"'+((entry.r||0)===value?' selected':'')+'>'+
-          (value ? value/2 : '—')+' / 5</option>').join('')+
-        '</select><button type="button" class="note">'+(entry.note?t('Edit note','Изменить заметку'):t('Add note','Добавить заметку'))+'</button>'+
-        (entry.w||entry.wl||entry.r||entry.note ? '<button type="button" class="remove" aria-label="'+t('Remove from log','Удалить из журнала')+'">×</button>' : '')+'</div>';
-      const fields = {title: row.en, year:Number(row.year) || 0};
-      card.querySelector('.status').onchange = event => {
-        const value = event.target.value;
-        set(row.id, {...fields, w:value==='seen'?entry.w||diary.today():0, wl:value==='planned'?1:0});
-      };
-      card.querySelector('.rating').onchange = event => {
-        const r = Number(event.target.value);
-        set(row.id, {...fields, r, ...(r ? {w:entry.w||diary.today(),wl:0} : {})});
-      };
-      card.querySelector('.note').onclick = () => {
-        const note = prompt(t('Your private note','Личная заметка'), entry.note || '');
-        if (note !== null) set(row.id, {...fields,note});
-      };
-      const remove = card.querySelector('.remove');
-      if (remove) remove.onclick = () => set(row.id, {w:0,wl:0,r:0,note:'',priorRatings:[]});
-      grid.append(card);
-      if (control && row.id === focusedCard) card.querySelector('.' + control)?.focus({preventScroll:true});
-    }
-  }
-  function localize() {
-    root.lang = root.dataset.l = ru ? 'ru' : 'en';
-    byId('sr-lang').textContent = ru ? 'ENGLISH' : 'РУССКИЙ';
-    byId('sr-export').textContent = t('EXPORT LOG','ЭКСПОРТ ЖУРНАЛА');
-    byId('sr-import').textContent = t('IMPORT LOG','ИМПОРТ ЖУРНАЛА');
-    byId('sr-search').placeholder = t('Search title, director or country…','Поиск по названию, режиссёру или стране…');
-    document.querySelector('.sr-hero p').textContent = t(
-      'Keep your watchlist, ratings and notes together. The catalogue and diary use the same film log in this browser.',
-      'Список просмотра, оценки и заметки в одном месте. Каталог, дневник и кинозал используют общий журнал в этом браузере.');
-    const labels = [[['ALL ENTRIES','ВСЕ ФИЛЬМЫ'],['WATCHLIST','К ПРОСМОТРУ'],['WATCHED','ПРОСМОТРЕНО']],
-      [['TITLE A–Z','ПО НАЗВАНИЮ'],['YEAR','ПО ГОДУ'],['YOUR RATING','ПО ОЦЕНКЕ']]];
-    ['sr-filter','sr-sort'].forEach((id, i) => {
-      [...byId(id).options].forEach((option, j) => option.textContent = t(...labels[i][j]));
-    });
-    render();
-  }
-  byId('sr-search').oninput = render;
-  byId('sr-filter').onchange = render;
-  byId('sr-sort').onchange = render;
-  byId('sr-lang').onclick = () => {
-    ru = !ru;
-    try { localStorage.setItem('ha-lang', ru ? 'ru' : 'en'); } catch (_) {}
-    localize();
+  const max = Math.max(...recent.map(month => month.count));
+  byId('sr-chart').hidden = !max;
+  byId('sr-months').replaceChildren(...recent.map(({date, count}) => {
+    const item = element('li');
+    const bar = element('span', 'sr-meter');
+    bar.setAttribute('aria-hidden', 'true');
+    const fill = element('span');
+    fill.style.setProperty('--sr-level', (max ? count / max * 100 : 0) + '%');
+    bar.append(fill);
+    item.append(element('strong', '', String(count)), bar, element('span', '', format(date, {month:'short'})));
+    return item;
+  }));
+}
+
+function render() {
+  const saved = Object.entries(diary.all()).map(([id, entry]) => rowFor(id, entry));
+  const visible = saved.filter(({entry}) => ({
+    seen:entry.w, planned:diary.status(entry) === 'want', liked:entry.l, all:true,
+  })[byId('sr-filter').value]);
+  const sort = byId('sr-sort').value;
+  const sorters = {
+    title:(a, b) => a.name.localeCompare(b.name, language),
+    year:(a, b) => (b.year || 0) - (a.year || 0),
+    rating:(a, b) => (b.entry.r || 0) - (a.entry.r || 0),
+    recent:(a, b) => (b.last || '').localeCompare(a.last || '') || (b.entry.t || 0) - (a.entry.t || 0),
   };
-  byId('sr-export').onclick = () => {
-    const items = savedRows().map(({id, entry, en, year}) => ({
-      id, title:en, year, status:status(entry), watched:entry.w || '', rating:(entry.r || 0)/2,
-      note:entry.note || '', priorRatings:entry.priorRatings || [], liked:!!entry.l,
-    }));
-    const blob = new Blob([JSON.stringify({format:'ha-screening-room',version:2,items},null,2)],
-      {type:'application/json'});
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'horror-aesthetic-screening-room.json';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  };
-  byId('sr-import').onclick = () => byId('sr-file').click();
-  byId('sr-file').onchange = async event => {
-    const file = event.target.files[0];
-    if (!file) return;
-    try {
-      const data = JSON.parse(await file.text());
-      const items = Array.isArray(data) ? data : data.items;
-      if (!Array.isArray(items)) throw new Error('Invalid screening log');
-      if (!diary.importScreenings(items)) fallback();
-    } catch (_) {
-      alert(t('Invalid screening log.', 'Некорректный файл журнала.'));
-    } finally { event.target.value = ''; }
-  };
-  diary.ready().then(() => {
-    document.addEventListener('ha-diary', render);
-    localize();
+  visible.sort((a, b) => sorters[sort](a, b) || sorters.title(a, b));
+  renderStats(saved);
+  grid.replaceChildren();
+  if (!visible.length) {
+    grid.append(element('p', 'sr-empty', t(
+      'Здесь пока нет записей. Откройте фильм в каталоге, чтобы добавить его в дневник.',
+      'This view has no entries yet. Open a film from the catalogue to start your diary.'
+    )));
+    return;
+  }
+  const grouped = byId('sr-filter').value === 'seen' && sort === 'recent';
+  let previous;
+  let section = grid;
+  for (const row of visible) {
+    const month = row.last?.slice(0, 7) || '';
+    if (grouped && month !== previous) {
+      section = element('section');
+      const heading = element('h2', 'sr-month-title', month ?
+        format(dateObject(month + '-01'), {year:'numeric', month:'long'}) : t('Без даты', 'Undated'));
+      section.append(heading);
+      grid.append(section);
+      previous = month;
+    }
+    section.append(renderRow(row));
+  }
+}
+
+function localize() {
+  root.lang = language;
+  for (const button of languages) button.setAttribute('aria-pressed', String(button.dataset.language === language));
+  const setOptions = (select, labels) => [...select.options].forEach((option, i) => { option.textContent = labels[i]; });
+  setOptions(byId('sr-filter'), [statusText('seen'), statusText('want'), t('Понравилось', 'Liked'), t('Все записи', 'All entries')]);
+  setOptions(byId('sr-sort'), [t('По дате просмотра', 'By viewing date'), t('По названию', 'By title'),
+    t('По году выхода', 'By release year'), t('По оценке', 'By rating')]);
+  setOptions(fields.state, ['seen', 'want', ''].map(statusText));
+  fields.rating.replaceChildren(...Array.from({length:11}, (_, value) => {
+    const option = element('option', '', value ? new Intl.NumberFormat(language).format(value / 2) + ' / 5' : t('Без оценки', 'Unrated'));
+    option.value = value;
+    return option;
+  }));
+}
+
+for (const button of languages) button.addEventListener('click', () => {
+  language = button.dataset.language;
+  try { localStorage.setItem('ha-lang', language); } catch (_) {}
+  localize();
+  render();
+});
+byId('sr-filter').addEventListener('change', render);
+byId('sr-sort').addEventListener('change', render);
+fields.state.addEventListener('change', () => { fields.date.disabled = fields.state.value !== 'seen'; });
+byId('sr-cancel').addEventListener('click', () => editor.close());
+byId('sr-remove').addEventListener('click', () => {
+  if (!confirm(t('Удалить эту запись из дневника?', 'Delete this diary entry?'))) return;
+  if (diary.set(editing, {w:0, wl:0, l:0, r:0, note:'', viewings:[], priorRatings:[]}) === false) {
+    error.textContent = t('Не удалось удалить запись.', 'Could not delete the entry.');
+    return;
+  }
+  editor.close();
+  byId('sr-filter').focus();
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const entry = diary.get(editing);
+  const state = fields.state.value;
+  const date = fields.date.disabled ? '' : fields.date.value;
+  const rating = Number(fields.rating.value);
+  const note = fields.note.value;
+  const saved = date ? diary.recordViewing(editing, date, rating, note) : diary.set(editing, {
+    w:state === 'seen' ? entry.w || diary.today() : 0, wl:state === 'want' ? 1 : 0, r:rating, note,
   });
-})();
+  if (saved === false) {
+    error.textContent = t('Не удалось сохранить запись.', 'Could not save this entry.');
+    return;
+  }
+  if (state === 'seen') byId('sr-filter').value = 'seen';
+  if (state === 'want') byId('sr-filter').value = 'planned';
+  render();
+  editor.close();
+  const stored = [...grid.querySelectorAll('.sr-card')].find(card => card.dataset.id === editing);
+  (stored?.querySelector('[data-control="edit"]') || byId('sr-filter')).focus();
+  status.textContent = t('Запись сохранена.', 'Entry saved.');
+});
+
+byId('sr-export').addEventListener('click', () => {
+  const items = Object.entries(diary.all()).map(([id, entry]) => {
+    const known = diary.film(id);
+    return {
+      id, title:known?.en || entry.title || id, year:known?.year || entry.year,
+      status:entry.w ? 'seen' : entry.wl ? 'planned' : '', watched:entry.w || '',
+      rating:(entry.r || 0) / 2, liked:!!entry.l, note:entry.note || '', priorRatings:entry.priorRatings || [],
+      viewings:diary.viewingDates(entry),
+    };
+  });
+  const blob = new Blob([JSON.stringify({format:'ha-screening-room', version:3, items}, null, 2)], {type:'application/json'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'horror-aesthetic-screening-room.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+});
+byId('sr-import').addEventListener('click', () => byId('sr-file').click());
+byId('sr-file').addEventListener('change', async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    const items = Array.isArray(data) ? data : data?.items;
+    if (!Array.isArray(items) || items.some(item => typeof item?.title !== 'string' || !item.title.trim()) ||
+        !diary.importScreenings(items)) throw new Error('Invalid backup');
+    status.textContent = t('Записи импортированы.', 'Entries imported.');
+  } catch (_) {
+    status.textContent = t('Не удалось импортировать файл дневника.', 'Could not import the diary file.');
+  } finally { event.target.value = ''; }
+});
+
+localize();
+const [films] = await Promise.all([loadFilmIndex().catch(() => new Map()), diary.ready()]);
+index = films;
+byId('sr-filters').disabled = false;
+document.addEventListener('ha-diary', render);
+window.addEventListener('pageshow', event => { if (event.persisted) render(); });
+render();
+const requested = new URL(location.href).searchParams.get('film');
+if (requested && (index.has(requested) || diary.film(requested))) {
+  editorFor(rowFor(requested), true);
+  history.replaceState(null, '', new URL('./', import.meta.url));
+}
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register(new URL('../sw.js', import.meta.url)).catch(() => {});
+}
