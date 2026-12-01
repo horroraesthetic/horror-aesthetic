@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080609">
+  <title>Слепой сеанс / Blind Screening | HORROR AESTHETIC</title>
+  <meta name="description" content="Выберите хоррор по атмосфере и уровню жести. Название, постер и рецензия откроются после выбора.">
+  <link rel="canonical" href="https://horroraesthetic.github.io/horror-aesthetic/blind/">
+  <link rel="icon" href="../favicon-48.png">
+  <link rel="stylesheet" href="../cinema-system.css?v=2">
+  <link rel="stylesheet" href="../similar-films.css?v=3">
+  <link rel="stylesheet" href="../discovery.css?v=1">
+  <script type="module" src="../discovery.js?v=1"></script>
+</head>
+<body class="ha-similar-page ha-discovery" data-discovery="blind">
+  <header class="ha-similar-top">
+    <a class="ha-similar-brand" href="../"><span aria-hidden="true">★</span> HORROR AESTHETIC</a>
+    <nav aria-label="Horror Aesthetic">
+      <a href="../connections/"><span lang="ru">Карта связей</span><span lang="en">Film connections</span></a>
+      <button type="button" data-language="ru" aria-label="Русский" aria-pressed="true">RU</button>
+      <button type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+    </nav>
+  </header>
+  <main>
+    <div class="ha-discovery-intro">
+      <h1><span lang="ru">Слепой сеанс</span><span lang="en">Blind screening</span></h1>
+      <p><span lang="ru">Выберите по ощущению. Название и постер откроются, когда вы решитесь.</span><span lang="en">Go with your gut. The title and poster appear when you make your choice.</span></p>
+      <div class="ha-blind-tools">
+        <label for="blind-level"><span lang="ru">Уровень жести</span><span lang="en">Gore level</span></label>
+        <select id="blind-level" disabled></select>
+        <button type="button" id="blind-deal" class="ha-similar-action" disabled><span lang="ru">Новые сеансы</span><span lang="en">New screenings</span></button>
+      </div>
+    </div>
+    <p id="discovery-status" class="ha-similar-status" role="status"><span lang="ru">Загружаем фильмы…</span><span lang="en">Loading films…</span></p>
+    <button type="button" id="discovery-retry" class="ha-similar-action" hidden><span lang="ru">Повторить</span><span lang="en">Try again</span></button>
+    <div id="blind-content"></div>
+    <noscript><p>Для слепого сеанса включите JavaScript. / Enable JavaScript for the blind screening.</p></noscript>
+  </main>
+</body>
+</html>
