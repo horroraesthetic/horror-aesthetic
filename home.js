@@ -36,7 +36,7 @@ var UI={sec_wiki:a("Энциклопедия","Encyclopedia"),h_wiki:a("Энци
  h_cal:a("Календарь ужасов","Horror calendar"),s_cal:a("пятницы 13-е, фестивали и релизы","Friday the 13ths, festivals and releases"),sec_calendar:a("Календарь","Calendar"),
  cal_f:a("Ближайшие пятницы 13-е","Next Friday the 13ths"),cal_fe:a("Фестивали жанрового кино","Genre film festivals"),cal_r:a("Ожидается","Coming up"),cal_n:a("Сроки фестивалей обычно такие, сверяйте на их сайтах.","Festival timing is usually like this, check their sites."),
  h_quiz:a("Тест","Quiz"),s_quiz:a("какой вы зритель ужасов","what kind of horror viewer are you"),sec_quiz:a("Тест","Quiz"),quiz_go:a("Начать тест","Start the quiz"),quiz_again:a("Пройти заново","Take it again"),quiz_res:a("Ваш жанр","Your genre"),quiz_rec:a("Вам стоит посмотреть","You should watch"),
- my_hint:a("Нажмите на фильм: хочу посмотреть, потом посмотрел, потом сброс. Отметки хранятся только в вашем браузере.","Click a film: want to watch, then watched, then reset. Marks are stored in your browser only."),
+ my_hint:a("Нажмите на название, чтобы открыть рецензию. Отметки просмотра сохраняются в дневнике.","Open the review from the film title. Viewing marks are saved to your diary."),
  my_all:a("Все","All"),my_want:a("Хочу","Want"),my_seen:a("Смотрел","Seen"),
  duel_h:a("Дуэль фильмов","Film duel"),duel_c:a("выберите два фильма из рецензий и сравните","pick two reviewed films and compare"),
  sh_copy:a("Скопировать ссылку","Copy link"),sh_ok:a("Ссылка скопирована","Link copied"),sh_vk:a("Поделиться в VK","Share on VK"),snd_on:a("звук вкл","sound on"),snd_off:a("звук выкл","sound off"),
@@ -1584,30 +1584,72 @@ function renderFresh(){
 function renderSubs(){
   document.getElementById("subs-host").innerHTML=SUBS.map(function(x){return '<div class="sub rv">'+ic(x.ic)+'<h3>'+esc(T(x.t))+'</h3><p>'+esc(T(x.p))+'</p><div class="chips">'+x.f.map(function(id){return '<span class="chip">'+esc(T(F[id].n))+'<i>'+F[id].y+'</i></span>'}).join("")+'</div></div>'}).join("");
 }
+var catalogueReviews=null,catalogueReviewLoad;
+function loadCatalogueReviewCards(){
+  if(catalogueReviewLoad)return;
+  catalogueReviewLoad=import("./similar-films.js?v=4").then(function(module){return module.loadFilmIndex()}).then(function(index){
+    catalogueReviews=index;
+    if(!document.getElementById("catalog").hidden)renderCat();
+  }).catch(function(){catalogueReviewLoad=null});
+}
 function renderCat(){
+  loadCatalogueReviewCards();
   var ids=Object.keys(F),decs={},X=window.CATX||[],focused=document.activeElement;
   var linkedFilm=catFilmID&&(F[catFilmID]||X.find(film=>film.id===catFilmID));
   if(linkedFilm)document.getElementById("cq").value=T(linkedFilm.n);
   var grid=document.getElementById("catg"),decHost=document.getElementById("cat-dec"),stateHost=document.getElementById("cat-st");
   var focusGroup=[grid,decHost,stateHost].find(function(el){return el.contains(focused)});
-  var focusKey=focusGroup===grid?"id":focusGroup===decHost?"d":"s",focusValue=focused?.dataset[focusKey];
+  var focusKey=focusGroup===decHost?"d":"s",focusValue=focused?.dataset[focusKey];
+  var focusedCard=focusGroup===grid?focused.closest("[data-card]")?.dataset.card:null;
+  var focusedAction=focused?.dataset.action;
   ids.forEach(function(id){decs[Math.floor(F[id].y/10)*10]=1});
   var dl=Object.keys(decs).map(Number).sort(function(x,y){return x-y});
   document.getElementById("cat-dec").innerHTML='<button type="button" data-d="all" aria-pressed="'+(catDec==="all")+'">'+esc(T(UI.cat_all))+'</button>'+dl.map(function(y){return '<button type="button" data-d="'+y+'" aria-pressed="'+(String(y)===String(catDec))+'">'+T(UI.decade)(y)+'</button>'}).join("")+(X.length?'<button type="button" data-d="0" aria-pressed="'+(String(catDec)==="0")+'">'+(LANG==="ru"?"Без года":"No year")+'</button>':"");
-  var q=catQ.trim().toLowerCase(),rev={};REVIEWS.forEach(function(r){rev[r.id]=1});
-  var list=ids.filter(function(id){var f=F[id];var okD=catDec==="all"||Math.floor(f.y/10)*10===+catDec;var okQ=!q||(f.n.ru+" "+f.n.en+" "+f.y).toLowerCase().indexOf(q)>-1;var okS=catSt==="all"||MY[id]===catSt;return (!catFilmID||id===catFilmID)&&okD&&okQ&&okS}).sort(function(x,y){return F[x].y-F[y].y});
+  var q=catQ.trim().toLowerCase(),rev=new Set(REVIEWS.map(function(r){return r.id}));
+  var hasReview=function(id){return Boolean(catalogueReviews?.has(id)||rev.has(id))};
+  var sort=document.getElementById("cat-sort");
+  var labels=LANG==="ru"?["Сначала с рецензиями","Новые сверху","Старые сверху","По названию"]:
+    ["Reviews first","Newest first","Oldest first","Title"];
+  [...sort.options].forEach(function(option,i){option.textContent=labels[i]});
+  var list=ids.filter(function(id){
+    var f=F[id],okD=catDec==="all"||Math.floor(f.y/10)*10===+catDec;
+    var okQ=!q||(f.n.ru+" "+f.n.en+" "+f.y).toLowerCase().indexOf(q)>-1;
+    return (!catFilmID||id===catFilmID)&&okD&&okQ&&(catSt==="all"||MY[id]===catSt);
+  }).sort(function(x,y){
+    if(sort.value==="title")return T(F[x].n).localeCompare(T(F[y].n),LANG);
+    if(sort.value==="old")return F[x].y-F[y].y;
+    if(sort.value==="review"){
+      var reviewed=Number(hasReview(y))-Number(hasReview(x));
+      if(reviewed)return reviewed;
+    }
+    return F[y].y-F[x].y;
+  });
   var xl=X.filter(function(x){if(catFilmID&&x.id!==catFilmID)return false;var okD=catDec==="all"||String(catDec)==="0";var okQ=!q||(x.n.ru+" "+x.n.en).toLowerCase().indexOf(q)>-1;var okS=catSt==="all"||MY[x.id]===catSt;return okD&&okQ&&okS}).sort(function(a,b){var A=T(a.n).toLowerCase(),B=T(b.n).toLowerCase();return A<B?-1:A>B?1:0});
   if(String(catDec)==="0")list=[];
   document.getElementById("cat-st").innerHTML=[["all",UI.my_all],["want",UI.my_want],["seen",UI.my_seen]].map(function(x){return '<button type="button" data-s="'+x[0]+'" aria-pressed="'+(catSt===x[0])+'">'+esc(T(x[1]))+'</button>'}).join("");
-  function catalogueButton(id,film,year,rating){
-    var st=MY[id]||"",state=st==="seen"?T(UI.my_seen):st==="want"?T(UI.my_want):LANG==="ru"?"Без отметки":"Unmarked";
-    return '<button type="button" data-id="'+id+'" data-s="'+st+'" aria-label="'+esc(T(film.n)+(year?' · '+year:'')+' · '+state)+'"><b>'+(st==="seen"?ic("check","mk"):st==="want"?ic("eye","mk"):"")+(rating?ic("star"):"")+esc(T(film.n))+'</b><i>'+(year||'—')+'</i>'+(film.bl?'<small class="bl">'+esc(T(film.bl))+'</small>':'')+'</button>';
+  function catalogueCard(id,film,year){
+    var state=MY[id]||"",name=esc(T(film.n)),record=catalogueReviews?.get(id);
+    var href=hasReview(id)?"reviews/"+encodeURIComponent(id)+".html":"";
+    var picture=record?.poster?'<img src="img/posters/'+encodeURIComponent(record.poster)+'" loading="lazy" decoding="async" width="200" height="300" alt="">':"";
+    var title='<span class="ha-catalogue-poster">'+picture+'</span><b>'+name+'</b>'+
+      '<small>'+esc([year,record?.rating?"★ "+record.rating:""].filter(Boolean).join(" · ")||"—")+'</small>';
+    if(!href&&film.bl)title+='<small class="ha-catalogue-blurb">'+esc(T(film.bl))+'</small>';
+    var face=href?'<a class="ha-catalogue-film" href="'+href+'">'+title+'</a>':'<span class="ha-catalogue-film">'+title+'</span>';
+    function action(value,icon,label){
+      return '<button type="button" data-id="'+id+'" data-action="'+value+'" aria-label="'+esc(label)+' · '+name+
+        '" aria-pressed="'+(state===value)+'">'+ic(icon)+'<span>'+esc(label)+'</span></button>';
+    }
+    return '<article class="ha-catalogue-card" data-card="'+id+'">'+face+'<span class="ha-catalogue-actions">'+
+      action("want","eye",LANG==="ru"?"Хочу":"Want")+action("seen","check",LANG==="ru"?"Смотрел":"Watched")+'</span></article>';
   }
-  var xhtml=xl.slice(0,Math.max(0,CAT_LIMIT-list.length)).map(function(x){return catalogueButton(x.id,x,null,false)}).join("");
-  grid.innerHTML=list.slice(0,CAT_LIMIT).map(function(id){return catalogueButton(id,F[id],F[id].y,rev[id])}).join("")+xhtml||'<div><b>'+esc(T(UI.empty))+'</b></div>';
-  if(focusGroup&&focusValue){
+  var xhtml=xl.slice(0,Math.max(0,CAT_LIMIT-list.length)).map(function(x){return catalogueCard(x.id,x,null)}).join("");
+  grid.innerHTML=list.slice(0,CAT_LIMIT).map(function(id){return catalogueCard(id,F[id],F[id].y)}).join("")+xhtml||'<div><b>'+esc(T(UI.empty))+'</b></div>';
+  if(focusedCard){
+    var restored=[...grid.querySelectorAll("[data-card]")].find(function(card){return card.dataset.card===focusedCard});
+    (restored?.querySelector(focusedAction?'[data-action="'+focusedAction+'"]':"a")||document.getElementById("cq")).focus({preventScroll:true});
+  }else if(focusGroup&&focusValue){
     var replacement=[...focusGroup.querySelectorAll("button")].find(function(b){return b.dataset[focusKey]===focusValue});
-    (replacement||grid.querySelector("button")||document.getElementById("cq")).focus({preventScroll:true});
+    (replacement||document.getElementById("cq")).focus({preventScroll:true});
   }
   var more=document.getElementById("cat-more");
   more.hidden=list.length+xl.length<=CAT_LIMIT;
@@ -2125,12 +2167,13 @@ document.getElementById("cq").addEventListener("input",function(e){
  }
  catQ=e.target.value;CAT_LIMIT=CAT_BATCH;renderCat();
 });
+document.getElementById("cat-sort").addEventListener("change",function(){CAT_LIMIT=CAT_BATCH;renderCat()});
 document.getElementById("cat-dec").addEventListener("click",function(e){var b=e.target.closest("button");if(b){catDec=b.dataset.d;CAT_LIMIT=CAT_BATCH;renderCat()}});
-document.getElementById("catg").addEventListener("click",function(e){var b=e.target.closest("button[data-id]");if(!b)return;var id=b.dataset.id,c=MY[id];if(!c)MY[id]="want";else if(c==="want")MY[id]="seen";else delete MY[id];saveMy();renderCat()});
+document.getElementById("catg").addEventListener("click",function(e){var b=e.target.closest("button[data-id]");if(!b)return;var id=b.dataset.id,action=b.dataset.action;if(MY[id]===action)delete MY[id];else MY[id]=action;saveMy();renderCat()});
 document.getElementById("cat-st").addEventListener("click",function(e){var b=e.target.closest("button");if(b){catSt=b.dataset.s;CAT_LIMIT=CAT_BATCH;renderCat()}});
 document.getElementById("cat-more").addEventListener("click",function(){
   var previous=CAT_LIMIT;CAT_LIMIT+=CAT_BATCH;renderCat();
-  document.querySelectorAll("#catg button")[previous]?.focus();
+  document.querySelectorAll("#catg .ha-catalogue-card")[previous]?.querySelector("a, button")?.focus();
 });
 document.getElementById("quiz-host").addEventListener("click",function(e){
   var h=document.getElementById("quiz-host");
@@ -4764,7 +4807,7 @@ try {
   var opt=function(v,t,cur){return '<button type="button" data-k="'+v+'" aria-pressed="'+(cur===v)+'">'+esc(t)+'</button>'};
   document.getElementById("ml-bar").innerHTML='<div class="ml-g" data-g="f">'+opt("all",L("Все","All"),flt)+opt("want",L("Хочу","Want"),flt)+opt("seen",L("Видел","Seen"),flt)+'</div><div class="ml-g" data-g="s">'+opt("status",L("По статусу","By status"),sort)+opt("title",L("А–Я","A–Z"),sort)+opt("year",L("Новые","Newest"),sort)+opt("year_asc",L("Старые","Oldest"),sort)+'</div><div class="ml-g" data-g="x"><button type="button" data-x="txt">TXT</button><button type="button" data-x="csv">CSV</button><button type="button" data-x="json">JSON</button><button type="button" data-x="share">'+L("Поделиться","Share")+'</button><button type="button" data-x="imp">'+L("Импорт","Import")+'</button><input type="file" id="ml-file" accept=".json,application/json" hidden><span id="ml-share-st" role="status"></span></div>';
   var r=rows(),el=document.getElementById("ml-list");
-  if(!a.length){el.innerHTML='<p class="ml-e">'+L("Пока пусто. В каталоге нажимайте на карточку фильма, чтобы отметить «Хочу» или «Видел».","Nothing here yet. Tap a film card in the catalogue to mark Want or Seen.")+'</p><button type="button" class="btn o" data-go="catalog">'+L("Открыть каталог","Open catalogue")+'</button>';return}
+  if(!a.length){el.innerHTML='<p class="ml-e">'+L("Пока пусто. Используйте кнопки под фильмом в каталоге, чтобы отметить «Хочу» или «Видел».","Nothing here yet. Use the buttons below a film in the catalogue to mark Want or Seen.")+'</p><button type="button" class="btn o" data-go="catalog">'+L("Открыть каталог","Open catalogue")+'</button>';return}
   el.innerHTML='<ul class="ml-ul">'+r.map(function(x){return '<li><span class="ml-st '+x.st+'">'+(x.st==="want"?L("хочу","want"):L("видел","seen"))+'</span><b>'+esc(x.t)+'</b><i>'+(x.y||"")+'</i><button type="button" data-t="'+x.id+'" aria-label="'+L("Переключить","Toggle")+'">⇄</button><button type="button" data-d="'+x.id+'" aria-label="'+L("Убрать","Remove")+'">✕</button></li>'}).join("")+'</ul>'}
  sec.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
   if(b.dataset.go){var f=document.querySelector('#filters button[data-f="catalog"]');if(f)f.click();return}

@@ -1,11 +1,95 @@
 <!doctype html>
-<html lang="en" data-l="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><meta name="description" content="A private horror cinema log: plan your watchlist, track films and rate what you have seen."><link rel="canonical" href="https://horroraesthetic.github.io/horror-aesthetic/screening-room/"><link rel="icon" href="../favicon-48.png"><link rel="stylesheet" href="../enhancements.css"><title>SCREENING ROOM — HORROR AESTHETIC</title>
-<style>
-:root{color-scheme:dark;--bg:#090909;--panel:#121212;--line:#34302e;--red:#b51f2b;--muted:#aaa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eee;font:16px/1.55 Georgia,serif}.sr-wrap{width:min(1120px,92%);margin:auto}.sr-top{padding:22px 0;border-bottom:1px solid var(--line);font:11px/1.4 Arial,sans-serif;letter-spacing:.22em;color:#c9bdb7}.sr-top a{color:#eee;text-decoration:none}.sr-hero{padding:58px 0 35px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 80% 30%,#4b1017 0,transparent 42%)}.sr-kicker,.sr-meta{font:10px Arial,sans-serif;letter-spacing:.2em;color:#d15a62;text-transform:uppercase}.sr-hero h1{font:clamp(42px,9vw,88px)/.9 Georgia,serif;letter-spacing:-.06em;margin:15px 0}.sr-hero p{max-width:680px;color:#c4bdb9}.sr-tools{display:flex;flex-wrap:wrap;gap:9px;margin:25px 0}.sr-tools input,.sr-tools select,.sr-tools button,.sr-btn{background:#171515;border:1px solid #514144;color:#eee;padding:11px 13px;border-radius:2px;font:12px Arial,sans-serif}.sr-tools input{flex:1;min-width:190px}.sr-tools button,.sr-btn{cursor:pointer}.sr-tools button:hover,.sr-btn:hover{border-color:#e04a55}.sr-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}.sr-stat{background:#111;border:1px solid var(--line);padding:13px}.sr-stat b{display:block;font:28px Georgia;color:#e04a55}.sr-stat small{font:9px Arial;letter-spacing:.14em;color:#aaa}.sr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 60px}.sr-card{border:1px solid var(--line);background:linear-gradient(135deg,#171313,#0e0e0e);padding:18px;min-width:0}.sr-card h2{font:24px/1.1 Georgia;margin:8px 0}.sr-card h2 a{color:inherit;text-decoration-color:#d15a62;text-underline-offset:.16em}.sr-card p{color:#bbb;font-size:14px}.sr-card .sr-meta{color:#d15a62}.sr-card-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}.sr-card select,.sr-card button{background:#181515;color:#eee;border:1px solid #514144;padding:9px;font:11px Arial}.sr-card button{cursor:pointer}.sr-card button:hover{border-color:#e04a55}.sr-rating{color:#e6b65d;letter-spacing:.08em}.sr-empty{padding:35px;text-align:center;color:#aaa;border:1px dashed var(--line);grid-column:1/-1}.sr-footer{border-top:1px solid var(--line);padding:24px 0 50px;color:#888;font:11px Arial}.sr-footer a{color:#d65a63}@media(max-width:650px){.sr-grid{grid-template-columns:1fr}.sr-stats{grid-template-columns:repeat(2,1fr)}.sr-hero{padding-top:40px}}
-\n.sr-visual{position:relative;margin:0 0 34px;overflow:hidden;border:1px solid rgba(190,83,96,.34);background:#070609;box-shadow:0 24px 60px rgba(0,0,0,.42)}.sr-visual img{display:block;width:100%;aspect-ratio:2.25/1;object-fit:cover;filter:brightness(.86) saturate(.82);transition:filter .7s ease,transform 1.2s ease}.sr-visual:hover img{filter:brightness(1) saturate(1);transform:scale(1.012)}.sr-hero{padding-top:28px}.sr-hero h1{text-shadow:0 4px 30px rgba(191,35,54,.18)}@media(max-width:650px){.sr-visual{margin-bottom:25px}.sr-visual img{aspect-ratio:1.55/1}}@media(prefers-reduced-motion:reduce){.sr-visual img{transition:none}}\n</style></head><body><header class="sr-top"><div class="sr-wrap"><a href="../">HORROR AESTHETIC</a>　/　THE PRIVATE CINEMA</div></header>
-<main class="sr-wrap"><section class="sr-hero"><div class="sr-visual"><img src="../img/ha-screening-room-hero.svg" alt="An old television glowing in a dark private cinema, with a ghostly figure on screen"></div><div class="sr-kicker">PERSONAL CINEMA LOG / VOL. 01</div><h1>THE<br>SCREENING<br>ROOM</h1><p>A private ledger for the films that haunt you. Build a watchlist, mark completed screenings, leave a rating and keep your own notes — all stored locally in this browser.</p><div class="sr-tools"><button id="sr-lang">РУССКИЙ</button><button id="sr-export">EXPORT LOG</button><button id="sr-import">IMPORT LOG</button><input id="sr-file" type="file" accept="application/json,.json" hidden></div></section>
-<section class="sr-stats" aria-live="polite"><div class="sr-stat"><b id="sr-total">0</b><small>IN YOUR LOG</small></div><div class="sr-stat"><b id="sr-planned">0</b><small>ON THE WATCHLIST</small></div><div class="sr-stat"><b id="sr-seen">0</b><small>SCREENED</small></div><div class="sr-stat"><b id="sr-average">—</b><small>YOUR AVERAGE</small></div></section>
-<div class="sr-tools"><input id="sr-search" type="search" placeholder="Search title, director or country…" aria-label="Search films"><select id="sr-filter" aria-label="Filter films"><option value="all">ALL ENTRIES</option><option value="planned">WATCHLIST</option><option value="seen">WATCHED</option></select><select id="sr-sort" aria-label="Sort films"><option value="title">TITLE A–Z</option><option value="year">YEAR</option><option value="rating">YOUR RATING</option></select></div>
-<div id="sr-grid" class="sr-grid"></div><div class="sr-footer"><a href="../">← RETURN TO THE ARCHIVE</a><p>YOUR LOG STAYS ON THIS DEVICE. EXPORT A JSON BACKUP BEFORE CLEARING BROWSER DATA.</p></div></main>
-<script defer src="../diary.js?v=7"></script>
-<script defer src="screening-room.js?v=1"></script><script src="../enhancements.js" defer></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080609">
+  <title>Дневник просмотров / Film Diary | HORROR AESTHETIC</title>
+  <meta name="description" content="Личный дневник HORROR AESTHETIC. Записывайте просмотры и пересмотры, ставьте оценки и сохраняйте хорроры на будущее.">
+  <link rel="canonical" href="https://horroraesthetic.github.io/horror-aesthetic/screening-room/">
+  <link rel="icon" href="../favicon-48.png">
+  <link rel="stylesheet" href="../cinema-system.css?v=2">
+  <link rel="stylesheet" href="../similar-films.css?v=3">
+  <link rel="stylesheet" href="screening-room.css?v=2">
+  <script defer src="../diary.js?v=9"></script>
+  <script type="module" src="screening-room.js?v=2"></script>
+</head>
+<body class="ha-similar-page">
+  <header class="ha-similar-top">
+    <a class="ha-similar-brand" href="../"><span aria-hidden="true">★</span> HORROR AESTHETIC</a>
+    <nav aria-label="Horror Aesthetic">
+      <a href="../#catalog"><span lang="ru">Каталог</span><span lang="en">Films</span></a>
+      <a href="../reviews/"><span lang="ru">Рецензии</span><span lang="en">Reviews</span></a>
+      <a href="../my-lists/"><span lang="ru">Мои списки</span><span lang="en">My lists</span></a>
+      <button type="button" data-language="ru" aria-label="Русский" aria-pressed="false">RU</button>
+      <button type="button" data-language="en" aria-label="English" aria-pressed="true">EN</button>
+    </nav>
+  </header>
+  <main>
+    <div class="sr-hero">
+      <h1><span lang="ru">Дневник просмотров</span><span lang="en">Film diary</span></h1>
+      <a class="ha-similar-open-review" href="../#catalog"><span lang="ru">Открыть каталог</span><span lang="en">Open catalogue</span></a>
+    </div>
+
+    <dl id="sr-stats" class="sr-stats">
+      <div><dt><span lang="ru">Фильмов просмотрено</span><span lang="en">Films watched</span></dt><dd id="sr-seen">0</dd></div>
+      <div><dt><span lang="ru">Всего просмотров</span><span lang="en">Total viewings</span></dt><dd id="sr-viewings">0</dd></div>
+      <div><dt><span lang="ru">Хочу посмотреть</span><span lang="en">Watchlist</span></dt><dd id="sr-planned">0</dd></div>
+      <div><dt><span lang="ru">Средняя оценка</span><span lang="en">Average rating</span></dt><dd id="sr-average">—</dd></div>
+    </dl>
+
+    <details class="sr-chart" id="sr-chart" hidden>
+      <summary><span lang="ru">Просмотры за 6 месяцев</span><span lang="en">Viewings over six months</span></summary>
+      <ul id="sr-months"></ul>
+    </details>
+
+    <fieldset id="sr-filters" class="sr-filters" disabled>
+      <legend><span lang="ru">Записи</span><span lang="en">Entries</span></legend>
+      <label for="sr-filter"><span lang="ru">Раздел</span><span lang="en">View</span></label>
+      <select id="sr-filter">
+        <option value="seen">Watched</option><option value="planned">Watchlist</option>
+        <option value="liked">Liked</option><option value="all">All entries</option>
+      </select>
+      <label for="sr-sort"><span lang="ru">Порядок</span><span lang="en">Sort</span></label>
+      <select id="sr-sort">
+        <option value="recent">By viewing date</option><option value="title">By title</option>
+        <option value="year">By release year</option><option value="rating">By rating</option>
+      </select>
+    </fieldset>
+    <p id="sr-status" class="sr-status" role="status"></p>
+    <div id="sr-grid" class="sr-grid"></div>
+    <noscript><p>Для дневника включите JavaScript. / Enable JavaScript for your diary.</p></noscript>
+
+    <details class="sr-backup">
+      <summary><span lang="ru">Резервная копия дневника</span><span lang="en">Diary backup</span></summary>
+      <p><span lang="ru">Дневник хранится в этом браузере. Скачайте копию, чтобы перенести записи на другое устройство.</span><span lang="en">Your diary lives in this browser. Download a copy to move it to another device.</span></p>
+      <button type="button" id="sr-export" class="ha-similar-action"><span lang="ru">Скачать JSON</span><span lang="en">Download JSON</span></button>
+      <button type="button" id="sr-import" class="ha-similar-action"><span lang="ru">Импортировать JSON</span><span lang="en">Import JSON</span></button>
+      <input id="sr-file" type="file" accept=".json,application/json" hidden>
+    </details>
+  </main>
+
+  <dialog id="sr-editor" class="sr-editor" aria-labelledby="sr-editor-title">
+    <form id="sr-form">
+      <h2 id="sr-editor-title"></h2>
+      <p id="sr-dates" class="sr-dates"></p>
+      <label for="sr-state"><span lang="ru">Статус</span><span lang="en">Status</span></label>
+      <select id="sr-state" name="state">
+        <option value="seen">Watched</option><option value="want">Watchlist</option><option value="">Unmarked</option>
+      </select>
+      <label for="sr-date"><span lang="ru">Дата нового просмотра</span><span lang="en">New viewing date</span></label>
+      <input id="sr-date" name="date" type="date">
+      <label for="sr-rating"><span lang="ru">Ваша оценка</span><span lang="en">Your rating</span></label>
+      <select id="sr-rating" name="rating"></select>
+      <label for="sr-note"><span lang="ru">Личная заметка о фильме</span><span lang="en">Private film note</span></label>
+      <textarea id="sr-note" name="note" rows="4" maxlength="4000"></textarea>
+      <p id="sr-editor-error" class="sr-status" role="status"></p>
+      <div class="sr-editor-actions">
+        <button class="ha-similar-action sr-main-action" type="submit"><span lang="ru">Сохранить</span><span lang="en">Save</span></button>
+        <button class="ha-similar-action" type="button" id="sr-cancel"><span lang="ru">Закрыть</span><span lang="en">Close</span></button>
+        <button class="ha-similar-action" type="button" id="sr-remove"><span lang="ru">Удалить запись</span><span lang="en">Delete entry</span></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
