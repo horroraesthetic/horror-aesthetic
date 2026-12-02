@@ -1,7 +1,10 @@
+import {initials, profileHandle} from './profile-labels.js?v=1';
+import {showImage} from './profile-art.js?v=1';
+
 const threadPage = 30;
 const messagePage = 40;
 
-export function createInbox({ownerID, translate:t, profileURL, recipient}) {
+export function createInbox({ownerID, translate:t, profileURL, recipient, showUnread}) {
   const byId = id => document.getElementById('acc-' + id);
   const host = byId('inbox');
   const list = byId('thread-list');
@@ -13,6 +16,11 @@ export function createInbox({ownerID, translate:t, profileURL, recipient}) {
   const status = byId('inbox-status');
   const chatStatus = byId('conversation-status');
   const block = byId('block');
+  const menu = byId('chat-actions');
+  const finder = byId('find-profile');
+  const findButton = finder.querySelector('button[type="submit"]');
+  const filterButtons = byId('inbox-filters').querySelectorAll('button');
+  const peerImage = byId('peer-image');
   const older = byId('more-messages');
   const submit = form.querySelector('button[type="submit"]');
   let session;
@@ -26,45 +34,66 @@ export function createInbox({ownerID, translate:t, profileURL, recipient}) {
   const failed = () => t('Не удалось обновить сообщения. Попробуй ещё раз.', 'Could not refresh messages. Try again.');
   const peerName = thread => thread?.display_name || t('Участник', 'Participant');
   const atBottom = () => dialogue.scrollHeight - dialogue.scrollTop - dialogue.clientHeight < 60;
-  const formatDate = date => new Intl.DateTimeFormat(document.documentElement.lang, {
-    month:'short', day:'numeric', hour:'numeric', minute:'2-digit',
-  }).format(new Date(date));
+  function formatDate(date, options) {
+    return new Intl.DateTimeFormat(document.documentElement.lang, options).format(date);
+  }
+  const timeLabel = date => formatDate(date, {hour:'numeric', minute:'2-digit'});
+  const dayLabel = date => date.toDateString() === new Date().toDateString() ?
+    t('Сегодня', 'Today') : formatDate(date, {day:'numeric', month:'long', year:'numeric'});
 
   function renderThreads(state) {
-    list.replaceChildren(...state.threads.map(thread => {
+    const visible = state.filter === 'unread' ? state.threads.filter(thread => thread.unread > 0) : state.threads;
+    const hasUnread = state.threads.some(thread => thread.unread > 0);
+    showUnread(hasUnread);
+    for (const button of filterButtons) button.setAttribute('aria-pressed', String(button.dataset.threadFilter === state.filter));
+    list.replaceChildren(...visible.map(thread => {
       const row = document.createElement('li');
       const control = document.createElement('button');
       control.type = 'button';
       control.className = 'acc-thread';
       if (state.chat?.peer === thread.peer) control.setAttribute('aria-current', 'true');
+      if (thread.unread > 0) control.classList.add('has-unread');
+      const avatar = document.createElement('span');
+      avatar.className = 'acc-initials';
+      avatar.textContent = initials(thread.display_name);
+      avatar.setAttribute('aria-hidden', 'true');
+      const copy = document.createElement('span');
+      copy.className = 'acc-thread-copy';
       const name = document.createElement('strong');
       name.textContent = peerName(thread);
       const preview = document.createElement('span');
       preview.className = 'acc-thread-preview';
       preview.textContent = thread.last_body;
+      const meta = document.createElement('span');
+      meta.className = 'acc-thread-meta';
       const date = document.createElement('time');
       date.dateTime = thread.last_at;
-      date.textContent = formatDate(thread.last_at);
-      control.append(name);
+      const last = new Date(thread.last_at);
+      date.textContent = last.toDateString() === new Date().toDateString() ?
+        timeLabel(last) : formatDate(last, {month:'short', day:'numeric'});
+      copy.append(name, preview);
+      meta.append(date);
       if (thread.unread > 0) {
         const badge = document.createElement('span');
         badge.className = 'acc-unread';
         badge.textContent = String(thread.unread);
         badge.setAttribute('aria-label', t('Непрочитанных: ', 'Unread: ') + thread.unread);
-        control.append(badge);
+        meta.append(badge);
       }
-      control.append(preview, date);
+      control.append(avatar, copy, meta);
       control.addEventListener('click', () => open(state, thread));
       row.append(control);
       return row;
     }));
-    byId('thread-empty').hidden = state.threads.length > 0 || !state.loaded;
+    byId('thread-empty').hidden = state.threads.length > 0 || !state.loaded || state.filter !== 'all';
+    byId('unread-empty').hidden = state.filter !== 'unread' || visible.length > 0;
     byId('more-threads').hidden = !state.moreThreads;
   }
 
   function renderChat(state) {
     const chat = state.chat;
     pane.hidden = !chat;
+    byId('chat-empty').hidden = !!chat;
     byId('inbox-layout').classList.toggle('has-conversation', !!chat);
     if (!chat) return;
     const thread = state.threads.find(item => item.peer === chat.peer) || chat;
@@ -75,7 +104,11 @@ export function createInbox({ownerID, translate:t, profileURL, recipient}) {
       link.textContent = peerName(thread);
       name.replaceChildren(link);
     } else name.textContent = peerName(thread);
-    block.hidden = !chat.peer;
+    byId('peer-initials').textContent = initials(thread.display_name);
+    const handle = byId('peer-handle');
+    handle.hidden = !thread.handle;
+    handle.textContent = thread.handle ? `@${thread.handle}` : '';
+    menu.hidden = !chat.peer;
     block.textContent = thread.blocked ? t('Разблокировать', 'Unblock') : t('Заблокировать', 'Block');
     byId('compose-hint').hidden = !!chat.peer || state.publicProfile;
     byId('blocked-hint').hidden = !thread.blocked;
@@ -88,18 +121,29 @@ export function createInbox({ownerID, translate:t, profileURL, recipient}) {
   function renderMessages(chat, scroll) {
     const wasNearBottom = atBottom();
     const oldHeight = dialogue.scrollHeight;
-    history.replaceChildren(...chat.messages.map(message => {
+    const shown = [];
+    let lastDay;
+    for (const message of chat.messages) {
+      const date = new Date(message.sent_at);
+      if (date.toDateString() !== lastDay) {
+        lastDay = date.toDateString();
+        const day = document.createElement('li');
+        day.className = 'acc-message-day';
+        day.textContent = dayLabel(date);
+        shown.push(day);
+      }
       const row = document.createElement('li');
       row.className = message.mine ? 'acc-message is-mine' : 'acc-message';
       const text = document.createElement('p');
       text.textContent = message.body;
       const time = document.createElement('time');
       time.dateTime = message.sent_at;
-      time.textContent = formatDate(message.sent_at);
+      time.textContent = timeLabel(date);
       if (message.mine && message.read) time.textContent += t(' · прочитано', ' · read');
       row.append(text, time);
-      return row;
-    }));
+      shown.push(row);
+    }
+    history.replaceChildren(...shown);
     if (scroll === 'earlier') dialogue.scrollTop += dialogue.scrollHeight - oldHeight;
     else if (scroll === 'bottom' || wasNearBottom) dialogue.scrollTop = dialogue.scrollHeight;
   }
@@ -185,9 +229,18 @@ export function createInbox({ownerID, translate:t, profileURL, recipient}) {
     if (state.chat) state.drafts.set(state.chat.key, input.value);
   }
 
+  async function loadPeerImage(state, chat) {
+    showImage(state.client, peerImage, chat.avatar);
+    if (!chat.handle || chat.avatar !== undefined) return;
+    const data = await rpc(state, 'read_public_profile', {profile_handle:chat.handle});
+    if (live(state) && state.chat === chat) showImage(state.client, peerImage, data?.art?.avatar);
+  }
+
   function open(state, thread, focus = true) {
     if (!live(state)) return;
+    state.lookup++;
     stash(state);
+    menu.open = false;
     state.chat = {...thread, key:thread.peer || thread.handle, messages:[], lastRead:0, more:false};
     input.value = state.drafts.get(state.chat.key) || '';
     submit.disabled = false;
@@ -197,27 +250,55 @@ export function createInbox({ownerID, translate:t, profileURL, recipient}) {
     history.replaceChildren();
     renderThreads(state);
     renderChat(state);
+    loadPeerImage(state, state.chat).catch(() => {});
     read(state, state.chat, {bottom:true}).catch(() => { if (live(state)) chatStatus.textContent = failed(); });
     if (focus) {
-      byId('peer').tabIndex = -1;
       byId('peer').focus({preventScroll:true});
+      if (window.matchMedia('(max-width: 720px)').matches) pane.scrollIntoView({block:'start'});
     }
   }
 
-  async function composeTo(state) {
-    if (!recipient) return;
+  async function composeTo(state, handle, focus = false) {
+    if (!handle) return;
+    const lookup = ++state.lookup;
+    const existing = state.threads.find(thread => thread.handle === handle);
+    if (existing) { open(state, existing, focus); return; }
     const [target, self] = await Promise.all([
-      rpc(state, 'read_public_profile', {profile_handle:recipient}),
+      rpc(state, 'read_public_profile', {profile_handle:handle}),
       state.client.from('account_profiles').select('is_public').eq('user_id', state.owner).maybeSingle(),
     ]);
-    if (!live(state)) return;
+    if (!live(state) || lookup !== state.lookup) return;
     if (self.error) throw self.error;
     state.publicProfile = !!self.data?.is_public;
-    const existing = state.threads.find(thread => thread.handle === recipient);
-    if (existing) open(state, existing, false);
-    else if (target?.allow_messages) open(state, {handle:target.handle, display_name:target.display_name}, false);
+    if (target?.allow_messages) open(state, {handle:target.handle, display_name:target.display_name, avatar:target.art?.avatar || null}, focus);
     else status.textContent = t('Новый диалог с этим профилем недоступен.', 'You cannot start a conversation with this profile.');
   }
+
+  for (const button of filterButtons) button.addEventListener('click', () => {
+    if (!session) return;
+    session.filter = button.dataset.threadFilter;
+    renderThreads(session);
+  });
+  finder.addEventListener('submit', async event => {
+    event.preventDefault();
+    const state = session;
+    if (!state || findButton.disabled) return;
+    const handle = profileHandle(finder.elements.to.value);
+    status.textContent = '';
+    if (!handle) {
+      status.textContent = t('Введи @имя профиля.', 'Enter a profile @handle.');
+      return;
+    }
+    findButton.disabled = true;
+    try { await composeTo(state, handle, true); }
+    catch (_) { handleError(state, status, failed()); }
+    finally { if (live(state)) findButton.disabled = false; }
+  });
+  input.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || !(event.ctrlKey || event.metaKey) || event.isComposing || submit.disabled) return;
+    event.preventDefault();
+    form.requestSubmit();
+  });
 
   async function refresh(state) {
     if (!state || !live(state) || document.hidden) return;
@@ -274,6 +355,8 @@ export function createInbox({ownerID, translate:t, profileURL, recipient}) {
     if (!chat?.peer || !live(state)) return;
     const thread = state.threads.find(row => row.peer === chat.peer) || chat;
     block.disabled = true;
+    menu.open = false;
+    menu.querySelector('summary').focus();
     chatStatus.textContent = '';
     try {
       await rpc(state, 'set_profile_message_block', {conversation_peer:chat.peer, block_peer:!thread.blocked});
@@ -286,13 +369,17 @@ export function createInbox({ownerID, translate:t, profileURL, recipient}) {
 
   byId('inbox-back').addEventListener('click', () => {
     if (!session) return;
+    session.lookup++;
     stash(session);
     session.chat = null;
+    showImage(session.client, peerImage, '');
     input.value = '';
     history.replaceChildren();
     renderThreads(session);
     renderChat(session);
-    list.querySelector('button')?.focus({preventScroll:true});
+    const returnControl = list.querySelector('button') || finder.elements.to;
+    returnControl.focus({preventScroll:true});
+    byId('threads').scrollIntoView({block:'start'});
   });
   byId('inbox-refresh').addEventListener('click', async () => {
     const state = session;
@@ -320,22 +407,29 @@ export function createInbox({ownerID, translate:t, profileURL, recipient}) {
   return {
     async show(client, owner) {
       if (session?.owner === owner) return;
-      session = owner ? {client, owner, threads:[], drafts:new Map(), pending:new Map()} : null;
+      session = owner ? {client, owner, filter:'all', lookup:0, threads:[], drafts:new Map(), pending:new Map()} : null;
+      showUnread(false);
+      finder.reset();
+      input.placeholder = t('Написать сообщение…', 'Write a message…');
+      findButton.disabled = false;
       host.hidden = !session;
+      showImage(client, peerImage, '');
       list.replaceChildren();
       history.replaceChildren();
       input.value = status.textContent = chatStatus.textContent = '';
       pane.hidden = true;
+      byId('chat-empty').hidden = false;
       byId('inbox-layout').classList.remove('has-conversation');
       const state = session;
       if (!state) return;
       try {
         await loadThreads(state);
-        await composeTo(state);
+        if (live(state) && state.lookup === 0) await composeTo(state, recipient);
       } catch (_) { handleError(state, status, failed()); }
     },
     localize() {
       if (!session) return;
+      input.placeholder = t('Написать сообщение…', 'Write a message…');
       renderThreads(session);
       renderChat(session);
       if (session.chat) renderMessages(session.chat);

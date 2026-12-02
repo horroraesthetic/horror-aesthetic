@@ -3,7 +3,8 @@ import {createFinder} from '../film-finder.js?v=1';
 import {listLink, makeShareToken, readLists} from '../film-list-store.js?v=2';
 import * as account from './sync.js?v=1';
 import {profileArt, showImage, themes} from './profile-art.js?v=1';
-import {createInbox} from './inbox.js?v=1';
+import {createInbox} from './inbox.js?v=2';
+import {initials, profileHandle} from './profile-labels.js?v=1';
 
 const root = document.documentElement;
 const byId = id => document.getElementById(id);
@@ -18,8 +19,8 @@ const publicHandle = params.get('u');
 const creatorRequested = params.get('creator') === '1';
 const isPublicView = creatorRequested || publicHandle !== null;
 const inboxRequested = !isPublicView && params.get('messages') === '1';
-const validHandle = /^[a-z0-9_]{3,24}$/;
-const target = params.get('to')?.toLowerCase().replace(/^@/, '') || '';
+const editorRequested = !isPublicView && !inboxRequested && params.get('edit') === '1';
+const target = profileHandle(params.get('to'));
 const fromApp = params.get('from') === 'app' || navigator.userAgent.includes('HorrorAestheticApp');
 let language = 'ru';
 let client;
@@ -30,6 +31,10 @@ let reviews = [];
 let listIds = new Set();
 let publishedLists = [];
 let publicData;
+let ownData;
+let shareURL = '';
+let profileFilter = 'all';
+let viewRender = 0;
 let socialAvailable = false;
 let profileRead = 0;
 
@@ -38,16 +43,32 @@ const t = (ru, en) => language === 'ru' ? ru : en;
 const failure = () => t('Не удалось выполнить действие. Проверьте соединение и попробуйте ещё раз.',
   'The action failed. Check your connection and try again.');
 const titleOf = id => filmIndex.has(id) ? filmName(filmIndex.get(id), language) : id;
-const profileURL = handle => {
+const accountURL = (key, value) => {
   const url = new URL(here);
-  url.searchParams.set('u', handle);
+  if (key) url.searchParams.set(key, value);
+  if (fromApp) url.searchParams.set('from', 'app');
   return url;
 };
+const profileURL = handle => accountURL('u', handle);
+
+function showUnread(hasUnread) {
+  byId('acc-nav-indicator').hidden = !hasUnread;
+}
+
+async function refreshUnread() {
+  const owner = account.user?.id;
+  if (!owner || account.recovering) { showUnread(false); return; }
+  if (inboxRequested || document.hidden) return;
+  const {data, error} = await client.rpc('list_profile_threads', {page_offset:0}).select('unread').gt('unread', 0).limit(1);
+  if (account.user?.id === owner && !account.recovering && !error) {
+    showUnread(!!data?.length);
+  }
+}
 
 const art = profileArt(() => account.user?.id, t);
 const inbox = inboxRequested ? createInbox({
   ownerID:() => account.user?.id, translate:t, profileURL,
-  recipient:validHandle.test(target) ? target : null,
+  recipient:target, showUnread,
 }) : null;
 const themeOf = value => Object.hasOwn(themes, value) ? value : 'crimson';
 const themeField = byId('acc-theme');
@@ -193,9 +214,12 @@ async function memberView() {
   byId('acc-member').hidden = !user || account.recovering || inboxRequested;
   if (!user || account.recovering) {
     displayedOwner = null;
+    ownData = null;
     profileRead++;
+    profile.reset();
     profile.hidden = true;
     art.load(client);
+    clearProfileView();
     await inbox?.show(client);
     return;
   }
@@ -210,6 +234,8 @@ async function memberView() {
   displayedOwner = user.id;
   profile.hidden = true;
   art.load(client);
+  ownData = null;
+  clearProfileView();
   const reading = ++profileRead;
   const [extended, media] = await Promise.all([
     client.from('account_profiles').select(socialProfileFields).eq('user_id', user.id).maybeSingle(),
@@ -226,6 +252,18 @@ async function memberView() {
     return;
   }
   const data = result.data;
+  if (!editorRequested) {
+    ownData = {...data, art:media.error ? null : media.data};
+    await profileView(ownData, true);
+    if (data?.is_public && data.handle) {
+      const match = await client.rpc('read_public_profile', {profile_handle:data.handle});
+      if (reading === profileRead && account.user?.id === user.id && match.data?.is_creator === true) {
+        ownData.is_creator = true;
+        renderIdentity(ownData, true);
+      }
+    }
+    return;
+  }
   profile.reset();
   profile.elements.display_name.value = data?.display_name || '';
   profile.elements.handle.value = data?.handle || '';
@@ -357,87 +395,206 @@ byId('acc-transfer').addEventListener('click', event => authAction(event.current
 }));
 byId('acc-signout').addEventListener('click', event => authAction(event.currentTarget, account.signOut));
 
-function section(title, content) {
-  const panel = element('section', 'acc-panel');
+const heading = byId('acc-heading');
+const title = byId('acc-title');
+const profileSections = byId('acc-public');
+const profileFilters = byId('acc-public-filters');
+const shareControl = byId('acc-share');
+const shareStatus = byId('acc-share-status');
+const shareField = byId('acc-profile-url');
+
+function pageTitle() {
+  if (isPublicView) return t('Профиль', 'Profile');
+  return inboxRequested ? t('Сообщения', 'Messages') :
+    editorRequested ? t('Редактировать профиль', 'Edit profile') : t('Мой профиль', 'My profile');
+}
+
+function clearProfileView() {
+  viewRender++;
+  profileFilter = 'all';
+  shareURL = '';
+  shareStatus.textContent = '';
+  shareField.hidden = true;
+  shareField.value = '';
+  profileSections.hidden = true;
+  profileFilters.replaceChildren();
+  byId('acc-public-content').replaceChildren();
+  heading.classList.remove('acc-public-heading', 'acc-creator-heading');
+  delete heading.dataset.theme;
+  title.textContent = pageTitle();
+  for (const id of ['acc-public-cover','acc-avatar-frame','acc-creator-mark','acc-creator-handle','acc-visibility',
+    'acc-bio','acc-write','acc-edit-link','acc-share']) byId(id).hidden = true;
+  showImage(client, byId('acc-cover'), '');
+  showImage(client, byId('acc-avatar'), '');
+}
+
+function renderIdentity(data, own) {
+  const name = data.display_name || t('Мой профиль', 'My profile');
+  title.textContent = name;
+  heading.classList.add('acc-public-heading');
+  heading.classList.toggle('acc-creator-heading', data.is_creator === true);
+  heading.dataset.theme = themeOf(data.profile_theme);
+  byId('acc-creator-mark').hidden = data.is_creator !== true;
+  const handle = byId('acc-creator-handle');
+  handle.hidden = !data.handle;
+  handle.textContent = data.handle ? `@${data.handle}` : '';
+  const visibility = byId('acc-visibility');
+  visibility.hidden = !own;
+  visibility.dataset.public = String(!!data.is_public);
+  visibility.textContent = data.is_public ? t('Публичный профиль', 'Public profile') : t('Закрытый профиль', 'Private profile');
+  const bio = byId('acc-bio');
+  bio.textContent = data.bio || '';
+  bio.hidden = !data.bio;
+  byId('acc-public-cover').hidden = false;
+  byId('acc-avatar-frame').hidden = false;
+  byId('acc-avatar-initials').textContent = initials(data.display_name);
+  showImage(client, byId('acc-cover'), data.art?.cover);
+  showImage(client, byId('acc-avatar'), data.art?.avatar);
+
+  const write = byId('acc-write');
+  write.hidden = own || data.allow_messages !== true || !profileHandle(data.handle);
+  if (!write.hidden) {
+    const url = accountURL('messages', '1');
+    url.searchParams.set('to', data.handle);
+    write.href = url;
+  }
+  byId('acc-edit-link').hidden = !own;
+  shareURL = own && !data.is_public ? '' : data.is_creator ? accountURL('creator', '1').href :
+    data.handle ? profileURL(data.handle).href : '';
+  if (shareURL && fromApp) {
+    const link = new URL(shareURL);
+    link.searchParams.delete('from');
+    shareURL = link.href;
+  }
+  shareControl.hidden = !shareURL;
+}
+
+shareControl.addEventListener('click', async () => {
+  if (!shareURL) return;
+  shareStatus.textContent = '';
+  shareField.hidden = true;
+  try {
+    if (navigator.share) {
+      try {
+        await navigator.share({title:title.textContent, url:shareURL});
+        return;
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+      }
+    }
+    await navigator.clipboard.writeText(shareURL);
+    shareStatus.textContent = t('Ссылка скопирована.', 'Link copied.');
+  } catch (_) {
+    shareField.value = shareURL;
+    shareField.hidden = false;
+    shareField.focus();
+    shareField.select();
+  }
+});
+
+function section(kind, title, content) {
+  const panel = element('section', 'acc-panel acc-profile-panel');
+  panel.dataset.profileSection = kind;
   panel.append(element('h2', '', title), content);
   return panel;
 }
 
-async function publicView(data) {
-  const host = byId('acc-public');
-  const panels = [];
+async function profileView(data, own = false) {
   if (!data) {
     status.textContent = t('Публичный профиль недоступен.', 'This public profile is unavailable.');
     return;
   }
-  byId('acc-title').textContent = data.display_name;
-  const isCreator = data.is_creator === true;
-  const heading = byId('acc-heading');
-  heading.classList.add('acc-public-heading');
-  heading.classList.toggle('acc-creator-heading', isCreator);
-  heading.classList.toggle('has-cover', !!data.art?.cover);
-  heading.dataset.theme = themeOf(data.profile_theme);
-  byId('acc-creator-mark').hidden = !isCreator;
-  const handle = byId('acc-creator-handle');
-  handle.hidden = !data.handle;
-  handle.textContent = data.handle ? `@${data.handle}` : '';
-  const bio = byId('acc-bio');
-  bio.textContent = data.bio || '';
-  bio.hidden = !data.bio;
-  byId('acc-public-cover').hidden = !data.art?.cover;
-  showImage(client, byId('acc-cover'), data.art?.cover);
-  showImage(client, byId('acc-avatar'), data.art?.avatar);
-  const write = byId('acc-write');
-  write.hidden = data.allow_messages !== true || !validHandle.test(data.handle || '');
-  if (!write.hidden) {
-    const url = new URL(byId('acc-nav-messages').href);
-    url.searchParams.set('to', data.handle);
-    write.href = url;
+  const revision = ++viewRender;
+  renderIdentity(data, own);
+  const panels = [];
+  const favoriteTitle = t('Любимые хорроры', 'Favorite horror films');
+  const favorites = element('ul', 'acc-content');
+  for (const id of data.favorites || []) {
+    const film = filmIndex.get(id);
+    if (!film) continue;
+    const row = element('li');
+    const link = element('a');
+    link.href = reviewURL(id);
+    const poster = filmPoster(film);
+    poster.setAttribute('aria-hidden', 'true');
+    link.append(poster, element('strong', '', titleOf(id)), element('small', '', film.year));
+    row.append(link);
+    favorites.append(row);
   }
-  const known = (data.favorites || []).filter(id => filmIndex.has(id));
-  if (known.length) {
-    const picks = element('ul', 'acc-content');
-    for (const id of known) {
-      const row = element('li');
-      const link = element('a');
-      link.href = reviewURL(id);
-      link.append(filmPoster(filmIndex.get(id)), element('strong', '', titleOf(id)));
-      row.append(link);
-      picks.append(row);
-    }
-    panels.push(section(t('Любимые хорроры', 'Favorite horror films'), picks));
-  }
-  const reviews = element('div');
+  if (favorites.childElementCount) panels.push(section('favorites', favoriteTitle, favorites));
+  const reviews = element('div', 'acc-reviews-feed');
   for (const review of data.reviews || []) {
-    if (!filmIndex.has(review?.film) || typeof review?.body !== 'string') continue;
+    const film = filmIndex.get(review?.film);
+    if (!film || typeof review?.body !== 'string') continue;
     const item = element('article', 'acc-review');
-    const title = element('h3');
-    const link = element('a', '', titleOf(review.film));
+    const head = element('div', 'acc-review-film');
+    const link = element('a', 'acc-review-title', titleOf(review.film));
     link.href = reviewURL(review.film);
-    title.append(link);
-    item.append(title, element('p', '', review.body));
+    const poster = filmPoster(film);
+    poster.setAttribute('aria-hidden', 'true');
+    head.append(poster, link);
+    item.append(head, element('p', '', review.body));
     reviews.append(item);
   }
-  if (reviews.childElementCount) panels.push(section(t('Последние отзывы', 'Recent reviews'), reviews));
-  const links = element('div', 'acc-actions');
+  if (reviews.childElementCount) panels.push(section('reviews', t('Отзывы', 'Reviews'), reviews));
+  const lists = element('div', 'acc-profile-lists');
   for (const list of data.lists || []) {
     if (!Array.isArray(list?.films) || typeof list?.name !== 'string') continue;
     try {
       const token = await makeShareToken(list);
-      const link = element('a', 'ha-similar-open-review', list.name);
+      const link = element('a', 'acc-profile-list');
       link.href = listLink({shared:token});
-      links.append(link);
+      const posters = element('div', 'acc-list-posters');
+      posters.setAttribute('aria-hidden', 'true');
+      for (const film of list.films.map(id => filmIndex.get(id)).filter(Boolean).slice(0, 3)) {
+        posters.append(filmPoster(film));
+      }
+      const films = new Intl.NumberFormat(language).format(list.films.length);
+      const count = t(`Фильмов · ${films}`, `Films · ${films}`);
+      link.append(posters, element('strong', '', list.name), element('small', '', count));
+      if (!posters.childElementCount) posters.hidden = true;
+      lists.append(link);
     } catch (_) {}
   }
-  if (links.childElementCount) panels.push(section(t('Подборки', 'Lists'), links));
-  host.replaceChildren(...panels);
-  host.hidden = false;
+  if (revision !== viewRender) return;
+  if (lists.childElementCount) panels.push(section('lists', t('Подборки', 'Lists'), lists));
+  byId('acc-public-content').replaceChildren(...panels);
+  if (!panels.length) {
+    const text = own ? t('Добавь любимые фильмы, отзывы и подборки в редакторе профиля.',
+      'Add favorite films, reviews and lists in the profile editor.') :
+      t('Здесь пока нет избранных фильмов, отзывов или подборок.', 'There are no favorites, reviews or lists here yet.');
+    byId('acc-public-content').append(element('p', 'acc-panel acc-empty-profile', text));
+  }
+
+  const filters = [
+    ['all', t('Обзор', 'Overview')],
+    ['favorites', t('Избранное', 'Favorites')],
+    ['reviews', t('Отзывы', 'Reviews')],
+    ['lists', t('Подборки', 'Lists')],
+  ].filter(([key]) => key === 'all' || panels.some(panel => panel.dataset.profileSection === key));
+  if (!filters.some(([key]) => key === profileFilter)) profileFilter = 'all';
+  const controls = filters.map(([key, label]) => {
+    const control = button(label, () => { profileFilter = key; applyFilter(); });
+    control.dataset.profileFilter = key;
+    return control;
+  });
+  function applyFilter() {
+    for (const control of controls) control.setAttribute('aria-pressed', String(control.dataset.profileFilter === profileFilter));
+    for (const panel of panels) panel.hidden = profileFilter !== 'all' && panel.dataset.profileSection !== profileFilter;
+  }
+  profileFilters.setAttribute('aria-label', t('Разделы профиля', 'Profile sections'));
+  profileFilters.replaceChildren(...controls);
+  profileFilters.hidden = controls.length < 2;
+  applyFilter();
+  profileSections.hidden = false;
 }
 
 function localize() {
   root.lang = language;
   byId('acc-share-url').setAttribute('aria-label', t('Ссылка на профиль', 'Profile link'));
-  if (inboxRequested) byId('acc-title').textContent = t('Сообщения', 'Messages');
+  shareField.setAttribute('aria-label', t('Ссылка на профиль', 'Profile link'));
+  byId('acc-navigation').setAttribute('aria-label', t('Аккаунт', 'Account'));
+  title.textContent = pageTitle();
   for (const button of languages) button.setAttribute('aria-pressed', String(button.dataset.language === language));
 }
 for (const control of languages) control.addEventListener('click', () => {
@@ -445,7 +602,8 @@ for (const control of languages) control.addEventListener('click', () => {
   try { localStorage.setItem('ha-lang', language); } catch (_) {}
   localize();
   inbox?.localize();
-  if (publicData) publicView(publicData);
+  if (publicData) profileView(publicData);
+  else if (ownData) profileView(ownData, true);
   else if (!profile.hidden) {
     renderFavorites();
     renderReviews();
@@ -456,11 +614,13 @@ for (const control of languages) control.addEventListener('click', () => {
 });
 
 localize();
+byId('acc-nav-profile').href = accountURL();
+byId('acc-nav-messages').href = accountURL('messages', '1');
+byId('acc-edit-link').href = accountURL('edit', '1');
 byId('acc-app').hidden = !fromApp;
-if (fromApp) {
-  byId('acc-nav-messages').href = '?messages=1&from=app';
-  byId('acc-inbox-profile').href = '?from=app';
-  byId('acc-inbox-from').disabled = false;
+if (fromApp) byId('acc-inbox-from').disabled = false;
+if (!isPublicView) {
+  byId(inboxRequested ? 'acc-nav-messages' : 'acc-nav-profile').setAttribute('aria-current', 'page');
 }
 if (!account.configured) {
   status.textContent = t('Синхронизация появится после подключения сервера аккаунтов.', 'Sync will be available when the account server is connected.');
@@ -470,17 +630,21 @@ if (!account.configured) {
       account.startAccount(), loadFilmIndex().catch(() => new Map()), window.HA_DIARY?.ready(),
     ]);
     if (isPublicView) {
-      if (creatorRequested || validHandle.test(publicHandle)) {
+      if (creatorRequested || profileHandle(publicHandle)) {
         const result = await client.rpc('read_public_profile', {
-          profile_handle: creatorRequested ? '@creator' : publicHandle,
+          profile_handle: creatorRequested ? '@creator' : profileHandle(publicHandle),
         });
         if (result.error) throw result.error;
         publicData = result.data;
       }
-      await publicView(publicData);
+      await profileView(publicData);
     } else {
       document.addEventListener('ha-account-session', () => { memberView().catch(() => { status.textContent = failure(); }); });
       await memberView();
     }
+    const checkUnread = () => refreshUnread().catch(() => {});
+    document.addEventListener('ha-account-session', checkUnread);
+    document.addEventListener('visibilitychange', checkUnread);
+    checkUnread();
   } catch (_) { status.textContent = failure(); }
 }
