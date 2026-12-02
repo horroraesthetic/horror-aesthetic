@@ -11,8 +11,9 @@
   <link rel="stylesheet" href="../similar-films.css?v=3">
   <link rel="stylesheet" href="account.css?v=4">
   <link rel="stylesheet" href="social.css?v=3">
+  <link rel="stylesheet" href="connections.css?v=1">
   <script defer src="../diary.js?v=10"></script>
-  <script type="module" src="page.js?v=5"></script>
+  <script type="module" src="page.js?v=6"></script>
 </head>
 <body class="ha-similar-page acc-page">
   <header class="acc-site-header">
@@ -59,6 +60,16 @@
           <span lang="en">Creator and developer of HORROR AESTHETIC</span>
         </div>
         <p id="acc-bio" class="acc-bio" hidden></p>
+        <section id="acc-social-summary" class="acc-social-summary" hidden>
+          <dl class="acc-social-counts">
+            <div><dt><span lang="ru">Подписчики</span><span lang="en">Followers</span></dt><dd data-social-count="followers"></dd></div>
+            <div><dt><span lang="ru">Друзья</span><span lang="en">Friends</span></dt><dd data-social-count="friends"></dd></div>
+            <div><dt><span lang="ru">Лайки</span><span lang="en">Likes</span></dt><dd data-social-count="likes"></dd></div>
+            <div><dt><span lang="ru">Просмотры</span><span lang="en">Views</span></dt><dd data-social-count="views"></dd></div>
+          </dl>
+          <div class="acc-social-actions"></div>
+          <p class="acc-status acc-social-status" role="status"></p>
+        </section>
         <div class="acc-hero-actions" id="acc-hero-actions">
           <a id="acc-write" class="ha-similar-open-review acc-primary" hidden><span lang="ru">Написать сообщение</span><span lang="en">Send a message</span></a>
           <a id="acc-edit-link" href="?edit=1" class="ha-similar-open-review acc-primary" hidden><span lang="ru">Редактировать профиль</span><span lang="en">Edit profile</span></a>
@@ -92,6 +103,22 @@
         <input id="acc-replacement" type="password" name="password" minlength="8" autocomplete="new-password" required>
         <button type="submit" class="ha-similar-action acc-primary"><span lang="ru">Сохранить пароль</span><span lang="en">Save password</span></button>
       </form>
+    </section>
+
+    <section id="acc-connections" class="acc-panel acc-connections" hidden>
+      <div class="acc-connections-nav">
+        <div class="acc-filters">
+          <button type="button" data-connection-tab="friends" aria-pressed="true"><span lang="ru">Друзья</span><span lang="en">Friends</span></button>
+          <button type="button" data-connection-tab="incoming" aria-pressed="false"><span lang="ru">Входящие</span><span lang="en">Incoming</span></button>
+          <button type="button" data-connection-tab="outgoing" aria-pressed="false"><span lang="ru">Исходящие</span><span lang="en">Outgoing</span></button>
+          <button type="button" data-connection-tab="following" aria-pressed="false"><span lang="ru">Подписки</span><span lang="en">Following</span></button>
+          <button type="button" data-connection-tab="followers" aria-pressed="false"><span lang="ru">Подписчики</span><span lang="en">Followers</span></button>
+        </div>
+        <a class="ha-similar-open-review acc-find-people" href="../profiles/"><span lang="ru">Найти людей</span><span lang="en">Find people</span></a>
+      </div>
+      <p class="acc-status acc-connections-status" role="status"></p>
+      <ul class="acc-connections-list"></ul>
+      <button type="button" class="ha-similar-action acc-connections-more" hidden></button>
     </section>
 
     <section id="acc-inbox" class="acc-inbox" hidden>

@@ -18,7 +18,7 @@ const directory = mountProfileSearch(document.getElementById('pd-host'), {
   },
 });
 if (fromApp) {
-  for (const id of ['pd-my-profile', 'pd-messages', 'pd-add-profile']) {
+  for (const id of ['pd-my-profile', 'pd-messages', 'pd-connections', 'pd-add-profile']) {
     const link = document.getElementById(id);
     const url = new URL(link.href);
     url.searchParams.set('from', 'app');
