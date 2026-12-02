@@ -1,5 +1,8 @@
 /* HORROR AESTHETIC — final mobile utility dock layout
    Loaded after all legacy styles so each control owns a separate equal slot. */
+
+/* Keep the floating Guide out of the site search overlay. */
+body.ha-command-open #ga-fab { display: none; }
 @media (max-width: 640px) {
   :root { --ha-dock-gap: 8px; --ha-dock-edge: 12px; }
   body {
@@ -69,6 +72,11 @@
     line-height: 1.1 !important;
   }
   .ha-command-trigger kbd { display: none !important; }
+  /* Use the same safe-area offset as the dock, plus its height and a gap. */
+  #toast.toast { bottom: calc(env(safe-area-inset-bottom, 0px) + 70px); }
+  body.ha-command-open :is(.ha-cinema-toggle, .ha-shelf-trigger, .ha-command-trigger) {
+    visibility: hidden;
+  }
   #totop.totop { bottom: calc(env(safe-area-inset-bottom, 0px) + 68px) !important; }
   .ha-shelf-panel {
     bottom: calc(env(safe-area-inset-bottom, 0px) + 68px) !important;
