@@ -1,6 +1,7 @@
 /* HORROR AESTHETIC app layer: personal diary store, film action bar (like / watched / watchlist / rating), bottom tab bar in app mode. All data stays on the phone. */
 (function(){
  var KEY="ha-diary-v1",root=document.documentElement,BASE="/horror-aesthetic/";
+ const ACCOUNT_OWNER="ha-account-owner-v1";
  function lang(){return String(root.dataset.l||root.lang||"en").toLowerCase().indexOf("ru")===0?"ru":"en"}
  function T(ru,en){return lang()==="ru"?ru:en}
  const MIGRATION="ha-diary-unified-v1";
@@ -9,12 +10,19 @@
  function read(key,fallback){
   try{return JSON.parse(localStorage.getItem(key))??fallback}catch(_){return fallback}
  }
- function load(){
-  const value=read(KEY,{});
+ function storageKey(key){
+  try{
+   const owner=localStorage.getItem(ACCOUNT_OWNER);
+   if(owner&&/^[a-f0-9-]{36}$/i.test(owner))return key+":"+owner;
+  }catch(_){}
+  return key;
+ }
+ function load(key=storageKey(KEY)){
+  const value=read(key,{});
   return value&&typeof value==="object"&&!Array.isArray(value)?Object.assign(Object.create(null),value):Object.create(null);
  }
- function save(value){
-  try{localStorage.setItem(KEY,JSON.stringify(value));return true}catch(_){return false}
+ function save(value,key=storageKey(KEY)){
+  try{localStorage.setItem(key,JSON.stringify(value));return true}catch(_){return false}
  }
  function notify(id){document.dispatchEvent(new CustomEvent("ha-diary",{detail:id}))}
  function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -97,7 +105,7 @@
     }
    }
    try{if(localStorage.getItem(MIGRATION)){notify();return true}}catch(_){}
-   const data=load();
+   const data=load(KEY);
    for(const id of Object.keys(data)){
     const canonical=key(id);
     if(id===canonical)continue;
@@ -112,7 +120,7 @@
    }
    const screenings=read("ha-screening-room-v1",[]);
    if(Array.isArray(screenings))addScreenings(data,screenings);
-   if(!save(data)){preparing=null;return false}
+   if(!save(data,KEY)){preparing=null;return false}
    try{localStorage.setItem(MIGRATION,"1")}catch(_){}
    notify();
    return true;
@@ -140,6 +148,7 @@
  }
  const D=window.HA_DIARY={
   ready:prepare,
+  storageKey,
   all:load,
   film:id=>catalogue.get(id),
   identify:existingId,
@@ -207,8 +216,11 @@
   today:today,
   stars:function(r){var f=Math.floor((r||0)/2),h=(r||0)%2;return"★".repeat(f)+(h?"½":"")}
  };
- window.addEventListener("storage",event=>{if(event.key===KEY||event.key===null)notify()});
+ window.addEventListener("storage",event=>{if(event.key===storageKey(KEY)||event.key===ACCOUNT_OWNER||event.key===null)notify()});
+ window.addEventListener("pageshow",event=>{if(event.persisted)notify()});
+ document.addEventListener("ha-account-data",event=>{if(event.detail?.diary)notify()});
  prepare();
+ if(storageKey(KEY)!==KEY)import(BASE+"account/sync.js?v=1").then(module=>module.startAccount()).catch(()=>{});
  function css(){if(document.getElementById("ha-app-css"))return;var s=document.createElement("style");s.id="ha-app-css";
   s.textContent=".ha-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 6px}.ha-act button{display:inline-flex;align-items:center;gap:7px;padding:10px 12px;font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:inherit;background:rgba(20,10,14,.6);border:1px solid #5a3a44;border-radius:2px;cursor:pointer}.ha-act button[aria-pressed=true]{border-color:#c4161f;background:#a50f1b;color:#fff}.ha-act svg{width:15px;height:15px}"+
   ".ha-tabs{position:fixed;left:0;right:0;bottom:0;z-index:9000;display:flex;background:rgba(10,6,8,.96);border-top:1px solid #3a2128;padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(8px)}.ha-tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;color:#a89aa0;text-decoration:none;font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;-webkit-tap-highlight-color:transparent}.ha-tabs a svg{width:22px;height:22px}.ha-tabs a[aria-current=page]{color:#ff3a48}body.ha-has-tabs{padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}body.ha-has-tabs .ha-command-trigger,body.ha-has-tabs .ha-cinema-toggle,body.ha-has-tabs .ha-shelf-trigger{bottom:calc(74px + env(safe-area-inset-bottom))!important}";

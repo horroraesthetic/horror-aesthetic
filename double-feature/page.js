@@ -1,5 +1,5 @@
 import {element, filmName, filmPoster, loadFilmIndex, reviewURL} from '../similar-films.js?v=4';
-import {createList, listLink, readLists} from '../film-list-store.js?v=1';
+import {createList, listLink, readLists} from '../film-list-store.js?v=2';
 import {pairs, themes} from './pairs.js?v=1';
 
 const root = document.documentElement;

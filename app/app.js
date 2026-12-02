@@ -100,7 +100,7 @@
  }
  function fillUserLists(view){
   var host=$("#app-user-lists");
-  Promise.all([loadFinder(),import("../film-lists.js?v=1")]).then(function(parts){
+  Promise.all([loadFinder(),import("../film-lists.js?v=2")]).then(function(parts){
    if(host.isConnected)return parts[1].mountLists(host,{index:reviewIndex,diary:D,language:lang(),app:true,view:view});
   }).catch(function(){
    if(!host.isConnected)return;
@@ -153,7 +153,7 @@
    "../yokai.js?v=9","../yokai-hd.js?v=9","../yokai.css?v=4",
    "film-matcher.js?v=1","../similar-films.js?v=3","../similar/ai-picker.js?v=2",
    "../film-finder.js?v=1","../film-library.js?v=2","../similar-films.js?v=4","../film-finder.css?v=1",
-   "../film-lists.js?v=1","../film-list-store.js?v=1","../film-lists.css?v=1",...(NIGHT?.storyAssets||[])];
+   "../film-lists.js?v=2","../film-list-store.js?v=2","../film-lists.css?v=1",...(NIGHT?.storyAssets||[])];
   FILMS.forEach(function(f){urls.push("../reviews/"+f[0]+".html")});
   Object.values(PO).forEach(function(path){urls.push("../img/posters/"+encodeURI(path))});
   urls=[...new Set(urls.map(function(url){return new URL(url,location.href).href}))];
@@ -271,6 +271,7 @@
   var dir={},dec={};seen.forEach(function(f){if(f[4])dir[f[4]]=(dir[f[4]]||0)+1;var k=Math.floor(f[3]/10)*10+"s";dec[k]=(dec[k]||0)+1});
   function top(o){var k=Object.keys(o).sort(function(a,b){return o[b]-o[a]})[0];return k?k:"—"}
   return pageTitle(T("Профиль","Profile"))+'<div class="lvl viewer-level"><p class="eyebrow">'+T("Ваш уровень","Your level")+'</p><b>'+esc(T(L[lv][1],L[lv][2]))+'</b><small>'+(next?T("До «"+next[1]+"»: ещё "+(next[0]-n),"To "+next[2]+": "+(next[0]-n)+" more"):T("Максимальный уровень","Top level"))+'</small><div class="bar"><i style="width:'+pct+'%"></i></div></div>'+
+  '<a class="profile-link" href="../account/?from=app"><span>'+T("Аккаунт и синхронизация","Account and sync")+'</span><span class="app-arrow" aria-hidden="true"></span></a>'+
   '<a class="profile-link" href="../#badges"><span>'+T("Значки и серия","Badges and streak")+'</span><span class="app-arrow" aria-hidden="true"></span></a>'+apkCard()+
   '<div class="stats"><div class="stat"><b>'+n+'</b><small>'+T("Просмотрено","Watched")+'</small></div><div class="stat"><b>'+(avg?avg.toFixed(1):"—")+'</b><small>'+T("Средняя оценка","Average rating")+'</small></div><div class="stat"><b>'+likes+'</b><small>'+T("Нравится","Liked")+'</small></div><div class="stat"><b>'+wl+'</b><small>'+T("Хочу","Watchlist")+'</small></div></div>'+
   '<h2 class="sh">'+T("Оценки","Ratings")+'</h2><div class="hist">'+hist.map(function(c,i){return '<div style="--value:'+Math.round(c/mx*100)+'%" title="'+((i+1)/2)+' · '+c+'"><span>'+((i+1)/2)+'</span></div>'}).join("")+'</div>'+
@@ -438,11 +439,16 @@
   else if(b.id==="imp"){var t=prompt(T("Вставьте копию:","Paste your backup:"));if(!t)return;try{if(!D.replace(JSON.parse(t)))throw new Error("Invalid diary backup")}catch(x){alert(T("Не получилось прочитать копию.","Could not read the backup."))}}});
  $("#ab-l").addEventListener("click",function(){var n=lang()==="ru"?"en":"ru";root.dataset.l=n;root.lang=n;try{localStorage.setItem("ha-lang",n)}catch(e){}NIGHT?.post("status");route()});
  addEventListener("hashchange",route);
+ addEventListener("pageshow",function(event){if(event.persisted)route()});
  document.addEventListener("ha-diary",function(event){
   NIGHT?.sync();
   var v=(location.hash||"#home").slice(1).split("/")[0];
   if(v==="films"){fillFilms();return}
   if((v!=="film"||!event.detail)&&!A.querySelector("input"))route();
+ });
+ document.addEventListener("ha-account-data",function(event){
+  if(event.detail.scope || (event.detail.lists && /^#my-lists(?:\/|$)/.test(location.hash)
+   && !document.activeElement?.matches("#app :is(input,textarea)")))route();
  });
  $("#ab-b").addEventListener("click",function(){if(history.length>1)history.back();else location.hash="#home"});
  function refreshDay(){

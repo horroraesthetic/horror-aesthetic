@@ -329,7 +329,7 @@ test('the catalogue opens a film and the diary preserves separate viewing dates'
 test('the film diary imports legacy screenings and keeps their notes and status', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('ha-lang', 'en'));
   await page.goto('./screening-room/', {waitUntil:'domcontentloaded'});
-  await expect(page.locator('#sr-filters')).toBeEnabled();
+  await expect(page.locator('#sr-import')).toBeEnabled();
   await page.locator('#sr-file').setInputFiles({
     name:'old-screenings.json',
     mimeType:'application/json',

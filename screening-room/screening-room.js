@@ -253,6 +253,8 @@ byId('sr-filters').disabled = false;
 document.addEventListener('ha-diary', render);
 window.addEventListener('pageshow', event => { if (event.persisted) render(); });
 render();
+byId('sr-export').disabled = false;
+byId('sr-import').disabled = false;
 const requested = new URL(location.href).searchParams.get('film');
 if (requested && (index.has(requested) || diary.film(requested))) {
   editorFor(rowFor(requested), true);

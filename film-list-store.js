@@ -2,6 +2,12 @@ const key = 'ha-user-film-lists-v1';
 const maxBytes = 96 * 1024;
 const slug = /^[a-z0-9_-]{1,100}$/;
 const site = new URL('./', import.meta.url);
+const storageKey = () => globalThis.HA_DIARY?.storageKey?.(key) || key;
+
+function writeLists(lists) {
+  localStorage.setItem(storageKey(), JSON.stringify(lists));
+  document.dispatchEvent(new Event('ha-film-lists'));
+}
 
 function clean(value) {
   if (!value || typeof value.name !== 'string' || !Array.isArray(value.films)) throw new Error('Invalid list');
@@ -14,7 +20,7 @@ function clean(value) {
 
 export function readLists() {
   let values;
-  try { values = JSON.parse(localStorage.getItem(key) || '[]'); } catch (_) { return []; }
+  try { values = JSON.parse(localStorage.getItem(storageKey()) || '[]'); } catch (_) { return []; }
   if (!Array.isArray(values)) return [];
   return values.flatMap(row => {
     try { return row && /^[a-f0-9]{24}$/.test(row.id) ? [{id:row.id, ...clean(row)}] : []; }
@@ -25,7 +31,7 @@ export function readLists() {
 export function createList(value) {
   const id = Array.from(crypto.getRandomValues(new Uint8Array(12)), byte => byte.toString(16).padStart(2, '0')).join('');
   const list = {id, ...clean(value)};
-  localStorage.setItem(key, JSON.stringify([list, ...readLists()]));
+  writeLists([list, ...readLists()]);
   return list;
 }
 
@@ -37,7 +43,7 @@ export function updateList(id, change) {
   const result = value && {id, ...clean(value)};
   if (result) lists[position] = result;
   else lists.splice(position, 1);
-  localStorage.setItem(key, JSON.stringify(lists));
+  writeLists(lists);
   return result;
 }
 
