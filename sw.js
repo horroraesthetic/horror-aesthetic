@@ -1,5 +1,5 @@
 /* HORROR AESTHETIC — offline-first shell, network-first pages */
-const CACHE_VERSION = 'ha-v325';
+const CACHE_VERSION = 'ha-v326';
 const MAX_RUNTIME_ENTRIES = 180;
 const BASE = '/horror-aesthetic/';
 const OFFLINE_URL = BASE + 'offline.html';
@@ -28,7 +28,8 @@ const SHELL = [
   BASE + 'screening-room/index.html', BASE + 'screening-room/screening-room.js?v=3', BASE + 'screening-room/screening-room.css?v=2',
   BASE + 'diary.js?v=9', BASE + 'review-layout.css?v=1',
   BASE + 'diary.js?v=10', BASE + 'account/', BASE + 'account/index.html',
-  BASE + 'account/config.js?v=1', BASE + 'account/page.js?v=2', BASE + 'account/account.css?v=2',
+  BASE + 'account/config.js?v=1', BASE + 'account/page.js?v=3', BASE + 'account/account.css?v=3',
+  BASE + 'account/social.css?v=1', BASE + 'account/profile-art.js?v=1', BASE + 'account/inbox.js?v=1',
   BASE + 'account/sync.js?v=1', BASE + 'account/sync-state.js?v=1', BASE + 'account/vendor/supabase-2.120.0.js',
   BASE + 'data/poster-rights.json', BASE + 'data/film-strip.json',
   BASE + 'review-tools.js', BASE + 'review-tools.js?v=2', BASE + 'reviews-index.js?v=2',

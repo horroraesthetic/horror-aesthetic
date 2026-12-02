@@ -2,6 +2,8 @@ import {element, filmName, filmPoster, loadFilmIndex, reviewURL} from '../simila
 import {createFinder} from '../film-finder.js?v=1';
 import {listLink, makeShareToken, readLists} from '../film-list-store.js?v=2';
 import * as account from './sync.js?v=1';
+import {profileArt, showImage, themes} from './profile-art.js?v=1';
+import {createInbox} from './inbox.js?v=1';
 
 const root = document.documentElement;
 const byId = id => document.getElementById(id);
@@ -14,6 +16,11 @@ const here = new URL('./', import.meta.url);
 const params = new URL(location.href).searchParams;
 const publicHandle = params.get('u');
 const creatorRequested = params.get('creator') === '1';
+const isPublicView = creatorRequested || publicHandle !== null;
+const inboxRequested = !isPublicView && params.get('messages') === '1';
+const validHandle = /^[a-z0-9_]{3,24}$/;
+const target = params.get('to')?.toLowerCase().replace(/^@/, '') || '';
+const fromApp = params.get('from') === 'app' || navigator.userAgent.includes('HorrorAestheticApp');
 let language = 'ru';
 let client;
 let filmIndex = new Map();
@@ -23,6 +30,8 @@ let reviews = [];
 let listIds = new Set();
 let publishedLists = [];
 let publicData;
+let socialAvailable = false;
+let profileRead = 0;
 
 try { if (localStorage.getItem('ha-lang') === 'en') language = 'en'; } catch (_) {}
 const t = (ru, en) => language === 'ru' ? ru : en;
@@ -34,6 +43,23 @@ const profileURL = handle => {
   url.searchParams.set('u', handle);
   return url;
 };
+
+const art = profileArt(() => account.user?.id, t);
+const inbox = inboxRequested ? createInbox({
+  ownerID:() => account.user?.id, translate:t, profileURL,
+  recipient:validHandle.test(target) ? target : null,
+}) : null;
+const themeOf = value => Object.hasOwn(themes, value) ? value : 'crimson';
+const themeField = byId('acc-theme');
+function renderThemeChoices(value = themeField.value) {
+  themeField.replaceChildren(...Object.entries(themes).map(([id, names]) => new Option(t(...names), id)));
+  themeField.value = themeOf(value);
+  byId('acc-art-preview').dataset.theme = themeField.value;
+}
+themeField.addEventListener('change', () => { byId('acc-art-preview').dataset.theme = themeField.value; });
+
+const socialProfileFields = 'handle,display_name,is_public,favorites,reviews,lists,bio,profile_theme,allow_messages';
+const classicProfileFields = 'handle,display_name,is_public,favorites,reviews,lists';
 
 function button(text, fn) {
   const control = element('button', 'ha-similar-action', text);
@@ -164,10 +190,17 @@ async function memberView() {
   const user = account.user;
   byId('acc-auth').hidden = !!user;
   byId('acc-recovery').hidden = !account.recovering;
-  byId('acc-member').hidden = !user || account.recovering;
+  byId('acc-member').hidden = !user || account.recovering || inboxRequested;
   if (!user || account.recovering) {
     displayedOwner = null;
+    profileRead++;
     profile.hidden = true;
+    art.load(client);
+    await inbox?.show(client);
+    return;
+  }
+  if (inbox) {
+    await inbox.show(client, user.id);
     return;
   }
   byId('acc-member-email').textContent = user.email || t('Мой аккаунт', 'My account');
@@ -176,9 +209,17 @@ async function memberView() {
   if (displayedOwner === user.id) return;
   displayedOwner = user.id;
   profile.hidden = true;
-  const result = await client.from('account_profiles').select('handle,display_name,is_public,favorites,reviews,lists')
-    .eq('user_id', user.id).maybeSingle();
-  if (account.user?.id !== user.id) return;
+  art.load(client);
+  const reading = ++profileRead;
+  const [extended, media] = await Promise.all([
+    client.from('account_profiles').select(socialProfileFields).eq('user_id', user.id).maybeSingle(),
+    client.rpc('read_my_profile_art'),
+  ]);
+  let result = extended;
+  if (extended.error?.code === '42703') {
+    result = await client.from('account_profiles').select(classicProfileFields).eq('user_id', user.id).maybeSingle();
+  }
+  if (reading !== profileRead || account.user?.id !== user.id) return;
   if (result.error) {
     displayedOwner = null;
     status.textContent = failure();
@@ -189,6 +230,14 @@ async function memberView() {
   profile.elements.display_name.value = data?.display_name || '';
   profile.elements.handle.value = data?.handle || '';
   profile.elements.is_public.checked = !!data?.is_public;
+  socialAvailable = !extended.error;
+  profile.elements.bio.value = data?.bio || '';
+  profile.elements.allow_messages.checked = !!data?.allow_messages;
+  renderThemeChoices(data?.profile_theme);
+  byId('acc-appearance').hidden = byId('acc-allow-messages').hidden = byId('acc-message-help').hidden = !socialAvailable;
+  art.load(client, user.id, media.error ? null : media.data);
+  if (socialAvailable && media.error) byId('acc-art-status').textContent =
+    t('Загрузка изображений сейчас недоступна.', 'Image uploads are currently unavailable.');
   favorites = (data?.favorites || []).filter(id => typeof id === 'string').slice(0, 4);
   reviews = (data?.reviews || []).filter(item => typeof item?.film === 'string' && typeof item?.body === 'string').slice(0, 3);
   publishedLists = (data?.lists || []).filter(list => typeof list?.id === 'string');
@@ -218,6 +267,11 @@ profile.addEventListener('submit', async event => {
     lists:profileLists().filter(list => listIds.has(list.id)).slice(0, 3)
       .map(({id, name, films}) => ({id, name, films})),
   };
+  if (socialAvailable) Object.assign(data, {
+    bio:fields.bio.value.trim(),
+    profile_theme:themeOf(fields.profile_theme.value),
+    allow_messages:fields.allow_messages.checked,
+  });
   const submit = profile.querySelector('[type=submit]');
   submit.disabled = true;
   profileStatus.textContent = '';
@@ -228,6 +282,7 @@ profile.addEventListener('submit', async event => {
         t('Это имя для ссылки уже занято.', 'That profile handle is taken.') : failure();
       return;
     }
+    if (account.user?.id !== user.id) return;
     publishedLists = data.lists;
     showPublicLink(data.is_public ? data.handle : '');
     profileStatus.textContent = data.is_public ?
@@ -317,11 +372,28 @@ async function publicView(data) {
   }
   byId('acc-title').textContent = data.display_name;
   const isCreator = data.is_creator === true;
-  byId('acc-heading').classList.toggle('acc-creator-heading', isCreator);
+  const heading = byId('acc-heading');
+  heading.classList.add('acc-public-heading');
+  heading.classList.toggle('acc-creator-heading', isCreator);
+  heading.classList.toggle('has-cover', !!data.art?.cover);
+  heading.dataset.theme = themeOf(data.profile_theme);
   byId('acc-creator-mark').hidden = !isCreator;
   const handle = byId('acc-creator-handle');
-  handle.hidden = !isCreator;
-  handle.textContent = isCreator ? `@${data.handle}` : '';
+  handle.hidden = !data.handle;
+  handle.textContent = data.handle ? `@${data.handle}` : '';
+  const bio = byId('acc-bio');
+  bio.textContent = data.bio || '';
+  bio.hidden = !data.bio;
+  byId('acc-public-cover').hidden = !data.art?.cover;
+  showImage(client, byId('acc-cover'), data.art?.cover);
+  showImage(client, byId('acc-avatar'), data.art?.avatar);
+  const write = byId('acc-write');
+  write.hidden = data.allow_messages !== true || !validHandle.test(data.handle || '');
+  if (!write.hidden) {
+    const url = new URL(byId('acc-nav-messages').href);
+    url.searchParams.set('to', data.handle);
+    write.href = url;
+  }
   const known = (data.favorites || []).filter(id => filmIndex.has(id));
   if (known.length) {
     const picks = element('ul', 'acc-content');
@@ -365,23 +437,31 @@ async function publicView(data) {
 function localize() {
   root.lang = language;
   byId('acc-share-url').setAttribute('aria-label', t('Ссылка на профиль', 'Profile link'));
+  if (inboxRequested) byId('acc-title').textContent = t('Сообщения', 'Messages');
   for (const button of languages) button.setAttribute('aria-pressed', String(button.dataset.language === language));
 }
 for (const control of languages) control.addEventListener('click', () => {
   language = control.dataset.language;
   try { localStorage.setItem('ha-lang', language); } catch (_) {}
   localize();
+  inbox?.localize();
   if (publicData) publicView(publicData);
   else if (!profile.hidden) {
     renderFavorites();
     renderReviews();
     renderLists();
+    renderThemeChoices();
     setSyncStatus();
   }
 });
 
 localize();
-byId('acc-app').hidden = params.get('from') !== 'app' && !navigator.userAgent.includes('HorrorAestheticApp');
+byId('acc-app').hidden = !fromApp;
+if (fromApp) {
+  byId('acc-nav-messages').href = '?messages=1&from=app';
+  byId('acc-inbox-profile').href = '?from=app';
+  byId('acc-inbox-from').disabled = false;
+}
 if (!account.configured) {
   status.textContent = t('Синхронизация появится после подключения сервера аккаунтов.', 'Sync will be available when the account server is connected.');
 } else {
@@ -389,8 +469,8 @@ if (!account.configured) {
     [client, filmIndex] = await Promise.all([
       account.startAccount(), loadFilmIndex().catch(() => new Map()), window.HA_DIARY?.ready(),
     ]);
-    if (creatorRequested || publicHandle !== null) {
-      if (creatorRequested || /^[a-z0-9_]{3,24}$/.test(publicHandle)) {
+    if (isPublicView) {
+      if (creatorRequested || validHandle.test(publicHandle)) {
         const result = await client.rpc('read_public_profile', {
           profile_handle: creatorRequested ? '@creator' : publicHandle,
         });
