@@ -5,6 +5,7 @@ import * as account from './sync.js?v=1';
 import {profileArt, showImage, themes} from './profile-art.js?v=1';
 import {createInbox} from './inbox.js?v=2';
 import {initials, profileHandle} from './profile-labels.js?v=1';
+import {createConnections, createSocialProfile} from './profile-connections.js?v=1';
 
 const root = document.documentElement;
 const byId = id => document.getElementById(id);
@@ -19,8 +20,11 @@ const publicHandle = params.get('u');
 const creatorRequested = params.get('creator') === '1';
 const isPublicView = creatorRequested || publicHandle !== null;
 const inboxRequested = !isPublicView && params.get('messages') === '1';
-const editorRequested = !isPublicView && !inboxRequested && params.get('edit') === '1';
+const connectionsRequested = !isPublicView && !inboxRequested && params.get('connections') === '1';
+const editorRequested = !isPublicView && !inboxRequested && !connectionsRequested && params.get('edit') === '1';
 const target = profileHandle(params.get('to'));
+const returnValue = params.get('return_profile');
+const returnProfile = returnValue === '@creator' ? returnValue : profileHandle(returnValue);
 const fromApp = params.get('from') === 'app' || navigator.userAgent.includes('HorrorAestheticApp');
 let language = 'ru';
 let client;
@@ -51,6 +55,11 @@ const accountURL = (key, value) => {
   return url;
 };
 const profileURL = handle => accountURL('u', handle);
+const ownerID = () => account.recovering ? undefined : account.user?.id;
+const socialProfile = createSocialProfile({host:byId('acc-social-summary'), translate:t, accountURL, ownerID});
+const connections = connectionsRequested ? createConnections({
+  host:byId('acc-connections'), translate:t, accountURL, ownerID, initialTab:params.get('tab'),
+}) : null;
 
 function showUnread(hasUnread) {
   byId('acc-nav-indicator').hidden = !hasUnread;
@@ -218,7 +227,7 @@ async function memberView() {
   const user = account.user;
   byId('acc-auth').hidden = !!user;
   byId('acc-recovery').hidden = !account.recovering;
-  byId('acc-member').hidden = !user || account.recovering || inboxRequested;
+  byId('acc-member').hidden = !user || account.recovering || inboxRequested || connectionsRequested;
   if (!user || account.recovering) {
     displayedOwner = null;
     ownData = null;
@@ -227,11 +236,20 @@ async function memberView() {
     profile.hidden = true;
     art.load(client);
     clearProfileView();
+    connections?.show(client);
     await inbox?.show(client);
     return;
   }
   if (inbox) {
     await inbox.show(client, user.id);
+    return;
+  }
+  if (connections) {
+    connections.show(client, user.id);
+    return;
+  }
+  if (returnProfile && !editorRequested) {
+    location.replace(returnProfile === '@creator' ? accountURL('creator', '1') : profileURL(returnProfile));
     return;
   }
   byId('acc-member-email').textContent = user.email || t('Мой аккаунт', 'My account');
@@ -420,10 +438,12 @@ const shareField = byId('acc-profile-url');
 function pageTitle() {
   if (isPublicView) return t('Профиль', 'Profile');
   return inboxRequested ? t('Сообщения', 'Messages') :
+    connectionsRequested ? t('Связи', 'Connections') :
     editorRequested ? t('Редактировать профиль', 'Edit profile') : t('Мой профиль', 'My profile');
 }
 
 function clearProfileView() {
+  socialProfile.hide();
   viewRender++;
   profileFilter = 'all';
   shareURL = '';
@@ -520,6 +540,7 @@ async function profileView(data, own = false) {
   }
   const revision = ++viewRender;
   renderIdentity(data, own);
+  socialProfile.show(client, own ? null : creatorRequested ? '@creator' : data.handle);
   const panels = [];
   const favoriteTitle = t('Любимые хорроры', 'Favorite horror films');
   const favorites = element('ul', 'acc-content');
@@ -616,6 +637,7 @@ for (const control of languages) control.addEventListener('click', () => {
   try { localStorage.setItem('ha-lang', language); } catch (_) {}
   localize();
   inbox?.localize();
+  connections?.localize();
   if (publicData) profileView(publicData);
   else if (ownData) profileView(ownData, true);
   else if (!profile.hidden) {
@@ -637,6 +659,7 @@ if (fromApp) {
   const directoryURL = new URL('../profiles/', import.meta.url);
   directoryURL.searchParams.set('from', 'app');
   byId('acc-nav-people').href = directoryURL;
+  document.querySelector('.acc-find-people').href = directoryURL;
 }
 if (!isPublicView) {
   byId(inboxRequested ? 'acc-nav-messages' : 'acc-nav-profile').setAttribute('aria-current', 'page');
@@ -657,6 +680,11 @@ if (!account.configured) {
         publicData = result.data;
       }
       await profileView(publicData);
+      if (publicData) {
+        document.addEventListener('ha-account-session', () => {
+          socialProfile.show(client, creatorRequested ? '@creator' : publicData.handle);
+        });
+      }
     } else {
       document.addEventListener('ha-account-session', () => { memberView().catch(() => { status.textContent = failure(); }); });
       await memberView();
@@ -664,6 +692,9 @@ if (!account.configured) {
     const checkUnread = () => refreshUnread().catch(() => {});
     document.addEventListener('ha-account-session', checkUnread);
     document.addEventListener('visibilitychange', checkUnread);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) socialProfile.refresh();
+    });
     checkUnread();
   } catch (_) { status.textContent = failure(); }
 }
