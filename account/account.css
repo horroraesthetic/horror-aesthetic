@@ -5,26 +5,6 @@
   font: 900 clamp(32px, 6vw, 63px)/1.08 var(--similar-display);
   overflow-wrap: anywhere;
 }
-.acc-creator-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #ffd2d4;
-  font: 700 13px/1.35 var(--similar-mono);
-}
-
-.acc-creator-mark img {
-  flex: 0 0 44px;
-  width: 44px;
-  height: 44px;
-}
-
-.acc-creator-handle {
-  margin: 0;
-  color: #e4bbc0;
-  font: 500 14px/1.4 var(--similar-mono);
-  overflow-wrap: anywhere;
-}
 .acc-panel {
   margin-block: 0 14px;
   min-width: 0;
@@ -94,16 +74,4 @@
   overflow-wrap: anywhere;
 }
 .acc-pick button { min-width: 44px; margin: 0; }
-.acc-content {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 188px), 1fr));
-  align-items: start;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.acc-content a { color: var(--similar-bone); }
-.acc-content .ha-similar-poster { max-width: 102px; margin-bottom: 5px; }
-.acc-review { white-space: pre-wrap; overflow-wrap: anywhere; }
-.acc-review + .acc-review, .acc-review-edit + .acc-review-edit { margin-top: 12px; border-top: 1px solid var(--similar-line); padding-top: 8px; }
+.acc-review-edit + .acc-review-edit { margin-top: 12px; border-top: 1px solid var(--similar-line); padding-top: 8px; }

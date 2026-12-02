@@ -31,7 +31,8 @@ test('profile artwork uploads and the public profile shows its selected theme an
   await signedIn(page);
   await intercept(page, baseURL);
   let profile = {handle:'night_viewer', display_name:'Ночной зритель', is_public:true, bio:'',
-    profile_theme:'crimson', favorites:[], reviews:[], lists:[], allow_messages:false};
+    profile_theme:'crimson', favorites:['ringu'],
+    reviews:[{film:'kairo', body:'Тишина страшнее помех.'}], lists:[], allow_messages:false};
   const files = new Set();
   await page.route(project + '/rest/v1/account_profiles**', async route => {
     if (route.request().method() === 'POST') {
@@ -59,6 +60,15 @@ test('profile artwork uploads and the public profile shows its selected theme an
   });
 
   await page.goto('./account/', {waitUntil:'domcontentloaded'});
+  await expect(page.getByRole('heading', {name:'Ночной зритель'})).toBeVisible();
+  await expect(page.locator('#acc-profile')).toBeHidden();
+  await page.getByRole('button', {name:'Отзывы', exact:true}).click();
+  await expect(page.getByText('Тишина страшнее помех.')).toBeVisible();
+  await expect(page.locator('[data-profile-section="favorites"]')).toBeHidden();
+  await page.getByRole('button', {name:'Обзор', exact:true}).click();
+  await expect(page.locator('[data-profile-section="favorites"]')).toBeVisible();
+  await page.getByRole('link', {name:'Редактировать профиль'}).click();
+  await expect(page).toHaveURL(/\?edit=1$/);
   await expect(page.locator('#acc-upload-avatar')).toBeVisible();
   await expect(page.locator('#acc-upload-avatar')).toBeEnabled();
   await page.locator('#acc-upload-avatar').setInputFiles(sample);
@@ -91,7 +101,7 @@ test('public profile opens a conversation and messages render as text with block
   await page.route(project + '/rest/v1/account_profiles**', route => route.fulfill({json:[{is_public:true}]}));
   await page.route(project + '/rest/v1/rpc/*', async route => {
     const input = route.request().postDataJSON();
-    const operation = route.request().url().split('/').at(-1);
+    const operation = new URL(route.request().url()).pathname.split('/').at(-1);
     switch (operation) {
       case 'read_public_profile': return route.fulfill({json:target});
       case 'list_profile_threads':
@@ -127,16 +137,24 @@ test('public profile opens a conversation and messages render as text with block
   await page.goto('./account/?messages=1', {waitUntil:'domcontentloaded'});
   const thread = page.getByRole('button', {name:/Другой зритель/});
   await expect(thread.locator('.acc-unread')).toHaveText('1');
+  await expect(page.locator('#acc-nav-indicator')).toBeVisible();
+  await page.getByRole('button', {name:'Непрочитанные', exact:true}).click();
+  await expect(thread).toBeVisible();
   await thread.click();
   await expect(page.locator('#acc-message-list')).toContainText('Очень атмосферно.');
   await expect.poll(() => history[0].read).toBe(true);
+  await expect(page.locator('#acc-nav-indicator')).toBeHidden();
+  await expect(page.locator('#acc-peer-handle')).toHaveText('@other_viewer');
+  await page.locator('#acc-chat-actions summary').click();
   await page.getByRole('button', {name:'Заблокировать'}).click();
-  await expect(page.getByRole('button', {name:'Разблокировать'})).toBeVisible();
   await expect(page.locator('#acc-message')).toBeHidden();
+  await page.locator('#acc-chat-actions summary').click();
   await page.getByRole('button', {name:'Разблокировать'}).click();
   await expect(page.locator('#acc-message')).toBeVisible();
+  if (await page.locator('#acc-inbox-back').isVisible()) await page.locator('#acc-inbox-back').click();
   await page.locator('#acc-find-handle').fill('@other_viewer');
   await page.getByRole('button', {name:'Новый диалог'}).click();
   await expect(page.locator('#acc-message-list')).toContainText('Очень атмосферно.');
+  await expect(page).toHaveURL(/\?messages=1$/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(await page.evaluate(() => innerWidth));
 });
