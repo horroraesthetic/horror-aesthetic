@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="../cinema-system.css?v=2">
   <link rel="stylesheet" href="../similar-films.css?v=3">
   <link rel="stylesheet" href="account.css?v=4">
-  <link rel="stylesheet" href="social.css?v=2">
+  <link rel="stylesheet" href="social.css?v=3">
   <script defer src="../diary.js?v=10"></script>
-  <script type="module" src="page.js?v=4"></script>
+  <script type="module" src="page.js?v=5"></script>
 </head>
 <body class="ha-similar-page acc-page">
   <header class="acc-site-header">
@@ -29,6 +29,7 @@
     <nav class="acc-navigation" aria-label="Account" id="acc-navigation">
       <a id="acc-nav-profile" href="./"><span lang="ru">Профиль</span><span lang="en">Profile</span></a>
       <a id="acc-nav-messages" href="?messages=1"><span lang="ru">Сообщения</span><span lang="en">Messages</span><span class="acc-nav-indicator" id="acc-nav-indicator" hidden><span class="acc-sr" lang="ru">Есть непрочитанные</span><span class="acc-sr" lang="en">Unread messages</span></span></a>
+      <a id="acc-nav-people" href="../profiles/"><span lang="ru">Люди</span><span lang="en">People</span></a>
       <a href="../screening-room/"><span lang="ru">Дневник</span><span lang="en">Diary</span></a>
       <a href="../my-lists/"><span lang="ru">Списки</span><span lang="en">Lists</span></a>
     </nav>
@@ -226,6 +227,16 @@
           <input type="checkbox" name="is_public">
           <span lang="ru">Показывать профиль всем по ссылке</span><span lang="en">Make the profile public</span>
         </label>
+        <div id="acc-directory-setting" class="acc-directory-setting" hidden>
+          <label class="acc-check">
+            <input type="checkbox" name="show_in_directory" aria-describedby="acc-directory-help">
+            <span lang="ru">Показывать профиль в каталоге</span><span lang="en">List my profile in the directory</span>
+          </label>
+          <small id="acc-directory-help">
+            <span lang="ru">Тогда тебя смогут найти по имени и @нику. Для этого профиль должен быть публичным.</span>
+            <span lang="en">People can find you by name and @handle. Your profile must be public.</span>
+          </small>
+        </div>
         <label id="acc-allow-messages" class="acc-check" hidden>
           <input type="checkbox" name="allow_messages" aria-describedby="acc-message-help">
           <span lang="ru">Принимать новые диалоги</span><span lang="en">Allow new conversations</span>

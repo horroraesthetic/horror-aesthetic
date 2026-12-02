@@ -36,6 +36,7 @@ let shareURL = '';
 let profileFilter = 'all';
 let viewRender = 0;
 let socialAvailable = false;
+let directoryAvailable = false;
 let profileRead = 0;
 
 try { if (localStorage.getItem('ha-lang') === 'en') language = 'en'; } catch (_) {}
@@ -81,6 +82,12 @@ themeField.addEventListener('change', () => { byId('acc-art-preview').dataset.th
 
 const socialProfileFields = 'handle,display_name,is_public,favorites,reviews,lists,bio,profile_theme,allow_messages';
 const classicProfileFields = 'handle,display_name,is_public,favorites,reviews,lists';
+const directorySetting = byId('acc-directory-setting');
+const directoryField = profile.elements.show_in_directory;
+function syncDirectoryChoice() {
+  directoryField.disabled = !profile.elements.is_public.checked;
+}
+profile.elements.is_public.addEventListener('change', syncDirectoryChoice);
 
 function button(text, fn) {
   const control = element('button', 'ha-similar-action', text);
@@ -237,14 +244,14 @@ async function memberView() {
   ownData = null;
   clearProfileView();
   const reading = ++profileRead;
+  const readProfile = fields => client.from('account_profiles').select(fields).eq('user_id', user.id).maybeSingle();
   const [extended, media] = await Promise.all([
-    client.from('account_profiles').select(socialProfileFields).eq('user_id', user.id).maybeSingle(),
+    readProfile(socialProfileFields + ',show_in_directory'),
     client.rpc('read_my_profile_art'),
   ]);
-  let result = extended;
-  if (extended.error?.code === '42703') {
-    result = await client.from('account_profiles').select(classicProfileFields).eq('user_id', user.id).maybeSingle();
-  }
+  let social = extended;
+  if (extended.error?.code === '42703') social = await readProfile(socialProfileFields);
+  const result = social.error?.code === '42703' ? await readProfile(classicProfileFields) : social;
   if (reading !== profileRead || account.user?.id !== user.id) return;
   if (result.error) {
     displayedOwner = null;
@@ -268,7 +275,11 @@ async function memberView() {
   profile.elements.display_name.value = data?.display_name || '';
   profile.elements.handle.value = data?.handle || '';
   profile.elements.is_public.checked = !!data?.is_public;
-  socialAvailable = !extended.error;
+  socialAvailable = !social.error;
+  directoryAvailable = !extended.error;
+  directorySetting.hidden = !directoryAvailable;
+  directoryField.checked = data?.show_in_directory === true;
+  syncDirectoryChoice();
   profile.elements.bio.value = data?.bio || '';
   profile.elements.allow_messages.checked = !!data?.allow_messages;
   renderThemeChoices(data?.profile_theme);
@@ -286,6 +297,7 @@ async function memberView() {
   renderReviews();
   renderLists();
   profile.hidden = false;
+  if (directoryAvailable && location.hash === '#acc-directory-setting') directorySetting.scrollIntoView({block:'center'});
 }
 
 profile.addEventListener('submit', async event => {
@@ -310,6 +322,7 @@ profile.addEventListener('submit', async event => {
     profile_theme:themeOf(fields.profile_theme.value),
     allow_messages:fields.allow_messages.checked,
   });
+  if (directoryAvailable) data.show_in_directory = data.is_public && directoryField.checked;
   const submit = profile.querySelector('[type=submit]');
   submit.disabled = true;
   profileStatus.textContent = '';
@@ -321,6 +334,7 @@ profile.addEventListener('submit', async event => {
       return;
     }
     if (account.user?.id !== user.id) return;
+    if (directoryAvailable) directoryField.checked = data.show_in_directory;
     publishedLists = data.lists;
     showPublicLink(data.is_public ? data.handle : '');
     profileStatus.textContent = data.is_public ?
@@ -618,7 +632,12 @@ byId('acc-nav-profile').href = accountURL();
 byId('acc-nav-messages').href = accountURL('messages', '1');
 byId('acc-edit-link').href = accountURL('edit', '1');
 byId('acc-app').hidden = !fromApp;
-if (fromApp) byId('acc-inbox-from').disabled = false;
+if (fromApp) {
+  byId('acc-inbox-from').disabled = false;
+  const directoryURL = new URL('../profiles/', import.meta.url);
+  directoryURL.searchParams.set('from', 'app');
+  byId('acc-nav-people').href = directoryURL;
+}
 if (!isPublicView) {
   byId(inboxRequested ? 'acc-nav-messages' : 'acc-nav-profile').setAttribute('aria-current', 'page');
 }

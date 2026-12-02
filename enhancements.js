@@ -685,6 +685,8 @@
   const ru=()=>((document.documentElement.dataset.l||document.documentElement.lang||'en').toLowerCase().startsWith('ru'));
   const entries=[
    ['/horror-aesthetic/','Home','Главная','home'],
+   ['/horror-aesthetic/profiles/','People and profiles','Люди и профили','section'],
+   ['/horror-aesthetic/find/','Site search','Поиск по сайту','section'],
    ['/horror-aesthetic/reviews/','All reviews','Все рецензии','films cinema'],
    ['/horror-aesthetic/reviews/ringu.html','Ringu (1998)','Звонок (1998)','hideo nakata j-horror'],
    ['/horror-aesthetic/magazine/','The Horror Journal','Журнал Horror Aesthetic','issues'],
@@ -742,7 +744,7 @@
         return film ? [...row, [film.en, film.ru, ...film.aliases]] : row;
       }).concat(filmRows);
       if (published.status === 'rejected' || catalogue.status === 'rejected') indexPromise = null;
-      if (!overlay.hidden) render();
+      if (!overlay.hidden) render(true);
     });
     return indexPromise;
   };
@@ -757,6 +759,36 @@
   document.body.append(trigger,overlay);
   const input=overlay.querySelector('input'),results=overlay.querySelector('.ha-command-results'),close=overlay.querySelector('.ha-command-close');
   let active=0,visible=[],opener=null,inerted=[];
+  let profileRows=[],profileLoading=false,profileTimer,profileRequest,profileModule;
+  const profileTerm=()=>input.value.trim().replace(/\s+/gu,' ').slice(0,80);
+  const searchProfiles=()=>{
+   clearTimeout(profileTimer);
+   profileRequest?.abort();
+   profileRows=[];
+   const query=profileTerm();
+   profileLoading=Array.from(query.replace(/^@/,'')).length>=2;
+   if(profileLoading){
+    const pending=new AbortController();
+    profileRequest=pending;
+    profileTimer=setTimeout(async()=>{
+     try{
+      profileModule ||= import('/horror-aesthetic/profiles/search-api.js?v=1');
+      const api=await profileModule;
+      const people=await api.lookupProfiles(query,{signal:pending.signal});
+      if(pending.signal.aborted)return;
+      profileRows=people.slice(0,5).map(row=>{
+       const url=new URL('/horror-aesthetic/account/',location.origin);
+       url.searchParams.set(row.is_creator===true?'creator':'u',row.is_creator===true?'1':row.handle);
+       return [url.href,row.display_name,row.display_name,'profile','@'+row.handle];
+      });
+     }catch(_){profileModule=null}
+     if(pending.signal.aborted||overlay.hidden)return;
+     profileLoading=false;
+     render(true);
+    },250);
+   }
+   render();
+  };
   const text=(en,ruText)=>ru()?ruText:en;
   const SYN=[[/призрак|привиден|дух|yurei|ghost|spirit|haunt|онрё|onryo/,'ghost spirit haunt yurei onryo supernatural призрак дух привиден'],[/кров|gore|жестк|blood|gory/,'gore'],[/слэшер|slasher|маньяк/,'slasher маньяк'],[/монстр|monster|creature|тварь/,'monster creature монстр'],[/вампир|vampire/,'vampire вампир'],[/зомби|zombie|заражен|infect/,'zombie infection зомби заражен'],[/найден|found.?footage|vhs/,'found footage vhs найден'],[/психолог|psycholog/,'psychological психолог'],[/фольклор|folk|легенд/,'folk folklore фольклор легенд'],[/тело|body|боди/,'body horror боди'],[/проклят|curse|cursed/,'curse проклят'],[/дом|house|haunted house/,'house дом'],[/демон|possess|одержим|exorc/,'demon possession одержим демон'],[/тихо|медлен|slow|атмосфер|atmospher/,'atmospheric slow атмосфер медлен'],[/анимац|anime|animation/,'animation анимац']];
   const stem=w=>w.length>5?w.slice(0,w.length-2):w;
@@ -774,29 +806,50 @@
    const hit=(item,g)=>{if(g.gore)return item[5]>=3;const hay=(item[1]+' '+item[2]+' '+(item[4]||'')).toLocaleLowerCase();return g.syn.split(' ').some(k=>k&&hay.includes(k))};
    return all.filter(i=>(i[3]==='review'||i[3]==='story'||i[3]==='essay')&&pg.every(g=>hit(i,g))&&!ng.some(g=>hit(i,g)));
   };
-  const render=()=>{
+  const render=(preserveSelection=false)=>{
    const q=input.value.trim().toLocaleLowerCase();
+   const peopleOnly=q.startsWith('@');
+   const focused=results.contains(document.activeElement)?document.activeElement?.href:null;
+   const selected=preserveSelection?visible[active]?.[0]:null;
    const seen = new Set();
-   visible=smart(q).filter(item => {
+   const archive=(peopleOnly?[]:smart(q)).filter(item => {
     const key = item[0] + '|' + item[1];
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
    }).slice(0,40);
-   results.replaceChildren();active=0;
-   if(!visible.length){const empty=document.createElement('p');empty.className='ha-command-empty';empty.textContent=indexPromise&&!index.length?text('Loading the index…','Загружается указатель…'):text('Nothing found. Try another search.','Ничего не найдено. Попробуйте другой запрос.');results.appendChild(empty);return}
+   const people=profileRows.slice();
+   if(q&&(people.length||(peopleOnly&&!profileLoading))){
+    const url=new URL('/horror-aesthetic/profiles/',location.origin);
+    url.searchParams.set('q',profileTerm());
+    people.push([url.href,'Search the profile directory','Искать в каталоге профилей','section']);
+   }
+   visible=archive.slice(0,6).concat(people,archive.slice(6)).slice(0,40);
+   const previousScroll=results.scrollTop;
+   results.replaceChildren();
+   active=Math.max(0,visible.findIndex(item=>item[0]===selected));
+   if(!visible.length){
+    const empty=document.createElement('p');empty.className='ha-command-empty';
+    empty.textContent=profileLoading?text('Looking for profiles…','Ищем профили…'):
+      indexPromise&&!index.length?text('Loading the index…','Загружается указатель…'):
+      text('Nothing found. Try another search.','Ничего не найдено. Попробуйте другой запрос.');
+    results.appendChild(empty);
+    return;
+   }
    visible.forEach((item,index)=>{
     const link=document.createElement('a');link.className='ha-command-result';link.href=item[0];link.setAttribute('aria-current',String(index===active?'true':'false'));
     const name=document.createElement('span');name.textContent=text(item[1],item[2]);
     const path=document.createElement('small');
-    path.textContent=({review:text('Review','Рецензия'),film:text('Catalogue','Каталог'),
+    path.textContent=item[3]==='profile'?item[4]:({review:text('Review','Рецензия'),film:text('Catalogue','Каталог'),
       essay:text('Article','Статья'),story:text('Story','История'),section:text('Section','Раздел')})[item[3]] ||
       item[0].replace('/horror-aesthetic/','/');
     link.append(name,path);
     link.addEventListener('click',event=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey)shut()});
     link.addEventListener('mouseenter',()=>setActive(index));
     link.addEventListener('focus',()=>setActive(index,false));results.appendChild(link);
+    if(preserveSelection&&focused===link.href)link.focus({preventScroll:true});
    });
+   if(preserveSelection)results.scrollTop=previousScroll;
   };
   const setActive=(index,scroll=true)=>{
    if(!visible.length)return;
@@ -809,7 +862,7 @@
    inerted=[...document.body.children].filter(el=>el!==overlay&&!el.inert);
    inerted.forEach(el=>{el.inert=true});
    overlay.hidden=false;trigger.setAttribute('aria-expanded','true');input.value=saved?.dialog.query||'';
-   const ready=loadIndex();render();
+   const ready=loadIndex();searchProfiles();
    document.body.classList.add('ha-command-open');
    if(saved){
     close.focus({preventScroll:true});
@@ -828,6 +881,8 @@
    document.dispatchEvent(new Event('ha-search-open'));
   };
   const shut=()=>{
+   clearTimeout(profileTimer);
+   profileRequest?.abort();
    overlay.hidden=true;trigger.setAttribute('aria-expanded','false');document.body.classList.remove('ha-command-open');
    inerted.forEach(el=>{el.inert=false});inerted=[];
    if(opener&&opener!==document.body&&opener.isConnected)opener.focus({preventScroll:true});
@@ -838,7 +893,7 @@
    if(overlay.hidden)open(document.getElementById(event.detail.dialog.openerId)||trigger,event.detail);
   });
   overlay.addEventListener('click',event=>{if(event.target===overlay)shut()});
-  input.addEventListener('input',render);
+  input.addEventListener('input',searchProfiles);
   overlay.addEventListener('keydown',event=>{
    const focusedResult=event.target.closest('.ha-command-result');
    if(event.key==='Escape'){event.preventDefault();shut()}
@@ -866,10 +921,10 @@
   const localize=()=>{
    trigger.querySelector('.ha-command-trigger-label').textContent=text('QUICK JUMP','БЫСТРЫЙ ПЕРЕХОД');
    trigger.querySelector('kbd').textContent=/Mac|iPhone|iPad/i.test(navigator.platform)?'⌘ K':'Ctrl K';
-   overlay.querySelector('#ha-command-title').textContent=text('Find your way through the archive','Найти нужный раздел архива');
+   overlay.querySelector('#ha-command-title').textContent=text('Search the site','Поиск по сайту');
    overlay.querySelector('.ha-command-search-label').textContent=text('SEARCH THE SITE','ПОИСК ПО САЙТУ');
-   input.placeholder=text('Search site sections…','Поиск по разделам сайта…');
-   overlay.querySelector('.ha-command-hint').textContent=text('Search by name, director or idea: “ghosts without gore”, “vampire films”','Название, режиссёр или идея: «призраки без крови», «фильмы про вампиров»');
+   input.placeholder=text('Film, name or @handle…','Фильм, имя или @ник…');
+   overlay.querySelector('.ha-command-hint').textContent=text('Start with @ to search profile handles only.','Начни запрос с @, чтобы искать только по никам.');
    overlay.querySelector('.ha-command-foot').innerHTML='<span>ESC '+text('CLOSE','ЗАКРЫТЬ')+'</span><span>↑ ↓ '+text('MOVE','ВЫБРАТЬ')+'</span><span>ENTER '+text('OPEN','ОТКРЫТЬ')+'</span>';
    close.setAttribute('aria-label',text('Close','Закрыть'));
    render();

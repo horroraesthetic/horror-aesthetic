@@ -77,6 +77,12 @@ test('profile artwork uploads and the public profile shows its selected theme an
   await expect(page.locator('#acc-edit-cover')).toBeVisible();
   await page.locator('#acc-theme').selectOption('kairo');
   await page.getByLabel('О себе').fill('Смотрю японские хорроры по ночам.');
+  const directoryChoice = page.locator('[name=show_in_directory]');
+  await expect(directoryChoice).not.toBeChecked();
+  await page.locator('[name=is_public]').uncheck();
+  await expect(directoryChoice).toBeDisabled();
+  await page.locator('[name=is_public]').check();
+  await directoryChoice.check();
   await page.locator('[name=allow_messages]').check();
   await page.getByRole('button', {name:'Сохранить профиль'}).click();
   await expect(page.getByText('Профиль опубликован.')).toBeVisible();
@@ -87,6 +93,7 @@ test('profile artwork uploads and the public profile shows its selected theme an
   await expect(page.locator('#acc-avatar')).toBeVisible();
   await expect(page.locator('#acc-cover')).toBeVisible();
   expect(profile.allow_messages).toBe(true);
+  expect(profile.show_in_directory).toBe(true);
   await expect(page.getByRole('link', {name:'Написать сообщение'})).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(await page.evaluate(() => innerWidth));
 });

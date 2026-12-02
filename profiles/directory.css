@@ -1,0 +1,136 @@
+.pd-page {
+  background: radial-gradient(ellipse at 30% 0, #311322, transparent 56rem), #0c090e;
+}
+.pd-top .ha-similar-brand { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; }
+.pd-hero {
+  padding: clamp(18px, 5vw, 52px);
+  border: 1px solid #633747;
+  border-radius: 12px;
+  background:
+    linear-gradient(90deg, #1d1019 27%, #180e18ec 51%, #120b10a8),
+    url("../img/mag/tv-vcr.webp") center 48% / cover, #170d15;
+}
+.pd-hero h1 {
+  margin: 0;
+  color: #faede7;
+  font: 900 clamp(34px, 7vw, 72px)/1.08 var(--similar-display);
+}
+.pd-hero p { max-width: 46ch; margin: 10px 0 16px; color: #dfc7cc; }
+.pd-actions, .pd-search-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.pd-actions a, .pd-search-form button, .pd-more, .pd-write {
+  border-radius: 7px;
+  font: 670 13px/1.3 system-ui, sans-serif;
+}
+.ha-similar-page .pd-primary { color: #fff3f5; background: #75263f; border-color: #b85e74; }
+.ha-similar-page .pd-primary:hover { background: #942d4c; border-color: #ed879c; }
+.pd-search-tabs { margin: 0 0 14px; padding: 0 0 10px; border-bottom: 1px solid #593441; }
+.pd-search-tabs button { border-radius: 7px; }
+.pd-search-tabs button[aria-pressed="true"] { border-color: #b05e73; color: #ffe8ec; background: #461f32; }
+.pd-search-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px;
+  max-width: 680px;
+  margin-block: clamp(14px, 4vw, 30px) 18px;
+}
+.pd-search-form label {
+  grid-column: 1 / -1;
+  color: #ffc0ca;
+  font-size: 13px;
+  font-weight: 670;
+}
+.pd-search-form input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 10px;
+  border: 1px solid #68404f;
+  border-radius: 7px;
+  background: #190f18;
+  color: #f7ede8;
+  font: inherit;
+}
+.pd-results-title { margin: 0 0 12px; color: #f5e6e2; font: 850 clamp(22px, 4.5vw, 34px)/1.17 var(--similar-display); }
+.pd-status { color: #ccbac0; margin: 0 0 12px; }
+.pd-status:empty, .pd-grid:empty { display: none; }
+.pd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pd-card {
+  --pd-card-accent: #693b4f;
+  --pd-card-wash: #321827;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: clamp(11px, 2.8vw, 16px);
+  border: 1px solid var(--pd-card-accent);
+  border-radius: 11px;
+  background: linear-gradient(139deg, var(--pd-card-wash), #151018 68%);
+}
+.pd-card[data-theme="kairo"] { --pd-card-accent: #3a6587; --pd-card-wash: #152e47; }
+.pd-card[data-theme="ash"] { --pd-card-accent: #674d5b; --pd-card-wash: #30242b; }
+.pd-identity {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  min-height: 56px;
+  gap: 10px;
+  color: #faece9;
+  text-decoration: none;
+}
+.pd-identity:hover strong { color: #ff9aab; }
+.pd-avatar {
+  position: relative;
+  display: grid;
+  flex: 0 0 54px;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  overflow: hidden;
+  border: 1px solid var(--pd-card-accent);
+  border-radius: 10px;
+  background: radial-gradient(ellipse at 23% 18%, var(--pd-card-accent), var(--pd-card-wash) 76%);
+  font: 790 20px/1 var(--similar-display);
+}
+.pd-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pd-identity-copy { display: grid; min-width: 0; gap: 2px; overflow-wrap: anywhere; }
+.pd-identity-copy strong { font: 780 clamp(16px, 2.6vw, 23px)/1.19 var(--similar-display); }
+.pd-handle { color: #d3b9c3; font: 520 13px/1.3 var(--similar-mono); }
+.pd-creator {
+  margin: 8px 0 0;
+  padding: 2px 6px;
+  color: #ffc2ce;
+  border: 1px solid #714453;
+  border-radius: 5px;
+  font: 650 11px/1.3 var(--similar-mono);
+}
+.pd-bio {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  max-width: 60ch;
+  margin: 8px 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: #dfcdd0;
+  font-size: 14px;
+}
+.pd-write { margin-top: 8px; }
+.pd-more { margin-top: 12px; }
+.pd-more:disabled { opacity: .58; }
+
+:is(.pd-page, #pd-host, #pd-in-finder) :is(a, button, input):focus-visible {
+  outline: 2px solid #ff9bad;
+  outline-offset: 3px;
+}
+@media (max-width: 480px) {
+  .pd-hero { padding: 16px; }
+  .pd-hero p { font-size: 14px; }
+  .pd-top .ha-similar-brand { gap: 5px; }
+}
