@@ -1,13 +1,13 @@
 /* HORROR AESTHETIC — offline-first shell, network-first pages */
-const CACHE_VERSION = 'ha-v327';
+const CACHE_VERSION = 'ha-v328';
 const MAX_RUNTIME_ENTRIES = 180;
 const BASE = '/horror-aesthetic/';
 const OFFLINE_URL = BASE + 'offline.html';
 const SHELL = [
   BASE, BASE + 'index.html', OFFLINE_URL, BASE + 'posters/',
   BASE + 'manifest.webmanifest', BASE + 'favicon-48.png',
-  BASE + 'home.css?v=209', BASE + 'enhancements.css?v=195', BASE + 'visual-refresh.css?v=3', BASE + 'enhancements.js?v=201',
-  BASE + 'main-site-upgrade.css?v=3', BASE + 'creator-profile.css?v=1', BASE + 'reviews-more.js?v=10', BASE + 'home.js?v=217',
+  BASE + 'home.css?v=209', BASE + 'enhancements.css?v=195', BASE + 'visual-refresh.css?v=3', BASE + 'enhancements.js?v=202',
+  BASE + 'main-site-upgrade.css?v=4', BASE + 'creator-profile.css?v=1', BASE + 'reviews-more.js?v=10', BASE + 'home.js?v=217',
   BASE + 'lollipop.js?v=4', BASE + 'footer-scene.js?v=1', BASE + 'ambient.js?v=2', BASE + 'psy-banner.js?v=1', BASE + 'yokai.js?v=9', BASE + 'yokai-hd.js?v=9', BASE + 'yokai.css?v=4', BASE + 'daily.js?v=2', BASE + 'diary.js?v=7', BASE + 'data/updates.json', BASE + 'data/daily.json', BASE + 'data/films.json', BASE + 'data/posters.json', BASE + 'data/gore.json', BASE + 'data/collections.json', BASE + 'listen.js?v=1', BASE + 'story-sound.js?v=1', BASE + 'daily.css?v=3', BASE + 'psy-banner.css?v=1', BASE + 'ambient.css?v=2', BASE + 'footer-scene.css?v=1', BASE + 'assistant.js?v=6', BASE + 'assistant.css?v=6', BASE + 'tone-fixes.css?v=3', BASE + 'mag-gallery.css?v=1', BASE + 'lollipop.css?v=1', BASE + 'flashlight.css?v=1', BASE + 'flashlight.js?v=2', BASE + 'ha-effects.css?v=5', BASE + 'ha-effects.js?v=4', BASE + 'mobile-dock-fix.css?v=4',
   BASE + 'apk-card.css?v=2', BASE + 'apk-card.js?v=1', BASE + 'img/brand/android-launcher.webp',
   BASE + 'app/', BASE + 'app/index.html', BASE + 'app/app.css?v=13', BASE + 'app/app.js?v=26', BASE + 'app/film-matcher.js?v=1',
@@ -24,19 +24,21 @@ const SHELL = [
   BASE + 'reference.css', BASE + 'reference.js', BASE + 'reference.js?v=2',
   BASE + 'editorial-covers.css?v=1', BASE + 'editorial-covers.css?v=2', BASE + 'editorial-covers.css?v=3',
   BASE + 'img/achievements/achievement-icons.webp',
+  BASE + 'profiles/', BASE + 'profiles/index.html', BASE + 'profiles/page.js?v=1',
+  BASE + 'profiles/search.js?v=1', BASE + 'profiles/search-api.js?v=1', BASE + 'profiles/directory.css?v=1',
   BASE + 'film-library.js?v=1', BASE + 'film-library.js?v=2', BASE + 'data/catalogue.json', BASE + 'data/search-index.json',
   BASE + 'screening-room/index.html', BASE + 'screening-room/screening-room.js?v=3', BASE + 'screening-room/screening-room.css?v=2',
   BASE + 'diary.js?v=9', BASE + 'review-layout.css?v=1',
   BASE + 'diary.js?v=10', BASE + 'account/', BASE + 'account/index.html',
-  BASE + 'account/config.js?v=1', BASE + 'account/page.js?v=4', BASE + 'account/account.css?v=4',
-  BASE + 'account/social.css?v=2', BASE + 'account/profile-art.js?v=1', BASE + 'account/inbox.js?v=2',
+  BASE + 'account/config.js?v=1', BASE + 'account/page.js?v=5', BASE + 'account/account.css?v=4',
+  BASE + 'account/social.css?v=3', BASE + 'account/profile-art.js?v=1', BASE + 'account/inbox.js?v=2',
   BASE + 'account/profile-labels.js?v=1', BASE + 'img/mag/stairwell-red.webp',
   BASE + 'account/sync.js?v=1', BASE + 'account/sync-state.js?v=1', BASE + 'account/vendor/supabase-2.120.0.js',
   BASE + 'data/poster-rights.json', BASE + 'data/film-strip.json',
   BASE + 'review-tools.js', BASE + 'review-tools.js?v=2', BASE + 'reviews-index.js?v=2',
   BASE + 'similar/', BASE + 'similar/index.html', BASE + 'similar/picker.js?v=4', BASE + 'similar/ai-picker.js?v=2',
   BASE + 'similar-films.js?v=3', BASE + 'similar-films.css?v=3',
-  BASE + 'find/', BASE + 'find/index.html', BASE + 'find/picker.js?v=1', BASE + 'film-finder.js?v=1',
+  BASE + 'find/', BASE + 'find/index.html', BASE + 'find/picker.js?v=2', BASE + 'film-finder.js?v=1',
   BASE + 'similar-films.js?v=4', BASE + 'film-finder.css?v=1',
   BASE + 'similar-films.js?v=5', BASE + 'similar-films.css?v=4', BASE + 'diary.js?v=8',
   BASE + 'my-lists/', BASE + 'my-lists/index.html', BASE + 'my-lists/page.js?v=2',
@@ -122,7 +124,7 @@ self.addEventListener('fetch', event => {
         }
         if (url.search && ['reviews/', 'archives/', 'similar/', 'similar/index.html', 'connections/', 'connections/index.html',
           'my-lists/', 'my-lists/index.html', 'double-feature/', 'double-feature/index.html',
-          'screening-room/', 'screening-room/index.html', 'account/', 'account/index.html']
+          'screening-room/', 'screening-room/index.html', 'account/', 'account/index.html', 'profiles/', 'profiles/index.html', 'find/', 'find/index.html']
           .some(path => url.pathname === BASE + path)) {
           const indexPage = await caches.match(url.pathname);
           if (indexPage) return indexPage;

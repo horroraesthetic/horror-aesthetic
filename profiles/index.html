@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b11">
+  <meta name="robots" content="noindex,follow">
+  <title>Профили / Profiles | HORROR AESTHETIC</title>
+  <meta name="description" content="Профили зрителей HORROR AESTHETIC. Поиск по имени и нику, подборки и личные сообщения.">
+  <link rel="canonical" href="https://horroraesthetic.github.io/horror-aesthetic/profiles/">
+  <link rel="icon" href="../favicon-48.png">
+  <link rel="stylesheet" href="../cinema-system.css?v=2">
+  <link rel="stylesheet" href="../similar-films.css?v=3">
+  <link rel="stylesheet" href="directory.css?v=1">
+  <script type="module" src="page.js?v=1"></script>
+</head>
+<body class="ha-similar-page pd-page">
+  <header class="ha-similar-top pd-top">
+    <a class="ha-similar-brand" href="../"><img src="../app/torii-mark.webp" alt="" width="34" height="34"> HORROR AESTHETIC</a>
+    <nav aria-label="Horror Aesthetic">
+      <a href="../find/"><span lang="ru">Поиск</span><span lang="en">Search</span></a>
+      <a id="pd-messages" href="../account/?messages=1"><span lang="ru">Сообщения</span><span lang="en">Messages</span></a>
+      <button type="button" data-language="ru" aria-label="Русский" aria-pressed="true">RU</button>
+      <button type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+    </nav>
+  </header>
+  <main>
+    <header class="pd-hero">
+      <h1><span lang="ru">Профили</span><span lang="en">Profiles</span></h1>
+      <p><span lang="ru">Найди зрителей по имени или нику, посмотри их любимые фильмы и начни диалог.</span><span lang="en">Find viewers by name or handle, explore their favorite films, and start a conversation.</span></p>
+      <div class="pd-actions">
+        <a id="pd-my-profile" class="ha-similar-open-review pd-primary" href="../account/"><span lang="ru">Мой профиль</span><span lang="en">My profile</span></a>
+        <a id="pd-add-profile" class="ha-similar-open-review" href="../account/?edit=1#acc-directory-setting"><span lang="ru">Добавить себя в каталог</span><span lang="en">List my profile</span></a>
+      </div>
+    </header>
+    <section id="pd-host">
+      <p class="pd-status" role="status"><span lang="ru">Загружаем профили…</span><span lang="en">Loading profiles…</span></p>
+    </section>
+    <noscript><p>Чтобы искать профили, включи JavaScript. / Enable JavaScript to search profiles.</p></noscript>
+  </main>
+</body>
+</html>

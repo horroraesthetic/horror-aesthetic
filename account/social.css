@@ -26,7 +26,7 @@
 .acc-language button[aria-pressed="true"] { color: var(--acc-strong); background: #2f1823; border-color: #714251; }
 .acc-navigation {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   width: min(1120px, calc(100% - 32px));
   margin-inline: auto;
   max-width: 1120px;
@@ -278,6 +278,7 @@
 .acc-settings #acc-member-email { overflow-wrap: anywhere; }
 .acc-editor { max-width: 840px; }
 .acc-editor fieldset { border-radius: 8px; }
+.acc-directory-setting { margin-block: 4px 8px; }
 .acc-art-preview {
   position: relative;
   max-width: 640px;
@@ -495,6 +496,7 @@ button.acc-thread:hover, .acc-thread[aria-current="true"] { border-color: #b7606
   .acc-content { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 360px; }
   .acc-site-top, .acc-navigation, .acc-page .acc-main { width: calc(100% - 20px); }
   .acc-site-top .ha-similar-brand { font-size: 11px; }
+  .acc-navigation a { font-size: clamp(10px, 2.45vw, 13px); padding-inline: 1px; }
   .acc-public-heading .acc-heading-copy { padding-top: 9px; }
   .acc-nav-indicator { position: absolute; top: 4px; inset-inline-end: 6px; width: 6px; height: 6px; }
   .acc-page .acc-profile-filters .ha-similar-action { flex: 1 1 auto; padding-inline: 5px; font-size: 12px; }

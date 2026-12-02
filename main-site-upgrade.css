@@ -108,7 +108,7 @@ footer{
   position: relative;
   z-index: 4;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 5px;
   margin-block: 0 10px;
 }
@@ -210,6 +210,9 @@ a.ha-catalogue-film:hover b { color: var(--bt, #ef9a91); }
 #catg .ha-catalogue-actions .ic { margin: 0; flex-shrink: 0; }
 @media (max-width: 600px) {
   #catg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+}
+@media (max-width: 540px) {
+  .ha-core-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 370px) {
   .ha-core-nav .ic { display: none; }
