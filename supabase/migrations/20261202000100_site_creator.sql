@@ -7,6 +7,7 @@ create table if not exists site_private.creator_account (
   singleton boolean primary key default true check (singleton),
   user_id uuid not null references auth.users (id) on delete cascade
 );
+alter table site_private.creator_account enable row level security;
 revoke all on site_private.creator_account from public, anon, authenticated;
 
 -- Bind the verified project account once. The reserved lookup then follows its user ID.
