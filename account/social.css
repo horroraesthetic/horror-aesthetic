@@ -497,7 +497,8 @@ button.acc-thread:hover, .acc-thread[aria-current="true"] { border-color: #b7606
   .acc-site-top .ha-similar-brand { font-size: 11px; }
   .acc-public-heading .acc-heading-copy { padding-top: 9px; }
   .acc-nav-indicator { position: absolute; top: 4px; inset-inline-end: 6px; width: 6px; height: 6px; }
-  .acc-profile-filters button { flex: 1 1 auto; padding-inline: 5px; font-size: 12px; }
+  .acc-page .acc-profile-filters .ha-similar-action { flex: 1 1 auto; padding-inline: 5px; font-size: 12px; }
+  .acc-page .acc-hero-actions :is(.ha-similar-action, .ha-similar-open-review) { padding-inline: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
