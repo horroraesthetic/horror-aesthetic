@@ -271,7 +271,9 @@
   var dir={},dec={};seen.forEach(function(f){if(f[4])dir[f[4]]=(dir[f[4]]||0)+1;var k=Math.floor(f[3]/10)*10+"s";dec[k]=(dec[k]||0)+1});
   function top(o){var k=Object.keys(o).sort(function(a,b){return o[b]-o[a]})[0];return k?k:"—"}
   function profileLink(href,ru,en){return '<a class="profile-link" href="'+href+'"><span>'+T(ru,en)+'</span><span class="app-arrow" aria-hidden="true"></span></a>'}
-  return pageTitle(T("Профиль","Profile"))+'<div class="lvl viewer-level"><p class="eyebrow">'+T("Ваш уровень","Your level")+'</p><b>'+esc(T(L[lv][1],L[lv][2]))+'</b><small>'+(next?T("До «"+next[1]+"»: ещё "+(next[0]-n),"To "+next[2]+": "+(next[0]-n)+" more"):T("Максимальный уровень","Top level"))+'</small><div class="bar"><i style="width:'+pct+'%"></i></div></div>'+
+  return pageTitle(T("Профиль","Profile"))+
+  '<a id="app-verified-profile" class="profile-link" href="../account/?from=app" hidden><strong></strong><span class="ha-verified-badge" role="img"></span></a>'+
+  '<div class="lvl viewer-level"><p class="eyebrow">'+T("Ваш уровень","Your level")+'</p><b>'+esc(T(L[lv][1],L[lv][2]))+'</b><small>'+(next?T("До «"+next[1]+"»: ещё "+(next[0]-n),"To "+next[2]+": "+(next[0]-n)+" more"):T("Максимальный уровень","Top level"))+'</small><div class="bar"><i style="width:'+pct+'%"></i></div></div>'+
   '<div class="app-profile-links">'+
     profileLink('../account/?from=app','Мой профиль','My profile')+
     profileLink('../account/?notifications=1&from=app','Уведомления','Notifications')+

@@ -13,8 +13,9 @@
   <link rel="stylesheet" href="social.css?v=3">
   <link rel="stylesheet" href="connections.css?v=1">
   <link rel="stylesheet" href="profile-hub.css?v=1">
+  <link rel="stylesheet" href="../verified-badge.css?v=1">
   <script defer src="../diary.js?v=10"></script>
-  <script type="module" src="page.js?v=8"></script>
+  <script type="module" src="page.js?v=9"></script>
 </head>
 <body class="ha-similar-page acc-page">
   <svg class="acc-icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -72,7 +73,10 @@
               <img id="acc-avatar" width="96" height="96" alt="" hidden>
             </div>
             <div class="acc-heading-copy">
-              <h1 id="acc-title"><span lang="ru">Аккаунт</span><span lang="en">Account</span></h1>
+              <div class="acc-name-with-badge">
+                <h1 id="acc-title"><span lang="ru">Аккаунт</span><span lang="en">Account</span></h1>
+                <span id="acc-verified-badge" class="ha-verified-badge" role="img" aria-label="Верифицированный пользователь" hidden></span>
+              </div>
               <div class="acc-profile-meta">
                 <p id="acc-creator-handle" class="acc-handle" hidden></p>
                 <span id="acc-visibility" class="acc-visibility" hidden></span>
