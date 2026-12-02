@@ -3,10 +3,17 @@ plugins {
 }
 
 def vcode = (project.findProperty('vc') ?: '1').toString().toInteger()
+def accountConfig = rootProject.file('../account/config.js').getText('UTF-8')
+def publicSetting = { name, pattern ->
+    def value = (accountConfig =~ /export const ${name} = '(${pattern})';/)
+    if (!value.find()) throw new GradleException("Missing public account setting: ${name}")
+    return '"' + value.group(1) + '"'
+}
 
 android {
     namespace 'io.github.horroraesthetic'
     compileSdk 34
+    buildFeatures { buildConfig true }
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
@@ -19,6 +26,8 @@ android {
         targetSdk 34
         versionCode vcode
         versionName "1.0.${vcode}"
+        buildConfigField 'String', 'ACCOUNT_URL', publicSetting('projectURL', 'https://[a-z0-9.-]+')
+        buildConfigField 'String', 'ACCOUNT_PUBLIC_KEY', publicSetting('publishableKey', 'sb_publishable_[a-zA-Z0-9_-]+')
     }
 
     signingConfigs {

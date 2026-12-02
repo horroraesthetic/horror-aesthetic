@@ -5,6 +5,8 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
@@ -19,6 +21,14 @@ public class MainActivity extends Activity {
     private static final String HOST = "horroraesthetic.github.io";
     private WebView web;
     private NightBridge nightBridge;
+    private SocialBridge socialBridge;
+    private final Handler foreground = new Handler(Looper.getMainLooper());
+    private final Runnable checkNotices = new Runnable() {
+        @Override public void run() {
+            SocialNotifications.check(MainActivity.this, null, false);
+            foreground.postDelayed(this, 30_000L);
+        }
+    };
 
     private static boolean ownUrl(Uri uri) {
         return uri != null && "https".equals(uri.getScheme()) && HOST.equals(uri.getHost()) &&
@@ -54,6 +64,8 @@ public class MainActivity extends Activity {
         s.setUserAgentString(s.getUserAgentString() + " HorrorAestheticApp/1");
 
         nightBridge = new NightBridge(this, web);
+        socialBridge = new SocialBridge(this, web);
+        if (SocialNotifications.state(this).has("token")) SocialNotifications.schedule(this);
         YokaiWidget.refresh(this);
 
         web.setWebChromeClient(new WebChromeClient());
@@ -114,6 +126,7 @@ public class MainActivity extends Activity {
         if (request == NightBridge.NOTIFICATION_PERMISSION && nightBridge != null) {
             nightBridge.notificationPermissionResult();
         }
+        if (request == SocialBridge.REQUEST_PERMISSION && socialBridge != null) socialBridge.permissionResult();
     }
 
     @Override
@@ -123,8 +136,16 @@ public class MainActivity extends Activity {
     }
 
     @Override
-    protected void onPause() { super.onPause(); web.onPause(); }
+    protected void onPause() {
+        foreground.removeCallbacks(checkNotices);
+        super.onPause();
+        web.onPause();
+    }
 
     @Override
-    protected void onResume() { super.onResume(); web.onResume(); }
+    protected void onResume() {
+        super.onResume();
+        web.onResume();
+        foreground.post(checkNotices);
+    }
 }

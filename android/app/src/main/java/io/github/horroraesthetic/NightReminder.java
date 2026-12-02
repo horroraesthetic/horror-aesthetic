@@ -75,6 +75,7 @@ public final class NightReminder extends BroadcastReceiver {
                     .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             PendingIntent click = PendingIntent.getActivity(context, REQUEST, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
             Notification.Builder notice = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(context, CHANNEL) : new Notification.Builder(context);
+            if (Build.VERSION.SDK_INT < 26) notice.setDefaults(Notification.DEFAULT_SOUND);
             String filmTitle = film.getString(ru ? 2 : 1);
             RemoteViews card = new RemoteViews(context.getPackageName(), R.layout.night_notice);
             card.setTextViewText(R.id.notice_title, title);

@@ -8,12 +8,14 @@ on:
     branches: [main]
     paths:
       - 'android/**'
+      - 'account/config.js'
       - 'app/night-data/**'
       - '.github/workflows/android.yml'
   push:
     branches: [main]
     paths:
       - 'android/**'
+      - 'account/config.js'
       - 'app/night-data/**'
       - '.github/workflows/android.yml'
 

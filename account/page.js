@@ -59,6 +59,9 @@ const accountURL = (key, value) => {
 };
 const profileURL = handle => accountURL('u', handle);
 const ownerID = () => account.recovering ? undefined : account.user?.id;
+function syncAndroidOwner() {
+  window.HASocial?.postMessage(JSON.stringify({action:'sync',owner:account.user?.id || '',lang:language}));
+}
 const notifications = createNotifications({requested:notificationsRequested, translate:t, accountURL, ownerID});
 const socialProfile = createSocialProfile({host:byId('acc-social-summary'), translate:t, accountURL, ownerID});
 const connections = connectionsRequested ? createConnections({
@@ -647,6 +650,7 @@ for (const control of languages) control.addEventListener('click', () => {
   inbox?.localize();
   connections?.localize();
   notifications.localize();
+  syncAndroidOwner();
   if (publicData) profileView(publicData);
   else if (ownData) profileView(ownData, true);
   else if (!profile.hidden) {
@@ -684,7 +688,10 @@ if (!account.configured) {
     [client, filmIndex] = await Promise.all([
       account.startAccount(), loadFilmIndex().catch(() => new Map()), window.HA_DIARY?.ready(),
     ]);
-    const showNotifications = () => notifications.show(client);
+    const showNotifications = () => {
+      notifications.show(client);
+      syncAndroidOwner();
+    };
     document.addEventListener('ha-account-session', showNotifications);
     showNotifications();
     if (isPublicView) {

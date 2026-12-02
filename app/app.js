@@ -270,9 +270,17 @@
   var hist=[0,0,0,0,0,0,0,0,0,0];rated.forEach(function(f){hist[d[f[0]].r-1]++});var mx=Math.max.apply(null,hist)||1;
   var dir={},dec={};seen.forEach(function(f){if(f[4])dir[f[4]]=(dir[f[4]]||0)+1;var k=Math.floor(f[3]/10)*10+"s";dec[k]=(dec[k]||0)+1});
   function top(o){var k=Object.keys(o).sort(function(a,b){return o[b]-o[a]})[0];return k?k:"—"}
+  function profileLink(href,ru,en){return '<a class="profile-link" href="'+href+'"><span>'+T(ru,en)+'</span><span class="app-arrow" aria-hidden="true"></span></a>'}
   return pageTitle(T("Профиль","Profile"))+'<div class="lvl viewer-level"><p class="eyebrow">'+T("Ваш уровень","Your level")+'</p><b>'+esc(T(L[lv][1],L[lv][2]))+'</b><small>'+(next?T("До «"+next[1]+"»: ещё "+(next[0]-n),"To "+next[2]+": "+(next[0]-n)+" more"):T("Максимальный уровень","Top level"))+'</small><div class="bar"><i style="width:'+pct+'%"></i></div></div>'+
-  '<a class="profile-link" href="../account/?from=app"><span>'+T("Аккаунт и синхронизация","Account and sync")+'</span><span class="app-arrow" aria-hidden="true"></span></a>'+
-  '<a class="profile-link" href="../#badges"><span>'+T("Значки и серия","Badges and streak")+'</span><span class="app-arrow" aria-hidden="true"></span></a>'+apkCard()+
+  '<div class="app-profile-links">'+
+    profileLink('../account/?from=app','Мой профиль','My profile')+
+    profileLink('../account/?notifications=1&from=app','Уведомления','Notifications')+
+    profileLink('../account/?messages=1&from=app','Сообщения','Messages')+
+    profileLink('../account/?connections=1&from=app','Мои связи','My connections')+
+    profileLink('../profiles/?from=app','Люди','People')+
+    profileLink('../','Весь сайт','Full website')+
+  '</div><section class="night-card app-phone-notices" id="app-phone-notices" hidden></section>'+
+  profileLink('../#badges','Значки и серия','Badges and streak')+apkCard()+
   '<div class="stats"><div class="stat"><b>'+n+'</b><small>'+T("Просмотрено","Watched")+'</small></div><div class="stat"><b>'+(avg?avg.toFixed(1):"—")+'</b><small>'+T("Средняя оценка","Average rating")+'</small></div><div class="stat"><b>'+likes+'</b><small>'+T("Нравится","Liked")+'</small></div><div class="stat"><b>'+wl+'</b><small>'+T("Хочу","Watchlist")+'</small></div></div>'+
   '<h2 class="sh">'+T("Оценки","Ratings")+'</h2><div class="hist">'+hist.map(function(c,i){return '<div style="--value:'+Math.round(c/mx*100)+'%" title="'+((i+1)/2)+' · '+c+'"><span>'+((i+1)/2)+'</span></div>'}).join("")+'</div>'+
   '<div class="stats stats-text"><div class="stat"><b>'+esc(top(dec))+'</b><small>'+T("Любимое десятилетие","Favourite decade")+'</small></div><div class="stat"><b>'+esc(top(dir))+'</b><small>'+T("Любимый режиссёр","Favourite director")+'</small></div></div>'+
@@ -396,6 +404,7 @@
   else if(sub)A.innerHTML='<div class="empty">'+T("Раздел недоступен.","Section unavailable.")+'</div>';
   else A.innerHTML=({home:vHome,films:vFilms,diary:vDiary,lists:vLists,me:vMe})[v]();
   if(v==="films"){fillFilms();if(!findReviews)loadFinder().then(fillFilms).catch(function(){})}
+  if(v==="me")document.dispatchEvent(new Event("ha-app-render"));
   shownDay=D.today();
   window.scrollTo(0,0)}
  A.addEventListener("input",function(e){if(e.target.id==="q"){filt.q=e.target.value;shown=60;fillFilms()}});

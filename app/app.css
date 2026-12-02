@@ -610,6 +610,12 @@ h1 { line-height: 1.08; overflow-wrap: anywhere; }
   font-weight: 700;
 }
 .profile-link span:last-child { color: var(--red); }
+.app-profile-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; margin-block: 12px; }
+.app-profile-links .profile-link { min-width: 0; margin: 0; }
+.app-phone-notices h2 { margin: 0 0 5px; font-size: 19px; }
+.app-phone-notices p { margin: 0 0 10px; }
+.app-phone-notices p:last-child { margin: 8px 0 0; }
+.app-phone-notices .go { margin: 0 6px 6px 0; }
 .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .stat { padding: 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); }
 .stat b { display: block; font: 800 clamp(26px, 8vw, 40px)/1.05 var(--f-head); overflow-wrap: anywhere; }
