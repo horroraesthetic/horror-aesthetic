@@ -1,0 +1,53 @@
+a.ha-creator-card {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(7px, 2vw, 14px);
+  margin: 0 0 14px;
+  padding: 8px clamp(8px, 2vw, 16px);
+  border: 1px solid #77414a;
+  border-inline-start: 3px solid #d04c5d;
+  background: linear-gradient(112deg, #36121c, #180d14 60%, #210d15);
+  color: #f3e7df;
+  text-decoration: none;
+}
+
+a.ha-creator-card:hover {
+  border-color: #df7180;
+  background: linear-gradient(112deg, #491a28, #1d1018 60%, #32121f);
+  color: #fff3e7;
+}
+
+.ha-creator-card:focus-visible {
+  outline: 2px solid #ffa5ad;
+  outline-offset: 3px;
+}
+
+.ha-creator-card img {
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+
+.ha-creator-card__copy {
+  display: grid;
+  gap: 3px;
+  font: 500 13px/1.26 system-ui, sans-serif;
+  color: #e4bbc0;
+  overflow-wrap: anywhere;
+}
+
+.ha-creator-card__copy strong {
+  color: #f3e7df;
+  font: 800 clamp(14px, 2.8vw, 19px)/1.14 "Playfair Display", Georgia, serif;
+}
+
+.ha-creator-card__open {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #ffe3e5;
+  font: 650 12px/1.2 system-ui, sans-serif;
+}
