@@ -6442,7 +6442,49 @@
       "attribution": "Original artwork · HORROR AESTHETIC",
       "notes": "Original AI-assisted archive artwork created for HORROR AESTHETIC.",
       "src": "../img/posters/mimic-1997-archive.webp"
-    }
+    },
+      {
+        "title": "Door",
+        "year": 1988,
+        "candidate": "../img/posters/door-1988-archive.webp",
+        "status": "original-artwork",
+        "approved": true,
+        "creator": "HORROR AESTHETIC",
+        "source_page": null,
+        "license": "Original artwork created for HORROR AESTHETIC",
+        "license_url": null,
+        "attribution": "Original artwork · HORROR AESTHETIC",
+        "notes": "Original AI-assisted archive artwork for HORROR AESTHETIC; not a theatrical poster or a film still.",
+        "src": "../img/posters/door-1988-archive.webp"
+      },
+      {
+        "title": "The Guard from Underground",
+        "year": 1992,
+        "candidate": "../img/posters/the-guard-from-underground-1992-archive.webp",
+        "status": "original-artwork",
+        "approved": true,
+        "creator": "HORROR AESTHETIC",
+        "source_page": null,
+        "license": "Original artwork created for HORROR AESTHETIC",
+        "license_url": null,
+        "attribution": "Original artwork · HORROR AESTHETIC",
+        "notes": "Original AI-assisted archive artwork for HORROR AESTHETIC; not a theatrical poster or a film still.",
+        "src": "../img/posters/the-guard-from-underground-1992-archive.webp"
+      },
+      {
+        "title": "Séance",
+        "year": 2000,
+        "candidate": "../img/posters/seance00-archive.webp",
+        "status": "original-artwork",
+        "approved": true,
+        "creator": "HORROR AESTHETIC",
+        "source_page": null,
+        "license": "Original artwork created for HORROR AESTHETIC",
+        "license_url": null,
+        "attribution": "Original artwork · HORROR AESTHETIC",
+        "notes": "Original AI-assisted archive artwork for HORROR AESTHETIC; not a theatrical poster or a film still.",
+        "src": "../img/posters/seance00-archive.webp"
+      }
   ],
   "research_log": {
     "checked_on": "2026-11-18",
