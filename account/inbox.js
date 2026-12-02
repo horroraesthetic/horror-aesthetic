@@ -4,7 +4,7 @@ import {showImage} from './profile-art.js?v=1';
 const threadPage = 30;
 const messagePage = 40;
 
-export function createInbox({ownerID, translate:t, profileURL, recipient, showUnread}) {
+export function createInbox({ownerID, translate:t, profileURL, recipient, conversation, showUnread}) {
   const byId = id => document.getElementById('acc-' + id);
   const host = byId('inbox');
   const list = byId('thread-list');
@@ -424,7 +424,18 @@ export function createInbox({ownerID, translate:t, profileURL, recipient, showUn
       if (!state) return;
       try {
         await loadThreads(state);
-        if (live(state) && state.lookup === 0) await composeTo(state, recipient);
+        if (!live(state) || state.lookup !== 0) return;
+        if (!conversation) {
+          await composeTo(state, recipient);
+          return;
+        }
+        const thread = state.threads.find(row => row.peer === conversation);
+        if (thread) {
+          open(state, thread, false);
+          return;
+        }
+        const messages = await rpc(state, 'read_profile_thread', {conversation_peer:conversation, before_id:null});
+        if (live(state) && state.lookup === 0 && messages.length) open(state, {peer:conversation}, false);
       } catch (_) { handleError(state, status, failed()); }
     },
     localize() {

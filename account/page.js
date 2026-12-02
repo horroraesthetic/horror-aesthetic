@@ -3,9 +3,10 @@ import {createFinder} from '../film-finder.js?v=1';
 import {listLink, makeShareToken, readLists} from '../film-list-store.js?v=2';
 import * as account from './sync.js?v=1';
 import {profileArt, showImage, themes} from './profile-art.js?v=1';
-import {createInbox} from './inbox.js?v=2';
+import {createInbox} from './inbox.js?v=3';
 import {initials, profileHandle} from './profile-labels.js?v=1';
 import {createConnections, createSocialProfile} from './profile-connections.js?v=1';
+import {createNotifications} from './notifications.js?v=1';
 
 const root = document.documentElement;
 const byId = id => document.getElementById(id);
@@ -20,9 +21,11 @@ const publicHandle = params.get('u');
 const creatorRequested = params.get('creator') === '1';
 const isPublicView = creatorRequested || publicHandle !== null;
 const inboxRequested = !isPublicView && params.get('messages') === '1';
-const connectionsRequested = !isPublicView && !inboxRequested && params.get('connections') === '1';
-const editorRequested = !isPublicView && !inboxRequested && !connectionsRequested && params.get('edit') === '1';
+const notificationsRequested = !isPublicView && !inboxRequested && params.get('notifications') === '1';
+const connectionsRequested = !isPublicView && !inboxRequested && !notificationsRequested && params.get('connections') === '1';
+const editorRequested = !isPublicView && !inboxRequested && !connectionsRequested && !notificationsRequested && params.get('edit') === '1';
 const target = profileHandle(params.get('to'));
+const conversation = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(params.get('peer') || '') ? params.get('peer').toLowerCase() : null;
 const returnValue = params.get('return_profile');
 const returnProfile = returnValue === '@creator' ? returnValue : profileHandle(returnValue);
 const fromApp = params.get('from') === 'app' || navigator.userAgent.includes('HorrorAestheticApp');
@@ -56,6 +59,7 @@ const accountURL = (key, value) => {
 };
 const profileURL = handle => accountURL('u', handle);
 const ownerID = () => account.recovering ? undefined : account.user?.id;
+const notifications = createNotifications({requested:notificationsRequested, translate:t, accountURL, ownerID});
 const socialProfile = createSocialProfile({host:byId('acc-social-summary'), translate:t, accountURL, ownerID});
 const connections = connectionsRequested ? createConnections({
   host:byId('acc-connections'), translate:t, accountURL, ownerID, initialTab:params.get('tab'),
@@ -78,7 +82,7 @@ async function refreshUnread() {
 const art = profileArt(() => account.user?.id, t);
 const inbox = inboxRequested ? createInbox({
   ownerID:() => account.user?.id, translate:t, profileURL,
-  recipient:target, showUnread,
+  recipient:target, conversation, showUnread,
 }) : null;
 const themeOf = value => Object.hasOwn(themes, value) ? value : 'crimson';
 const themeField = byId('acc-theme');
@@ -227,7 +231,7 @@ async function memberView() {
   const user = account.user;
   byId('acc-auth').hidden = !!user;
   byId('acc-recovery').hidden = !account.recovering;
-  byId('acc-member').hidden = !user || account.recovering || inboxRequested || connectionsRequested;
+  byId('acc-member').hidden = !user || account.recovering || inboxRequested || connectionsRequested || notificationsRequested;
   if (!user || account.recovering) {
     displayedOwner = null;
     ownData = null;
@@ -248,6 +252,7 @@ async function memberView() {
     connections.show(client, user.id);
     return;
   }
+  if (notificationsRequested) return;
   if (returnProfile && !editorRequested) {
     location.replace(returnProfile === '@creator' ? accountURL('creator', '1') : profileURL(returnProfile));
     return;
@@ -438,6 +443,7 @@ const shareField = byId('acc-profile-url');
 function pageTitle() {
   if (isPublicView) return t('Профиль', 'Profile');
   return inboxRequested ? t('Сообщения', 'Messages') :
+    notificationsRequested ? t('Уведомления', 'Notifications') :
     connectionsRequested ? t('Связи', 'Connections') :
     editorRequested ? t('Редактировать профиль', 'Edit profile') : t('Мой профиль', 'My profile');
 }
@@ -614,6 +620,7 @@ async function profileView(data, own = false) {
     return control;
   });
   function applyFilter() {
+    byId('acc-public-content').dataset.filter = profileFilter;
     for (const control of controls) control.setAttribute('aria-pressed', String(control.dataset.profileFilter === profileFilter));
     for (const panel of panels) panel.hidden = profileFilter !== 'all' && panel.dataset.profileSection !== profileFilter;
   }
@@ -629,6 +636,7 @@ function localize() {
   byId('acc-share-url').setAttribute('aria-label', t('Ссылка на профиль', 'Profile link'));
   shareField.setAttribute('aria-label', t('Ссылка на профиль', 'Profile link'));
   byId('acc-navigation').setAttribute('aria-label', t('Аккаунт', 'Account'));
+  byId('acc-notice-filters').setAttribute('aria-label', t('Фильтр уведомлений', 'Notification filter'));
   title.textContent = pageTitle();
   for (const button of languages) button.setAttribute('aria-pressed', String(button.dataset.language === language));
 }
@@ -638,6 +646,7 @@ for (const control of languages) control.addEventListener('click', () => {
   localize();
   inbox?.localize();
   connections?.localize();
+  notifications.localize();
   if (publicData) profileView(publicData);
   else if (ownData) profileView(ownData, true);
   else if (!profile.hidden) {
@@ -650,8 +659,10 @@ for (const control of languages) control.addEventListener('click', () => {
 });
 
 localize();
+notifications.localize();
 byId('acc-nav-profile').href = accountURL();
 byId('acc-nav-messages').href = accountURL('messages', '1');
+byId('acc-nav-notifications').href = accountURL('notifications', '1');
 byId('acc-edit-link').href = accountURL('edit', '1');
 byId('acc-app').hidden = !fromApp;
 if (fromApp) {
@@ -661,7 +672,9 @@ if (fromApp) {
   byId('acc-nav-people').href = directoryURL;
   document.querySelector('.acc-find-people').href = directoryURL;
 }
-if (!isPublicView) {
+if (notificationsRequested) {
+  byId('acc-nav-notifications').setAttribute('aria-current', 'page');
+} else if (!isPublicView) {
   byId(inboxRequested ? 'acc-nav-messages' : 'acc-nav-profile').setAttribute('aria-current', 'page');
 }
 if (!account.configured) {
@@ -671,6 +684,9 @@ if (!account.configured) {
     [client, filmIndex] = await Promise.all([
       account.startAccount(), loadFilmIndex().catch(() => new Map()), window.HA_DIARY?.ready(),
     ]);
+    const showNotifications = () => notifications.show(client);
+    document.addEventListener('ha-account-session', showNotifications);
+    showNotifications();
     if (isPublicView) {
       if (creatorRequested || profileHandle(publicHandle)) {
         const result = await client.rpc('read_public_profile', {

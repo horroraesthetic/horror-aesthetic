@@ -12,15 +12,33 @@
   <link rel="stylesheet" href="account.css?v=4">
   <link rel="stylesheet" href="social.css?v=3">
   <link rel="stylesheet" href="connections.css?v=1">
+  <link rel="stylesheet" href="profile-hub.css?v=1">
   <script defer src="../diary.js?v=10"></script>
-  <script type="module" src="page.js?v=6"></script>
+  <script type="module" src="page.js?v=7"></script>
 </head>
 <body class="ha-similar-page acc-page">
+  <svg class="acc-icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="acc-icon-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="acc-icon-message" viewBox="0 0 24 24"><path d="M20 5H4a1 1 0 0 0-1 1v11l4-3h13a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1Z"/><path d="M8 9.5h8"/></symbol>
+    <symbol id="acc-icon-friend" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19v-1a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v1m4-11v6m-3-3h6"/></symbol>
+    <symbol id="acc-icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="acc-icon-heart" viewBox="0 0 24 24"><path d="M20.8 5.7a5 5 0 0 0-7.1 0L12 7.4l-1.7-1.7a5 5 0 0 0-7.1 7.1l1.7 1.7 7.1 7.1 7.1-7.1 1.7-1.7a5 5 0 0 0 0-7.1Z"/></symbol>
+    <symbol id="acc-icon-news" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8m-8 4h5"/></symbol>
+    <symbol id="acc-icon-app" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 17h4"/></symbol>
+  </svg>
   <header class="acc-site-header">
     <div class="ha-similar-top acc-site-top">
       <a class="ha-similar-brand" href="../"><img src="../app/torii-mark.webp" alt="" width="34" height="34"> HORROR AESTHETIC</a>
       <div class="acc-site-controls">
-        <a id="acc-app" href="../app/#me" hidden><span lang="ru">В приложение</span><span lang="en">Back to app</span></a>
+        <a id="acc-app" href="../app/#me" hidden>
+          <svg class="acc-icon" aria-hidden="true"><use href="#acc-icon-app"></use></svg>
+          <span class="acc-app-label"><span lang="ru">В приложение</span><span lang="en">Back to app</span></span>
+        </a>
+        <a id="acc-nav-notifications" class="acc-bell" href="?notifications=1" hidden>
+          <svg class="acc-icon" aria-hidden="true"><use href="#acc-icon-bell"></use></svg>
+          <span class="acc-sr" lang="ru">Уведомления</span><span class="acc-sr" lang="en">Notifications</span>
+          <span id="acc-bell-count" class="acc-bell-count" aria-hidden="true" hidden></span>
+        </a>
         <div class="acc-language">
           <button type="button" data-language="ru" aria-label="Русский" aria-pressed="true">RU</button>
           <button type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
@@ -35,31 +53,46 @@
       <a href="../my-lists/"><span lang="ru">Списки</span><span lang="en">Lists</span></a>
     </nav>
   </header>
+  <div id="acc-notice-pop" class="acc-notice-pop" hidden>
+    <a class="ha-similar-open-review" href="?notifications=1" id="acc-notice-open">
+      <svg class="acc-icon" aria-hidden="true"><use href="#acc-icon-bell"></use></svg>
+      <span role="status" id="acc-notice-pop-text"></span>
+    </a>
+  </div>
   <main class="acc-main">
     <header id="acc-heading">
       <div id="acc-public-cover" class="acc-cover" hidden>
         <img id="acc-cover" width="1280" height="400" alt="" hidden>
       </div>
       <div class="acc-heading-info">
-        <div class="acc-identity-bar">
-          <div class="acc-avatar acc-profile-avatar" id="acc-avatar-frame" aria-hidden="true" hidden>
-            <span id="acc-avatar-initials"></span>
-            <img id="acc-avatar" width="96" height="96" alt="" hidden>
-          </div>
-          <div class="acc-heading-copy">
-            <h1 id="acc-title"><span lang="ru">Аккаунт</span><span lang="en">Account</span></h1>
-            <div class="acc-profile-meta">
-              <p id="acc-creator-handle" class="acc-handle" hidden></p>
-              <span id="acc-visibility" class="acc-visibility" hidden></span>
+        <div class="acc-profile-identity">
+          <div class="acc-identity-bar">
+            <div class="acc-avatar acc-profile-avatar" id="acc-avatar-frame" aria-hidden="true" hidden>
+              <span id="acc-avatar-initials"></span>
+              <img id="acc-avatar" width="96" height="96" alt="" hidden>
+            </div>
+            <div class="acc-heading-copy">
+              <h1 id="acc-title"><span lang="ru">Аккаунт</span><span lang="en">Account</span></h1>
+              <div class="acc-profile-meta">
+                <p id="acc-creator-handle" class="acc-handle" hidden></p>
+                <span id="acc-visibility" class="acc-visibility" hidden></span>
+              </div>
             </div>
           </div>
+          <div id="acc-creator-mark" class="acc-creator-mark" hidden>
+            <img src="../app/torii-mark.webp" width="30" height="30" alt="">
+            <span lang="ru">Создатель и разработчик HORROR AESTHETIC</span>
+            <span lang="en">Creator and developer of HORROR AESTHETIC</span>
+          </div>
+          <p id="acc-bio" class="acc-bio" hidden></p>
+          <div class="acc-hero-actions" id="acc-hero-actions">
+            <a id="acc-write" class="ha-similar-open-review acc-primary" hidden><svg class="acc-icon" aria-hidden="true"><use href="#acc-icon-message"></use></svg><span lang="ru">Написать сообщение</span><span lang="en">Send a message</span></a>
+            <a id="acc-edit-link" href="?edit=1" class="ha-similar-open-review acc-primary" hidden><span lang="ru">Редактировать профиль</span><span lang="en">Edit profile</span></a>
+            <button type="button" id="acc-share" class="ha-similar-action" hidden><span lang="ru">Поделиться</span><span lang="en">Share profile</span></button>
+          </div>
+          <p id="acc-share-status" class="acc-status" role="status"></p>
+          <input id="acc-profile-url" class="acc-link-field" type="url" readonly hidden aria-label="Profile link">
         </div>
-        <div id="acc-creator-mark" class="acc-creator-mark" hidden>
-          <img src="../app/torii-mark.webp" width="30" height="30" alt="">
-          <span lang="ru">Создатель и разработчик HORROR AESTHETIC</span>
-          <span lang="en">Creator and developer of HORROR AESTHETIC</span>
-        </div>
-        <p id="acc-bio" class="acc-bio" hidden></p>
         <section id="acc-social-summary" class="acc-social-summary" hidden>
           <dl class="acc-social-counts">
             <div><dt><span lang="ru">Подписчики</span><span lang="en">Followers</span></dt><dd data-social-count="followers"></dd></div>
@@ -70,13 +103,6 @@
           <div class="acc-social-actions"></div>
           <p class="acc-status acc-social-status" role="status"></p>
         </section>
-        <div class="acc-hero-actions" id="acc-hero-actions">
-          <a id="acc-write" class="ha-similar-open-review acc-primary" hidden><span lang="ru">Написать сообщение</span><span lang="en">Send a message</span></a>
-          <a id="acc-edit-link" href="?edit=1" class="ha-similar-open-review acc-primary" hidden><span lang="ru">Редактировать профиль</span><span lang="en">Edit profile</span></a>
-          <button type="button" id="acc-share" class="ha-similar-action" hidden><span lang="ru">Поделиться</span><span lang="en">Share profile</span></button>
-        </div>
-        <p id="acc-share-status" class="acc-status" role="status"></p>
-        <input id="acc-profile-url" class="acc-link-field" type="url" readonly hidden aria-label="Profile link">
       </div>
     </header>
     <p id="acc-status" role="status" class="acc-status"></p>
@@ -103,6 +129,23 @@
         <input id="acc-replacement" type="password" name="password" minlength="8" autocomplete="new-password" required>
         <button type="submit" class="ha-similar-action acc-primary"><span lang="ru">Сохранить пароль</span><span lang="en">Save password</span></button>
       </form>
+    </section>
+
+    <section id="acc-notifications" class="acc-panel acc-notifications" hidden>
+      <div class="acc-notice-tools">
+        <div class="acc-filters" role="group" id="acc-notice-filters">
+          <button type="button" data-notice-filter="all" aria-pressed="true"><span lang="ru">Все</span><span lang="en">All</span></button>
+          <button type="button" data-notice-filter="unread" aria-pressed="false"><span lang="ru">Непрочитанные</span><span lang="en">Unread</span></button>
+          <button type="button" data-notice-filter="news" aria-pressed="false"><span lang="ru">Новости</span><span lang="en">News</span></button>
+        </div>
+        <button type="button" class="ha-similar-action" id="acc-notice-seen">
+          <svg class="acc-icon" aria-hidden="true"><use href="#acc-icon-check"></use></svg>
+          <span lang="ru">Прочитать все</span><span lang="en">Mark all as read</span>
+        </button>
+      </div>
+      <p class="acc-status acc-notice-status" id="acc-notice-status" role="status"></p>
+      <ul class="acc-notice-list" id="acc-notice-list"></ul>
+      <button type="button" class="ha-similar-action" id="acc-notice-more" hidden></button>
     </section>
 
     <section id="acc-connections" class="acc-panel acc-connections" hidden>

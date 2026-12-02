@@ -1,5 +1,5 @@
 /* HORROR AESTHETIC — offline-first shell, network-first pages */
-const CACHE_VERSION = 'ha-v329';
+const CACHE_VERSION = 'ha-v330';
 const MAX_RUNTIME_ENTRIES = 180;
 const BASE = '/horror-aesthetic/';
 const OFFLINE_URL = BASE + 'offline.html';
@@ -30,9 +30,10 @@ const SHELL = [
   BASE + 'screening-room/index.html', BASE + 'screening-room/screening-room.js?v=3', BASE + 'screening-room/screening-room.css?v=2',
   BASE + 'diary.js?v=9', BASE + 'review-layout.css?v=1',
   BASE + 'diary.js?v=10', BASE + 'account/', BASE + 'account/index.html',
-  BASE + 'account/config.js?v=1', BASE + 'account/page.js?v=6', BASE + 'account/account.css?v=4',
+  BASE + 'account/config.js?v=1', BASE + 'account/page.js?v=7', BASE + 'account/account.css?v=4',
   BASE + 'account/connections.css?v=1', BASE + 'account/profile-connections.js?v=1',
-  BASE + 'account/social.css?v=3', BASE + 'account/profile-art.js?v=1', BASE + 'account/inbox.js?v=2',
+  BASE + 'account/profile-hub.css?v=1', BASE + 'account/notifications.js?v=1',
+  BASE + 'account/social.css?v=3', BASE + 'account/profile-art.js?v=1', BASE + 'account/inbox.js?v=3',
   BASE + 'account/profile-labels.js?v=1', BASE + 'img/mag/stairwell-red.webp',
   BASE + 'account/sync.js?v=1', BASE + 'account/sync-state.js?v=1', BASE + 'account/vendor/supabase-2.120.0.js',
   BASE + 'data/poster-rights.json', BASE + 'data/film-strip.json',
