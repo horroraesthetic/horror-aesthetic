@@ -354,3 +354,33 @@ test('mobile homepage does not have horizontal document overflow', async ({ page
   }));
   expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 4);
 });
+
+test('creator links open the verified profile and ordinary profiles have no creator mark', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('ha-lang', 'ru'));
+  await page.route('**/rest/v1/rpc/read_public_profile', route => {
+    const {profile_handle: handle} = route.request().postDataJSON();
+    const isCreator = handle === '@creator' || handle === 'horroraesthetic';
+    return route.fulfill({ json: {
+      handle: isCreator ? 'horroraesthetic' : handle,
+      display_name: 'HORROR AESTHETIC',
+      is_creator: isCreator,
+      favorites: [], reviews: [], lists: [],
+    } });
+  });
+
+  await page.goto('./', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('link', {name: /Создатель и разработчик сайта/}).click();
+  await expect(page).toHaveURL(/\/account\/\?creator=1$/);
+  await expect(page.getByText('Создатель и разработчик HORROR AESTHETIC', {exact:true})).toBeVisible();
+  await expect(page.getByText('@horroraesthetic', {exact:true})).toBeVisible();
+  await page.getByRole('button', {name:'English'}).click();
+  await expect(page.getByText('Creator and developer of HORROR AESTHETIC', {exact:true})).toBeVisible();
+
+  await page.goto('./team/', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('link', {name: /Создатель и разработчик сайта/})).toHaveAttribute('href', '/horror-aesthetic/account/?creator=1');
+  await page.goto('./account/?u=horroraesthetic', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#acc-creator-mark')).toBeVisible();
+  await page.goto('./account/?u=ordinary_profile', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('heading', {name:'HORROR AESTHETIC', exact:true})).toBeVisible();
+  await expect(page.locator('#acc-creator-mark')).toBeHidden();
+});

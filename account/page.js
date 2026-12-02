@@ -13,6 +13,7 @@ const profileStatus = byId('acc-profile-status');
 const here = new URL('./', import.meta.url);
 const params = new URL(location.href).searchParams;
 const publicHandle = params.get('u');
+const creatorRequested = params.get('creator') === '1';
 let language = 'ru';
 let client;
 let filmIndex = new Map();
@@ -315,6 +316,12 @@ async function publicView(data) {
     return;
   }
   byId('acc-title').textContent = data.display_name;
+  const isCreator = data.is_creator === true;
+  byId('acc-heading').classList.toggle('acc-creator-heading', isCreator);
+  byId('acc-creator-mark').hidden = !isCreator;
+  const handle = byId('acc-creator-handle');
+  handle.hidden = !isCreator;
+  handle.textContent = isCreator ? `@${data.handle}` : '';
   const known = (data.favorites || []).filter(id => filmIndex.has(id));
   if (known.length) {
     const picks = element('ul', 'acc-content');
@@ -382,9 +389,11 @@ if (!account.configured) {
     [client, filmIndex] = await Promise.all([
       account.startAccount(), loadFilmIndex().catch(() => new Map()), window.HA_DIARY?.ready(),
     ]);
-    if (publicHandle !== null) {
-      if (/^[a-z0-9_]{3,24}$/.test(publicHandle)) {
-        const result = await client.rpc('read_public_profile', {profile_handle:publicHandle});
+    if (creatorRequested || publicHandle !== null) {
+      if (creatorRequested || /^[a-z0-9_]{3,24}$/.test(publicHandle)) {
+        const result = await client.rpc('read_public_profile', {
+          profile_handle: creatorRequested ? '@creator' : publicHandle,
+        });
         if (result.error) throw result.error;
         publicData = result.data;
       }
