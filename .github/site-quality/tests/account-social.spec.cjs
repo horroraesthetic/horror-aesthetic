@@ -59,6 +59,7 @@ test('profile artwork uploads and the public profile shows its selected theme an
   });
 
   await page.goto('./account/', {waitUntil:'domcontentloaded'});
+  await expect(page.locator('#acc-upload-avatar')).toBeVisible();
   await expect(page.locator('#acc-upload-avatar')).toBeEnabled();
   await page.locator('#acc-upload-avatar').setInputFiles(sample);
   await expect(page.locator('#acc-edit-avatar')).toBeVisible();
