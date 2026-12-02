@@ -25,7 +25,7 @@ const SHELL = [
   BASE + 'editorial-covers.css?v=1', BASE + 'editorial-covers.css?v=2', BASE + 'editorial-covers.css?v=3',
   BASE + 'img/achievements/achievement-icons.webp',
   BASE + 'film-library.js?v=1', BASE + 'film-library.js?v=2', BASE + 'data/catalogue.json', BASE + 'data/search-index.json',
-  BASE + 'screening-room/index.html', BASE + 'screening-room/screening-room.js?v=2', BASE + 'screening-room/screening-room.css?v=2',
+  BASE + 'screening-room/index.html', BASE + 'screening-room/screening-room.js?v=3', BASE + 'screening-room/screening-room.css?v=2',
   BASE + 'diary.js?v=9', BASE + 'review-layout.css?v=1',
   BASE + 'diary.js?v=10', BASE + 'account/', BASE + 'account/index.html',
   BASE + 'account/config.js?v=1', BASE + 'account/page.js?v=1', BASE + 'account/account.css?v=1',

@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../similar-films.css?v=3">
   <link rel="stylesheet" href="screening-room.css?v=2">
   <script defer src="../diary.js?v=10"></script>
-  <script type="module" src="screening-room.js?v=2"></script>
+  <script type="module" src="screening-room.js?v=3"></script>
 </head>
 <body class="ha-similar-page">
   <header class="ha-similar-top">
@@ -64,8 +64,8 @@
     <details class="sr-backup">
       <summary><span lang="ru">Резервная копия дневника</span><span lang="en">Diary backup</span></summary>
       <p><span lang="ru">Дневник хранится в этом браузере. Скачайте копию, чтобы перенести записи на другое устройство.</span><span lang="en">Your diary lives in this browser. Download a copy to move it to another device.</span></p>
-      <button type="button" id="sr-export" class="ha-similar-action"><span lang="ru">Скачать JSON</span><span lang="en">Download JSON</span></button>
-      <button type="button" id="sr-import" class="ha-similar-action"><span lang="ru">Импортировать JSON</span><span lang="en">Import JSON</span></button>
+      <button type="button" id="sr-export" class="ha-similar-action" disabled><span lang="ru">Скачать JSON</span><span lang="en">Download JSON</span></button>
+      <button type="button" id="sr-import" class="ha-similar-action" disabled><span lang="ru">Импортировать JSON</span><span lang="en">Import JSON</span></button>
       <input id="sr-file" type="file" accept=".json,application/json" hidden>
     </details>
   </main>
