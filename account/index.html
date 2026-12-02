@@ -9,9 +9,10 @@
   <link rel="icon" href="../favicon-48.png">
   <link rel="stylesheet" href="../cinema-system.css?v=2">
   <link rel="stylesheet" href="../similar-films.css?v=3">
-  <link rel="stylesheet" href="account.css?v=2">
+  <link rel="stylesheet" href="account.css?v=3">
+  <link rel="stylesheet" href="social.css?v=1">
   <script defer src="../diary.js?v=10"></script>
-  <script type="module" src="page.js?v=2"></script>
+  <script type="module" src="page.js?v=3"></script>
 </head>
 <body class="ha-similar-page">
   <header class="ha-similar-top">
@@ -19,6 +20,7 @@
     <nav aria-label="Horror Aesthetic">
       <a href="../screening-room/"><span lang="ru">Дневник</span><span lang="en">Diary</span></a>
       <a href="../my-lists/"><span lang="ru">Мои списки</span><span lang="en">My lists</span></a>
+      <a id="acc-nav-messages" href="?messages=1"><span lang="ru">Сообщения</span><span lang="en">Messages</span></a>
       <a id="acc-app" href="../app/#me" hidden><span lang="ru">Назад в приложение</span><span lang="en">Back to app</span></a>
       <button type="button" data-language="ru" aria-label="Русский" aria-pressed="true">RU</button>
       <button type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
@@ -26,13 +28,23 @@
   </header>
   <main class="acc-main">
     <header id="acc-heading">
-      <div id="acc-creator-mark" class="acc-creator-mark" hidden>
-        <img src="../app/torii-mark.webp" width="44" height="44" alt="">
-        <span lang="ru">Создатель и разработчик HORROR AESTHETIC</span>
-        <span lang="en">Creator and developer of HORROR AESTHETIC</span>
+      <div id="acc-public-cover" class="acc-cover" hidden>
+        <img id="acc-cover" width="1280" height="400" alt="" hidden>
       </div>
-      <h1 id="acc-title"><span lang="ru">Аккаунт</span><span lang="en">Account</span></h1>
-      <p id="acc-creator-handle" class="acc-creator-handle" hidden></p>
+      <div class="acc-identity-bar">
+        <img id="acc-avatar" class="acc-avatar" width="96" height="96" alt="" hidden>
+        <div class="acc-heading-copy">
+          <div id="acc-creator-mark" class="acc-creator-mark" hidden>
+            <img src="../app/torii-mark.webp" width="44" height="44" alt="">
+            <span lang="ru">Создатель и разработчик HORROR AESTHETIC</span>
+            <span lang="en">Creator and developer of HORROR AESTHETIC</span>
+          </div>
+          <h1 id="acc-title"><span lang="ru">Аккаунт</span><span lang="en">Account</span></h1>
+          <p id="acc-creator-handle" class="acc-creator-handle" hidden></p>
+        </div>
+      </div>
+      <p id="acc-bio" class="acc-bio" hidden></p>
+      <a id="acc-write" class="ha-similar-open-review" hidden><span lang="ru">Написать сообщение</span><span lang="en">Send a message</span></a>
     </header>
     <p id="acc-status" role="status" class="acc-status"></p>
 
@@ -85,6 +97,37 @@
             <small id="acc-handle-help"><span lang="ru">3–24 символа. Латиница в нижнем регистре, цифры и подчёркивание.</span><span lang="en">3–24 characters. Lowercase letters, digits and underscores.</span></small>
           </div>
         </div>
+        <fieldset id="acc-appearance" hidden>
+          <legend><span lang="ru">Оформление профиля</span><span lang="en">Profile appearance</span></legend>
+          <div id="acc-art-preview" class="acc-art-preview">
+            <div class="acc-cover"><img id="acc-edit-cover" width="1280" height="400" alt="" hidden></div>
+            <div class="acc-avatar acc-avatar-preview"><img id="acc-edit-avatar" width="96" height="96" alt="" hidden></div>
+          </div>
+          <div class="acc-identity">
+            <div>
+              <label for="acc-upload-avatar"><span lang="ru">Аватар</span><span lang="en">Avatar</span></label>
+              <input id="acc-upload-avatar" name="upload_avatar" type="file" accept="image/jpeg,image/png,image/webp" disabled>
+              <button type="button" class="ha-similar-action" id="acc-remove-avatar" hidden><span lang="ru">Удалить аватар</span><span lang="en">Remove avatar</span></button>
+            </div>
+            <div>
+              <label for="acc-upload-cover"><span lang="ru">Шапка профиля</span><span lang="en">Profile cover</span></label>
+              <input id="acc-upload-cover" name="upload_cover" type="file" accept="image/jpeg,image/png,image/webp" disabled>
+              <button type="button" class="ha-similar-action" id="acc-remove-cover" hidden><span lang="ru">Удалить шапку</span><span lang="en">Remove cover</span></button>
+            </div>
+          </div>
+          <p class="acc-help acc-art-help"><span lang="ru">JPG, PNG или WebP до 15 МБ. Изображения обрезаются по центру и сохраняются сразу.</span><span lang="en">JPG, PNG or WebP up to 15 MB. Images are center-cropped and saved immediately.</span></p>
+          <p id="acc-art-status" class="acc-status" role="status"></p>
+          <div class="acc-identity acc-style-fields">
+            <div>
+              <label for="acc-theme"><span lang="ru">Тема</span><span lang="en">Theme</span></label>
+              <select id="acc-theme" name="profile_theme"></select>
+            </div>
+            <div>
+              <label for="acc-profile-bio"><span lang="ru">О себе</span><span lang="en">About you</span></label>
+              <textarea name="bio" id="acc-profile-bio" maxlength="300" rows="2"></textarea>
+            </div>
+          </div>
+        </fieldset>
         <fieldset>
           <legend><span lang="ru">Четыре любимых хоррора</span><span lang="en">Four favorite horror films</span></legend>
           <div id="acc-favorites"></div>
@@ -103,6 +146,11 @@
           <input type="checkbox" name="is_public">
           <span lang="ru">Показывать профиль всем по ссылке</span><span lang="en">Make the profile public</span>
         </label>
+        <label id="acc-allow-messages" class="acc-check" hidden>
+          <input type="checkbox" name="allow_messages" aria-describedby="acc-message-help">
+          <span lang="ru">Принимать новые диалоги</span><span lang="en">Allow new conversations</span>
+        </label>
+        <small id="acc-message-help" hidden><span lang="ru">Люди смогут написать тебе из публичного профиля. Эту настройку можно отключить в любое время.</span><span lang="en">People can message you from your public profile. You can turn this off at any time.</span></small>
         <div class="acc-actions">
           <button type="submit" class="ha-similar-action acc-primary"><span lang="ru">Сохранить профиль</span><span lang="en">Save profile</span></button>
           <a id="acc-public-link" class="ha-similar-open-review" hidden><span lang="ru">Открыть публичный профиль</span><span lang="en">View public profile</span></a>
@@ -113,6 +161,55 @@
       </form>
     </section>
 
+    <section id="acc-inbox" class="acc-inbox" hidden>
+      <div class="acc-inbox-toolbar">
+        <a class="ha-similar-open-review" id="acc-inbox-profile" href="./"><span lang="ru">Мой профиль</span><span lang="en">My profile</span></a>
+        <button type="button" id="acc-inbox-refresh" class="ha-similar-action"><span lang="ru">Обновить</span><span lang="en">Refresh</span></button>
+      </div>
+      <form class="acc-find-profile" action="./">
+        <input type="hidden" name="messages" value="1">
+        <input type="hidden" id="acc-inbox-from" name="from" value="app" disabled>
+        <label for="acc-find-handle"><span lang="ru">Имя профиля</span><span lang="en">Profile handle</span></label>
+        <input id="acc-find-handle" name="to" placeholder="@username" pattern="@?[a-zA-Z0-9_]{3,24}" maxlength="25" autocapitalize="off" autocomplete="off" spellcheck="false" required>
+        <button type="submit" class="ha-similar-action"><span lang="ru">Новый диалог</span><span lang="en">New conversation</span></button>
+      </form>
+      <p class="acc-status" role="status" id="acc-inbox-status"></p>
+      <div class="acc-inbox-layout" id="acc-inbox-layout">
+        <section class="acc-panel acc-thread-list" id="acc-threads">
+          <h2><span lang="ru">Диалоги</span><span lang="en">Conversations</span></h2>
+          <ul id="acc-thread-list"></ul>
+          <p id="acc-thread-empty" class="acc-help" hidden>
+            <span lang="ru">Открой публичный профиль человека и нажми «Написать сообщение».</span>
+            <span lang="en">Visit someone’s public profile and choose “Send a message”.</span>
+          </p>
+          <button type="button" id="acc-more-threads" class="ha-similar-action" hidden><span lang="ru">Ещё диалоги</span><span lang="en">More conversations</span></button>
+        </section>
+        <section class="acc-panel acc-conversation" id="acc-conversation" hidden>
+          <header class="acc-conversation-header">
+            <button type="button" id="acc-inbox-back" class="ha-similar-action acc-inbox-back"><span lang="ru">← Диалоги</span><span lang="en">← Conversations</span></button>
+            <h2 id="acc-peer"></h2>
+            <button type="button" id="acc-block" class="ha-similar-action" hidden></button>
+          </header>
+          <p id="acc-blocked-hint" class="acc-help" hidden>
+            <span lang="ru">Собеседник заблокирован.</span><span lang="en">This participant is blocked.</span>
+          </p>
+          <p id="acc-compose-hint" class="acc-help" hidden>
+            <span lang="ru">Чтобы начать диалог, опубликуй свой профиль. Так собеседник сможет тебя узнать.</span>
+            <span lang="en">Publish your profile to start a conversation so people can recognize you.</span>
+          </p>
+          <div id="acc-dialogue" class="acc-dialogue" role="region" tabindex="0">
+            <button type="button" id="acc-more-messages" class="ha-similar-action" hidden><span lang="ru">Загрузить предыдущие</span><span lang="en">Load earlier messages</span></button>
+            <ol id="acc-message-list" aria-live="polite"></ol>
+          </div>
+          <form id="acc-compose" hidden>
+            <label for="acc-message"><span lang="ru">Сообщение</span><span lang="en">Message</span></label>
+            <textarea id="acc-message" name="message" rows="2" maxlength="2000" required></textarea>
+            <div class="acc-actions"><button type="submit" class="ha-similar-action acc-primary"><span lang="ru">Отправить</span><span lang="en">Send</span></button></div>
+          </form>
+          <p class="acc-status" role="status" id="acc-conversation-status"></p>
+        </section>
+      </div>
+    </section>
     <div id="acc-public" hidden></div>
     <noscript><p>Для аккаунта включите JavaScript. / Enable JavaScript to use your account.</p></noscript>
   </main>
