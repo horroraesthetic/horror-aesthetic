@@ -369,12 +369,15 @@ test('creator links open the verified profile and ordinary profiles have no crea
   });
 
   await page.goto('./', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.ha-creator-card .ha-verified-badge')).toBeVisible();
   await page.getByRole('link', {name: /Создатель и разработчик сайта/}).click();
   await expect(page).toHaveURL(/\/account\/\?creator=1$/);
   await expect(page.getByText('Создатель и разработчик HORROR AESTHETIC', {exact:true})).toBeVisible();
   await expect(page.getByText('@horroraesthetic', {exact:true})).toBeVisible();
+  await expect(page.getByRole('img', {name:'Верифицированный пользователь', exact:true})).toBeVisible();
   await page.getByRole('button', {name:'English'}).click();
   await expect(page.getByText('Creator and developer of HORROR AESTHETIC', {exact:true})).toBeVisible();
+  await expect(page.getByRole('img', {name:'Verified user', exact:true})).toBeVisible();
 
   await page.goto('./team/', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('link', {name: /Создатель и разработчик сайта/})).toHaveAttribute('href', '/horror-aesthetic/account/?creator=1');
@@ -383,4 +386,5 @@ test('creator links open the verified profile and ordinary profiles have no crea
   await page.goto('./account/?u=ordinary_profile', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('heading', {name:'HORROR AESTHETIC', exact:true})).toBeVisible();
   await expect(page.locator('#acc-creator-mark')).toBeHidden();
+  await expect(page.locator('#acc-verified-badge')).toBeHidden();
 });

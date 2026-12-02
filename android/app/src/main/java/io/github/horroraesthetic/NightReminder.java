@@ -2,7 +2,6 @@ package io.github.horroraesthetic;
 
 import android.app.AlarmManager;
 import android.app.Notification;
-import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
@@ -17,7 +16,8 @@ import java.util.Calendar;
 
 public final class NightReminder extends BroadcastReceiver {
     private static final String ALARM = "io.github.horroraesthetic.FILM_NIGHT";
-    private static final String CHANNEL = "film_of_the_night";
+    private static final String PREVIOUS_CHANNEL = "film_of_the_night";
+    private static final String CHANNEL = "film_of_the_night_jhorror";
     private static final int REQUEST = 3101;
 
     static boolean allowed(Context context) {
@@ -67,15 +67,14 @@ public final class NightReminder extends BroadcastReceiver {
             var manager = context.getSystemService(NotificationManager.class);
             boolean ru = NightData.russian(context);
             String title = ru ? "Фильм ночи" : "Film of the night";
-            if (Build.VERSION.SDK_INT >= 26) {
-                manager.createNotificationChannel(new NotificationChannel(CHANNEL, title, NotificationManager.IMPORTANCE_DEFAULT));
-            }
+            NoticeSound.configure(context, CHANNEL, PREVIOUS_CHANNEL, title + " · J-Horror",
+                    NotificationManager.IMPORTANCE_DEFAULT, false, Notification.VISIBILITY_PRIVATE);
             Intent open = new Intent(context, MainActivity.class)
                     .setData(Uri.parse(NightData.APP_URL + "#film/" + film.getString(0)))
                     .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             PendingIntent click = PendingIntent.getActivity(context, REQUEST, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
             Notification.Builder notice = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(context, CHANNEL) : new Notification.Builder(context);
-            if (Build.VERSION.SDK_INT < 26) notice.setDefaults(Notification.DEFAULT_SOUND);
+            if (Build.VERSION.SDK_INT < 26) notice.setSound(NoticeSound.uri(context));
             String filmTitle = film.getString(ru ? 2 : 1);
             RemoteViews card = new RemoteViews(context.getPackageName(), R.layout.night_notice);
             card.setTextViewText(R.id.notice_title, title);

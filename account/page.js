@@ -7,6 +7,7 @@ import {createInbox} from './inbox.js?v=3';
 import {initials, profileHandle} from './profile-labels.js?v=1';
 import {createConnections, createSocialProfile} from './profile-connections.js?v=1';
 import {createNotifications} from './notifications.js?v=1';
+import {confirmedCreator} from './profile-verification.js?v=1';
 
 const root = document.documentElement;
 const byId = id => document.getElementById(id);
@@ -288,12 +289,10 @@ async function memberView() {
   if (!editorRequested) {
     ownData = {...data, art:media.error ? null : media.data};
     await profileView(ownData, true);
-    if (data?.is_public && data.handle) {
-      const match = await client.rpc('read_public_profile', {profile_handle:data.handle});
-      if (reading === profileRead && account.user?.id === user.id && match.data?.is_creator === true) {
-        ownData.is_creator = true;
-        renderIdentity(ownData, true);
-      }
+    const creator = await confirmedCreator(client, data);
+    if (creator && reading === profileRead && account.user?.id === user.id) {
+      ownData.is_creator = true;
+      renderIdentity(ownData, true);
     }
     return;
   }
@@ -437,6 +436,7 @@ byId('acc-signout').addEventListener('click', event => authAction(event.currentT
 
 const heading = byId('acc-heading');
 const title = byId('acc-title');
+const verifiedBadge = byId('acc-verified-badge');
 const profileSections = byId('acc-public');
 const profileFilters = byId('acc-public-filters');
 const shareControl = byId('acc-share');
@@ -465,6 +465,7 @@ function clearProfileView() {
   heading.classList.remove('acc-public-heading', 'acc-creator-heading');
   delete heading.dataset.theme;
   title.textContent = pageTitle();
+  verifiedBadge.hidden = true;
   for (const id of ['acc-public-cover','acc-avatar-frame','acc-creator-mark','acc-creator-handle','acc-visibility',
     'acc-bio','acc-write','acc-edit-link','acc-share']) byId(id).hidden = true;
   showImage(client, byId('acc-cover'), '');
@@ -476,6 +477,9 @@ function renderIdentity(data, own) {
   title.textContent = name;
   heading.classList.add('acc-public-heading');
   heading.classList.toggle('acc-creator-heading', data.is_creator === true);
+  verifiedBadge.hidden = data.is_creator !== true;
+  verifiedBadge.title = t('Верифицированный пользователь', 'Verified user');
+  verifiedBadge.setAttribute('aria-label', verifiedBadge.title);
   heading.dataset.theme = themeOf(data.profile_theme);
   byId('acc-creator-mark').hidden = data.is_creator !== true;
   const handle = byId('acc-creator-handle');

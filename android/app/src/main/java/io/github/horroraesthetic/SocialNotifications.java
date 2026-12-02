@@ -1,7 +1,6 @@
 package io.github.horroraesthetic;
 
 import android.app.Notification;
-import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.job.JobInfo;
@@ -10,8 +9,6 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
-import android.media.AudioAttributes;
-import android.media.RingtoneManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.SystemClock;
@@ -35,7 +32,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 final class SocialNotifications {
-    private static final String CHANNEL = "account_activity";
+    private static final String PREVIOUS_CHANNEL = "account_activity";
+    private static final String CHANNEL = "account_activity_jhorror";
     private static final String SITE = "https://horroraesthetic.github.io/horror-aesthetic/";
     private static final String CENTER = SITE + "account/?notifications=1&from=app";
     private static final int NOTICE_ID = 3105;
@@ -78,7 +76,6 @@ final class SocialNotifications {
         JSONObject next = owner.equals(previous.optString("owner")) ? previous : new JSONObject();
         next.put("owner", owner).put("token", token).put("pairedAt", System.currentTimeMillis());
         write(context, next);
-        configureChannel(context);
         schedule(context);
         if (!oldToken.equals(token)) revoke(oldToken);
         check(context, null, true);
@@ -107,6 +104,7 @@ final class SocialNotifications {
     }
 
     static void schedule(Context context) {
+        configureChannel(context);
         var scheduler = context.getSystemService(JobScheduler.class);
         if (scheduler.getPendingJob(JOB_ID) != null) return;
         scheduler.schedule(new JobInfo.Builder(JOB_ID, new ComponentName(context, SocialNotificationJob.class))
@@ -242,17 +240,15 @@ final class SocialNotifications {
         int id = event != null && "test".equals(event.optString("kind")) ? TEST_ID : NOTICE_ID;
         var click = PendingIntent.getActivity(context, id, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         Notification.Builder builder = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(context, CHANNEL) :
-                new Notification.Builder(context).setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_SOUND | Notification.DEFAULT_VIBRATE);
+                new Notification.Builder(context).setPriority(Notification.PRIORITY_HIGH)
+                        .setSound(NoticeSound.uri(context)).setDefaults(Notification.DEFAULT_VIBRATE);
         manager.notify(id, builder.setSmallIcon(R.drawable.ic_night_notice).setColor(Color.rgb(174,24,52))
                 .setContentTitle(title).setContentText(ru ? "Открыть в HORROR AESTHETIC" : "Open in HORROR AESTHETIC")
                 .setVisibility(Notification.VISIBILITY_PRIVATE).setContentIntent(click).setAutoCancel(true).build());
     }
 
     static boolean allowed(Context context) {
-        if (!NightReminder.allowed(context)) return false;
-        if (Build.VERSION.SDK_INT < 26) return true;
-        var channel = context.getSystemService(NotificationManager.class).getNotificationChannel(CHANNEL);
-        return channel == null || channel.getImportance() != NotificationManager.IMPORTANCE_NONE;
+        return NightReminder.allowed(context) && NoticeSound.channelEnabled(context, CHANNEL, PREVIOUS_CHANNEL);
     }
 
     static void test(Context context) throws Exception {
@@ -260,14 +256,9 @@ final class SocialNotifications {
     }
 
     private static void configureChannel(Context context) {
-        if (Build.VERSION.SDK_INT < 26) return;
         String title = NightData.russian(context) ? "Профиль и новости" : "Profile and news";
-        var channel = new NotificationChannel(CHANNEL, title, NotificationManager.IMPORTANCE_HIGH);
-        channel.setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION),
-                new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).build());
-        channel.enableVibration(true);
-        channel.setLockscreenVisibility(Notification.VISIBILITY_PRIVATE);
-        context.getSystemService(NotificationManager.class).createNotificationChannel(channel);
+        NoticeSound.configure(context, CHANNEL, PREVIOUS_CHANNEL, title + " · J-Horror",
+                NotificationManager.IMPORTANCE_HIGH, true, Notification.VISIBILITY_PRIVATE);
     }
 
     private static Object rpc(String method, JSONObject input) throws Exception {
