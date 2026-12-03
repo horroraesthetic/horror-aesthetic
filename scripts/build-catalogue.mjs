@@ -82,6 +82,7 @@ for (const [qid, en, ru, , , , , , original] of world.films) {
 const matchingDirector = (existing, en, ru) => existing && [en, ru].some(names =>
   keysFor(...names.split(',')).includes(normalize(existing)));
 for (const [qid, en, ru, year, director, directorRu, countries, genres, original] of world.films) {
+  const id = 'wd' + qid.slice(1);
   const keys = keysFor(en, ru, original);
   const sameYear = keys.flatMap(key => [...(dated.get(year + ':' + key) || [])]);
   const adjacentYears = keys.flatMap(key => [year - 1, year + 1]
@@ -89,6 +90,8 @@ for (const [qid, en, ru, year, director, directorRu, countries, genres, original
   const confirmed = sameYear.filter(row => matchingDirector(row[5], director, directorRu));
   const candidates = new Set(confirmed.length ? confirmed : sameYear.length ? sameYear :
     adjacentYears.filter(row => matchingDirector(row[5], director, directorRu)));
+  const reviewedImport = films.get(id);
+  if (reviewedImport) candidates.add(reviewedImport);
   const metadata = [qid, countries.map(id => [id, ...world.countries[id]]),
     genres.map(id => [id, ...world.genres[id]]), original, directorRu];
   for (const key of keys) {
@@ -100,7 +103,6 @@ for (const [qid, en, ru, year, director, directorRu, countries, genres, original
   }
   const available = [...candidates].filter(row => !row[6]);
   if (!available.length) {
-    const id = 'wd' + qid.slice(1);
     films.set(id, [id, en, ru || en, year, '', director, metadata]);
   } else {
     for (const row of available) {
