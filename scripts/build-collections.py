@@ -56,7 +56,8 @@ nav_assets=('<link rel="stylesheet" href="../site-navigation.css?v=1">'
 def write_page(path, en, ru, den, dru, body):
     assets = nav_assets
     if path == 'collections/world-horror.html':
-        assets += '<link rel="stylesheet" href="world-horror.css?v=1">'
+        assets += ('<link rel="stylesheet" href="world-horror.css?v=2">'
+                   '<script type="module" src="world-horror-filter.js?v=1"></script>')
     with open(path, 'w', encoding='utf8') as output:
         output.write(page(path, en, ru, den, dru, 'og-creepy.jpg', body, path, covers=True)
                      .replace('</head>', assets + '</head>', 1))
@@ -64,9 +65,10 @@ def write_page(path, en, ru, den, dru, body):
 
 def write_collection(tid, kj, en, ru, den, dru, cover, items, count):
     grid_class = ' ha-world-posters' if tid == 'world-horror' else ''
+    count_attribute = ' data-world-count' if grid_class else ''
     body=f'''<div class="ha-collection-feature"><img src="../{cover}" alt="" decoding="async">
 <div><div class="k">{L("Подборка","Collection")} · {kj}</div><h1>{L(ru,en)}</h1><p>{L(dru,den)}</p></div></div>
-<p class="m">{L("Фильмы","Films")} · {count}</p>
+<p class="m"{count_attribute}>{L("Фильмы","Films")} · {count}</p>
 <ul class="hub ha-collection-films{grid_class}">{items}</ul>
 <div class="rel"><a href="./">{L("← Все подборки","← All collections")}</a> · <a href="../app/#collection/{tid}">{L("Открыть в приложении","Open in the app")}</a></div>'''
     write_page(f'collections/{tid}.html', en + ' (collection)', ru + ' (подборка)', den, dru, body)
@@ -90,6 +92,15 @@ with open('data/daily.json', encoding='utf8') as source:
     films = {film[0]: film for film in json.load(source)}
 with open('data/posters.json', encoding='utf8') as source:
     posters = json.load(source)
+world_review_origins = {}
+world_ids = set(next((c['films'] for c in curated if c['id'] == 'world-horror'), []))
+for path in sorted(glob.glob('scripts/review-batches/batch*.json')):
+    with open(path, encoding='utf8') as source:
+        for review in json.load(source):
+            if review['id'] in world_ids and review.get('country'):
+                country = review['country']
+                world_review_origins[review['id']] = list(zip(country['en'].split(', '), country['ru'].split(', '), strict=True))
+world_filters = {}
 for collection in curated:
     items = []
     for film_id in collection['films']:
@@ -102,12 +113,17 @@ for collection in curated:
             poster = posters.get(film_id)
             art = (f'<img src="../img/posters/{html.escape(poster)}" alt="" width="400" height="600"'
                    ' loading="lazy" decoding="async">') if poster else ''
-            items.append(f'<li><a href="{href}">{art}<span><b>{title}</b><small>{year} · {credits}</small></span></a></li>')
+            world_filters[film_id] = [en, ru, year, world_review_origins.get(film_id, [])]
+            items.append(f'<li data-world-film="{html.escape(film_id)}"><a href="{href}">{art}<span><b>{title}</b><small>{year} · {credits}</small></span></a></li>')
         else:
             items.append(f'<li><a href="{href}"><b>{title}</b><small>{year} · {credits}</small></a></li>')
     desc_ru, desc_en = collection['description']
     write_collection(collection['id'], collection['glyph'], collection['en'], collection['ru'],
                      desc_en, desc_ru, collection['cover'], ''.join(items), len(items))
+
+with open('data/world-horror-filters.json', 'w', encoding='utf8') as output:
+    json.dump(world_filters, output, ensure_ascii=False, separators=(',', ':'))
+    output.write('\n')
 
 cards=''.join(cards)
 hub=f'''<div class="ha-collection-intro"><h1>{L("Подборки","Collections")}</h1>
