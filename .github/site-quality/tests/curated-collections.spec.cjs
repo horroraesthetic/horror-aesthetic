@@ -39,7 +39,7 @@ test('the world horror collection displays the same artwork on the web and in th
   const image = new RegExp('/img/posters/' + slug + '-archive\\.webp$');
 
   await page.goto('./collections/world-horror.html');
-  await expect(page.locator('.ha-world-posters img')).toHaveCount(152);
+  await expect(page.locator('.ha-world-posters img')).toHaveCount(168);
   const websiteFilm = page.locator('.ha-world-posters a[href="../reviews/' + slug + '.html"]');
   await expect(websiteFilm.locator('img')).toHaveAttribute('src', image);
   await websiteFilm.click();
@@ -48,7 +48,7 @@ test('the world horror collection displays the same artwork on the web and in th
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', image);
 
   await page.goto('./app/#collection/world-horror');
-  await expect(page.locator('#cg .pc img')).toHaveCount(152);
+  await expect(page.locator('#cg .pc img')).toHaveCount(168);
   const appFilm = page.locator('#cg a[href="#film/' + slug + '"]');
   await expect(appFilm.locator('img')).toHaveAttribute('src', image);
   await appFilm.click();
@@ -58,4 +58,41 @@ test('the world horror collection displays the same artwork on the web and in th
     await img.decode();
     return [img.naturalWidth, img.naturalHeight];
   })).toEqual([400, 600]);
+});
+
+test('the world horror filters find bilingual titles and keep selections when returning from a film', async ({ page, isMobile }) => {
+  if (isMobile) await page.setViewportSize({ width: 320, height: 800 });
+  await page.addInitScript(() => localStorage.setItem('ha-lang', 'en'));
+  await page.goto('./collections/world-horror.html');
+
+  const filters = page.locator('.ha-world-filters');
+  const country = filters.getByRole('combobox', { name: 'Country of production' });
+  const query = filters.getByRole('searchbox', { name: 'Find a film in this collection' });
+  const websiteFilms = page.locator('.ha-world-posters li:not([hidden])');
+  await country.selectOption('Brazil');
+  await expect(websiteFilms.locator('a[href="../reviews/wd77999190.html"]')).toBeVisible();
+  await query.fill('Friendly Beast 2017');
+  await expect(websiteFilms).toHaveCount(1);
+  await expect(filters.getByRole('status')).toHaveText('1 of 168 films');
+  await query.fill('Achoura');
+  await expect(filters.getByRole('status')).toHaveText('0 of 168 films');
+  await country.selectOption('France');
+  await expect(websiteFilms.locator('a[href="../reviews/wd107577449.html"]')).toBeVisible();
+  await filters.getByRole('button', { name: 'Clear' }).click();
+  await expect(websiteFilms).toHaveCount(168);
+  if (isMobile) {
+    expect(await filters.evaluate(form => form.scrollWidth)).toBeLessThanOrEqual(320);
+  }
+
+  await page.goto('./app/#collection/world-horror');
+  await country.selectOption('Kazakhstan');
+  await query.fill('Жаным 2020');
+  const appFilms = page.locator('#cg .pc:not([hidden])');
+  await expect(appFilms).toHaveCount(1);
+  await appFilms.click();
+  await expect(page).toHaveURL(/#film\/wd108945728$/);
+  await page.getByRole('link', { name: 'Back to collection', exact: true }).click();
+  await expect(query).toHaveValue('Жаным 2020');
+  await expect(country).toHaveValue('Kazakhstan');
+  await expect(appFilms).toHaveCount(1);
 });

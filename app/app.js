@@ -32,7 +32,7 @@
   if(e.w)marks+=mark("eye",T("Просмотрено","Watched"));
   if(e.l)marks+=mark("heart",T("Нравится","Liked"));
   if(D.status(e)==="want")marks+=mark("clock",T("Хочу","Watchlist"));
-  return '<a class="pc" href="#film/'+esc(slug)+'"><span class="pc-cover'+(po?' has':'')+'" style="--h:'+hue(slug)+'">'+
+  return '<a class="pc" data-world-film="'+esc(slug)+'" href="#film/'+esc(slug)+'"><span class="pc-cover'+(po?' has':'')+'" style="--h:'+hue(slug)+'">'+
    (po?posterImage(po,true):'<span class="pc-fallback" aria-hidden="true">'+title+'</span>')+
    (f[5]?'<span class="pr">★ '+esc(f[5])+'</span>':'')+
    (marks?'<span class="pm">'+marks+'</span>':'')+
@@ -169,7 +169,9 @@
    "../film-library.js?v=3","../data/catalogue.json","../catalogue/catalogue.js?v=1","../catalogue/catalogue.css?v=1",
    "../img/ha-film-database-hero.webp",
    "../film-lists.js?v=2","../film-list-store.js?v=2","../film-lists.css?v=1",
-   "../data/curated-collections.json",...COLL.map(function(c){return c.cover}),...(NIGHT?.storyAssets||[])];
+   "../data/curated-collections.json","../data/world-horror-filters.json",
+   "../collections/world-horror.css?v=2","../collections/world-horror-filter.js?v=1",
+   ...COLL.map(function(c){return c.cover}),...(NIGHT?.storyAssets||[])];
   FILMS.forEach(function(f){urls.push("../reviews/"+f[0]+".html")});
   Object.values(PO).forEach(function(path){urls.push("../img/posters/"+encodeURI(path))});
   urls=[...new Set(urls.map(function(url){return new URL(url,location.href).href}))];
@@ -441,6 +443,11 @@
    grid.innerHTML=films.length?'<div class="grid">'+cards(films)+'</div>':'<div class="empty">'+T("Пока пусто","Empty for now")+'</div>';
   }catch(e){
    if(grid.isConnected)grid.innerHTML='<div class="empty">'+T("Не удалось загрузить подборку.","Could not load this collection.")+'</div>';
+  }
+  var worldGrid=id==="world-horror"&&grid.querySelector(".grid");
+  if(worldGrid){
+   await import("../collections/world-horror-filter.js?v=1")
+    .then(function(module){return module.mountWorldFilters(worldGrid,{app:true})}).catch(function(){});
   }
  }
  /* ---------- router ---------- */

@@ -16,6 +16,41 @@
 .ha-world-posters b { font-size: clamp(14px, 3.8vw, 17px); }
 .ha-world-posters small { font-size: 13px; }
 .ha-world-posters a:focus-visible { outline-offset: -3px; }
+.ha-world-filter-grid > [hidden], [data-world-count][hidden] { display: none !important; }
+.ha-world-filters {
+  margin: 14px 0;
+  border: 1px solid #55404d;
+  border-radius: 6px;
+  padding: 14px;
+  color: #f0dfeb;
+  background: #1c131c;
+}
+.ha-world-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+}
+.ha-world-fields label { display: grid; min-width: 0; gap: 5px; font-size: 13px; font-weight: 650; }
+.ha-world-fields :is(input, select, button) {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #68505f;
+  border-radius: 4px;
+  padding: 6px 10px;
+  color: #f7edf2;
+  background: #120d14;
+  font: inherit;
+}
+.ha-world-fields :is(input, select) { font-size: 16px; }
+.ha-world-fields button { cursor: pointer; }
+.ha-world-fields button:disabled { opacity: .6; cursor: default; }
+.ha-world-fields :focus-visible { outline: 2px solid #f59abc; outline-offset: 2px; }
+.ha-world-filters [role=status] { margin: 8px 0 0; color: #d3bac9; font-size: 13px; }
 @media (max-width: 440px) {
   .hub.ha-world-posters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ha-world-fields { grid-template-columns: minmax(0, 1fr) auto; }
+  .ha-world-fields label:first-child { grid-column: 1 / -1; }
 }
