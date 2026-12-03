@@ -49,24 +49,61 @@ for tid,kj,en,ru,den,dru,ren,rru in T:
     hits.sort(key=lambda h:(-rating.get(h[0],0),meta.get(h[0],{}).get('year','')))
     hits=hits[:40];out.append((tid,kj,en,ru,den,dru,hits))
 urls=[]
-for tid,kj,en,ru,den,dru,hits in out:
-    items=''.join('<li><a href="../reviews/%s"><b>%s</b><small>%s%s</small></a></li>'%(s,html.escape(e[1]),(html.escape(meta[s]['director'])+' · ') if s in meta and meta[s]['director'] else '',(str(rating[s]).rstrip('0').rstrip('.')+' / 5 · ' if rating.get(s) else '')+'<span class="l-en">'+html.escape(d[0])+'</span><span class="l-ru">'+html.escape(d[1])+'</span>') for s,e,d in hits)
-    body=f'''<div class="k">{L("Подборка","Collection")} · {kj}</div><h1>{L(ru,en)}</h1><p class="dek">{L(dru,den)}</p>
-<figure class="ha-content-cover"><img src="../app/cov/{tid}.webp" width="800" height="300" alt="" decoding="async"></figure>
-<p class="m">{len(hits)} {L("фильмов","films")}</p>
-<ul class="hub">{items}</ul>
-<div class="rel"><a href="./">{L("← Все подборки","← All collections")}</a> · <a href="/horror-aesthetic/">{L("На главную","Back to the site")}</a></div>'''
-    open(f'collections/{tid}.html','w',encoding='utf8').write(page(f'collections/{tid}.html',en+' (collection)',ru+' (подборка)',den,dru,'og-creepy.jpg',body,f'collections/{tid}.html',covers=True));urls.append(BASE+f'collections/{tid}.html')
 cards=[]
-for tid,kj,en,ru,den,dru,hits in out:
-    copy=f'<span class="n">{kj} · {len(hits)}</span><b>{L(ru,en)}</b><small>{L(dru,den)}</small>'
-    art=cover_card(copy,f'../app/cov/{tid}.webp',800,300)
+nav_assets=('<link rel="stylesheet" href="../site-navigation.css?v=1">'
+            '<script defer src="../site-navigation.js?v=1"></script>')
+
+def write_page(path, en, ru, den, dru, body):
+    with open(path, 'w', encoding='utf8') as output:
+        output.write(page(path, en, ru, den, dru, 'og-creepy.jpg', body, path, covers=True)
+                     .replace('</head>', nav_assets + '</head>', 1))
+    urls.append(BASE + (path if not path.endswith('index.html') else 'collections/'))
+
+def write_collection(tid, kj, en, ru, den, dru, cover, items, count):
+    body=f'''<div class="ha-collection-feature"><img src="../{cover}" alt="" decoding="async">
+<div><div class="k">{L("Подборка","Collection")} · {kj}</div><h1>{L(ru,en)}</h1><p>{L(dru,den)}</p></div></div>
+<p class="m">{L("Фильмы","Films")} · {count}</p>
+<ul class="hub ha-collection-films">{items}</ul>
+<div class="rel"><a href="./">{L("← Все подборки","← All collections")}</a> · <a href="../app/#collection/{tid}">{L("Открыть в приложении","Open in the app")}</a></div>'''
+    write_page(f'collections/{tid}.html', en + ' (collection)', ru + ' (подборка)', den, dru, body)
+    copy=f'<span class="n">{kj} · {count}</span><b>{L(ru,en)}</b>'
+    art=cover_card(copy,f'../{cover}',800,300)
     cards.append(f'<li><a href="{tid}.html">{art}</a></li>')
+
+for tid,kj,en,ru,den,dru,hits in out:
+    items=''.join('<li><a href="../reviews/%s"><b>%s</b><small>%s%s</small></a></li>'%(
+        s,L(html.escape(e[2]),html.escape(e[1])),
+        (html.escape(meta[s]['director'])+' · ') if s in meta and meta[s]['director'] else '',
+        (str(rating[s]).rstrip('0').rstrip('.')+' / 5 · ' if rating.get(s) else '')+L(html.escape(d[1]),html.escape(d[0])))
+        for s,e,d in hits)
+    write_collection(tid,kj,en,ru,den,dru,f'app/cov/{tid}.webp',items,len(hits))
+
+with open('data/curated-collections.json', encoding='utf8') as source:
+    curated = json.load(source)
+with open('data/catalogue.json', encoding='utf8') as source:
+    review_ids = {film[0]: film[4] for film in json.load(source)}
+with open('data/daily.json', encoding='utf8') as source:
+    films = {film[0]: film for film in json.load(source)}
+for collection in curated:
+    items = []
+    for film_id in collection['films']:
+        _, en, ru, year, director, *_ = films[film_id]
+        review = review_ids.get(film_id) or (film_id if os.path.isfile(f'reviews/{film_id}.html') else None)
+        href = f'../reviews/{review}.html' if review else f'../?film={film_id}#catalog'
+        title = L(html.escape(ru), html.escape(en))
+        credits = html.escape(director)
+        items.append(f'<li><a href="{href}"><b>{title}</b><small>{year} · {credits}</small></a></li>')
+    desc_ru, desc_en = collection['description']
+    write_collection(collection['id'], collection['glyph'], collection['en'], collection['ru'],
+                     desc_en, desc_ru, collection['cover'], ''.join(items), len(items))
+
 cards=''.join(cards)
-hub=f'''<div class="k">{L("Раздел","Section")}</div><h1>{L("Подборки по темам","Collections")}</h1><p class="dek">{L("Фильмы из архива, собранные по темам: дома, леса, плёнки, зеркала, вода.","Films from the archive gathered by theme: houses, forests, tapes, mirrors, water.")}</p>
-<ul class="hub">{cards}</ul>
+hub=f'''<div class="ha-collection-intro"><h1>{L("Подборки","Collections")}</h1>
+<p>{L("Выбери тему и найди фильм на вечер.","Choose a theme and find a film for tonight.")}</p>
+<a href="../my-lists/">{L("Мои списки","My lists")} <span aria-hidden="true">›</span></a></div>
+<ul class="hub ha-collection-grid">{cards}</ul>
 <div class="rel"><a href="/horror-aesthetic/reviews/">{L("Все рецензии","All reviews")}</a> · <a href="/horror-aesthetic/">{L("На главную","Back to the site")}</a></div>'''
-open('collections/index.html','w',encoding='utf8').write(page('collections/index.html','Collections','Подборки по темам','Film collections by theme from the Horror Aesthetic archive.','Подборки фильмов по темам из архива Horror Aesthetic.','og-creepy.jpg',hub,'collections/index.html',covers=True));urls.append(BASE+'collections/')
+write_page('collections/index.html','Collections','Подборки','Film collections by theme from the Horror Aesthetic archive.','Подборки фильмов по темам из архива Horror Aesthetic.',hub)
 sm=open('sitemap.xml',encoding='utf8').read()
 for u in urls:
     if u not in sm:sm=sm.replace('</urlset>',f'<url><loc>{u}</loc></url>\n</urlset>')

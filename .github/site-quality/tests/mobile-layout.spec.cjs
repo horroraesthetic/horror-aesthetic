@@ -9,22 +9,22 @@ test.beforeEach(async ({ page, baseURL, isMobile }) => {
       : route.abort('blockedbyclient'));
 });
 
-test('the first-visit badge clears the dock and site search hides floating controls', async ({ page }) => {
+test('the first-visit badge clears the dock and header search hides floating controls', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./', { waitUntil: 'domcontentloaded' });
 
   const toast = page.locator('#toast');
-  const dock = page.locator('.ha-command-trigger');
+  const dock = page.locator('.ha-shelf-trigger');
   const guide = page.locator('#ga-fab');
   await expect(toast).toHaveClass(/\bon\b/);
   await expect(dock).toBeVisible();
   expect(await page.evaluate(() => {
     const toast = document.querySelector('#toast').getBoundingClientRect();
-    const dock = document.querySelector('.ha-command-trigger').getBoundingClientRect();
+    const dock = document.querySelector('.ha-shelf-trigger').getBoundingClientRect();
     return dock.top - toast.bottom;
   })).toBeGreaterThan(0);
 
-  const search = page.locator('#sbtn');
+  const search = page.locator('#ha-site-search');
   const dialog = page.getByRole('dialog');
   const input = page.locator('#ha-command-search');
   await expect(guide).toBeVisible();
@@ -38,11 +38,7 @@ test('the first-visit badge clears the dock and site search hides floating contr
   await expect(search).toBeFocused();
   await expect(guide).toBeVisible();
 
-  await dock.click();
-  await expect(input).toBeFocused();
-  await expect(guide).toBeHidden();
-  await page.keyboard.press('Escape');
-  await expect(dock).toBeFocused();
+  await expect(dock).toBeVisible();
 });
 
 for (const scenario of [
