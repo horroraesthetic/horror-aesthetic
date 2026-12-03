@@ -38,7 +38,19 @@
    (reason?'<span class="pc-reason">'+esc(reason)+'</span>':'')+'</a>';
  }
  function cards(list){return list.map(function(f){return card(f)}).join("")}
- var COLL=[["haunted-houses","家","Проклятые дома","Haunted houses"],["cursed-objects","呪","Проклятые вещи","Cursed objects"],["forests-wilderness","森","Леса и глушь","Forests and wilderness"],["ghost-children","子","Дети и призраки","Children and ghosts"],["screens-and-tapes","画","Экраны и плёнки","Screens and tapes"],["folk-horror","村","Фолк-хоррор","Folk horror"],["water","水","Вода и глубина","Water and depth"],["mirrors-and-doubles","鏡","Зеркала и двойники","Mirrors and doubles"],["possession","憑","Одержимость","Possession"],["j-horror","日本","Японский хоррор","J-Horror and Japan"]];
+ var COLL=[
+  ["haunted-houses","家","Проклятые дома","Haunted houses"],
+  ["cursed-objects","呪","Проклятые вещи","Cursed objects"],
+  ["forests-wilderness","森","Леса и глушь","Forests and wilderness"],
+  ["ghost-children","子","Дети и призраки","Children and ghosts"],
+  ["screens-and-tapes","画","Экраны и плёнки","Screens and tapes"],
+  ["folk-horror","村","Фолк-хоррор","Folk horror"],
+  ["water","水","Вода и глубина","Water and depth"],
+  ["mirrors-and-doubles","鏡","Зеркала и двойники","Mirrors and doubles"],
+  ["possession","憑","Одержимость","Possession"],
+  ["j-horror","日本","Японский хоррор","J-Horror and Japan"]
+ ].map(function([id,glyph,ru,en]){return {id,glyph,ru,en,cover:"cov/"+id+".webp"}})
+  .concat(window.HA_CURATED_COLLECTIONS||[]);
  function pickTonight(){
   var day=Date.parse(D.today()+"T00:00:00Z")/864e5;
   return BY[NIGHT?.tonight()]||FILMS[(Math.imul(day,2654435761)>>>0)%FILMS.length];
@@ -153,7 +165,8 @@
    "../yokai.js?v=9","../yokai-hd.js?v=9","../yokai.css?v=4",
    "film-matcher.js?v=1","../similar-films.js?v=3","../similar/ai-picker.js?v=2",
    "../film-finder.js?v=1","../film-library.js?v=2","../similar-films.js?v=4","../film-finder.css?v=1",
-   "../film-lists.js?v=2","../film-list-store.js?v=2","../film-lists.css?v=1",...(NIGHT?.storyAssets||[])];
+   "../film-lists.js?v=2","../film-list-store.js?v=2","../film-lists.css?v=1",
+   "curated-collections.js?v=1",...COLL.map(function(c){return c.cover}),...(NIGHT?.storyAssets||[])];
   FILMS.forEach(function(f){urls.push("../reviews/"+f[0]+".html")});
   Object.values(PO).forEach(function(path){urls.push("../img/posters/"+encodeURI(path))});
   urls=[...new Set(urls.map(function(url){return new URL(url,location.href).href}))];
@@ -191,7 +204,7 @@
   (wl.length?'<h2 class="sh">'+T("Хочу посмотреть","Your watchlist")+'<a href="#lists">'+T("все","all")+'</a></h2><div class="row">'+cards(wl.slice(0,14))+'</div>':'')+
   (function(){var h=hist().map(function(x){return filmInfo(x,d[x])}).filter(Boolean);return h.length?'<h2 class="sh">'+T("Недавно открывали","Recently opened")+'</h2><div class="row">'+cards(h.slice(0,14))+'</div>':''})()+
   '<h2 class="sh">'+T("Лучшее в архиве","Top rated")+'</h2><div class="row">'+cards(top)+'</div>'+
-  '<h2 class="sh">'+T("Подборки","Collections")+'<a href="#lists">'+T("все","all")+'</a></h2><div class="chips">'+COLL.slice(0,6).map(function(c){return '<button type="button" onclick="location.hash=\'#collection/'+c[0]+'\'">'+c[1]+" "+esc(T(c[2],c[3]))+'</button>'}).join("")+'</div>'+
+  '<h2 class="sh">'+T("Подборки","Collections")+'<a href="#lists">'+T("все","all")+'</a></h2><div class="chips">'+COLL.slice(0,6).map(function(c){return '<button type="button" onclick="location.hash=\'#collection/'+c.id+'\'">'+c.glyph+" "+esc(T(c.ru,c.en))+'</button>'}).join("")+'</div>'+
   '<h2 class="sh">'+T("Крипипасты и журнал","Stories and magazine")+'</h2><div class="lst"><a href="'+(NIGHT?'#stories':'../creepypasta/')+'"><span>怖い話</span><b>'+T("Крипипасты","Creepypastas")+'</b></a><a href="../magazine/"><span>№1</span><b>'+T("Журнал","The journal")+'</b></a><a href="#yokai"><span>妖怪</span><b>'+T("Ёкаи","Yōkai")+'</b></a></div>'}
  function filtered(){
   var d=D.all(),q=filt.q.trim().toLowerCase();
@@ -250,7 +263,7 @@
   return pageTitle(T("Списки","Lists"))+'<a class="btn" href="#my-lists">'+T("Мои списки","My lists")+'</a>'+
   '<h2 class="sh"><span>'+T("Хочу посмотреть","Watchlist")+' <small>'+wl.length+'</small></span>'+(wl.length>1?'<a href="#pick/wl">'+T("Выбрать за меня ↻","Pick for me ↻")+'</a>':'')+'</h2>'+(wl.length?'<div class="grid">'+cards(wl)+'</div>':'<div class="empty">'+T("Нажмите «Хочу» на странице фильма.","Tap Watchlist on a film page.")+'</div>')+
   '<h2 class="sh"><span>'+T("Нравится","Liked")+' <small>'+lk.length+'</small></span></h2>'+(lk.length?'<div class="grid">'+cards(lk)+'</div>':'<div class="empty">'+T("Нажмите ♥ на странице фильма.","Tap ♥ on a film page.")+'</div>')+
-  '<h2 class="sh">'+T("Подборки","Collections")+'</h2><div class="lst collections">'+COLL.map(function(c){return '<a class="cv" style="--cv:url(cov/'+c[0]+'.webp)" href="#collection/'+c[0]+'"><span aria-hidden="true">'+c[1]+'</span><b>'+esc(T(c[2],c[3]))+'</b></a>'}).join("")+'</div>'}
+  '<h2 class="sh">'+T("Подборки","Collections")+'</h2><div class="lst collections">'+COLL.map(function(c){return '<a class="cv" style="--cv:url('+esc(c.cover)+')" href="#collection/'+c.id+'"><span aria-hidden="true">'+c.glyph+'</span><b>'+esc(T(c.ru,c.en))+'</b></a>'}).join("")+'</div>'}
  function apkCard(){
   var apkUrl="https://github.com/horroraesthetic/horror-aesthetic/releases/download/app-latest/horror-aesthetic.apk";
   var nativeApp=/HorrorAestheticApp/.test(navigator.userAgent);
@@ -371,16 +384,22 @@
    (NIGHT?NIGHT.soundButtons():"")+'<div id="review-text" aria-live="polite">…</div></article>';
  }
  function vCollection(id){
-  var c=COLL.filter(function(x){return x[0]===id})[0];if(!c)return '<div class="empty">'+T("Подборка не найдена","Collection not found")+'</div>';
-  return '<div class="lvl cv" style="--cv:url(cov/'+c[0]+'.webp)"><small aria-hidden="true">'+c[1]+'</small><h1>'+esc(T(c[2],c[3]))+'</h1></div><div id="cg"><div class="empty">…</div></div>'}
- function fillCollection(id){
+  var c=COLL.find(function(collection){return collection.id===id});
+  if(!c)return '<div class="empty">'+T("Подборка не найдена","Collection not found")+'</div>';
+  var description=c.description?'<p>'+esc(T(c.description[0],c.description[1]))+'</p>':'';
+  return '<div class="lvl cv" style="--cv:url('+esc(c.cover)+')"><small aria-hidden="true">'+c.glyph+'</small><h1>'+esc(T(c.ru,c.en))+'</h1>'+description+'</div><div id="cg"><div class="empty">…</div></div>'}
+ async function fillCollection(id){
   var grid=$("#cg");
   if(!grid)return;
-  loadCols().then(function(data){
+  var c=COLL.find(function(collection){return collection.id===id});
+  try{
+   var slugs=c.films||(await loadCols())[id]||[];
    if(!grid.isConnected)return;
-   var films=(data[id]||[]).map(function(slug){return BY[slug]}).filter(Boolean);
+   var films=slugs.map(function(slug){return BY[slug]}).filter(Boolean);
    grid.innerHTML=films.length?'<div class="grid">'+cards(films)+'</div>':'<div class="empty">'+T("Пока пусто","Empty for now")+'</div>';
-  });
+  }catch(e){
+   if(grid.isConnected)grid.innerHTML='<div class="empty">'+T("Не удалось загрузить подборку.","Could not load this collection.")+'</div>';
+  }
  }
  /* ---------- router ---------- */
  function route(){
