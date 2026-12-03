@@ -19,7 +19,7 @@ test('the website keeps five sections and links collections to films and back', 
   await expect(nav.locator('[aria-current]')).toHaveText('Фильмы');
 
   await nav.getByRole('link', { name: 'Списки', exact: true }).click();
-  await expect(page.locator('.ha-collection-grid li')).toHaveCount(22);
+  await expect(page.locator('.ha-collection-grid li')).toHaveCount(23);
   await page.getByRole('link', { name: /Техно-хоррор/ }).click();
   await expect(page.locator('.ha-collection-films li')).toHaveCount(9);
   await expect(nav.locator('[aria-current]')).toHaveText('Списки');
@@ -66,5 +66,5 @@ test('the app returns to the same collection tile and keeps app navigation on si
   await expect(nav.locator('[aria-current]')).toHaveText('Профиль');
   await nav.getByRole('link', { name: 'Списки', exact: true }).click();
   await expect(page).toHaveURL(/app\/#lists$/);
-  await expect(page.locator('.collections .cv')).toHaveCount(22);
+  await expect(page.locator('.collections .cv')).toHaveCount(23);
 });
