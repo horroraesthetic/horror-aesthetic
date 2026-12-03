@@ -5,7 +5,7 @@ test('the app lists curated and original collections with working film links', a
   await page.goto('./app/#lists');
 
   const tiles = page.locator('.collections .cv');
-  await expect(tiles).toHaveCount(22);
+  await expect(tiles).toHaveCount(23);
   const techno = tiles.getByText('Техно-хоррор', { exact: true });
   const cover = await techno.evaluate(async (label) => {
     const tile = label.closest('.cv');

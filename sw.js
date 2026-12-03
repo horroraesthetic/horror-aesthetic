@@ -1,5 +1,5 @@
 /* HORROR AESTHETIC — offline-first shell, network-first pages */
-const CACHE_VERSION = 'ha-v338';
+const CACHE_VERSION = 'ha-v339';
 const MAX_RUNTIME_ENTRIES = 180;
 const BASE = '/horror-aesthetic/';
 const OFFLINE_URL = BASE + 'offline.html';
@@ -8,12 +8,12 @@ const SHELL = [
   BASE + 'manifest.webmanifest', BASE + 'favicon-48.png',
   BASE + 'home.css?v=209', BASE + 'enhancements.css?v=195', BASE + 'visual-refresh.css?v=3', BASE + 'enhancements.js?v=203',
   BASE + 'site-navigation.css?v=1', BASE + 'site-navigation.js?v=1',
-  BASE + 'main-site-upgrade.css?v=4', BASE + 'creator-profile.css?v=1', BASE + 'verified-badge.css?v=1', BASE + 'reviews-more.js?v=12', BASE + 'home.js?v=218',
+  BASE + 'main-site-upgrade.css?v=4', BASE + 'creator-profile.css?v=1', BASE + 'verified-badge.css?v=1', BASE + 'reviews-more.js?v=13', BASE + 'home.js?v=218',
   BASE + 'lollipop.js?v=4', BASE + 'footer-scene.js?v=1', BASE + 'ambient.js?v=2', BASE + 'psy-banner.js?v=1', BASE + 'yokai.js?v=9', BASE + 'yokai-hd.js?v=9', BASE + 'yokai.css?v=4', BASE + 'daily.js?v=2', BASE + 'diary.js?v=7', BASE + 'data/updates.json', BASE + 'data/daily.json', BASE + 'data/films.json', BASE + 'data/posters.json', BASE + 'data/gore.json', BASE + 'data/collections.json', BASE + 'listen.js?v=1', BASE + 'story-sound.js?v=1', BASE + 'daily.css?v=3', BASE + 'psy-banner.css?v=1', BASE + 'ambient.css?v=2', BASE + 'footer-scene.css?v=1', BASE + 'assistant.js?v=6', BASE + 'assistant.css?v=6', BASE + 'tone-fixes.css?v=3', BASE + 'mag-gallery.css?v=1', BASE + 'lollipop.css?v=1', BASE + 'flashlight.css?v=1', BASE + 'flashlight.js?v=2', BASE + 'ha-effects.css?v=5', BASE + 'ha-effects.js?v=4', BASE + 'mobile-dock-fix.css?v=5',
   BASE + 'apk-card.css?v=2', BASE + 'apk-card.js?v=1', BASE + 'img/brand/android-launcher.webp',
   BASE + 'app/', BASE + 'app/index.html', BASE + 'app/app.css?v=16', BASE + 'app/app.js?v=31',
   BASE + 'app/film-matcher.js?v=1', BASE + 'diary.js?v=11', BASE + 'data/curated-collections.json',
-  BASE + 'collections/',
+  BASE + 'collections/', BASE + 'collections/world-horror.html',
   BASE + 'app/android-notifications.js?v=1', BASE + 'app/creator-badge.js?v=1',
   BASE + 'app/rituals.css?v=1', BASE + 'app/rituals.js?v=1', BASE + 'app/wrapped.js?v=1',
   BASE + 'app/night-data/rituals.json?v=1', BASE + 'app/night-data/stories.json?v=1',
@@ -89,8 +89,9 @@ self.addEventListener('install', event => {
     // Cache each shell entry independently: one missing optional page must
     // not prevent the new worker from installing.
     await Promise.all(SHELL.map(url => {
-      // These URLs keep their names while their contents change with the film matcher.
-      const needsRefresh = url === BASE + 'data/daily.json' || url.startsWith(BASE + 'review-tools.js');
+      // These stable URLs can change together when new reviews are published.
+      const needsRefresh = url.startsWith(BASE + 'data/') || url === BASE + 'feed-reviews.xml' ||
+        url.startsWith(BASE + 'review-tools.js');
       const request = needsRefresh ? new Request(url, {cache: 'reload'}) : url;
       return cache.add(request).catch(() => null);
     }));

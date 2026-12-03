@@ -32,6 +32,13 @@ def page(r, st, lang, existing):
           "reviewRating": {"@type": "Rating", "ratingValue": r['r'], "bestRating": 5, "worstRating": 0.5},
           "author": {"@type": "Organization", "name": "Horror Aesthetic", "url": SITE},
           "publisher": {"@type": "Organization", "name": "Horror Aesthetic", "url": SITE}}
+    origin = ''
+    if r.get('country'):
+        ld['itemReviewed']['countryOfOrigin'] = [
+            {"@type": "Country", "name": name} for name in r['country']['en'].split(', ')
+        ]
+        origin = '<p class="m"><span class="l-ru">%s</span><span class="l-en">%s</span></p>' % (
+            E(r['country']['ru']), E(r['country']['en']))
     bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Horror Aesthetic", "item": SITE},
         {"@type": "ListItem", "position": 2, "name": "Reviews", "item": SITE + "reviews/"},
@@ -39,6 +46,10 @@ def page(r, st, lang, existing):
     warn = ''
     if r.get('warn_en'):
         warn = '<p class="m">&#9888; <span class="l-ru">%s</span><span class="l-en">%s</span></p>' % (E(r['warn_ru']), E(r['warn_en']))
+    sources = ''
+    if r.get('sources'):
+        links = ' · '.join('<a href="%s">%s</a>' % (E(source['url']), E(source['label'])) for source in r['sources'])
+        sources = '<p><span class="l-ru">О фильме</span><span class="l-en">About the film</span> · %s</p>' % links
     rel = ''
     for sl in r['related']:
         if sl in existing:
@@ -53,23 +64,28 @@ def page(r, st, lang, existing):
       '<link rel="stylesheet" href="../enhancements.css"><script defer src="../enhancements.js"></script><script defer src="../review-tools.js"></script></head><body><div class="w"><div class="top"><a href="/horror-aesthetic/"><b>&#9733;</b> Horror Aesthetic</a><span class="lg"><button type="button" data-l="en" aria-pressed="true">EN</button> <button type="button" data-l="ru" aria-pressed="false">RU</button></span></div><article><div class="k"><span class="l-ru">Рецензия</span><span class="l-en">Review</span></div>\n'
       '<h1><span class="l-ru">%s</span><span class="l-en">%s</span> <small>(%d)</small></h1>\n'
       '<p class="m"><span class="l-ru">Режиссёр: %s · %s</span><span class="l-en">Director: %s · %s</span></p>\n'
-      '<div class="sc"><span>&#9733;<b>%s / 5</b></span><span>Gore<b>%d / 5</b></span></div>%s\n'
+      '<div class="sc"><span>&#9733;<b>%s / 5</b></span><span>Gore<b>%d / 5</b></span></div>%s%s\n'
       '<p class="dek"><span class="l-ru">%s</span><span class="l-en">%s</span></p>\n'
       '<div class="body l-ru" lang="ru">%s</div><div class="body l-en" lang="en">%s</div></article>\n'
-      '<div class="rel"><b><span class="l-ru">Ещё рецензии</span><span class="l-en">More reviews</span></b><ul>%s</ul><p><a href="/horror-aesthetic/#reviews"><span class="l-ru">Все рецензии на сайте</span><span class="l-en">All reviews on the site</span></a> · <a href="/horror-aesthetic/reviews/"><span class="l-ru">Указатель</span><span class="l-en">Index</span></a> · <a href="/horror-aesthetic/feed.xml">RSS</a></p></div></div></body></html>\n') % (
+      '<div class="rel"><b><span class="l-ru">Ещё рецензии</span><span class="l-en">More reviews</span></b><ul>%s</ul>%s<p><a href="/horror-aesthetic/#reviews"><span class="l-ru">Все рецензии на сайте</span><span class="l-en">All reviews on the site</span></a> · <a href="/horror-aesthetic/reviews/"><span class="l-ru">Указатель</span><span class="l-en">Index</span></a> · <a href="/horror-aesthetic/feed.xml">RSS</a></p></div></div></body></html>\n') % (
       E(title), A(E(desc)), url, theme, E(title), A(E(desc)), url, og, og, css,
       json.dumps(ld, ensure_ascii=False), json.dumps(bc, ensure_ascii=False), lang,
       E(ru), E(en), y, E(r['dir_ru']), E(r['tags_ru']), E(r['dir_en']), E(r['tags_en']),
-      ('%g' % r['r']), r['g'], warn, E(r['dek_ru']), E(r['dek_en']), body_ru, body_en, rel)
+      ('%g' % r['r']), r['g'], origin, warn, E(r['dek_ru']), E(r['dek_en']), body_ru, body_en, rel, sources)
 
-def main():
-    batch = json.load(open(sys.argv[1], encoding='utf-8'))
-    st, lang = styles()
-    existing = {}
+def review_titles():
+    with open(ROOT + '/data/daily.json', encoding='utf-8') as catalogue:
+        existing = {slug: (ru or en, en, year) for slug, en, ru, year, *_ in json.load(catalogue)}
     for p in glob.glob(ROOT + '/reviews/*.html'):
         s = open(p, encoding='utf-8').read()
         m = re.search(r'<h1><span class="l-ru">(.*?)</span><span class="l-en">(.*?)</span>\s*<small>\(?(\d{4})', s)
         if m: existing[os.path.basename(p)[:-5]] = (html.unescape(m.group(1)), html.unescape(m.group(2)), m.group(3))
+    return existing
+
+def main():
+    batch = json.load(open(sys.argv[1], encoding='utf-8'))
+    st, lang = styles()
+    existing = review_titles()
     mp = ROOT + '/reviews-more.js'
     ms = open(mp, encoding='utf-8').read()
     head = ms[:ms.index('window.HA_MORE=') + len('window.HA_MORE=')]
