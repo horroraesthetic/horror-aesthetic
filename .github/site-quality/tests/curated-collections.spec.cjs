@@ -35,19 +35,20 @@ test('the app lists curated and original collections with working film links', a
 });
 
 test('the world horror collection displays the same artwork on the web and in the app', async ({ page }) => {
-  const slug = 'wd20419264';
+  const slug = 'wd5313244';
   const image = new RegExp('/img/posters/' + slug + '-archive\\.webp$');
 
   await page.goto('./collections/world-horror.html');
-  await expect(page.locator('.ha-world-posters img')).toHaveCount(120);
+  await expect(page.locator('.ha-world-posters img')).toHaveCount(152);
   const websiteFilm = page.locator('.ha-world-posters a[href="../reviews/' + slug + '.html"]');
   await expect(websiteFilm.locator('img')).toHaveAttribute('src', image);
   await websiteFilm.click();
+  await expect(page.locator('article h1')).toContainText('2018');
   await expect(page.locator('article .hpst img')).toHaveAttribute('src', image);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', image);
 
   await page.goto('./app/#collection/world-horror');
-  await expect(page.locator('#cg .pc img')).toHaveCount(120);
+  await expect(page.locator('#cg .pc img')).toHaveCount(152);
   const appFilm = page.locator('#cg a[href="#film/' + slug + '"]');
   await expect(appFilm.locator('img')).toHaveAttribute('src', image);
   await appFilm.click();

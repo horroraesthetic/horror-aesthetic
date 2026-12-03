@@ -55,3 +55,12 @@ test('the app can open an imported film, save it and return to the same catalogu
   await page.goto('./app/#lists/watchlist');
   await expect(page.locator('.grid a[href="#film/wd6445089"]')).toBeVisible();
 });
+
+test('a corrected release year keeps the existing catalogue and review links', async ({ page }) => {
+  await page.goto('./catalogue/?film=wd5313244');
+  await expect(page.getByRole('heading', { name: 'Дукун', exact: true })).toBeVisible();
+  await expect(page.locator('.wc-credits')).toContainText('2018 · Малайзия');
+  await expect(page.locator('.wc-detail img')).toHaveAttribute('src', /wd5313244-archive\.webp$/);
+  await expect(page.getByRole('link', { name: 'Читать рецензию' }))
+    .toHaveAttribute('href', /reviews\/wd5313244\.html$/);
+});
