@@ -25,12 +25,14 @@ export function loadCatalogue() {
     };
     catalogue = Promise.all([read('catalogue.json'), read('updates.json').catch(() => ({}))])
       .then(([rows, updates]) => {
-        const films = new Map(rows.map(([id, en, ru, year, review, director]) => [
-          id, {id, en, ru, year, review, director, aliases: filmAliases(id)},
+        const films = new Map(rows.map(([id, en, ru, year, review, director, metadata = []]) => [
+          id, {id, en, ru, year, review, director, aliases: filmAliases(id),
+            source: metadata[0], countries: metadata[1] || [], genres: metadata[2] || [],
+            original: metadata[3] || '', directorRu: metadata[4] || ''},
         ]));
         for (const {id, ru, en, y} of updates.films || []) {
           if (!id || !en || !y || films.has(id)) continue;
-          films.set(id, {id, ru: ru || en, en, year: Number(y), aliases: []});
+          films.set(id, {id, ru: ru || en, en, year: Number(y), aliases: [], countries: [], genres: []});
         }
         return [...films.values()];
       })
@@ -40,6 +42,7 @@ export function loadCatalogue() {
 }
 
 export function catalogueLink(id) {
+  if (/^wd\d+$/.test(id)) return base + 'catalogue/?film=' + encodeURIComponent(id);
   return base + '?film=' + encodeURIComponent(id) + '#catalog';
 }
 

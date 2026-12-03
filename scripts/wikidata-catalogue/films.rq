@@ -1,0 +1,15 @@
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?film ?release ?en ?ru ?original WHERE {
+  {
+    SELECT ?film (MIN(?date) AS ?release) WHERE {
+      ?film wdt:P136/wdt:P279* wd:Q200092; wdt:P31 wd:Q11424; wdt:P577 ?date.
+      FILTER(?date >= "1890-01-01T00:00:00Z"^^xsd:dateTime && ?date <= NOW())
+    } GROUP BY ?film
+  }
+  ?film rdfs:label ?en. FILTER(LANG(?en) = 'en')
+  OPTIONAL { ?film rdfs:label ?ru. FILTER(LANG(?ru) = 'ru') }
+  OPTIONAL { ?film wdt:P1476 ?original. }
+}

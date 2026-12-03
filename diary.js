@@ -95,7 +95,7 @@
  }
  function prepare(){
   if(preparing)return preparing;
-  preparing=import("/horror-aesthetic/film-library.js?v=1").then(module=>module.loadCatalogue()).then(rows=>{
+  preparing=import("/horror-aesthetic/film-library.js?v=3").then(module=>module.loadCatalogue()).then(rows=>{
    for(const film of rows){
     catalogue.set(film.id,film);
     if(film.review)catalogue.set(film.review,film);
@@ -280,7 +280,7 @@
    nav.setAttribute("aria-label",lang()==="ru"?"Основная навигация":"Main navigation");
    nav.querySelectorAll("span").forEach(function(s){s.textContent=s.dataset[lang()]});
    var view=(inApp?(location.hash||"#home").slice(1):"").split("/")[0];
-   var v=({film:"films",review:"films",search:"films",collection:"lists","my-lists":"lists",
+   var v=({film:"films",review:"films",search:"films",catalogue:"films",collection:"lists","my-lists":"lists",
     yokai:"home","yokai-card":"home",challenge:"home",stories:"home",story:"home"})[view]||view;
    nav.querySelectorAll("a").forEach(function(a){if(inApp&&a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   }

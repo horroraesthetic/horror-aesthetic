@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10090e">
+  <meta name="description" content="Мировой каталог фильмов ужасов HORROR AESTHETIC. Поиск по стране, десятилетию, режиссёру и поджанру. Рецензии редакции и дневник просмотров.">
+  <title>Мировой каталог хоррора | HORROR AESTHETIC</title>
+  <link rel="canonical" href="https://horroraesthetic.github.io/horror-aesthetic/catalogue/">
+  <link rel="icon" href="../favicon-48.png">
+  <link rel="stylesheet" href="../site-navigation.css?v=1">
+  <link rel="stylesheet" href="catalogue.css?v=1">
+  <script>
+    try {
+      const saved = localStorage.getItem('ha-lang');
+      if (saved === 'en' || saved === 'ru') document.documentElement.lang = saved;
+    } catch {}
+  </script>
+  <script defer src="../site-navigation.js?v=2"></script>
+  <script defer src="../diary.js?v=12"></script>
+  <script type="module" src="catalogue.js?v=1"></script>
+</head>
+<body class="wc-site">
+  <div class="wc-site-tools"><button id="wc-language" class="wc-secondary" type="button" aria-label="Switch to English">EN</button></div>
+  <main id="world-catalogue" class="wc-site-main">
+    <header class="wc-hero"><h1>Мировой каталог хоррора</h1></header>
+    <noscript><p>Для фильтров и поиска нужен JavaScript. <a href="../reviews/">Открыть архив рецензий</a></p></noscript>
+  </main>
+</body>
+</html>
