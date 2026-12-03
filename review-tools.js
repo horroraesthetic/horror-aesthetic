@@ -182,6 +182,31 @@
     if (related) {
       import('./similar-films.js?v=5').then(module => module.mountReviewRecommendations(related, slug)).catch(() => {});
     }
+    if (slug && heading) {
+      import('./viewer-reviews.js?v=1').then(async module => {
+        const film = await module.canonicalReviewFilm(slug);
+        if (!film) return;
+        const css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = '/horror-aesthetic/viewer-reviews.css?v=1';
+        document.head.append(css);
+        const panel = document.createElement('section');
+        panel.id = 'viewer-reviews';
+        if (related) related.before(panel);
+        else wrap.append(panel);
+        const jump = document.createElement('a');
+        jump.href = '#viewer-reviews';
+        jump.className = 'vr-jump';
+        heading.after(jump);
+        const view = module.mountViewerReviews(panel, film);
+        const localize = () => {
+          jump.textContent = lang() === 'ru' ? 'Рецензии зрителей' : 'Viewer reviews';
+          view.localize();
+        };
+        localize();
+        new MutationObserver(localize).observe(document.documentElement, {attributes:true,attributeFilter:['lang','data-l']});
+      }).catch(() => {});
+    }
     const list = wrap.querySelector('h1 + ul');
     if (list) list.classList.add('ha-article-list');
   };

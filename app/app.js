@@ -2,7 +2,7 @@
 (function(){
  var root=document.documentElement,$=function(s){return document.querySelector(s)},A=$("#app"),D=window.HA_DIARY;
  var NIGHT=null,shownDay="",GR={},PO={},FD=null,COLS=null,FILMS=[],BY=Object.create(null),recent=[],shown=60,filt={g:"",q:"",dec:"",set:"",sort:"rating"};
- var clearMatcher=null;
+ var clearMatcher=null,clearViewerReviews=null;
  var finderPromise=null,findReviews=null,reviewIndex=null,searchState={query:"",genre:"",gore:""};
  try{if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("/horror-aesthetic/sw.js").catch(function(){})}catch(e){}
  function lang(){return root.dataset.l==="ru"?"ru":"en"}
@@ -302,7 +302,21 @@
    (record.note?'<p class="syn">'+esc(record.note)+'</p>':'')+
    (BY[sl]?'<a class="btn" href="#my-lists/add/'+encodeURIComponent(sl)+'">'+T("Добавить в список","Add to a list")+'</a>'+
     '<div id="film-synopsis"></div><section id="film-matcher" class="app-film-matcher" hidden></section>':'')+
-   '<div id="fd"></div>'}
+   '<div id="fd"></div><button class="btn" type="button" id="viewer-reviews-jump">'+T("Рецензии зрителей","Viewer reviews")+'</button>'+
+   '<section id="film-viewer-reviews"></section>'}
+ function fillViewerReviews(sl){
+  var panel=$("#film-viewer-reviews"),jump=$("#viewer-reviews-jump");
+  if(!panel||!jump)return;
+  jump.addEventListener("click",function(){panel.scrollIntoView({block:"start"})});
+  import("../viewer-reviews.js?v=1").then(async function(module){
+   var film=await module.canonicalReviewFilm(sl);
+   if(!panel.isConnected)return;
+   if(!film){jump.hidden=true;return}
+   clearViewerReviews=module.mountViewerReviews(panel,film,{fromApp:true}).close;
+  }).catch(function(){
+   if(panel.isConnected)panel.textContent=T("Не удалось загрузить рецензии.","Could not load reviews.");
+  });
+ }
  function fillFilm(sl){
   var el=$("#fd");
   if(!el)return;
@@ -372,6 +386,7 @@
  function route(){
   if(!FILMS.length)return;
   if(clearMatcher){clearMatcher();clearMatcher=null}
+  if(clearViewerReviews){clearViewerReviews();clearViewerReviews=null}
   var parts=(location.hash||"#home").slice(1).split("/"),v=parts[0],arg=parts[1]||"";
   if(v==="random"){var r=FILMS[Math.floor(Math.random()*FILMS.length)];location.replace("#film/"+r[0]);return}
   if(v==="pick"){pick(arg);return}
@@ -383,7 +398,7 @@
   if(v==="search")$("#ab-s").setAttribute("aria-current","page");else $("#ab-s").removeAttribute("aria-current");
   $("#ab-l").textContent=lang()==="ru"?"EN":"RU";
   $("#ab-l").setAttribute("aria-label",T("Switch to English","Переключить на русский"));
-  if(v==="film"){A.innerHTML=vFilm(arg);fillFilm(arg)}
+  if(v==="film"){A.innerHTML=vFilm(arg);fillFilm(arg);fillViewerReviews(arg)}
   else if(v==="search"){
    A.innerHTML=pageTitle(T("Поиск фильмов","Search films"))+'<div id="app-finder" class="hf-finder"><p class="hf-count" role="status">'+
     T("Загружаем фильмы…","Loading films…")+'</p></div>';

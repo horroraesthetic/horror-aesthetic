@@ -1,5 +1,5 @@
 /* HORROR AESTHETIC — offline-first shell, network-first pages */
-const CACHE_VERSION = 'ha-v332';
+const CACHE_VERSION = 'ha-v333';
 const MAX_RUNTIME_ENTRIES = 180;
 const BASE = '/horror-aesthetic/';
 const OFFLINE_URL = BASE + 'offline.html';
@@ -7,10 +7,10 @@ const SHELL = [
   BASE, BASE + 'index.html', OFFLINE_URL, BASE + 'posters/',
   BASE + 'manifest.webmanifest', BASE + 'favicon-48.png',
   BASE + 'home.css?v=209', BASE + 'enhancements.css?v=195', BASE + 'visual-refresh.css?v=3', BASE + 'enhancements.js?v=202',
-  BASE + 'main-site-upgrade.css?v=4', BASE + 'creator-profile.css?v=1', BASE + 'verified-badge.css?v=1', BASE + 'reviews-more.js?v=10', BASE + 'home.js?v=217',
+  BASE + 'main-site-upgrade.css?v=4', BASE + 'creator-profile.css?v=1', BASE + 'verified-badge.css?v=1', BASE + 'reviews-more.js?v=10', BASE + 'home.js?v=218',
   BASE + 'lollipop.js?v=4', BASE + 'footer-scene.js?v=1', BASE + 'ambient.js?v=2', BASE + 'psy-banner.js?v=1', BASE + 'yokai.js?v=9', BASE + 'yokai-hd.js?v=9', BASE + 'yokai.css?v=4', BASE + 'daily.js?v=2', BASE + 'diary.js?v=7', BASE + 'data/updates.json', BASE + 'data/daily.json', BASE + 'data/films.json', BASE + 'data/posters.json', BASE + 'data/gore.json', BASE + 'data/collections.json', BASE + 'listen.js?v=1', BASE + 'story-sound.js?v=1', BASE + 'daily.css?v=3', BASE + 'psy-banner.css?v=1', BASE + 'ambient.css?v=2', BASE + 'footer-scene.css?v=1', BASE + 'assistant.js?v=6', BASE + 'assistant.css?v=6', BASE + 'tone-fixes.css?v=3', BASE + 'mag-gallery.css?v=1', BASE + 'lollipop.css?v=1', BASE + 'flashlight.css?v=1', BASE + 'flashlight.js?v=2', BASE + 'ha-effects.css?v=5', BASE + 'ha-effects.js?v=4', BASE + 'mobile-dock-fix.css?v=4',
   BASE + 'apk-card.css?v=2', BASE + 'apk-card.js?v=1', BASE + 'img/brand/android-launcher.webp',
-  BASE + 'app/', BASE + 'app/index.html', BASE + 'app/app.css?v=14', BASE + 'app/app.js?v=28', BASE + 'app/film-matcher.js?v=1',
+  BASE + 'app/', BASE + 'app/index.html', BASE + 'app/app.css?v=14', BASE + 'app/app.js?v=29', BASE + 'app/film-matcher.js?v=1',
   BASE + 'app/android-notifications.js?v=1', BASE + 'app/creator-badge.js?v=1',
   BASE + 'app/rituals.css?v=1', BASE + 'app/rituals.js?v=1', BASE + 'app/wrapped.js?v=1',
   BASE + 'app/night-data/rituals.json?v=1', BASE + 'app/night-data/stories.json?v=1',
@@ -31,7 +31,7 @@ const SHELL = [
   BASE + 'screening-room/index.html', BASE + 'screening-room/screening-room.js?v=3', BASE + 'screening-room/screening-room.css?v=2',
   BASE + 'diary.js?v=9', BASE + 'review-layout.css?v=1',
   BASE + 'diary.js?v=10', BASE + 'account/', BASE + 'account/index.html',
-  BASE + 'account/config.js?v=1', BASE + 'account/page.js?v=9', BASE + 'account/account.css?v=4',
+  BASE + 'account/config.js?v=1', BASE + 'account/page.js?v=10', BASE + 'account/account.css?v=4',
   BASE + 'account/profile-verification.js?v=1',
   BASE + 'account/connections.css?v=1', BASE + 'account/profile-connections.js?v=1',
   BASE + 'account/profile-hub.css?v=1', BASE + 'account/notifications.js?v=1',
@@ -39,6 +39,8 @@ const SHELL = [
   BASE + 'account/profile-labels.js?v=1', BASE + 'img/mag/stairwell-red.webp',
   BASE + 'account/sync.js?v=1', BASE + 'account/sync-state.js?v=1', BASE + 'account/vendor/supabase-2.120.0.js',
   BASE + 'data/poster-rights.json', BASE + 'data/film-strip.json',
+  BASE + 'viewer-reviews.js?v=1', BASE + 'viewer-reviews.css?v=1',
+  BASE + 'film-reviews/', BASE + 'film-reviews/index.html', BASE + 'film-reviews/page.js?v=1',
   BASE + 'review-tools.js', BASE + 'review-tools.js?v=2', BASE + 'reviews-index.js?v=2',
   BASE + 'similar/', BASE + 'similar/index.html', BASE + 'similar/picker.js?v=4', BASE + 'similar/ai-picker.js?v=2',
   BASE + 'similar-films.js?v=3', BASE + 'similar-films.css?v=3',
@@ -128,7 +130,8 @@ self.addEventListener('fetch', event => {
         }
         if (url.search && ['reviews/', 'archives/', 'similar/', 'similar/index.html', 'connections/', 'connections/index.html',
           'my-lists/', 'my-lists/index.html', 'double-feature/', 'double-feature/index.html',
-          'screening-room/', 'screening-room/index.html', 'account/', 'account/index.html', 'profiles/', 'profiles/index.html', 'find/', 'find/index.html']
+          'screening-room/', 'screening-room/index.html', 'account/', 'account/index.html', 'profiles/', 'profiles/index.html', 'find/', 'find/index.html',
+          'film-reviews/', 'film-reviews/index.html']
           .some(path => url.pathname === BASE + path)) {
           const indexPage = await caches.match(url.pathname);
           if (indexPage) return indexPage;

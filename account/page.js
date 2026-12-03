@@ -29,6 +29,7 @@ const target = profileHandle(params.get('to'));
 const conversation = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(params.get('peer') || '') ? params.get('peer').toLowerCase() : null;
 const returnValue = params.get('return_profile');
 const returnProfile = returnValue === '@creator' ? returnValue : profileHandle(returnValue);
+const returnFilm = params.get('return_film') || '';
 const fromApp = params.get('from') === 'app' || navigator.userAgent.includes('HorrorAestheticApp');
 let language = 'ru';
 let client;
@@ -259,6 +260,14 @@ async function memberView() {
   if (notificationsRequested) return;
   if (returnProfile && !editorRequested) {
     location.replace(returnProfile === '@creator' ? accountURL('creator', '1') : profileURL(returnProfile));
+    return;
+  }
+  if (!editorRequested && /^[a-z0-9_-]{1,120}$/.test(returnFilm)) {
+    const url = new URL('../film-reviews/', here);
+    url.searchParams.set('film',returnFilm);
+    url.searchParams.set('write','1');
+    if (fromApp) url.searchParams.set('from','app');
+    location.replace(url);
     return;
   }
   byId('acc-member-email').textContent = user.email || t('Мой аккаунт', 'My account');

@@ -1640,7 +1640,9 @@ function renderCat(){
         '" aria-pressed="'+(state===value)+'">'+ic(icon)+'<span>'+esc(label)+'</span></button>';
     }
     return '<article class="ha-catalogue-card" data-card="'+id+'">'+face+'<span class="ha-catalogue-actions">'+
-      action("want","eye",LANG==="ru"?"Хочу":"Want")+action("seen","check",LANG==="ru"?"Смотрел":"Watched")+'</span></article>';
+      action("want","eye",LANG==="ru"?"Хочу":"Want")+action("seen","check",LANG==="ru"?"Смотрел":"Watched")+
+      '</span><a class="vr-catalogue-link" href="film-reviews/?film='+encodeURIComponent(id)+'">'+
+      (LANG==="ru"?"Рецензии зрителей":"Viewer reviews")+'</a></article>';
   }
   var xhtml=xl.slice(0,Math.max(0,CAT_LIMIT-list.length)).map(function(x){return catalogueCard(x.id,x,null)}).join("");
   grid.innerHTML=list.slice(0,CAT_LIMIT).map(function(id){return catalogueCard(id,F[id],F[id].y)}).join("")+xhtml||'<div><b>'+esc(T(UI.empty))+'</b></div>';
