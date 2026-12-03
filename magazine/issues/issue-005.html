@@ -24,7 +24,8 @@ html[data-l=en] [lang=ru],html[data-l=ru] [lang=en]{display:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cover:before{animation:none}}
 </style>
 <script>(()=>{let l='en';try{l=localStorage.getItem('ha-lang')||'en'}catch(e){}if(!['en','ru'].includes(l))l='en';const set=x=>{document.documentElement.dataset.l=x;document.documentElement.lang=x;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===x)));try{localStorage.setItem('ha-lang',x)}catch(e){}};document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.l)));set(l)})})();</script>
-<link rel="stylesheet" href="../../editorial-covers.css?v=1"></head>
+<link rel="stylesheet" href="../../editorial-covers.css?v=1"><link rel="stylesheet" href="../../site-navigation.css?v=1"><script defer src="../../site-navigation.js?v=1"></script>
+</head>
 <body><div class="wrap">
 <header><a href="https://horroraesthetic.github.io/horror-aesthetic/magazine/">HORROR AESTHETIC / THE JOURNAL</a><span class="lang"><button data-l="en">EN</button><button data-l="ru">RU</button></span></header>
 <main>

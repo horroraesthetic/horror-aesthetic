@@ -84,6 +84,7 @@ body.ha-view-open{overflow:hidden}
 <script>
 (function(){let lang='en';try{lang=localStorage.getItem('ha-lang')||'en'}catch(e){}if(!['en','ru'].includes(lang))lang='en';function set(l){document.documentElement.dataset.l=l;document.documentElement.lang=l;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));try{localStorage.setItem('ha-lang',l)}catch(e){}}document.documentElement.dataset.l=lang;document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.l)));set(lang)})})();
 </script>
+<link rel="stylesheet" href="../site-navigation.css?v=1"><script defer src="../site-navigation.js?v=1"></script>
 </head>
 <body><div class="shell">
 <header class="top"><a class="brand" href="https://horroraesthetic.github.io/horror-aesthetic/magazine/"><b>HORROR</b> AESTHETIC / ART DEPARTMENT</a><span class="lang"><button data-l="en">EN</button><button data-l="ru">RU</button></span></header>

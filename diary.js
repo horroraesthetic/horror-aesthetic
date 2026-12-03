@@ -272,11 +272,18 @@
   try{if(inApp||/[?&]app=1/.test(location.search))sessionStorage.setItem("ha-app","1")}catch(e){}
   var on=inApp||standalone||/HorrorAestheticApp/.test(navigator.userAgent);try{on=on||sessionStorage.getItem("ha-app")==="1"}catch(e){}
   if(!on||document.querySelector(".ha-tabs"))return;css();
-  var items=[["home","home","Главная","Home"],["films","film","Фильмы","Films"],["diary","book","Дневник","Diary"],["lists","list","Списки","Lists"],["me","user","Я","Me"]];
+  var items=[["home","home","Главная","Home"],["films","film","Фильмы","Films"],["diary","book","Дневник","Diary"],["lists","list","Списки","Lists"],["me","user","Профиль","Profile"]];
   var nav=document.createElement("nav");nav.className="ha-tabs";nav.setAttribute("aria-label","App");
   nav.innerHTML=items.map(function(t){return '<a href="'+BASE+'app/#'+t[0]+'" data-v="'+t[0]+'">'+IC[t[1]]+'<span data-ru="'+t[2]+'" data-en="'+t[3]+'"></span></a>'}).join("");
   document.body.appendChild(nav);document.body.classList.add("ha-has-tabs");
-  function lab(){[].forEach.call(nav.querySelectorAll("span"),function(s){s.textContent=s.dataset[lang()]});var v=(inApp?(location.hash||"#home").slice(1):"").split("/")[0];v=({film:"films",collection:"lists","my-lists":"lists",yokai:"home"})[v]||v;[].forEach.call(nav.querySelectorAll("a"),function(a){if(inApp&&a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
+  function lab(){
+   nav.setAttribute("aria-label",lang()==="ru"?"Основная навигация":"Main navigation");
+   nav.querySelectorAll("span").forEach(function(s){s.textContent=s.dataset[lang()]});
+   var view=(inApp?(location.hash||"#home").slice(1):"").split("/")[0];
+   var v=({film:"films",review:"films",search:"films",collection:"lists","my-lists":"lists",
+    yokai:"home","yokai-card":"home",challenge:"home",stories:"home",story:"home"})[view]||view;
+   nav.querySelectorAll("a").forEach(function(a){if(inApp&&a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  }
   lab();addEventListener("hashchange",lab);new MutationObserver(lab).observe(root,{attributes:true,attributeFilter:["data-l","lang"]})}
  function init(){actions();tabs()}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();

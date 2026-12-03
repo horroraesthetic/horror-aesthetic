@@ -677,6 +677,16 @@
 })();
 
 
+// Older editorial pages already load this script.
+if (!document.querySelector('script[src*="site-navigation.js"]')) {
+ const navigationCSS = document.createElement('link');
+ navigationCSS.rel = 'stylesheet';
+ navigationCSS.href = '/horror-aesthetic/site-navigation.css?v=1';
+ const navigationScript = document.createElement('script');
+ navigationScript.src = '/horror-aesthetic/site-navigation.js?v=1';
+ document.head.append(navigationCSS, navigationScript);
+}
+
 /* HORROR AESTHETIC — universal command palette / quick navigation */
 (() => {
  'use strict';
@@ -685,7 +695,7 @@
   const ru=()=>((document.documentElement.dataset.l||document.documentElement.lang||'en').toLowerCase().startsWith('ru'));
   const entries=[
    ['/horror-aesthetic/','Home','Главная','home'],
-   ['/horror-aesthetic/profiles/','People and profiles','Люди и профили','section'],
+   ['/horror-aesthetic/profiles/','People','Люди','section'],
    ['/horror-aesthetic/find/','Site search','Поиск по сайту','section'],
    ['/horror-aesthetic/reviews/','All reviews','Все рецензии','films cinema'],
    ['/horror-aesthetic/reviews/ringu.html','Ringu (1998)','Звонок (1998)','hideo nakata j-horror'],
@@ -704,7 +714,10 @@
    ['/horror-aesthetic/themes/','Thematic Index','Тематический указатель','collections'],
    ['/horror-aesthetic/culture/','Horror Culture','Культура хоррора','music art'],
    ['/horror-aesthetic/games/','Horror Games','Хоррор-игры','gaming'],
-   ['/horror-aesthetic/screening-room/','Screening Room','Кинозал','watchlist watched'],
+   ['/horror-aesthetic/collections/','Collections','Подборки','themes watch'],
+   ['/horror-aesthetic/screening-room/','Diary','Дневник','watchlist watched'],
+   ['/horror-aesthetic/my-lists/','My lists','Мои списки','watchlist'],
+   ['/horror-aesthetic/account/','Profile','Профиль','account'],
    ['/horror-aesthetic/journal/','The Dark Journal','Тёмный журнал','essays'],
    ['/horror-aesthetic/articles/','Essays & Features','Статьи и эссе','long reads'],
    ['/horror-aesthetic/field-notes/','Field Notes','Полевые заметки','research'],
@@ -886,7 +899,7 @@
    overlay.hidden=true;trigger.setAttribute('aria-expanded','false');document.body.classList.remove('ha-command-open');
    inerted.forEach(el=>{el.inert=false});inerted=[];
    if(opener&&opener!==document.body&&opener.isConnected)opener.focus({preventScroll:true});
-   if(document.activeElement!==opener||opener===document.body)trigger.focus({preventScroll:true});
+   if(document.activeElement!==opener||opener===document.body)(document.getElementById('ha-site-search')||trigger).focus({preventScroll:true});
   };
   trigger.addEventListener('click',()=>open(trigger));close.addEventListener('click',shut);
   document.addEventListener('ha-review-return',event=>{
@@ -915,8 +928,11 @@
    if(shortcut||slash){event.preventDefault();overlay.hidden?open():shut()}
   });
   document.addEventListener('click',event=>{
-   const source=event.target.closest?.('#sbtn,#bigs');
-   if(source&&overlay.hidden)open(source);
+   const source=event.target.closest?.('#sbtn,#bigs,#ha-site-search');
+   if(!source || (source.id==='ha-site-search' && source.closest('[data-mode="app"]')))return;
+   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   if(source.id==='ha-site-search')event.preventDefault();
+   if(overlay.hidden)open(source);
   });
   const localize=()=>{
    trigger.querySelector('.ha-command-trigger-label').textContent=text('QUICK JUMP','БЫСТРЫЙ ПЕРЕХОД');
