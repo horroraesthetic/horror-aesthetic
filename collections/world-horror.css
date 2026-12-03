@@ -1,0 +1,21 @@
+.hub.ha-world-posters {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  gap: 12px;
+}
+.ha-world-posters > li { min-width: 0; overflow: hidden; }
+.ha-world-posters > li > a { display: flex; flex-direction: column; padding: 0; }
+.ha-world-posters img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: #100a10;
+}
+.ha-world-posters a > span { display: block; padding: 9px; overflow-wrap: anywhere; }
+.ha-world-posters b { font-size: clamp(14px, 3.8vw, 17px); }
+.ha-world-posters small { font-size: 13px; }
+.ha-world-posters a:focus-visible { outline-offset: -3px; }
+@media (max-width: 440px) {
+  .hub.ha-world-posters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}

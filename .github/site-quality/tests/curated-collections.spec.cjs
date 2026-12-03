@@ -33,3 +33,28 @@ test('the app lists curated and original collections with working film links', a
   await expect(page.getByRole('heading', { name: 'Found footage' })).toBeVisible();
   await expect(page.locator('#cg a.pc')).toHaveCount(14);
 });
+
+test('the world horror collection displays the same artwork on the web and in the app', async ({ page }) => {
+  const slug = 'one-missed-call-2-2005';
+  const image = new RegExp('/img/posters/' + slug + '-archive\\.webp$');
+
+  await page.goto('./collections/world-horror.html');
+  await expect(page.locator('.ha-world-posters img')).toHaveCount(64);
+  const websiteFilm = page.locator('.ha-world-posters a[href="../reviews/' + slug + '.html"]');
+  await expect(websiteFilm.locator('img')).toHaveAttribute('src', image);
+  await websiteFilm.click();
+  await expect(page.locator('article .hpst img')).toHaveAttribute('src', image);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', image);
+
+  await page.goto('./app/#collection/world-horror');
+  await expect(page.locator('#cg .pc img')).toHaveCount(64);
+  const appFilm = page.locator('#cg a[href="#film/' + slug + '"]');
+  await expect(appFilm.locator('img')).toHaveAttribute('src', image);
+  await appFilm.click();
+  const appPoster = page.locator('.fp img');
+  await expect(appPoster).toHaveAttribute('src', image);
+  expect(await appPoster.evaluate(async img => {
+    await img.decode();
+    return [img.naturalWidth, img.naturalHeight];
+  })).toEqual([400, 600]);
+});

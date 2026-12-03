@@ -54,16 +54,20 @@ nav_assets=('<link rel="stylesheet" href="../site-navigation.css?v=1">'
             '<script defer src="../site-navigation.js?v=1"></script>')
 
 def write_page(path, en, ru, den, dru, body):
+    assets = nav_assets
+    if path == 'collections/world-horror.html':
+        assets += '<link rel="stylesheet" href="world-horror.css?v=1">'
     with open(path, 'w', encoding='utf8') as output:
         output.write(page(path, en, ru, den, dru, 'og-creepy.jpg', body, path, covers=True)
-                     .replace('</head>', nav_assets + '</head>', 1))
+                     .replace('</head>', assets + '</head>', 1))
     urls.append(BASE + (path if not path.endswith('index.html') else 'collections/'))
 
 def write_collection(tid, kj, en, ru, den, dru, cover, items, count):
+    grid_class = ' ha-world-posters' if tid == 'world-horror' else ''
     body=f'''<div class="ha-collection-feature"><img src="../{cover}" alt="" decoding="async">
 <div><div class="k">{L("Подборка","Collection")} · {kj}</div><h1>{L(ru,en)}</h1><p>{L(dru,den)}</p></div></div>
 <p class="m">{L("Фильмы","Films")} · {count}</p>
-<ul class="hub ha-collection-films">{items}</ul>
+<ul class="hub ha-collection-films{grid_class}">{items}</ul>
 <div class="rel"><a href="./">{L("← Все подборки","← All collections")}</a> · <a href="../app/#collection/{tid}">{L("Открыть в приложении","Open in the app")}</a></div>'''
     write_page(f'collections/{tid}.html', en + ' (collection)', ru + ' (подборка)', den, dru, body)
     copy=f'<span class="n">{kj} · {count}</span><b>{L(ru,en)}</b>'
@@ -84,6 +88,8 @@ with open('data/catalogue.json', encoding='utf8') as source:
     review_ids = {film[0]: film[4] for film in json.load(source)}
 with open('data/daily.json', encoding='utf8') as source:
     films = {film[0]: film for film in json.load(source)}
+with open('data/posters.json', encoding='utf8') as source:
+    posters = json.load(source)
 for collection in curated:
     items = []
     for film_id in collection['films']:
@@ -92,7 +98,13 @@ for collection in curated:
         href = f'../reviews/{review}.html' if review else f'../?film={film_id}#catalog'
         title = L(html.escape(ru), html.escape(en))
         credits = html.escape(director)
-        items.append(f'<li><a href="{href}"><b>{title}</b><small>{year} · {credits}</small></a></li>')
+        if collection['id'] == 'world-horror':
+            poster = posters.get(film_id)
+            art = (f'<img src="../img/posters/{html.escape(poster)}" alt="" width="400" height="600"'
+                   ' loading="lazy" decoding="async">') if poster else ''
+            items.append(f'<li><a href="{href}">{art}<span><b>{title}</b><small>{year} · {credits}</small></span></a></li>')
+        else:
+            items.append(f'<li><a href="{href}"><b>{title}</b><small>{year} · {credits}</small></a></li>')
     desc_ru, desc_en = collection['description']
     write_collection(collection['id'], collection['glyph'], collection['en'], collection['ru'],
                      desc_en, desc_ru, collection['cover'], ''.join(items), len(items))
