@@ -22,10 +22,19 @@ def page(r, st, lang, existing):
     slug, en, ru, y = r['id'], r['en'], r['ru'], r['year']
     url = SITE + 'reviews/%s.html' % slug
     og = SITE + 'img/og/%s.jpg' % slug
+    og_width, og_height = 1200, 630
     title = '%s (%d): review / рецензия | Horror Aesthetic' % (en, y)
     desc = '%s (%d), dir. %s. %s / %s' % (en, y, r['dir_en'], r['dek_en'], r['dek_ru'])
     body_en = ''.join('<p>%s</p>' % E(p) for p in r['en_p'])
     body_ru = ''.join('<p>%s</p>' % E(p) for p in r['ru_p'])
+    poster = ''
+    if filename := r.get('poster'):
+        if not re.fullmatch(r'[a-z0-9-]+\.webp', filename):
+            raise ValueError(f'Invalid poster filename for {slug}')
+        og = SITE + 'img/posters/' + filename
+        og_width, og_height = 400, 600
+        poster = ('<figure class="hpst"><img src="../img/posters/%s" width="400" height="600" alt="%s" '
+                  'decoding="async"></figure>') % (filename, E(f'{en} ({y}) — Horror Aesthetic artwork'))
     ld = {"@context": "https://schema.org", "@type": "Review", "name": "%s (%d) review" % (en, y), "inLanguage": "en",
           "reviewBody": ' '.join(r['en_p']),
           "itemReviewed": {"@type": "Movie", "name": en, "alternateName": ru, "dateCreated": str(y), "director": {"@type": "Person", "name": r['dir_en']}},
@@ -58,19 +67,19 @@ def page(r, st, lang, existing):
     A = lambda e: e.replace('"', '&quot;')
     return ('<!doctype html><html lang="en" data-l="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s"><meta name="theme-color" content="%s">\n'
-      '<meta property="og:type" content="article"><meta property="og:site_name" content="Horror Aesthetic"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="%s">\n'
+      '<meta property="og:type" content="article"><meta property="og:site_name" content="Horror Aesthetic"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta property="og:image:width" content="%d"><meta property="og:image:height" content="%d"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="%s">\n'
       '<link rel="alternate" type="application/rss+xml" title="Horror Aesthetic" href="/horror-aesthetic/feed.xml"><style>%s</style>'
       '<script type="application/ld+json">%s</script><script type="application/ld+json">%s</script>%s'
       '<link rel="stylesheet" href="../enhancements.css"><script defer src="../enhancements.js"></script><script defer src="../review-tools.js"></script></head><body><div class="w"><div class="top"><a href="/horror-aesthetic/"><b>&#9733;</b> Horror Aesthetic</a><span class="lg"><button type="button" data-l="en" aria-pressed="true">EN</button> <button type="button" data-l="ru" aria-pressed="false">RU</button></span></div><article><div class="k"><span class="l-ru">Рецензия</span><span class="l-en">Review</span></div>\n'
-      '<h1><span class="l-ru">%s</span><span class="l-en">%s</span> <small>(%d)</small></h1>\n'
+      '%s<h1><span class="l-ru">%s</span><span class="l-en">%s</span> <small>(%d)</small></h1>\n'
       '<p class="m"><span class="l-ru">Режиссёр: %s · %s</span><span class="l-en">Director: %s · %s</span></p>\n'
       '<div class="sc"><span>&#9733;<b>%s / 5</b></span><span>Gore<b>%d / 5</b></span></div>%s%s\n'
       '<p class="dek"><span class="l-ru">%s</span><span class="l-en">%s</span></p>\n'
       '<div class="body l-ru" lang="ru">%s</div><div class="body l-en" lang="en">%s</div></article>\n'
       '<div class="rel"><b><span class="l-ru">Ещё рецензии</span><span class="l-en">More reviews</span></b><ul>%s</ul>%s<p><a href="/horror-aesthetic/#reviews"><span class="l-ru">Все рецензии на сайте</span><span class="l-en">All reviews on the site</span></a> · <a href="/horror-aesthetic/reviews/"><span class="l-ru">Указатель</span><span class="l-en">Index</span></a> · <a href="/horror-aesthetic/feed.xml">RSS</a></p></div></div></body></html>\n') % (
-      E(title), A(E(desc)), url, theme, E(title), A(E(desc)), url, og, og, css,
+      E(title), A(E(desc)), url, theme, E(title), A(E(desc)), url, og, og_width, og_height, og, css,
       json.dumps(ld, ensure_ascii=False), json.dumps(bc, ensure_ascii=False), lang,
-      E(ru), E(en), y, E(r['dir_ru']), E(r['tags_ru']), E(r['dir_en']), E(r['tags_en']),
+      poster, E(ru), E(en), y, E(r['dir_ru']), E(r['tags_ru']), E(r['dir_en']), E(r['tags_en']),
       ('%g' % r['r']), r['g'], origin, warn, E(r['dek_ru']), E(r['dek_en']), body_ru, body_en, rel, sources)
 
 def review_titles():

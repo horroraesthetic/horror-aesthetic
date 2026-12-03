@@ -22,6 +22,8 @@ test('world catalogue filters source records and preserves the diary and filter 
   await page.locator('.wc-film').click();
   await expect(page.getByRole('heading', { name: 'Чужеродное вторжение' })).toBeVisible();
   await expect(page.locator('.wc-credits')).toContainText('2008 · США · Бен Рок');
+  await expect(page.locator('.wc-detail img')).toHaveAttribute('src', /wd3208-archive\.webp$/);
+  await expect(page.getByRole('link', { name: 'Читать рецензию' })).toHaveAttribute('href', /reviews\/wd3208\.html$/);
   await expect(page.getByRole('link', { name: 'Рецензии зрителей' })).toHaveAttribute('href', /film=wd3208$/);
   await page.getByRole('button', { name: 'Хочу посмотреть' }).click();
   await expect(page.getByRole('button', { name: 'Хочу посмотреть' })).toHaveAttribute('aria-pressed', 'true');
@@ -42,7 +44,9 @@ test('the app can open an imported film, save it and return to the same catalogu
   await expect(page.locator('.wc-film')).toHaveCount(1);
   await page.locator('.wc-film').click();
   await expect(page).toHaveURL(/#film\/wd6445089$/);
-  await expect(page.getByRole('heading', { name: 'Kuntilanak', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Кунтиланак', exact: true })).toBeVisible();
+  await expect(page.locator('.fp img')).toHaveAttribute('src', /wd6445089-archive\.webp$/);
+  await expect(page.getByRole('link', { name: 'Читать полную рецензию' })).toHaveAttribute('href', '#review/wd6445089');
   await page.getByRole('button', { name: 'Хочу', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Хочу', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('link', { name: 'В мировой каталог' }).click();
