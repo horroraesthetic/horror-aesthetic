@@ -60,6 +60,57 @@ for (const theme of JSON.parse(read('data/home-themes.json'))) {
   }
 }
 
+const world = JSON.parse(read('data/world-catalogue.json'));
+const titleKey = title => normalize(title.replace(/\s*\(\d{4}\)\s*$/, ''));
+const keysFor = (...titles) => [...new Set(titles.filter(Boolean).map(titleKey).filter(Boolean))];
+const worldTitles = new Map();
+const dated = new Map();
+const undated = new Map();
+function index(map, key, value) {
+  if (!map.has(key)) map.set(key, new Set());
+  map.get(key).add(value);
+}
+for (const row of films.values()) {
+  for (const key of keysFor(row[1], row[2])) {
+    if (row[3]) index(dated, row[3] + ':' + key, row);
+    else index(undated, key, row);
+  }
+}
+for (const [qid, en, ru, , , , , , original] of world.films) {
+  for (const key of keysFor(en, ru, original)) index(worldTitles, key, qid);
+}
+const matchingDirector = (existing, en, ru) => existing && [en, ru].some(names =>
+  keysFor(...names.split(',')).includes(normalize(existing)));
+for (const [qid, en, ru, year, director, directorRu, countries, genres, original] of world.films) {
+  const keys = keysFor(en, ru, original);
+  const sameYear = keys.flatMap(key => [...(dated.get(year + ':' + key) || [])]);
+  const adjacentYears = keys.flatMap(key => [year - 1, year + 1]
+    .flatMap(y => [...(dated.get(y + ':' + key) || [])]));
+  const confirmed = sameYear.filter(row => matchingDirector(row[5], director, directorRu));
+  const candidates = new Set(confirmed.length ? confirmed : sameYear.length ? sameYear :
+    adjacentYears.filter(row => matchingDirector(row[5], director, directorRu)));
+  const metadata = [qid, countries.map(id => [id, ...world.countries[id]]),
+    genres.map(id => [id, ...world.genres[id]]), original, directorRu];
+  for (const key of keys) {
+    if (key.length < 9 || worldTitles.get(key).size !== 1) continue;
+    for (const row of undated.get(key) || []) {
+      if (!row[6] && keysFor(row[1], row[2]).every(alias => !worldTitles.has(alias) ||
+        (worldTitles.get(alias).size === 1 && worldTitles.get(alias).has(qid)))) candidates.add(row);
+    }
+  }
+  const available = [...candidates].filter(row => !row[6]);
+  if (!available.length) {
+    const id = 'wd' + qid.slice(1);
+    films.set(id, [id, en, ru || en, year, '', director, metadata]);
+  } else {
+    for (const row of available) {
+      row[3] ||= year;
+      row[5] ||= director;
+      row[6] = metadata;
+    }
+  }
+}
+
 const rows = [...films.values()];
 if (!rows.length || rows.some(([id, en, ru, year]) => !/^[a-z0-9_-]+$/i.test(id) || !en || !ru || !Number.isInteger(year))) {
   throw new Error('Invalid film catalogue entry');

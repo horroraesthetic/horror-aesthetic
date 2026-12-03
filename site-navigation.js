@@ -8,14 +8,14 @@
   const fromApp = nativeApp || new URLSearchParams(location.search).get('from') === 'app';
   const primary = [
     ['', 'Главная', 'Home', 'home', 'M3 11l9-8 9 8v9h-6v-6H9v6H3z'],
-    ['#catalog', 'Фильмы', 'Films', 'films', 'M4 4h16v16H4zm4 0v16m8-16v16M4 9h4m-4 6h4m8-6h4m-4 6h4'],
+    ['catalogue/', 'Фильмы', 'Films', 'films', 'M4 4h16v16H4zm4 0v16m8-16v16M4 9h4m-4 6h4m8-6h4m-4 6h4'],
     ['screening-room/', 'Дневник', 'Diary', 'diary', 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zm0 13a3 3 0 0 1 3-3h11'],
     ['collections/', 'Списки', 'Lists', 'lists', 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01'],
     ['account/', 'Профиль', 'Profile', 'me', 'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21c0-4 4-6 8-6s8 2 8 6'],
   ];
   const groups = [
     ['Кино', 'Cinema', [
-      ['#catalog', 'Каталог фильмов', 'Film catalogue'],
+      ['catalogue/', 'Мировой каталог', 'World catalogue'],
       ['reviews/', 'Рецензии редакции', 'Editorial reviews'],
       ['film-reviews/', 'Рецензии зрителей', 'Viewer reviews'],
       ['directors/', 'Режиссёры', 'Directors'],
@@ -48,7 +48,7 @@
       ['team/', 'Команда', 'The team'],
     ]],
   ];
-  const appLinks = {'#catalog':'films', 'collections/':'lists', 'my-lists/':'my-lists', 'screening-room/':'diary'};
+  const appLinks = {'catalogue/':'catalogue', 'collections/':'lists', 'my-lists/':'my-lists', 'screening-room/':'diary'};
   const icon = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
   const lang = () => (root.dataset.l || root.lang).toLowerCase().startsWith('ru') ? 0 : 1;
   const t = (ru, en) => lang() === 0 ? ru : en;
@@ -56,7 +56,7 @@
   const sections = {
     'screening-room/': 'diary', 'collections/': 'lists', 'my-lists/': 'lists', 'themes/': 'lists',
     'account/': 'me', 'profiles/': 'me',
-    'reviews/': 'films', 'film-reviews/': 'films', 'find/': 'films', 'archives/': 'films', 'database/': 'films',
+    'catalogue/': 'films', 'reviews/': 'films', 'film-reviews/': 'films', 'find/': 'films', 'archives/': 'films', 'database/': 'films',
     'similar/': 'films', 'connections/': 'films', 'blind/': 'films', 'double-feature/': 'films',
     'directors/': 'films', 'timeline/': 'films',
   };

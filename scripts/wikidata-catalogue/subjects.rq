@@ -1,0 +1,9 @@
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?film ?genre ?en ?ru WHERE {
+  ?genre wdt:P279* wd:Q200092; rdfs:label ?en. FILTER(LANG(?en)='en')
+  FILTER(?genre != wd:Q200092)
+  ?film wdt:P136 ?genre; wdt:P31 wd:Q11424.
+  OPTIONAL { ?genre rdfs:label ?ru. FILTER(LANG(?ru)='ru') }
+}

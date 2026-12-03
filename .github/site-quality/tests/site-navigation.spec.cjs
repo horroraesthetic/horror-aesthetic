@@ -15,7 +15,8 @@ test('the website keeps five sections and links collections to films and back', 
   const nav = page.locator('.ha-route-main');
   await expect(nav.getByRole('link')).toHaveText(primary);
   await nav.getByRole('link', { name: 'Фильмы', exact: true }).click();
-  await expect(page.locator('#catalog')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Мировой каталог хоррора' })).toBeVisible();
+  await expect(page).toHaveURL(/catalogue\/$/);
   await expect(nav.locator('[aria-current]')).toHaveText('Фильмы');
 
   await nav.getByRole('link', { name: 'Списки', exact: true }).click();

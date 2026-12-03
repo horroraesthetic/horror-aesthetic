@@ -1,0 +1,15 @@
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?film ?country ?countryEn ?countryRu ?iso ?directorEn ?directorRu WHERE {
+  ?film wdt:P136/wdt:P279* wd:Q200092; wdt:P31 wd:Q11424.
+  OPTIONAL {
+    ?film wdt:P495 ?country. ?country rdfs:label ?countryEn. FILTER(LANG(?countryEn) = 'en')
+    OPTIONAL { ?country rdfs:label ?countryRu. FILTER(LANG(?countryRu) = 'ru') }
+    OPTIONAL { ?country wdt:P297 ?iso. }
+  }
+  OPTIONAL {
+    ?film wdt:P57 ?director. ?director rdfs:label ?directorEn. FILTER(LANG(?directorEn) = 'en')
+    OPTIONAL { ?director rdfs:label ?directorRu. FILTER(LANG(?directorRu) = 'ru') }
+  }
+}

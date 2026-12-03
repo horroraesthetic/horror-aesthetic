@@ -18,6 +18,7 @@ try {
   title.textContent = t(film.ru, film.en);
   document.title = title.textContent + ' · ' + t('Рецензии зрителей','Viewer reviews') + ' | HORROR AESTHETIC';
   if (fromApp) back.href = '../app/#film/' + encodeURIComponent(film.review || film.id);
+  else if (/^wd\d+$/.test(film.id)) back.href = '../catalogue/?film=' + encodeURIComponent(film.id);
   document.getElementById('vr-meta').textContent = [film.year || '',film.director].filter(Boolean).join(' · ');
   const editorial = document.getElementById('vr-editorial');
   if (film.review) {

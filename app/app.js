@@ -5,7 +5,7 @@
  var clearMatcher=null,clearViewerReviews=null;
  var previousEntry=null,entryNumber=0,entryPrefix=Date.now()+"-",positions=new Map();
  if("scrollRestoration" in history)history.scrollRestoration="manual";
- var finderPromise=null,findReviews=null,reviewIndex=null,searchState={query:"",genre:"",gore:""};
+ var finderPromise=null,findReviews=null,reviewIndex=null,searchState={query:"",genre:"",gore:""},catalogueState={};
  try{if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("/horror-aesthetic/sw.js").catch(function(){})}catch(e){}
  function lang(){return root.dataset.l==="ru"?"ru":"en"}
  function T(ru,en){return lang()==="ru"?ru:en}
@@ -166,6 +166,8 @@
    "../yokai.js?v=9","../yokai-hd.js?v=9","../yokai.css?v=4",
    "film-matcher.js?v=1","../similar-films.js?v=3","../similar/ai-picker.js?v=2",
    "../film-finder.js?v=1","../film-library.js?v=2","../similar-films.js?v=4","../film-finder.css?v=1",
+   "../film-library.js?v=3","../data/catalogue.json","../catalogue/catalogue.js?v=1","../catalogue/catalogue.css?v=1",
+   "../img/ha-film-database-hero.webp",
    "../film-lists.js?v=2","../film-list-store.js?v=2","../film-lists.css?v=1",
    "../data/curated-collections.json",...COLL.map(function(c){return c.cover}),...(NIGHT?.storyAssets||[])];
   FILMS.forEach(function(f){urls.push("../reviews/"+f[0]+".html")});
@@ -201,6 +203,7 @@
    '<p class="hero-meta">'+esc(f[3])+(f[4]?" · "+esc(f[4]):"")+(f[5]?" · ★ "+esc(f[5]):"")+'</p></div>'+
    '<div class="hero-actions"><a class="go primary" href="#film/'+esc(f[0])+'">'+T("Открыть фильм","Open film")+' <span class="app-arrow" aria-hidden="true"></span></a><a class="go" href="#random">'+T("Случайный","Random")+' <span aria-hidden="true">↻</span></a></div></div></section>'+
   '<h2 class="sh">'+T("Что посмотреть","What to watch")+'</h2><div class="app-route-grid">'+
+    appLink('#catalogue','Мировой каталог хоррора','World horror catalogue','film')+
     appLink('#lists','Подборки','Collections','list')+
     appLink('../similar/?mode=ai&from=app','ИИ-подбор','AI picks','film')+
     appLink('../blind/?from=app','Слепой сеанс','Blind screening','eye')+
@@ -238,7 +241,8 @@
   }
   var activeFilters=filt.dec||filt.g||filt.sort!=="rating";
   var searchHint=T("Название, год или режиссёр","Title, year or director");
-  return pageTitle(T("Каталог фильмов","Film archive"))+'<div class="archive-controls"><label class="search-field">'+
+  return pageTitle(T("Архив рецензий","Review archive"))+
+   appLink('#catalogue','Весь мировой каталог','Full world catalogue','film')+'<div class="archive-controls"><label class="search-field">'+
    '<input class="search" id="q" type="search" aria-label="'+searchHint+'" placeholder="'+searchHint+'" value="'+esc(filt.q)+'"></label>'+
    '<a class="app-finder-link" href="#search">'+T("Поиск по поджанру и жести","Search by subgenre and gore")+'</a>'+
    '<div class="chips film-sets">'+sets.map(function(s){return '<button type="button" data-set="'+s[0]+'" aria-pressed="'+(filt.set===s[0])+'">'+T(s[1],s[2])+'</button>'}).join("")+'</div>'+
@@ -336,12 +340,14 @@
 
  function vFilm(sl){
   var record=D.get(sl),f=filmInfo(sl,record);if(!f)return '<div class="empty">'+T("Фильм не найден","Film not found")+'</div>';pushHist(sl);
-  var title=filmTitle(f),po=posterPath(sl);
+  var title=filmTitle(f),po=posterPath(sl),metadata=D.film(sl);
+  var credits=[f[3],...(metadata?.countries||[]).map(function(item){return item[lang()==="ru"?2:1]}),
+   T(metadata?.directorRu||f[4],f[4])].filter(Boolean).join(" · ");
   return '<div class="fh" style="--h:'+hue(sl)+'">'+
    (po?'<img class="film-backdrop" src="'+esc(po)+'" alt="" decoding="async">':"")+
    '<div class="fp'+(po?' has':'')+'">'+(po?posterImage(po,false):'<span class="pc-fallback" aria-hidden="true">'+esc(title)+'</span>')+'</div>'+
    '<div class="ft">'+(f[5]?'<div class="rt">★ '+esc(f[5])+' / 5</div>':"")+'<h1>'+esc(title)+'</h1>'+
-   '<small>'+esc(f[3])+(f[4]?" · "+esc(f[4]):"")+'</small>'+(lang()==="ru"&&f[1]!==title?'<small>'+esc(f[1])+'</small>':"")+
+   '<small>'+esc(credits)+'</small>'+(lang()==="ru"&&f[1]!==title?'<small>'+esc(f[1])+'</small>':"")+
    '</div></div><div id="fact">'+actHTML(sl)+'</div>'+
    (record.note?'<p class="syn">'+esc(record.note)+'</p>':'')+
    (BY[sl]?'<a class="btn" href="#my-lists/add/'+encodeURIComponent(sl)+'">'+T("Добавить в список","Add to a list")+'</a>'+
@@ -366,7 +372,12 @@
   if(!el)return;
   if(!BY[sl]){
    var film=D.film(sl);
-   if(film)el.innerHTML='<a class="btn" href="../?film='+encodeURIComponent(film.id)+'#catalog">'+T("Фильм в каталоге","Film in the catalogue")+'</a>';
+   if(film){
+    var genres=film.genres.map(function(item){return item[lang()==="ru"?2:1]});
+    el.innerHTML=(genres.length?'<p class="wc-tags">'+esc(genres.join(" · "))+'</p>':"")+
+     (film.original?'<p class="wc-alt">'+esc(film.original)+'</p>':"")+
+     '<a class="btn" href="../catalogue/?from=app&film='+encodeURIComponent(film.id)+'">'+T("Фильм на сайте","Film on the website")+'</a>';
+   }
    return;
   }
   var synopsis=$("#film-synopsis"),matcher=$("#film-matcher");
@@ -455,8 +466,9 @@
    if(/^#lists(?:\/(?:watchlist|liked))?$/.test(from))return [from,"К спискам","Back to lists"];
    if(from==="#diary")return [from,"К дневнику","Back to diary"];
    if(from==="#search")return [from,"К результатам поиска","Back to search results"];
+   if(from==="#catalogue")return [from,"В мировой каталог","Back to the world catalogue"];
   }
-  if(view==="film"||view==="search")return ["#films","К фильмам","Back to films"];
+  if(view==="film"||view==="search"||view==="catalogue")return ["#films","К фильмам","Back to films"];
   return ["#home","На главную","Back home"];
  }
  function route(){
@@ -466,8 +478,8 @@
   var parts=(location.hash||"#home").slice(1).split("/"),v=parts[0],arg=parts[1]||"";
   if(v==="random"){var r=FILMS[Math.floor(Math.random()*FILMS.length)];location.replace("#film/"+r[0]);return}
   if(v==="pick"){pick(arg);return}
-  var main={home:1,films:1,diary:1,lists:1,me:1};var sub=["search","film","collection","my-lists","yokai","yokai-card","challenge","stories","story","review"].includes(v);if(!main[v]&&!sub)v="home";
-  var entry=appEntry(location.hash||"#home"),parent=parentView(v,arg,entry.from),collectionLoad;
+  var main={home:1,films:1,diary:1,lists:1,me:1};var sub=["search","catalogue","film","collection","my-lists","yokai","yokai-card","challenge","stories","story","review"].includes(v);if(!main[v]&&!sub)v="home";
+  var entry=appEntry(location.hash||"#home"),parent=parentView(v,arg,entry.from),viewLoad;
   if(v!=="story"&&v!=="review")NIGHT?.stopSound();
   $("#ab-b").hidden=!sub;
   $("#ab-b").setAttribute("aria-label",T("Назад","Back"));
@@ -476,8 +488,22 @@
   $("#ab-l").textContent=lang()==="ru"?"EN":"RU";
   $("#ab-l").setAttribute("aria-label",T("Switch to English","Переключить на русский"));
   if(v==="film"){A.innerHTML=vFilm(arg);fillFilm(arg);fillViewerReviews(arg)}
+  else if(v==="catalogue"){
+   A.innerHTML='<div id="app-catalogue" class="world-catalogue"><p role="status">'+
+    T("Загружаем каталог…","Loading the catalogue…")+'</p></div>';
+   var catalogueHost=$("#app-catalogue");
+   viewLoad=import("../catalogue/catalogue.js?v=1").then(function(module){
+    if(catalogueHost.isConnected)return module.mountCatalogue(catalogueHost,{
+     language:lang(),state:catalogueState,fromApp:true,posters:PO
+    });
+   }).catch(function(){
+    if(catalogueHost.isConnected)catalogueHost.textContent=T("Не удалось загрузить каталог.","Could not load the catalogue.");
+   });
+  }
   else if(v==="search"){
-   A.innerHTML=pageTitle(T("Поиск фильмов","Search films"))+'<div id="app-finder" class="hf-finder"><p class="hf-count" role="status">'+
+   A.innerHTML=pageTitle(T("Поиск фильмов","Search films"))+
+    appLink('#catalogue','Поиск по мировому каталогу','Search the world catalogue','film')+
+    '<div id="app-finder" class="hf-finder"><p class="hf-count" role="status">'+
     T("Загружаем фильмы…","Loading films…")+'</p></div>';
    fillSearch();
   }
@@ -486,7 +512,7 @@
     T("Загружаем списки…","Loading lists…")+'</p></div>';
    fillUserLists(arg==="share"?{shared:parts[2]}:arg==="add"?{film:parts[2]}:{id:arg});
   }
-  else if(v==="collection"){A.innerHTML=vCollection(arg);collectionLoad=fillCollection(arg)}
+  else if(v==="collection"){A.innerHTML=vCollection(arg);viewLoad=fillCollection(arg)}
   else if(v==="review"){A.innerHTML=reviewPage(arg);if($("#review-text"))fillReview(arg,$("#review-text"))}
   else if(v==="yokai"){
    A.innerHTML=NIGHT?NIGHT.collection():pageTitle(T("Ёкаи","Yōkai"))+'<div id="yokai-gallery"></div>';
@@ -506,7 +532,7 @@
   shownDay=D.today();
   var offset=positions.get(entry.id)||0;
   window.scrollTo(0,offset);
-  if(collectionLoad&&offset)collectionLoad.then(function(){
+  if(viewLoad&&offset)viewLoad.then(function(){
    if(previousEntry===entry&&window.scrollY<offset)window.scrollTo(0,offset);
   });
  }
@@ -560,6 +586,7 @@
   NIGHT?.sync();
   var v=(location.hash||"#home").slice(1).split("/")[0];
   if(v==="films"){fillFilms();return}
+  if(v==="catalogue")return;
   if((v!=="film"||!event.detail)&&!A.querySelector("input"))route();
  });
  document.addEventListener("ha-account-data",function(event){
