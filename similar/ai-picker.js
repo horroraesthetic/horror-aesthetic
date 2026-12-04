@@ -133,7 +133,8 @@ function promptFor(index, reference, candidates, query, language) {
     const runtime = guide ? (ru ? '≈ ' + guide.minutes + ' мин' : '≈ ' + guide.minutes + ' min') : '';
     const pace = paceLabels[guide?.pace]?.[ru ? 0 : 1];
     const title = filmName(film, language) + ' (' + film.year + ')';
-    const facts = [gore, ...features, runtime, pace, ...film.tags].filter(Boolean).join(', ');
+    const countries = film.catalogue?.countries.map(country => country[ru ? 2 : 1]) || [];
+    const facts = [...countries, gore, ...features, runtime, pace, ...film.tags].filter(Boolean).join(', ');
     const summary = guide?.notes?.[ru ? 0 : 1] || film.logline;
     return ('F' + (i + 1) + ' ' + title + ' | ' + facts.slice(0, 120) + ' | ' + summary.slice(0, 100)).slice(0, 240);
   }).join('\n');

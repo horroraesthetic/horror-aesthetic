@@ -1,5 +1,5 @@
 import {letterboxdFilmURL, loadCatalogue, matchTitles, normalize} from '../film-library.js?v=4';
-import {mountCatalogueAI} from './ai-picks.js?v=1';
+import {mountCatalogueAI} from './ai-picks.js?v=2';
 
 const base = '/horror-aesthetic/';
 const pageSize = 30;

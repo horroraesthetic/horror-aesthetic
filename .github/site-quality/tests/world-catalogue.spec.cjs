@@ -139,10 +139,12 @@ test('the Android catalogue-only film picks fall back to real films', async ({ p
   await page.goto('./app/#film/wd133844433');
   const panel = page.locator('.wc-ai');
   await panel.getByText('Похожие фильмы с ИИ', {exact:true}).click();
+  await panel.getByRole('textbox').fill('Посоветуй индонезийские хорроры похожей атмосферы.');
   await panel.getByRole('button', {name:'Подобрать', exact:true}).click();
   await expect(panel.getByRole('heading', {name:'Подборка каталога'})).toBeVisible();
   expect(prompt.q).toContain('Qodrat 2 (2025)');
   expect(prompt.ctx).not.toMatch(/^F\d+ Qodrat 2 \(2025\)/m);
+  expect(prompt.ctx.split('\n').every(row => row.includes('Индонезия'))).toBe(true);
   await expect(panel.locator('.wc-film').first()).toHaveAttribute('href', /^#film\//);
 });
 

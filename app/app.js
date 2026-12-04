@@ -167,7 +167,8 @@
    "../yokai.js?v=9","../yokai-hd.js?v=9","../yokai.css?v=4",
    "film-matcher.js?v=2","../similar-films.js?v=3","../similar/ai-picker.js?v=3",
    "../film-finder.js?v=1","../film-library.js?v=2","../similar-films.js?v=4","../film-finder.css?v=1",
-   "../film-library.js?v=4","../data/catalogue.json","../catalogue/catalogue.js?v=7","../catalogue/catalogue.css?v=3","../catalogue/ai-picks.js?v=1",
+   "../film-library.js?v=4","../data/catalogue.json","../catalogue/catalogue.js?v=8","../catalogue/catalogue.css?v=3",
+   "../catalogue/ai-picks.js?v=2","../similar/ai-picker.js?v=4",
    "../viewing-data.js?v=1","../viewing-guide.js?v=2","../viewing-guide.css?v=1","../data/viewing-guides.json","../similar-films.js?v=5",
    "../img/ha-film-database-hero.webp","../journeys.css?v=1","../share-links.js?v=1",
    "../film-lists.js?v=2","../film-list-store.js?v=2","../film-lists.css?v=1",
@@ -387,7 +388,7 @@
   if(guide&&BY[reviewId])import("../viewing-guide.js?v=2").then(function(module){
    return module.mountViewingGuide(guide,{id:reviewId,language:lang(),fromApp:true,gore:BY[reviewId][8]??GR[reviewId]});
   }).catch(function(){});
-  if(metadata&&facetHost)import("../catalogue/catalogue.js?v=7").then(function(module){
+  if(metadata&&facetHost)import("../catalogue/catalogue.js?v=8").then(function(module){
    if(!facetHost.isConnected)return;
    var facets=module.catalogueFacets(metadata,lang(),function(params){return "#catalogue/"+params});
    if(facets)facetHost.append(facets);
@@ -402,7 +403,7 @@
      (film.original?'<p class="wc-alt">'+esc(film.original)+'</p>':"")+
      '<a class="btn" href="../catalogue/?from=app&film='+encodeURIComponent(film.id)+'">'+T("Фильм на сайте","Film on the website")+'</a>';
     var aiHost=$("#catalogue-film-ai");
-    if(aiHost)import("../catalogue/ai-picks.js?v=1").then(function(module){
+    if(aiHost)import("../catalogue/ai-picks.js?v=2").then(function(module){
      if(aiHost.isConnected)clearMatcher=module.mountCatalogueAI(aiHost,{language:lang(),reference:film,fromApp:true});
     }).catch(function(){});
    }
@@ -526,7 +527,7 @@
    A.innerHTML='<div id="app-catalogue" class="world-catalogue"><p role="status">'+
     T("Загружаем каталог…","Loading the catalogue…")+'</p></div>';
    var catalogueHost=$("#app-catalogue");
-   viewLoad=import("../catalogue/catalogue.js?v=7").then(function(module){
+   viewLoad=import("../catalogue/catalogue.js?v=8").then(function(module){
     if(!catalogueHost.isConnected)return;
     if(arg&&!catalogueEntries.has(entry.id)){
      catalogueEntries.set(entry.id,module.catalogueFilters(new URLSearchParams(arg)));
