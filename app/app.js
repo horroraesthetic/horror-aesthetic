@@ -165,10 +165,10 @@
   var urls=["./","../folklore/","../data/daily.json","../data/films.json","../data/collections.json","../data/posters.json","../data/gore.json",
    "night-data/rituals.json?v=1","night-data/stories.json?v=1","night-data/yokai.webp?v=1","night-data/challenge.webp?v=1",
    "../yokai.js?v=9","../yokai-hd.js?v=9","../yokai.css?v=4",
-   "film-matcher.js?v=1","../similar-films.js?v=3","../similar/ai-picker.js?v=2",
+   "film-matcher.js?v=2","../similar-films.js?v=3","../similar/ai-picker.js?v=3",
    "../film-finder.js?v=1","../film-library.js?v=2","../similar-films.js?v=4","../film-finder.css?v=1",
-   "../film-library.js?v=4","../data/catalogue.json","../catalogue/catalogue.js?v=5","../catalogue/catalogue.css?v=2",
-   "../viewing-guide.js?v=1","../viewing-guide.css?v=1","../data/viewing-guides.json","../similar-films.js?v=5",
+   "../film-library.js?v=4","../data/catalogue.json","../catalogue/catalogue.js?v=6","../catalogue/catalogue.css?v=2",
+   "../viewing-data.js?v=1","../viewing-guide.js?v=2","../viewing-guide.css?v=1","../data/viewing-guides.json","../similar-films.js?v=5",
    "../img/ha-film-database-hero.webp","../journeys.css?v=1","../share-links.js?v=1",
    "../film-lists.js?v=2","../film-list-store.js?v=2","../film-lists.css?v=1",
    "../data/curated-collections.json","../data/world-horror-filters.json",
@@ -382,10 +382,10 @@
   if(!el)return;
   var metadata=D.film(sl),facetHost=$("#film-catalogue-facets");
   var guide=$("#app-viewing-guide"),reviewId=metadata?.review||sl;
-  if(guide&&BY[reviewId])import("../viewing-guide.js?v=1").then(function(module){
+  if(guide&&BY[reviewId])import("../viewing-guide.js?v=2").then(function(module){
    return module.mountViewingGuide(guide,{id:reviewId,language:lang(),fromApp:true,gore:BY[reviewId][8]??GR[reviewId]});
   }).catch(function(){});
-  if(metadata&&facetHost)import("../catalogue/catalogue.js?v=5").then(function(module){
+  if(metadata&&facetHost)import("../catalogue/catalogue.js?v=6").then(function(module){
    if(!facetHost.isConnected)return;
    var facets=module.catalogueFacets(metadata,lang(),function(params){return "#catalogue/"+params});
    if(facets)facetHost.append(facets);
@@ -403,7 +403,7 @@
    return;
   }
   var synopsis=$("#film-synopsis"),matcher=$("#film-matcher");
-  Promise.all([import("./film-matcher.js?v=1"),loadCols().catch(function(){return {}})]).then(function(result){
+  Promise.all([import("./film-matcher.js?v=2"),loadCols().catch(function(){return {}})]).then(function(result){
    if(!matcher.isConnected)return;
    clearMatcher=result[0].mountFilmMatcher(matcher,{
     rows:FILMS,collections:result[1],posters:PO,gore:GR,id:sl,language:lang(),
@@ -520,7 +520,7 @@
    A.innerHTML='<div id="app-catalogue" class="world-catalogue"><p role="status">'+
     T("Загружаем каталог…","Loading the catalogue…")+'</p></div>';
    var catalogueHost=$("#app-catalogue");
-   viewLoad=import("../catalogue/catalogue.js?v=5").then(function(module){
+   viewLoad=import("../catalogue/catalogue.js?v=6").then(function(module){
     if(!catalogueHost.isConnected)return;
     if(arg&&!catalogueEntries.has(entry.id)){
      catalogueEntries.set(entry.id,module.catalogueFilters(new URLSearchParams(arg)));
@@ -537,7 +537,7 @@
    A.innerHTML=pageTitle(T("Подбери на вечер","Pick for tonight"))+
     '<div id="app-tonight"><p role="status">'+T("Загружаем подбор…","Loading picks…")+'</p></div>';
    var tonightHost=$("#app-tonight");
-   viewLoad=Promise.all([import("../viewing-guide.js?v=1"),loadFinder()]).then(function(parts){
+   viewLoad=Promise.all([import("../viewing-guide.js?v=2"),loadFinder()]).then(function(parts){
     if(!tonightHost.isConnected)return;
     var module=parts[0];
     return module.mountTonight(tonightHost,{

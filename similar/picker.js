@@ -2,7 +2,7 @@ import {
   element, filmName, filmPoster, findFilms, loadFilmIndex,
   recommendationCards, recommendFilms, reviewURL,
 } from '../similar-films.js?v=3';
-import { mountAiPicker } from './ai-picker.js?v=2';
+import { mountAiPicker } from './ai-picker.js?v=3';
 
 const root = document.documentElement;
 const search = document.getElementById('similar-search');
@@ -134,7 +134,7 @@ function renderTonight(active) {
     return;
   }
   const url = new URL(location.href);
-  import('../viewing-guide.js?v=1').then(module => {
+  import('../viewing-guide.js?v=2').then(module => {
     if (!host.isConnected) return;
     return module.mountTonight(host, {
       language, index, params:url.searchParams,

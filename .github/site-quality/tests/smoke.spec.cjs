@@ -115,6 +115,32 @@ test('AI picks use archive films and fall back when the guide is unavailable', a
   await expect(page.locator('#similar-ai-cards .ha-similar-card')).toHaveCount(4);
 });
 
+test('AI checks the requested runtime and diary before offering films to save', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('ha-lang', 'ru'));
+  await page.goto('./app/#film/ringu');
+  await page.getByRole('button', {name:'Смотрел', exact:true}).click();
+  await page.route('https://horror-guide.phenomenonevil.workers.dev/', route => {
+    const {ctx, mode} = route.request().postDataJSON();
+    expect(mode).toBe('rank');
+    expect(ctx).not.toContain('Звонок (1998)');
+    const minutes = Array.from(ctx.matchAll(/≈ (\d+) мин/g), match => Number(match[1]));
+    expect(minutes).toHaveLength(ctx.split('\n').length);
+    expect(minutes.every(value => value <= 100)).toBe(true);
+    return route.fulfill({json:{codes:['F1','F1','F99']}});
+  });
+  await page.goto('./similar/?mode=ai');
+  await page.locator('#similar-ai-query').fill('Японский хоррор до 100 минут, без жести, который я ещё не смотрел');
+  await page.locator('#similar-ai-send').click();
+  const card = page.locator('#similar-ai-cards .ha-similar-card');
+  await expect(card).toHaveCount(1);
+  await expect(card.locator('.ha-similar-reasons')).toContainText(/≈ \d+ мин/);
+  const film = (await card.locator('.ha-similar-review').getAttribute('href')).match(/\/reviews\/([^/]+)\.html$/)[1];
+  await card.getByRole('button', {name:/Хочу посмотреть/}).click();
+  await expect(card.getByRole('button', {name:/В списке/})).toHaveAttribute('aria-pressed', 'true');
+  await page.goto('./app/#lists/watchlist');
+  await expect(page.locator('.grid a[href="#film/' + film + '"]')).toBeVisible();
+});
+
 test('blind screening conceals the reviews and posters until a card is revealed', async ({ page }) => {
   await page.goto('./blind/', {waitUntil:'domcontentloaded'});
   const cards = page.locator('.ha-blind-card');

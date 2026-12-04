@@ -371,7 +371,7 @@ async function mountFilm(host, id, language, listUrl) {
   if (film.review) {
     const guide = node('div');
     body.append(guide);
-    import('../viewing-guide.js?v=1').then(module =>
+    import('../viewing-guide.js?v=2').then(module =>
       module.mountViewingGuide(guide, {id:film.review, language})).catch(() => {});
   }
   if (film.source && /^Q\d+$/.test(film.source)) {

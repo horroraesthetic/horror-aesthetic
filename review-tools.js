@@ -199,7 +199,7 @@
     if (slug && heading) {
       const guide = document.createElement('div');
       (article.querySelector('.dek') || heading).after(guide);
-      import('./viewing-guide.js?v=1').then(async module => {
+      import('./viewing-guide.js?v=2').then(async module => {
         let current = lang();
         const paint = () => {
           const slot = document.createElement('div');

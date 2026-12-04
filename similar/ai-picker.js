@@ -1,4 +1,5 @@
 import { filmName, normalize, recommendationCards, recommendFilms } from '../similar-films.js?v=3';
+import { getDiary, loadGuides, paceLabels, watchlistButton } from '../viewing-data.js?v=1';
 
 // Use the site's existing Guide endpoint. It receives a short public catalogue excerpt.
 const guideURL = 'https://horror-guide.phenomenonevil.workers.dev/';
@@ -45,7 +46,24 @@ function filmInQuery(index, query) {
   return best?.id;
 }
 
-export function shortlistFilms(index, query, selectedId) {
+function constraints(query) {
+  const text = query.toLowerCase();
+  const duration = text.match(/(?:до|не (?:дольше|больше)|меньше|максимум|under|up to|no more than|at most)\s+(\d{1,3}(?:[.,]\d+)?)\s*(мин[\p{L}]*|час[\p{L}]*|minutes?|mins?|hours?)|(?:^|\s)(\d{1,3})\s*(?:мин[\p{L}]*|minutes?|mins?)\s*(?:или меньше|or less)/u);
+  const limit = duration ? Number((duration[1] || duration[3]).replace(',', '.')) *
+    (/^(час|hour)/.test(duration[2] || '') ? 60 : 1) : null;
+  const minutes = limit ?? (/до полутора часов|не дольше полутора часов|under an hour and a half/.test(text) ? 90 : null);
+  const pace = [
+    ['slow', /(?:медленн|неспешн)[\p{L}]*\s+(?:[\p{L}-]+\s+){0,3}(?:темп|ритм|хоррор|ужас)|slow[ -]burn|slow[ -]paced/u],
+    ['fast', /быстр[\p{L}]*\s+(?:темп|ритм)|fast[ -]paced/u],
+  ].find(([, pattern]) => {
+    const match = pattern.exec(text);
+    return match && !/(?:не|без|no|not|without)\s+$/.test(text.slice(0, match.index));
+  })?.[0] || '';
+  const unseen = /не (?:смотрел[аи]?|видел[аи]?)|непросмотренн|unwatched|haven['’]t (?:seen|watched)|not (?:seen|watched)/.test(text);
+  return {minutes, pace, unseen};
+}
+
+export function shortlistFilms(index, query, selectedId, {guides = {}, watched = new Set(), criteria = constraints(query)} = {}) {
   const text = query.toLowerCase();
   const noGore = /без крови|без кровищи|вообще без крови|no gore|without (?:blood|gore)|bloodless/.test(text);
   const lowGore = /без жести|мало крови|минимум крови|не слишком кровав|не очень кровав|поменьше крови|поменьше жести|мал[оы].?.? гор|low gore|less gore|little blood/.test(text);
@@ -66,19 +84,28 @@ export function shortlistFilms(index, query, selectedId) {
   const candidates = [];
   for (const film of index.values()) {
     if (film.id === reference || start !== null && (film.year < start || film.year >= start + 10)) continue;
+    const guide = guides[film.id];
+    if (criteria.unseen && watched.has(film.id)) continue;
+    if (criteria.minutes !== null && (!Number.isFinite(guide?.minutes) || guide.minutes > criteria.minutes)) continue;
+    if (criteria.pace && guide?.pace !== criteria.pace) continue;
     if (goreLimit < 5 && (!Number.isInteger(film.reviewGore) || film.reviewGore > goreLimit)) continue;
     const records = [...film.features, ...film.collections];
     if (records.some(pair => excluded.has(pair[1]))) continue;
     if (regions.length && !records.some(pair => regions.includes(pair[1]))) continue;
     const traits = [...new Map(records.filter(pair => features.has(pair[1])).map(pair => [pair[1], pair])).values()];
     const related = similar.get(film.id);
-    const reason = [...new Map([...traits, ...(related?.reasons || []), ...film.features].map(pair => [pair[1], pair])).values()];
-    if (goreLimit < 5) reason.unshift(['Жесть ' + film.reviewGore + '/5', 'Gore ' + film.reviewGore + '/5']);
+    const facts = [];
+    if (criteria.minutes !== null) facts.push(['≈ ' + guide.minutes + ' мин', '≈ ' + guide.minutes + ' min']);
+    if (criteria.pace) facts.push(paceLabels[criteria.pace]);
+    if (goreLimit < 5) facts.push(['Жесть ' + film.reviewGore + '/5', 'Gore ' + film.reviewGore + '/5']);
+    const reason = [...new Map([...facts, ...traits, ...(related?.reasons || []), ...film.features].map(pair => [pair[1], pair])).values()];
     const score = traits.length * 14 + (related?.score || 0) * .5 + film.rating;
-    candidates.push({film, reasons: reason.slice(0, 2), score});
+    candidates.push({film, guide, reasons: reason.slice(0, Math.max(2, facts.length + 1)), score});
   }
   candidates.sort((a, b) => b.score - a.score || a.film.id.localeCompare(b.film.id));
-  if (features.size || reference || goreLimit < 5 || start !== null) return {reference, candidates: candidates.slice(0, 10)};
+  if (features.size || reference || goreLimit < 5 || start !== null || criteria.minutes !== null || criteria.pace) {
+    return {reference, candidates: candidates.slice(0, 10)};
+  }
 
   // Give an open-ended request several distinct subgenres to choose from.
   const counts = new Map();
@@ -99,15 +126,18 @@ function promptFor(index, reference, candidates, query, language) {
     'Choose up to 4 films. Put its code F1, F2, etc. next to each exact title. ') +
     (source ? (ru ? 'Исходный фильм: ' : 'Reference film: ') + labels + '. ' : '') +
     (ru ? 'Запрос: ' : 'Request: ') + query;
-  const ctx = candidates.map(({film}, i) => {
+  const ctx = candidates.map(({film, guide}, i) => {
     const region = [...film.features, ...film.collections].find(pair => regionalLabels.includes(pair[1]));
     const features = [...new Set([region, ...film.features.slice(0, 3)].filter(Boolean).map(pair => pair[ru ? 0 : 1]))];
     const gore = Number.isInteger(film.reviewGore) ? 'Gore ' + film.reviewGore + '/5' : '';
+    const runtime = guide ? (ru ? '≈ ' + guide.minutes + ' мин' : '≈ ' + guide.minutes + ' min') : '';
+    const pace = paceLabels[guide?.pace]?.[ru ? 0 : 1];
     const title = filmName(film, language) + ' (' + film.year + ')';
-    const facts = [gore, ...features, ...film.tags].filter(Boolean).join(', ');
-    return ('F' + (i + 1) + ' ' + title + ' | ' + facts.slice(0, 75) + ' | ' + film.logline.slice(0, 95)).slice(0, 240);
+    const facts = [gore, ...features, runtime, pace, ...film.tags].filter(Boolean).join(', ');
+    const summary = guide?.notes?.[ru ? 0 : 1] || film.logline;
+    return ('F' + (i + 1) + ' ' + title + ' | ' + facts.slice(0, 120) + ' | ' + summary.slice(0, 100)).slice(0, 240);
   }).join('\n');
-  return {q, lang: language, ctx};
+  return {q, lang: language, ctx, mode: 'rank'};
 }
 
 export function readGuideChoices(reply, candidates) {
@@ -146,12 +176,26 @@ async function askGuide(payload, candidates, signal) {
     signal,
   });
   if (!response.ok) throw new Error('Film guide unavailable');
-  const {reply} = await response.json();
+  const {reply, codes} = await response.json();
+  if (Array.isArray(codes)) {
+    return [...new Set(codes.filter(code => typeof code === 'string' && /^F\d{1,2}$/.test(code)))]
+      .map(code => candidates[Number(code.slice(1)) - 1]).filter(Boolean).slice(0, resultLimit);
+  }
   return typeof reply === 'string' ? readGuideChoices(reply, candidates) : [];
 }
 
 export async function resolveGuideFilms(index, query, selectedId, language, signal) {
-  const {candidates, reference} = shortlistFilms(index, query, selectedId);
+  const criteria = constraints(query);
+  const [guides, diary] = await Promise.all([
+    loadGuides().catch(() => null),
+    criteria.unseen ? getDiary().catch(() => null) : null,
+  ]);
+  if (((criteria.minutes !== null || criteria.pace) && !guides) || (criteria.unseen && !diary)) {
+    return {outcome: 'unavailable', matches: []};
+  }
+  const statuses = diary?.statuses() || {};
+  const watched = diary ? new Set([...index.keys()].filter(id => statuses[diary.film(id)?.id || id] === 'seen')) : new Set();
+  const {candidates, reference} = shortlistFilms(index, query, selectedId, {criteria, guides: guides || {}, watched});
   if (!candidates.length) return {outcome: 'empty', matches: []};
   const controller = new AbortController();
   const abort = () => controller.abort();
@@ -192,7 +236,8 @@ export function mountAiPicker(choose) {
   const t = (ru, en) => state.language === 'ru' ? ru : en;
   function render() {
     const source = state.index?.get(state.selectedId);
-    input.placeholder = t('Например, тихий японский хоррор, как «Пульс», без жести', 'For example, eerie Japanese horror like Pulse, with little gore');
+    input.placeholder = t('Например, японский хоррор до 100 минут, без жести, который я ещё не смотрел',
+      'For example, Japanese horror under 100 minutes, with little gore, that I haven’t seen');
     sourceLabel.hidden = !source;
     sourceName.textContent = source ? t('Учитывать «' + source.ru + '»', 'Use “' + source.en + '” as a reference') : '';
     send.disabled = !state.index || outcome === 'busy' || !input.value.trim();
@@ -205,13 +250,29 @@ export function mountAiPicker(choose) {
       ai: t('В подборке ' + matches.length + (matches.length === 1 ? ' фильм' : ' фильма'),
         matches.length + (matches.length === 1 ? ' film selected' : ' films selected')),
       fallback: t('ИИ не смог выбрать фильмы.', 'AI could not pick films.'),
-      empty: t('В архиве нет фильмов с такими условиями.', 'No films in the archive meet these conditions.'),
-      unavailable: t('Каталог ещё не загружен.', 'The catalogue has not loaded yet.'),
+      empty: t('В архиве нет подтверждённых совпадений. Попробуйте изменить условия.',
+        'The archive has no confirmed matches. Try adjusting the request.'),
+      unavailable: t('Не удалось проверить условия. Попробуйте обновить страницу.',
+        'Could not verify the requested conditions. Try reloading the page.'),
     })[state.loadFailed ? 'unavailable' : outcome];
     output.hidden = !state.active || !matches.length;
     if (!output.hidden) {
       heading.textContent = outcome === 'ai' ? t('Выбор ИИ', 'AI picks') : t('Подборка из архива', 'Archive picks');
-      cards.replaceChildren(recommendationCards(matches, state.language, choose));
+      const results = recommendationCards(matches, state.language, choose);
+      const picks = matches;
+      const language = state.language;
+      cards.replaceChildren(results);
+      getDiary().then(diary => {
+        if (!diary || !results.isConnected) return;
+        [...results.children].forEach((item, i) => {
+          const {film} = picks[i];
+          const save = watchlistButton(diary, film.id, filmName(film, language), language, () => {
+            status.textContent = t('Не удалось сохранить отметку.', 'Could not save your selection.');
+          });
+          save.className = 'ha-similar-chain';
+          item.append(save);
+        });
+      }).catch(() => {});
     }
   }
 
