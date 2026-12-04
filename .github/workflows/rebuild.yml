@@ -135,8 +135,16 @@ jobs:
             echo "Rebuild PR already exists."
             exit 0
           fi
-          # If repository policy disallows token-created PRs, the branch remains
-          # available for authorized maintenance to open and validate manually.
-          gh pr create --draft --base main --head "$branch" \
+          if result=$(gh pr create --draft --base main --head "$branch" \
             --title "Rebuild generated indexes for ${GITHUB_SHA:0:12}" \
-            --body "Generated from tested source $GITHUB_SHA. Build and static audit passed. Do not merge before independent required CI checks and performance validation. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            --body "Generated from tested source $GITHUB_SHA. Build and static audit passed. Do not merge before independent required CI checks and performance validation. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" 2>&1); then
+            echo "$result"
+          elif [[ "$result" == *"GitHub Actions is not permitted to create or approve pull requests"* ]]; then
+            compare="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...${branch}?expand=1"
+            echo "GitHub Actions has no permission to open a pull request. The validated branch is $branch."
+            printf 'Validated changes are available in [`%s`](%s). Repository settings require opening the pull request from that page.\n' \
+              "$branch" "$compare" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "$result" >&2
+            exit 1
+          fi
