@@ -1,0 +1,110 @@
+.ha-start-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem;
+  margin: .85rem 0 1.15rem;
+  text-align: start;
+}
+.ha-start-links a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .55rem;
+  min-width: 0;
+  min-height: 48px;
+  padding: .65rem .8rem;
+  border: 1px solid #63333e;
+  border-radius: .3rem;
+  background: #1d1219;
+  color: #f7e9dd;
+  font: 650 .95rem/1.2 system-ui, sans-serif;
+  text-decoration: none;
+  letter-spacing: normal;
+}
+.ha-start-links a:first-child {
+  background: linear-gradient(120deg, #7d1629, #42131c);
+  border-color: #b64f60;
+}
+.ha-start-links a:hover { border-color: #f198a3; color: #fff; }
+.ha-start-links svg {
+  width: 20px;
+  height: 20px;
+  color: #f6a0ad;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ha-start-links .app-arrow { display: none; }
+.ha-share-dialog {
+  box-sizing: border-box;
+  width: min(420px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  padding: 1rem;
+  border: 1px solid #864351;
+  border-radius: .4rem;
+  background: #1a1016;
+  color: #f8ece0;
+  box-shadow: 0 20px 70px #080305b3;
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+.ha-share-dialog::backdrop { background: #070306c4; }
+.ha-share-dialog [hidden] { display: none; }
+.ha-share-dialog header, .ha-share-actions { display: flex; align-items: center; gap: .5rem; }
+.ha-share-dialog header { justify-content: space-between; }
+.ha-share-dialog h2 { margin: 0; font-size: 1.25rem; }
+.ha-share-preview {
+  display: grid;
+  align-items: center;
+  gap: .3rem .8rem;
+  margin: .65rem 0;
+  padding: .7rem;
+  border: 1px solid #5b323b;
+  background: #140c12;
+  overflow-wrap: anywhere;
+}
+.ha-share-preview:has(img) { grid-template-columns: auto minmax(0, 1fr); }
+.ha-share-preview img { grid-row: span 2; object-fit: cover; border-radius: .15rem; }
+.ha-share-preview small { color: #cfadb2; font-size: .73rem; }
+.ha-share-actions { flex-wrap: wrap; }
+.ha-share-dialog button, .ha-film-share {
+  min-height: 44px;
+  padding: .45rem .7rem;
+  border: 1px solid #90505c;
+  border-radius: .25rem;
+  background: #301922;
+  color: #fff0e2;
+  font: 650 .88rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+.ha-share-dialog .ha-share-copy { background: #7d1629; }
+.ha-share-close { min-width: 44px; }
+.ha-share-url {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: .65rem;
+  padding: .55rem;
+  border: 1px solid #90505c;
+  background: #140c12;
+  color: inherit;
+}
+.ha-share-dialog p { margin: .7rem 0 0; color: #f6b2bd; font-size: .88rem; }
+.ha-share-dialog p:empty { display: none; }
+.ha-film-share { margin-top: .6rem; }
+.ha-start-links a:focus-visible, .ha-share-dialog :is(button,input):focus-visible, .ha-film-share:focus-visible {
+  outline: 2px solid #ffd1d5;
+  outline-offset: 2px;
+}
+@media (max-width: 540px) {
+  .ha-start-links a {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    justify-items: center;
+    text-align: center;
+    min-height: 70px;
+    padding: .45rem .25rem;
+    font-size: .78rem;
+    gap: .35rem;
+  }
+}

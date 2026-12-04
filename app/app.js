@@ -167,9 +167,9 @@
    "../yokai.js?v=9","../yokai-hd.js?v=9","../yokai.css?v=4",
    "film-matcher.js?v=1","../similar-films.js?v=3","../similar/ai-picker.js?v=2",
    "../film-finder.js?v=1","../film-library.js?v=2","../similar-films.js?v=4","../film-finder.css?v=1",
-   "../film-library.js?v=4","../data/catalogue.json","../catalogue/catalogue.js?v=4","../catalogue/catalogue.css?v=2",
+   "../film-library.js?v=4","../data/catalogue.json","../catalogue/catalogue.js?v=5","../catalogue/catalogue.css?v=2",
    "../viewing-guide.js?v=1","../viewing-guide.css?v=1","../data/viewing-guides.json","../similar-films.js?v=5",
-   "../img/ha-film-database-hero.webp",
+   "../img/ha-film-database-hero.webp","../journeys.css?v=1","../share-links.js?v=1",
    "../film-lists.js?v=2","../film-list-store.js?v=2","../film-lists.css?v=1",
    "../data/curated-collections.json","../data/world-horror-filters.json",
    "../collections/world-horror.css?v=2","../collections/world-horror-filter.js?v=1",
@@ -202,13 +202,14 @@
  function vHome(){
   var f=pickTonight(),d=D.all(),wl=savedFilms(d).filter(function(x){return D.status(d[x[0]])==="want"}),top=FILMS.filter(function(x){return +x[5]>=4.5}).sort(function(a,b){return b[5]-a[5]||a[3]-b[3]}).slice(0,14);
   var rec=recent.map(function(s){return BY[s]}).filter(Boolean).slice(0,14);
-  return searchEntry()+'<section class="hero"><div class="hero-content"><span class="hero-tag">EXTREME J-HORROR</span>'+
+  return searchEntry()+'<nav class="ha-start-links" aria-label="'+T("Что посмотреть","What to watch")+'">'+
+   appLink('#tonight','Подбери на вечер','Pick for tonight','eye')+
+   appLink('#catalogue','Мировой каталог','World catalogue','film')+
+   appLink('#lists/watchlist','Хочу посмотреть','Watchlist','list')+'</nav><section class="hero"><div class="hero-content"><span class="hero-tag">EXTREME J-HORROR</span>'+
    '<div class="hero-copy"><p class="eyebrow">'+T("Фильм ночи","Film of the night")+'</p><h1>'+esc(filmTitle(f))+'</h1>'+
    '<p class="hero-meta">'+esc(f[3])+(f[4]?" · "+esc(f[4]):"")+(f[5]?" · ★ "+esc(f[5]):"")+'</p></div>'+
    '<div class="hero-actions"><a class="go primary" href="#film/'+esc(f[0])+'">'+T("Открыть фильм","Open film")+' <span class="app-arrow" aria-hidden="true"></span></a><a class="go" href="#random">'+T("Случайный","Random")+' <span aria-hidden="true">↻</span></a></div></div></section>'+
   '<h2 class="sh">'+T("Что посмотреть","What to watch")+'</h2><div class="app-route-grid">'+
-    appLink('#tonight','Подбери на вечер','Pick for tonight','eye')+
-    appLink('#catalogue','Мировой каталог хоррора','World horror catalogue','film')+
     appLink('#lists','Подборки','Collections','list')+
     appLink('../similar/?mode=ai&from=app','ИИ-подбор','AI picks','film')+
     appLink('../blind/?from=app','Слепой сеанс','Blind screening','eye')+
@@ -310,10 +311,9 @@
   var icon='<img src="../img/brand/android-launcher.webp" width="56" height="56" alt="">';
   var label=nativeApp?'Android':T("Скачать APK","Download APK")+'<span aria-hidden="true">↓</span>';
   var identity=icon+'<span class="apk-card__copy"><strong>HORROR AESTHETIC</strong><span class="apk-card__action">'+label+'</span></span>';
-  return '<aside class="apk-card" data-apk-url="'+apkUrl+'">'+
+  return '<aside class="apk-card">'+
    (nativeApp?'<span class="apk-card__identity">'+identity+'</span>':'<a class="apk-card__identity" href="'+apkUrl+'" data-apk-download>'+identity+'</a>')+
-   '<button class="apk-card__share" type="button" data-apk-share>'+T("Поделиться","Share")+'</button>'+
-   '<div class="apk-card__status" role="status"></div></aside>';
+   '<button class="apk-card__share" type="button" data-ha-share="../#download-app" data-share-title="HORROR AESTHETIC">'+T("Поделиться приложением","Share the app")+'</button></aside>';
  }
  function vMe(){
   var d=D.all(),seen=savedFilms(d).filter(function(f){return d[f[0]].w}),n=seen.length,rated=seen.filter(function(f){return d[f[0]].r}),avg=rated.length?rated.reduce(function(s,f){return s+d[f[0]].r},0)/rated.length/2:0;
@@ -346,6 +346,11 @@
  function vFilm(sl){
   var record=D.get(sl),f=filmInfo(sl,record);if(!f)return '<div class="empty">'+T("Фильм не найден","Film not found")+'</div>';pushHist(sl);
   var title=filmTitle(f),po=posterPath(sl),metadata=D.film(sl);
+  var reviewId=metadata?.review||(BY[sl]?sl:"");
+  var shareUrl=reviewId?"../reviews/"+encodeURIComponent(reviewId)+".html":
+    metadata?"../catalogue/?film="+encodeURIComponent(metadata.id):"";
+  var share=shareUrl?'<button class="ha-film-share" type="button" data-ha-share="'+esc(shareUrl)+'" data-share-title="'+esc(title)+'"'+
+    (po?' data-share-image="'+esc(po)+'"':'')+'>'+T("Поделиться","Share")+'</button>':"";
   var credits=[f[3],...(metadata?.countries||[]).map(function(item){return item[lang()==="ru"?2:1]}),
    T(metadata?.directorRu||f[4],f[4])].filter(Boolean).join(" · ");
   return '<div class="fh" style="--h:'+hue(sl)+'">'+
@@ -353,7 +358,7 @@
    '<div class="fp'+(po?' has':'')+'">'+(po?posterImage(po,false):'<span class="pc-fallback" aria-hidden="true">'+esc(title)+'</span>')+'</div>'+
    '<div class="ft">'+(f[5]?'<div class="rt">★ '+esc(f[5])+' / 5</div>':"")+'<h1>'+esc(title)+'</h1>'+
    '<small>'+esc(credits)+'</small>'+(lang()==="ru"&&f[1]!==title?'<small>'+esc(f[1])+'</small>':"")+
-   '</div></div><div id="fact">'+actHTML(sl)+'</div><div id="app-viewing-guide"></div><div class="world-catalogue" id="film-catalogue-facets"></div>'+
+   share+'</div></div><div id="fact">'+actHTML(sl)+'</div><div id="app-viewing-guide"></div><div class="world-catalogue" id="film-catalogue-facets"></div>'+
    (record.note?'<p class="syn">'+esc(record.note)+'</p>':'')+
    (BY[sl]?'<a class="btn" href="#my-lists/add/'+encodeURIComponent(sl)+'">'+T("Добавить в список","Add to a list")+'</a>'+
     '<div id="film-synopsis"></div><section id="film-matcher" class="app-film-matcher" hidden></section>':'')+
@@ -380,7 +385,7 @@
   if(guide&&BY[reviewId])import("../viewing-guide.js?v=1").then(function(module){
    return module.mountViewingGuide(guide,{id:reviewId,language:lang(),fromApp:true,gore:BY[reviewId][8]??GR[reviewId]});
   }).catch(function(){});
-  if(metadata&&facetHost)import("../catalogue/catalogue.js?v=4").then(function(module){
+  if(metadata&&facetHost)import("../catalogue/catalogue.js?v=5").then(function(module){
    if(!facetHost.isConnected)return;
    var facets=module.catalogueFacets(metadata,lang(),function(params){return "#catalogue/"+params});
    if(facets)facetHost.append(facets);
@@ -413,7 +418,7 @@
   loadFD().then(function(J){var x=J[sl];if(!x||!el.isConnected)return;
    synopsis.innerHTML='<p class="syn">'+esc(T(x[1],x[0]))+'</p>';
    el.innerHTML=(x[2]?'<h2 class="sh">'+T("Из рецензии","From the review")+'</h2><p class="ex">'+esc(T(x[3],x[2]))+'</p>':'')+(x[4]>=0?'<p class="gore">'+T("Жестокость","Gore")+': '+"●".repeat(x[4])+"○".repeat(5-x[4])+' '+x[4]+' / 5</p>':'')+
-   '<a class="btn" href="#review/'+esc(sl)+'">'+T("Читать полную рецензию","Read the full review")+'</a><button class="btn" type="button" id="share" data-sl="'+esc(sl)+'">'+T("Поделиться","Share")+'</button>'})}
+   '<a class="btn" href="#review/'+esc(sl)+'">'+T("Читать полную рецензию","Read the full review")+'</a>'})}
  // Render the project's own review text inside the app, including from the offline bundle.
  async function fillReview(id, el){
   if(!BY[id]){el.textContent=T("Рецензия не найдена.","Review not found.");return}
@@ -515,7 +520,7 @@
    A.innerHTML='<div id="app-catalogue" class="world-catalogue"><p role="status">'+
     T("Загружаем каталог…","Loading the catalogue…")+'</p></div>';
    var catalogueHost=$("#app-catalogue");
-   viewLoad=import("../catalogue/catalogue.js?v=4").then(function(module){
+   viewLoad=import("../catalogue/catalogue.js?v=5").then(function(module){
     if(!catalogueHost.isConnected)return;
     if(arg&&!catalogueEntries.has(entry.id)){
      catalogueEntries.set(entry.id,module.catalogueFilters(new URLSearchParams(arg)));
@@ -624,7 +629,6 @@
   if(b.dataset.night&&NIGHT){NIGHT.handle(b,route);return}
   if(b.dataset.wrap&&NIGHT){HAWrapped({night:NIGHT,T:T,posterPath:posterPath,filmTitle:filmTitle,period:b.dataset.wrap,button:b});return}
   if(b.id==="off"){downloadOffline(b);return}
-  if(b.id==="share"){var sl3=b.dataset.sl,url="https://horroraesthetic.github.io/horror-aesthetic/reviews/"+sl3+".html",ttl=(BY[sl3]||[])[1]||"Horror Aesthetic";if(navigator.share)navigator.share({title:ttl,url:url}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){alert(T("Ссылка скопирована","Link copied"))});return}
   if(b.dataset.set!==undefined){
    filt.set=b.dataset.set;shown=60;
    A.querySelectorAll("[data-set]").forEach(function(button){button.setAttribute("aria-pressed",String(button===b))});

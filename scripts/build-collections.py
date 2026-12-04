@@ -87,7 +87,12 @@ for tid,kj,en,ru,den,dru,hits in out:
 with open('data/curated-collections.json', encoding='utf8') as source:
     curated = json.load(source)
 with open('data/catalogue.json', encoding='utf8') as source:
-    review_ids = {film[0]: film[4] for film in json.load(source)}
+    catalogue = json.load(source)
+    review_ids = {film[0]: film[4] for film in catalogue}
+    catalogue_origins = {
+        film[0]: [country[1:3] for country in film[6][1]]
+        for film in catalogue if len(film) > 6 and len(film[6]) > 1 and film[6][1]
+    }
 with open('data/daily.json', encoding='utf8') as source:
     films = {film[0]: film for film in json.load(source)}
 with open('data/posters.json', encoding='utf8') as source:
@@ -113,7 +118,8 @@ for collection in curated:
             poster = posters.get(film_id)
             art = (f'<img src="../img/posters/{html.escape(poster)}" alt="" width="400" height="600"'
                    ' loading="lazy" decoding="async">') if poster else ''
-            world_filters[film_id] = [en, ru, year, world_review_origins.get(film_id, [])]
+            countries = world_review_origins.get(film_id) or catalogue_origins.get(film_id, [])
+            world_filters[film_id] = [en, ru, year, countries]
             items.append(f'<li data-world-film="{html.escape(film_id)}"><a href="{href}">{art}<span><b>{title}</b><small>{year} · {credits}</small></span></a></li>')
         else:
             items.append(f'<li><a href="{href}"><b>{title}</b><small>{year} · {credits}</small></a></li>')

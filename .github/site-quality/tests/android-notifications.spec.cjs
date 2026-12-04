@@ -36,12 +36,11 @@ test('Android profile exposes the site social pages and pairs with a scoped noti
   });
 
   await page.goto('./app/#me', {waitUntil:'domcontentloaded'});
-  const links = page.locator('.app-profile-links');
   for (const [label, href] of [
     ['Мой профиль','../account/?from=app'], ['Уведомления','../account/?notifications=1&from=app'],
     ['Сообщения','../account/?messages=1&from=app'], ['Люди','../profiles/?from=app'],
-    ['Мои связи','../account/?connections=1&from=app'], ['Весь сайт','../'],
-  ]) await expect(links.getByRole('link',{name:label,exact:true})).toHaveAttribute('href', href);
+    ['Друзья и подписки','../account/?connections=1&from=app'], ['Весь сайт','../'],
+  ]) await expect(page.getByRole('link',{name:label,exact:true})).toHaveAttribute('href', href);
   await page.getByRole('button', {name:'Включить звуковые уведомления'}).click();
   await expect(page.getByText('Звуковые уведомления включены.')).toBeVisible();
   const commands = await page.evaluate(() => window.fixtureEvents);

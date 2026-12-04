@@ -25,25 +25,52 @@ import java.util.Collections;
 final class NightBridge {
     static final int NOTIFICATION_PERMISSION = 3103;
     private static final int MAX_PNG = 8 * 1024 * 1024;
+    private static final String SITE = "horroraesthetic.github.io";
     private final Activity activity;
     private JavaScriptReplyProxy permissionsReply;
 
     NightBridge(Activity activity, WebView web) {
         this.activity = activity;
         if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
-            WebViewCompat.addWebMessageListener(web, "HANative", Collections.singleton("https://horroraesthetic.github.io"),
+            var originRule = Collections.singleton("https://" + SITE);
+            WebViewCompat.addWebMessageListener(web, "HANative", originRule,
                     (view, message, origin, mainFrame, reply) -> {
                         Uri url = view.getUrl() == null ? null : Uri.parse(view.getUrl());
                         if (!mainFrame || !ownedApp(url)) return;
                         String value = message.getData();
                         if (value != null && value.length() <= MAX_PNG * 2) receive(value, reply);
                     });
+            WebViewCompat.addWebMessageListener(web, "HAShareNative", originRule,
+                    (view, message, origin, mainFrame, reply) -> {
+                        Uri url = view.getUrl() == null ? null : Uri.parse(view.getUrl());
+                        if (!mainFrame || !ownedApp(url)) return;
+                        if (!shareLink(message.getData())) reply.postMessage("unavailable");
+                    });
         }
     }
 
     private static boolean ownedApp(Uri url) {
-        if (url == null || !"https".equals(url.getScheme()) || !"horroraesthetic.github.io".equals(url.getHost())) return false;
+        if (url == null || !"https".equals(url.getScheme()) || !SITE.equals(url.getEncodedAuthority())) return false;
         return "/horror-aesthetic/app/".equals(url.getPath()) || "/horror-aesthetic/app/index.html".equals(url.getPath());
+    }
+
+    private boolean shareLink(String request) {
+        if (request == null || request.length() > 4096) return false;
+        try {
+            var data = new JSONObject(request);
+            String title = data.getString("title");
+            Uri url = Uri.parse(data.getString("url"));
+            String path = url.getPath();
+            if (title.length() > 300 || !"https".equals(url.getScheme()) || !SITE.equals(url.getEncodedAuthority()) ||
+                    path == null || !path.startsWith("/horror-aesthetic/")) return false;
+            Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain")
+                    .putExtra(Intent.EXTRA_SUBJECT, title)
+                    .putExtra(Intent.EXTRA_TEXT, url.toString());
+            activity.startActivity(Intent.createChooser(send, null));
+            return true;
+        } catch (Exception failure) {
+            return false;
+        }
     }
 
     private void receive(String request, JavaScriptReplyProxy reply) {

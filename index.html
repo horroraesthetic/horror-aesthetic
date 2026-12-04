@@ -23,7 +23,7 @@
 try{if(localStorage.getItem("ha-fx2")===null){localStorage.setItem("ha-calm","false");localStorage.setItem("ha-fx2","1")}if(matchMedia("(max-width:760px), (pointer:coarse)").matches)document.documentElement.classList.add("ha-lite")}catch(e){}
 </script><script defer src="enhancements.js?v=203"></script><script defer src="lollipop.js?v=4"></script><script defer src="reviews-more.js?v=26"></script><script defer src="diary.js?v=10"></script><script defer src="home.js?v=219"></script><script defer src="footer-scene.js?v=1"></script><script defer src="ambient.js?v=2"></script><script defer src="psy-banner.js?v=1"></script><script defer src="yokai.js?v=9"></script><script defer src="daily.js?v=2"></script><script defer src="assistant.js?v=6"></script><script defer src="flashlight.js?v=2"></script><link rel="stylesheet" href="assistant.css?v=6"><link rel="stylesheet" href="tone-fixes.css?v=3"><link rel="stylesheet" href="mag-gallery.css?v=1"><link rel="stylesheet" href="footer-scene.css?v=1"><link rel="stylesheet" href="ambient.css?v=2"><link rel="stylesheet" href="psy-banner.css?v=1"><link rel="stylesheet" href="yokai.css?v=4"><link rel="stylesheet" href="daily.css?v=3"><link rel="stylesheet" href="lollipop.css?v=1"><link rel="stylesheet" href="/horror-aesthetic/ha-effects.css?v=5"><link rel="stylesheet" href="mobile-dock-fix.css?v=5"><script defer src="/horror-aesthetic/ha-effects.js?v=4"></script><link rel="stylesheet" href="apk-card.css?v=2">
 <script defer src="apk-card.js?v=1"></script>
-<link rel="stylesheet" href="site-navigation.css?v=1"><script defer src="site-navigation.js?v=2"></script>
+<link rel="stylesheet" href="site-navigation.css?v=1"><link rel="stylesheet" href="journeys.css?v=1"><script defer src="site-navigation.js?v=2"></script>
 </head><body data-lang="en">
 <a class="ha-skip-link" href="#ha-main-content">Skip to content</a>
 
@@ -84,21 +84,14 @@ try{if(localStorage.getItem("ha-fx2")===null){localStorage.setItem("ha-calm","fa
     <a href="account/"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-eye"/></svg><span class="l-en" lang="en">Account</span><span class="l-ru" lang="ru">Аккаунт</span></a>
     <a href="profiles/"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg><span class="l-en" lang="en">People</span><span class="l-ru" lang="ru">Люди</span></a>
   </nav>
-  <a class="ha-creator-card" href="/horror-aesthetic/account/?creator=1">
-    <img src="/horror-aesthetic/app/torii-mark.webp" width="44" height="44" alt="">
-    <span class="ha-creator-card__copy">
-      <strong>HORROR AESTHETIC <span class="ha-verified-badge" role="img" aria-label="Верифицированный пользователь / Verified user" title="Верифицированный пользователь / Verified user"></span></strong>
-      <span class="l-ru" lang="ru">Создатель и разработчик сайта</span>
-      <span class="l-en" lang="en">Site creator and developer</span>
-    </span>
-    <span class="ha-creator-card__open">
-      <span class="l-ru" lang="ru">Профиль</span><span class="l-en" lang="en">Profile</span>
-      <span aria-hidden="true">→</span>
-    </span>
-  </a>
   <header class="mast">
     <h1 class="sr">Horror Aesthetic</h1>
 <div class="hero"><span class="trk" aria-hidden="true"></span><canvas id="stat" width="200" height="75" aria-hidden="true"></canvas><div class="hslides"><img class="on" data-img="jh2" alt="Horror Aesthetic" width="1500" height="562"><img data-img="jh3" alt="" width="1500" height="562"><img data-img="jh4" alt="" width="1500" height="562"><img data-img="jh5" alt="" width="1500" height="562"><img data-img="jh13" alt="" width="1500" height="562"><img data-img="jh15" alt="" width="1500" height="562"><img data-img="jh16" alt="" width="1500" height="562"><img data-img="jh19" alt="" width="1500" height="562"></div></div>
+    <nav class="ha-start-links" aria-label="Что посмотреть" data-en-label="What to watch" data-ru-label="Что посмотреть">
+      <a href="similar/?mode=tonight"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg><span><span class="l-ru" lang="ru">Подбери на вечер</span><span class="l-en" lang="en">Pick for tonight</span></span></a>
+      <a href="catalogue/"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-reel"/></svg><span><span class="l-ru" lang="ru">Мировой каталог</span><span class="l-en" lang="en">World catalogue</span></span></a>
+      <a href="screening-room/?view=watchlist"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list"/></svg><span><span class="l-ru" lang="ru">Хочу посмотреть</span><span class="l-en" lang="en">Watchlist</span></span></a>
+    </nav>
     <aside class="apk-card" id="download-app">
       <a class="apk-card__identity" href="https://github.com/horroraesthetic/horror-aesthetic/releases/download/app-latest/horror-aesthetic.apk" data-apk-download>
         <img src="img/brand/android-launcher.webp" width="56" height="56" alt="">
@@ -114,13 +107,26 @@ try{if(localStorage.getItem("ha-fx2")===null){localStorage.setItem("ha-calm","fa
       <div class="apk-card__status" role="status"></div>
     </aside>
     <p data-t="mast_p"></p>
-    <a class="btn ha-watch-cta" id="ha-watch-cta" href="#first-watch"><span class="l-en" lang="en">Find a film for tonight</span><span class="l-ru" lang="ru">Подобрать фильм на вечер</span></a>
+    <a class="btn ha-watch-cta" id="ha-watch-cta" href="#first-watch"><span class="l-en" lang="en">Start exploring horror</span><span class="l-ru" lang="ru">С чего начать</span></a>
     <a class="btn ha-watch-cta" href="double-feature/"><span class="l-en" lang="en">Double feature</span><span class="l-ru" lang="ru">Двойной сеанс</span></a>
     <button type="button" class="bigs" id="bigs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" fill="none"/></svg><span class="bt" id="bigs-t"></span><kbd>/</kbd></button>
     <p class="streak" id="streak"></p>
     <div class="ticker" id="ticker"></div>
     <canvas class="pulse" id="pls" role="img" aria-label="Pulse"></canvas>
   </header>
+
+  <a class="ha-creator-card" href="/horror-aesthetic/account/?creator=1">
+    <img src="/horror-aesthetic/app/torii-mark.webp" width="44" height="44" alt="">
+    <span class="ha-creator-card__copy">
+      <strong>HORROR AESTHETIC <span class="ha-verified-badge" role="img" aria-label="Верифицированный пользователь / Verified user" title="Верифицированный пользователь / Verified user"></span></strong>
+      <span class="l-ru" lang="ru">Создатель и разработчик сайта</span>
+      <span class="l-en" lang="en">Site creator and developer</span>
+    </span>
+    <span class="ha-creator-card__open">
+      <span class="l-ru" lang="ru">Профиль</span><span class="l-en" lang="en">Profile</span>
+      <span aria-hidden="true">→</span>
+    </span>
+  </a>
 
   <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
 
