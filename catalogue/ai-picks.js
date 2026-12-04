@@ -2,6 +2,31 @@ import {loadCatalogue} from '../film-library.js?v=4';
 
 const base = '/horror-aesthetic/';
 const regionalTags = {Q17: 'japanese horror', Q884: 'korean horror', Q38: 'italian horror'};
+const countryWords = {
+  Q17: /japan\w*|япони[\p{L}]*|японск[\p{L}]*/u,
+  Q30: /сша|американск[\p{L}]*|american/u,
+  Q38: /italy|italian|итали[\p{L}]*|итальянск[\p{L}]*/u,
+  Q43: /turkish|турецк[\p{L}]*|турци[\p{L}]*/u,
+  Q96: /mexican|мексиканск[\p{L}]*/u,
+  Q142: /french|французск[\p{L}]*/u,
+  Q148: /chinese|китайск[\p{L}]*/u,
+  Q252: /indonesia\w*|индонези[\p{L}]*/u,
+  Q668: /indian|индийск[\p{L}]*/u,
+  Q869: /thai|таиланд[\p{L}]*|тайск[\p{L}]*/u,
+  Q884: /korean|корейск[\p{L}]*|коре[\p{L}]*/u,
+};
+
+function countryScope(rows, query, normalize) {
+  const words = normalize(query.replace(/[«“"][^»”"]*[»”"]/g, '')).split(' ');
+  const requested = new Set();
+  for (const [id, pattern] of Object.entries(countryWords)) {
+    const word = new RegExp('^(?:' + pattern.source + ')$', 'u');
+    if (words.some((value, i) => word.test(value) && !/^(?:без|не|кроме|no|not|without|except)$/.test(words[i - 1]))) {
+      requested.add(id);
+    }
+  }
+  return requested.size ? rows.filter(film => film.countries.some(([id]) => requested.has(id))) : rows;
+}
 
 function catalogueIndex(rows, reference, reviewed, createFilmIndex, normalize) {
   const films = new Map();
@@ -139,11 +164,12 @@ export function mountCatalogueAI(host, {language, reference, getFilms = loadCata
     status.textContent = t('ИИ подбирает фильмы…', 'AI is finding films…');
     try {
       const [rows, library, {resolveGuideFilms}] = await Promise.all([
-        getFilms(), import('../similar-films.js?v=3'), import('../similar/ai-picker.js?v=3'),
+        getFilms(), import('../similar-films.js?v=3'), import('../similar/ai-picker.js?v=4'),
       ]);
       const reviewed = await library.loadFilmIndex().catch(() => new Map());
       if (controller.signal.aborted || !host.isConnected) return;
-      const index = catalogueIndex(rows, reference, reviewed, library.createFilmIndex, library.normalize);
+      const candidates = countryScope(rows, query, library.normalize);
+      const index = catalogueIndex(candidates, reference, reviewed, library.createFilmIndex, library.normalize);
       const referenceId = reference && (reference.review || reference.id);
       const {matches, outcome} = await resolveGuideFilms(index, query, referenceId, language, controller.signal);
       if (controller.signal.aborted || !host.isConnected) return;
