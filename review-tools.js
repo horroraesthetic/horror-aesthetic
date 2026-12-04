@@ -178,6 +178,26 @@
     renderPaths(wrap, () => lang() === 'ru');
     const slug = location.pathname.match(/\/reviews\/([a-z0-9_-]+)\.html$/)?.[1];
     if (slug && heading) mountReviewLead(article, heading);
+    if (slug && heading) {
+      const guide = document.createElement('div');
+      (article.querySelector('.dek') || heading).after(guide);
+      import('./viewing-guide.js?v=1').then(async module => {
+        let current = lang();
+        const paint = () => {
+          const slot = document.createElement('div');
+          guide.replaceChildren(slot);
+          return module.mountViewingGuide(slot, {id:slug, language:current});
+        };
+        if (!await paint()) { guide.remove(); return; }
+        const localize = () => {
+          if (current === lang()) return;
+          current = lang();
+          paint().catch(() => {});
+        };
+        new MutationObserver(localize).observe(document.documentElement, {attributes:true,attributeFilter:['lang','data-l']});
+        localize();
+      }).catch(() => guide.remove());
+    }
     const related = slug && wrap.querySelector('.rel');
     if (related) {
       import('./similar-films.js?v=5').then(module => module.mountReviewRecommendations(related, slug)).catch(() => {});

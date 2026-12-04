@@ -360,6 +360,12 @@ async function mountFilm(host, id, language, listUrl) {
   const external = letterboxdLink(film, language);
   if (external) actions.append(external);
   body.append(actions);
+  if (film.review) {
+    const guide = node('div');
+    body.append(guide);
+    import('../viewing-guide.js?v=1').then(module =>
+      module.mountViewingGuide(guide, {id:film.review, language})).catch(() => {});
+  }
   if (film.source && /^Q\d+$/.test(film.source)) {
     body.append(link(t('Данные о фильме на Wikidata', 'Film metadata on Wikidata'),
       'https://www.wikidata.org/wiki/' + film.source, 'wc-source'));

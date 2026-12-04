@@ -15,6 +15,10 @@ const modes = document.getElementById('similar-modes');
 const modeButtons = modes.querySelectorAll('[data-mode]');
 const filmPanel = document.getElementById('similar-film-panel');
 const aiPanel = document.getElementById('similar-ai-panel');
+const tonightPanel = document.getElementById('similar-tonight-panel');
+const title = document.getElementById('similar-title');
+const intro = document.getElementById('similar-intro');
+const defaultTitle = document.title;
 const syncAi = mountAiPicker(choose);
 const examples = ['ringu', 'kairo', 'halloween', 'tetsuo', 'exhuma-2024'];
 let index;
@@ -28,11 +32,14 @@ try {
 
 const t = (ru, en) => language === 'ru' ? ru : en;
 const currentId = () => new URL(location.href).searchParams.get('film');
-const currentMode = () => new URL(location.href).searchParams.get('mode') === 'ai' ? 'ai' : 'film';
+const currentMode = () => {
+  const mode = new URL(location.href).searchParams.get('mode');
+  return mode === 'ai' || mode === 'tonight' ? mode : 'film';
+};
 
 function setMode(mode) {
   const url = new URL(location.href);
-  if (mode === 'ai') url.searchParams.set('mode', 'ai');
+  if (mode !== 'film') url.searchParams.set('mode', mode);
   else url.searchParams.delete('mode');
   history.replaceState(null, '', url);
   render();
@@ -113,12 +120,53 @@ function renderResults() {
   )));
 }
 
+function renderTonight(active) {
+  tonightPanel.hidden = !active;
+  tonightPanel.replaceChildren();
+  if (!active) return;
+  const host = element('div');
+  const notice = element('p', 'ha-similar-status', t('Загружаем подбор…', 'Loading picks…'));
+  notice.setAttribute('role', 'status');
+  host.append(notice);
+  tonightPanel.append(host);
+  if (!index) {
+    if (loadFailed) notice.textContent = t('Не удалось загрузить каталог.', 'Could not load the catalogue.');
+    return;
+  }
+  const url = new URL(location.href);
+  import('../viewing-guide.js?v=1').then(module => {
+    if (!host.isConnected) return;
+    return module.mountTonight(host, {
+      language, index, params:url.searchParams,
+      update(criteria) {
+        for (const [key, value] of Object.entries(criteria)) {
+          if (value) url.searchParams.set(key, value);
+          else url.searchParams.delete(key);
+        }
+        history.replaceState(null, '', url);
+      },
+    });
+  }).catch(() => {
+    if (!host.isConnected) return;
+    notice.textContent = t('Не удалось загрузить подбор.', 'Could not load picks.');
+    const again = element('button', 'ha-similar-action', t('Повторить', 'Try again'));
+    again.type = 'button';
+    again.addEventListener('click', () => renderTonight(true));
+    host.append(again);
+  });
+}
+
 function render() {
   root.lang = language;
   search.placeholder = t('Название или год выпуска', 'Film title or release year');
   choices.setAttribute('aria-label', t('Выбор фильма', 'Film choices'));
   languages.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === language)));
   const mode = currentMode();
+  const isTonight = mode === 'tonight';
+  document.body.dataset.pickMode = mode;
+  title.textContent = isTonight ? t('Подбери на вечер', 'Pick for tonight') : t('Похожие фильмы', 'Similar films');
+  document.title = isTonight ? title.textContent + ' | HORROR AESTHETIC' : defaultTitle;
+  intro.hidden = isTonight;
   modes.hidden = false;
   modes.setAttribute('aria-label', t('Режим подбора', 'Recommendation mode'));
   modeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
@@ -127,6 +175,7 @@ function render() {
   renderChoices();
   renderResults();
   syncAi({ index, selectedId, language, loadFailed, active: mode === 'ai' });
+  renderTonight(isTonight);
 }
 
 function syncSelection() {
