@@ -11,6 +11,8 @@ on:
       - 'data/viewing-guides.json'
       - 'viewing-data.js'
       - 'scripts/check-rebuild-diff.py'
+      - 'scripts/wikidata_refresh.py'
+      - 'scripts/catalogue-coverage.mjs'
       - '.github/workflows/rebuild.yml'
   pull_request:
     branches: [main]
@@ -23,10 +25,22 @@ on:
       - 'viewing-data.js'
       - 'scripts/check-rebuild-diff.py'
       - 'scripts/test-check-rebuild-diff.py'
+      - 'scripts/wikidata_refresh.py'
+      - 'scripts/catalogue-coverage.mjs'
       - '.github/workflows/rebuild.yml'
   schedule:
     - cron: '23 4 * * *'
+    - cron: '53 4 * * 1'
   workflow_dispatch:
+    inputs:
+      refresh_world:
+        description: Check Wikidata for recent horror films before rebuilding
+        type: boolean
+        default: false
+
+env:
+  REFRESH_WORLD: ${{ github.ref == 'refs/heads/main' && (github.event.schedule == '53 4 * * 1' || inputs.refresh_world) }}
+  PYTHONDONTWRITEBYTECODE: '1'
 
 permissions:
   contents: read
@@ -54,6 +68,9 @@ jobs:
           node-version: 24
       - name: Test rebuild safety guard
         run: python3 scripts/test-check-rebuild-diff.py
+      - name: Import recent Wikidata films
+        if: env.REFRESH_WORLD == 'true'
+        run: python3 scripts/wikidata_refresh.py --apply >> "$GITHUB_STEP_SUMMARY"
       - name: Rebuild generated files
         run: |
           python3 scripts/build-archive.py
@@ -70,7 +87,9 @@ jobs:
       - name: Validate generated files
         run: |
           git add -N -- .
-          python3 scripts/check-rebuild-diff.py
+          guard=()
+          if [ "$REFRESH_WORLD" = "true" ]; then guard+=(--allow-world-import); fi
+          python3 scripts/check-rebuild-diff.py "${guard[@]}"
           git diff --check HEAD
           node scripts/build-catalogue.mjs --check
           node scripts/build-daily-programme.mjs --check
@@ -128,7 +147,9 @@ jobs:
           if [ "$REBUILD_CHANGED" = "true" ]; then
             git apply --check --index "$RUNNER_TEMP/rebuild.patch"
             git apply --index "$RUNNER_TEMP/rebuild.patch"
-            python3 scripts/check-rebuild-diff.py
+            guard=()
+            if [ "$REFRESH_WORLD" = "true" ]; then guard+=(--allow-world-import); fi
+            python3 scripts/check-rebuild-diff.py "${guard[@]}"
             git diff --cached --check
             git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -m "Publish generated catalogue for ${GITHUB_SHA:0:12}"
