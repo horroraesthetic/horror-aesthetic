@@ -152,6 +152,40 @@
 .wc-detail h1 { font-size: clamp(26px, 5vw, 48px); }
 .wc-detail p { margin: 0.65rem 0; }
 .wc-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 6px; }
+.wc-ai {
+  margin: 12px 0 16px;
+  border: 1px solid #774353;
+  border-radius: 6px;
+  background: linear-gradient(110deg, #351720, #1b1119 72%);
+}
+.wc-ai summary {
+  min-height: 44px;
+  padding: 11px 14px;
+  color: #ffd2db;
+  cursor: pointer;
+  font: 700 15px/1.45 system-ui, sans-serif;
+}
+.wc-ai-form { display: grid; gap: 8px; padding: 0 14px 12px; }
+.wc-ai-form label { display: grid; gap: 6px; color: #edd0d7; font: 650 14px/1.4 system-ui, sans-serif; }
+.wc-ai-form textarea {
+  inline-size: 100%;
+  min-height: 64px;
+  padding: 10px;
+  border: 1px solid #66424f;
+  border-radius: 4px;
+  background: #140d14;
+  color: #f3e7dd;
+  font: 16px/1.35 system-ui, sans-serif;
+  resize: vertical;
+}
+.wc-ai-form textarea::placeholder { color: #b7a3ac; }
+.wc-ai-form button { justify-self: start; }
+.wc-ai-form button:disabled { opacity: .7; cursor: wait; }
+.wc-ai-form p { margin: 0; }
+.wc-ai-status { margin: 0 14px 12px; color: #ecd0d7; font-size: 14px; }
+.wc-ai-status:empty, .wc-ai-results:empty { display: none; }
+.wc-ai-results { padding: 0 14px 14px; }
+.wc-ai-results h2 { margin: 0 0 8px; color: #ffd2db; font: 750 20px/1.2 Catalogue Serif, Georgia, serif; }
 .world-catalogue :focus-visible, .wc-site-tools button:focus-visible { outline: 2px solid #ffa5bb; outline-offset: 3px; }
 .app-shell .wc-controls, .app-shell .wc-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .app-shell .wc-hero { min-height: 197px; }

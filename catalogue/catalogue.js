@@ -1,4 +1,5 @@
 import {letterboxdFilmURL, loadCatalogue, matchTitles, normalize} from '../film-library.js?v=4';
+import {mountCatalogueAI} from './ai-picks.js?v=1';
 
 const base = '/horror-aesthetic/';
 const pageSize = 30;
@@ -184,12 +185,13 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
   reset.type = 'button';
   form.append(reset);
   const active = node('div', 'wc-active');
+  const ai = node('div');
   const resultsCount = node('p', 'wc-results-count');
   resultsCount.setAttribute('role', 'status');
   const results = node('ul', 'wc-results');
   const more = node('button', 'wc-secondary wc-more', t('Показать ещё', 'Show more'));
   more.type = 'button';
-  host.append(form, active, resultsCount, results, more);
+  host.append(form, active, ai, resultsCount, results, more);
   const source = link('Wikidata · CC0', 'https://www.wikidata.org/wiki/Wikidata:Licensing', 'wc-source');
   const attribution = node('p', 'wc-attribution', t('Источник части сведений о фильмах — ', 'Some film metadata comes from '));
   attribution.append(source);
@@ -198,6 +200,8 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
   const posterMap = posters || await getPosters();
   if (!host.isConnected) return;
   let matches = [];
+  const invalidatePicks = mountCatalogueAI(ai, {language, fromApp, getFilms: () => matches});
+  let previousFilters;
   let rendered = 0;
   let queryTimer;
   let marks = {};
@@ -247,6 +251,9 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
     if (!host.isConnected) return;
     const criteria = Object.fromEntries(filterKeys.map(key => [key, fields[key].value.trim()]));
     const {q, country, decade, year, genre, coverage, source, diary: activity, sort} = criteria;
+    const filterState = JSON.stringify(criteria);
+    if (previousFilters !== filterState || activity) invalidatePicks();
+    previousFilters = filterState;
     marks = diaryReady ? diary.all() : {};
     const candidates = films.filter(film =>
       (!country || film.countries.some(label => label[0] === country)) &&
@@ -379,7 +386,9 @@ async function mountFilm(host, id, language, listUrl) {
       'https://www.wikidata.org/wiki/' + film.source, 'wc-source'));
   }
   card.append(body);
-  host.replaceChildren(back, card);
+  const ai = node('div');
+  host.replaceChildren(back, card, ai);
+  mountCatalogueAI(ai, {language, reference: film});
   const diary = window.HA_DIARY;
   if (!diary || !await diary.ready() || !actions.isConnected) return;
   for (const [value, label] of [['want', t('Хочу посмотреть', 'Watchlist')], ['seen', t('Смотрел', 'Watched')]]) {
