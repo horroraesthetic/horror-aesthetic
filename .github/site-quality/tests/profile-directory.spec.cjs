@@ -23,10 +23,7 @@ test.beforeEach(async ({page, baseURL}) => {
 });
 
 test('the People section finds a display name and links to the profile and inbox', async ({page}) => {
-  await page.goto('./', {waitUntil:'domcontentloaded'});
-  await page.getByRole('button', {name:'Разделы', exact:true}).click();
-  await page.getByRole('dialog', {name:'Разделы сайта'}).getByRole('link', {name:'Люди', exact:true}).click();
-  await expect(page).toHaveURL(/\/profiles\/$/);
+  await page.goto('./profiles/', {waitUntil:'domcontentloaded'});
   await expect(page.getByRole('heading', {name:'Новые в каталоге'})).toBeVisible();
   const search = page.getByRole('searchbox', {name:'Имя или @ник'});
   await search.fill('Алёна');

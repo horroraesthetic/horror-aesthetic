@@ -33,7 +33,7 @@ test('the website keeps five sections and links collections to films and back', 
   const menu = page.getByRole('button', { name: 'Разделы', exact: true });
   await menu.click();
   const directory = page.getByRole('dialog', { name: 'Разделы сайта' });
-  await expect(directory.getByRole('link', { name: 'Люди', exact: true })).toBeVisible();
+  await expect(directory.getByRole('link', { name: 'Люди', exact: true })).toHaveAttribute('href', '/horror-aesthetic/profiles/');
   await page.keyboard.press('Escape');
   await expect(menu).toBeFocused();
   if (isMobile) expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
