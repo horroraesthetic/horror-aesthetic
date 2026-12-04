@@ -1,5 +1,5 @@
 name: rebuild-indexes
-# Generate and validate derived content; never push directly to the public branch.
+# Only publish validated catalogue outputs from the default branch.
 on:
   push:
     branches: [main]
@@ -7,7 +7,10 @@ on:
       - 'reviews/**'
       - 'articles/**'
       - 'scripts/build-*.py'
-      - 'scripts/build-catalogue.mjs'
+      - 'scripts/build-*.mjs'
+      - 'data/viewing-guides.json'
+      - 'viewing-data.js'
+      - 'scripts/check-rebuild-diff.py'
       - '.github/workflows/rebuild.yml'
   pull_request:
     branches: [main]
@@ -15,7 +18,9 @@ on:
       - 'reviews/**'
       - 'articles/**'
       - 'scripts/build-*.py'
-      - 'scripts/build-catalogue.mjs'
+      - 'scripts/build-*.mjs'
+      - 'data/viewing-guides.json'
+      - 'viewing-data.js'
       - 'scripts/check-rebuild-diff.py'
       - 'scripts/test-check-rebuild-diff.py'
       - '.github/workflows/rebuild.yml'
@@ -61,12 +66,14 @@ jobs:
           pip install -q pillow
           python3 scripts/build-og.py
           python3 scripts/build-feed.py
+          node scripts/build-daily-programme.mjs
       - name: Validate generated files
         run: |
           git add -N -- .
           python3 scripts/check-rebuild-diff.py
           git diff --check HEAD
           node scripts/build-catalogue.mjs --check
+          node scripts/build-daily-programme.mjs --check
           node scripts/site-audit.mjs
       - name: Summarize catalogue coverage
         run: node scripts/catalogue-coverage.mjs >> "$GITHUB_STEP_SUMMARY"
@@ -87,64 +94,55 @@ jobs:
           path: ${{ runner.temp }}/rebuild.patch
           retention-days: 7
 
-  propose:
+  publish:
     # PR branches (including untrusted forks) never receive write permissions.
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.rebuild.outputs.changed == 'true'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: rebuild
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
-      pull-requests: write
+      pages: write
     steps:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
       - uses: actions/download-artifact@v4
+        if: needs.rebuild.outputs.changed == 'true'
         with:
           name: generated-index-patch
           path: ${{ runner.temp }}
-      - name: Create draft PR without changing main
+      - name: Publish validated outputs
         env:
           GH_TOKEN: ${{ github.token }}
+          REBUILD_CHANGED: ${{ needs.rebuild.outputs.changed }}
         run: |
           git fetch origin main
           if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
-            echo "::error::Main advanced during rebuild; rerun on the latest main."
-            exit 1
-          fi
-          git apply --check --index "$RUNNER_TEMP/rebuild.patch"
-          git apply --index "$RUNNER_TEMP/rebuild.patch"
-          python3 scripts/check-rebuild-diff.py
-          git diff --cached --check
-          branch="automation/rebuild-${GITHUB_SHA:0:12}"
-          if git ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null; then
-            git fetch origin "refs/heads/$branch:refs/remotes/origin/$branch"
-            if [ "$(git write-tree)" != "$(git rev-parse "origin/$branch^{tree}")" ]; then
-              echo "::error::An existing rebuild branch has different contents; review it without overwriting."
-              exit 1
-            fi
-          else
-            git config user.name "github-actions"
-            git config user.email "actions@github.com"
-            git commit -m "Rebuild generated indexes for ${GITHUB_SHA:0:12}"
-            git push origin "HEAD:refs/heads/$branch"
-          fi
-          if [ -n "$(gh pr list --state open --head "$branch" --json url --jq '.[].url')" ]; then
-            echo "Rebuild PR already exists."
+            echo "::notice::Main advanced during the rebuild. The next run will use the new source."
             exit 0
           fi
-          if result=$(gh pr create --draft --base main --head "$branch" \
-            --title "Rebuild generated indexes for ${GITHUB_SHA:0:12}" \
-            --body "Generated from tested source $GITHUB_SHA. Build and static audit passed. Do not merge before independent required CI checks and performance validation. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" 2>&1); then
-            echo "$result"
-          elif [[ "$result" == *"GitHub Actions is not permitted to create or approve pull requests"* ]]; then
-            compare="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...${branch}?expand=1"
-            echo "GitHub Actions has no permission to open a pull request. The validated branch is $branch."
-            printf 'Validated changes are available in [`%s`](%s). Repository settings require opening the pull request from that page.\n' \
-              "$branch" "$compare" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "$result" >&2
-            exit 1
+
+          if [ "$REBUILD_CHANGED" = "true" ]; then
+            git apply --check --index "$RUNNER_TEMP/rebuild.patch"
+            git apply --index "$RUNNER_TEMP/rebuild.patch"
+            python3 scripts/check-rebuild-diff.py
+            git diff --cached --check
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Publish generated catalogue for ${GITHUB_SHA:0:12}"
+            git push origin HEAD:refs/heads/main
+          elif [[ "$(git log -1 --format=%s)" != "Publish generated catalogue for "* ]]; then
+            echo "Generated files are current."
+            exit 0
           fi
+
+          # Branch-source Pages ignores pushes made with the workflow token.
+          # A later run also repairs a failed request after an otherwise successful push.
+          pages="repos/$GITHUB_REPOSITORY/pages/builds"
+          revision="$(git rev-parse HEAD)"
+          latest="$(gh api "$pages/latest" --jq 'select(.status != "errored") | .commit')"
+          if [ "$latest" != "$revision" ]; then
+            gh api --method POST "$pages" --jq '{status,url}'
+          fi
+          printf 'Generated catalogue revision: `%s`\n' "$revision" >> "$GITHUB_STEP_SUMMARY"

@@ -315,6 +315,33 @@ test('double features can skip a pair with a watched film', async ({ page }) => 
   expect(width.content).toBeLessThanOrEqual(width.viewport);
 });
 
+test('daily double feature changes by UTC day and preserves a shared programme', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('ha-lang', 'en'));
+  await page.clock.setFixedTime(new Date('2026-12-04T20:00:00Z'));
+  await page.goto('./app/', {waitUntil:'domcontentloaded'});
+  await page.getByRole('link', {name:'Today’s double feature'}).click();
+  await expect(page.getByRole('heading', {name:'Today’s double feature'})).toBeVisible();
+  const films = page.locator('.df-film h3');
+  await expect(films).toHaveCount(2);
+  const firstDay = await films.allTextContents();
+  await expect(page.locator('.df-film a')).toHaveCount(2);
+  await expect(page.locator('.df-film-note')).toHaveCount(2);
+
+  await page.clock.setFixedTime(new Date('2026-12-05T00:00:00Z'));
+  await page.reload({waitUntil:'domcontentloaded'});
+  await expect(films).toHaveCount(2);
+  expect(await films.allTextContents()).not.toEqual(firstDay);
+
+  await page.getByRole('link', {name:'Browse double features'}).click();
+  await page.getByRole('link', {name:'Open screening'}).click();
+  await expect(page).toHaveURL(url => /^[a-z0-9-]+~[a-z0-9-]+~[a-z]+$/.test(url.searchParams.get('programme')));
+  await expect(films).toHaveCount(2);
+  const shared = await films.allTextContents();
+  await page.clock.setFixedTime(new Date('2026-12-06T00:00:00Z'));
+  await page.reload({waitUntil:'domcontentloaded'});
+  await expect(films).toHaveText(shared);
+});
+
 test('the catalogue opens a film and the diary preserves separate viewing dates', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('ha-lang', 'ru'));
   await page.goto('./?film=ringu#catalog', {waitUntil:'domcontentloaded'});

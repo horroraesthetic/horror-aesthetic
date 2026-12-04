@@ -1,5 +1,5 @@
 /* HORROR AESTHETIC — offline-first shell, network-first pages */
-const CACHE_VERSION = 'ha-v358';
+const CACHE_VERSION = 'ha-v359';
 const MAX_RUNTIME_ENTRIES = 180;
 const BASE = '/horror-aesthetic/';
 const OFFLINE_URL = BASE + 'offline.html';
@@ -12,7 +12,7 @@ const SHELL = [
   BASE + 'lollipop.js?v=4', BASE + 'footer-scene.js?v=1', BASE + 'ambient.js?v=2', BASE + 'psy-banner.js?v=1', BASE + 'yokai.js?v=9', BASE + 'yokai-hd.js?v=9', BASE + 'yokai.css?v=4', BASE + 'daily.js?v=2', BASE + 'diary.js?v=7', BASE + 'data/updates.json', BASE + 'data/daily.json', BASE + 'data/films.json', BASE + 'data/posters.json', BASE + 'data/gore.json', BASE + 'data/collections.json', BASE + 'listen.js?v=1', BASE + 'story-sound.js?v=1', BASE + 'daily.css?v=3', BASE + 'psy-banner.css?v=1', BASE + 'ambient.css?v=2', BASE + 'footer-scene.css?v=1', BASE + 'assistant.js?v=6', BASE + 'assistant.css?v=6', BASE + 'tone-fixes.css?v=3', BASE + 'mag-gallery.css?v=1', BASE + 'lollipop.css?v=1', BASE + 'flashlight.css?v=1', BASE + 'flashlight.js?v=2', BASE + 'ha-effects.css?v=5', BASE + 'ha-effects.js?v=4', BASE + 'mobile-dock-fix.css?v=5',
   BASE + 'journeys.css?v=1', BASE + 'share-links.js?v=1',
   BASE + 'apk-card.css?v=2', BASE + 'apk-card.js?v=1', BASE + 'img/brand/android-launcher.webp',
-  BASE + 'app/', BASE + 'app/index.html', BASE + 'app/app.css?v=17', BASE + 'app/app.js?v=38', BASE + 'diary.js?v=14',
+  BASE + 'app/', BASE + 'app/index.html', BASE + 'app/app.css?v=17', BASE + 'app/app.js?v=39', BASE + 'diary.js?v=14',
   BASE + 'catalogue/', BASE + 'catalogue/index.html', BASE + 'catalogue/catalogue.js?v=6',
   BASE + 'catalogue/catalogue.css?v=2', BASE + 'img/ha-film-database-hero.webp', BASE + 'film-library.js?v=4',
   BASE + 'app/film-matcher.js?v=2', BASE + 'diary.js?v=11', BASE + 'data/curated-collections.json',
@@ -61,7 +61,7 @@ const SHELL = [
   BASE + 'film-reviews/', BASE + 'film-reviews/index.html', BASE + 'film-reviews/page.js?v=2',
   BASE + 'review-tools.js', BASE + 'review-tools.js?v=2', BASE + 'reviews-index.js?v=2',
   BASE + 'similar/', BASE + 'similar/index.html', BASE + 'similar/picker.js?v=6', BASE + 'similar/ai-picker.js?v=3',
-  BASE + 'viewing-data.js?v=1', BASE + 'viewing-guide.js?v=2', BASE + 'viewing-guide.css?v=1', BASE + 'data/viewing-guides.json',
+  BASE + 'viewing-data.js?v=1', BASE + 'viewing-data.js?v=2', BASE + 'viewing-guide.js?v=2', BASE + 'viewing-guide.css?v=1', BASE + 'data/viewing-guides.json',
   BASE + 'similar-films.js?v=3', BASE + 'similar-films.css?v=3',
   BASE + 'find/', BASE + 'find/index.html', BASE + 'find/picker.js?v=2', BASE + 'film-finder.js?v=1',
   BASE + 'similar-films.js?v=4', BASE + 'film-finder.css?v=1',
@@ -69,8 +69,9 @@ const SHELL = [
   BASE + 'my-lists/', BASE + 'my-lists/index.html', BASE + 'my-lists/page.js?v=2',
   BASE + 'film-lists.js?v=2', BASE + 'film-list-store.js?v=2', BASE + 'film-lists.css?v=1', BASE + 'cinema-system.css?v=2',
   BASE + 'blind/', BASE + 'connections/', BASE + 'connections/index.html',
-  BASE + 'double-feature/', BASE + 'double-feature/index.html', BASE + 'double-feature/page.js?v=2',
-  BASE + 'double-feature/pairs.js?v=1', BASE + 'double-feature/double-feature.css?v=1', BASE + 'img/mag/red-chair.webp',
+  BASE + 'double-feature/', BASE + 'double-feature/index.html', BASE + 'double-feature/page.js?v=3',
+  BASE + 'double-feature/pairs.js?v=1', BASE + 'double-feature/double-feature.css?v=2', BASE + 'img/mag/red-chair.webp',
+  BASE + 'data/daily-programme.json',
   BASE + 'discovery.js?v=1', BASE + 'discovery-data.js?v=1', BASE + 'discovery.css?v=1',
   ...[
     'archives/','directors/','timeline/','library/','folklore/','reviews/','articles/',

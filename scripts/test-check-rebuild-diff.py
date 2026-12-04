@@ -40,6 +40,7 @@ class GuardTests(unittest.TestCase):
 
     def test_generated_outputs(self):
         self.write('index.html', 'generated')
+        self.write('data/daily-programme.json', 'generated')
         self.write('collections/new.html', 'generated')
         self.write('img/og/new.jpg', 'generated')
         self.verdict(True)

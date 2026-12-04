@@ -7,7 +7,7 @@ EXACT = {
     'index.html', 'archives/index.html', 'sitemap.xml', 'feed-reviews.xml',
     'data/search-index.json', 'data/daily.json', 'data/catalogue.json',
     'data/collections.json', 'data/films.json', 'data/posters.json',
-    'data/world-horror-filters.json',
+    'data/world-horror-filters.json', 'data/daily-programme.json',
 }
 
 def allowed(path):
