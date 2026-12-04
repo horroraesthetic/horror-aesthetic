@@ -347,6 +347,14 @@ async function mountFilm(host, id, language, listUrl) {
   const facets = catalogueFacets(film, language);
   if (facets) body.append(facets);
   const actions = node('div', 'wc-detail-actions');
+  const share = node('button', 'wc-secondary', t('Поделиться', 'Share'));
+  share.type = 'button';
+  share.dataset.haShare = film.review
+    ? base + 'reviews/' + encodeURIComponent(film.review) + '.html'
+    : base + 'catalogue/?film=' + encodeURIComponent(film.id);
+  share.dataset.shareTitle = title;
+  if (image) share.dataset.shareImage = image.src;
+  actions.append(share);
   if (film.review) actions.append(link(t('Читать рецензию', 'Read the review'),
     base + 'reviews/' + encodeURIComponent(film.review) + '.html', 'wc-primary'));
   if (film.source) {

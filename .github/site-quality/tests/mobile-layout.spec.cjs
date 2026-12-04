@@ -9,35 +9,38 @@ test.beforeEach(async ({ page, baseURL, isMobile }) => {
       : route.abort('blockedbyclient'));
 });
 
-test('the first-visit badge clears the dock and header search hides floating controls', async ({ page }) => {
+test('the welcome badge clears bottom navigation and tools remain in the section menu', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./', { waitUntil: 'domcontentloaded' });
 
   const toast = page.locator('#toast');
-  const dock = page.locator('.ha-shelf-trigger');
-  const guide = page.locator('#ga-fab');
+  const dock = page.locator('.ha-route-main');
   await expect(toast).toHaveClass(/\bon\b/);
   await expect(dock).toBeVisible();
   expect(await page.evaluate(() => {
     const toast = document.querySelector('#toast').getBoundingClientRect();
-    const dock = document.querySelector('.ha-shelf-trigger').getBoundingClientRect();
+    const dock = document.querySelector('.ha-route-main').getBoundingClientRect();
     return dock.top - toast.bottom;
   })).toBeGreaterThan(0);
 
+  const menu = page.locator('.ha-route-open');
+  await menu.click();
+  const sections = page.locator('.ha-route-dialog');
+  await expect(sections.locator('.ha-route-quick-actions button:not([hidden])')).toHaveCount(4);
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeFocused();
+
   const search = page.locator('#ha-site-search');
-  const dialog = page.getByRole('dialog');
+  const dialog = page.locator('#ha-command-search').locator('..').locator('..');
   const input = page.locator('#ha-command-search');
-  await expect(guide).toBeVisible();
   await search.click();
   await expect(dialog).toBeVisible();
   await expect(input).toBeFocused();
-  await expect(guide).toBeHidden();
-  await expect(dock).toBeHidden();
+  await expect(page.locator('#ga-fab')).toBeHidden();
+  await expect(page.locator('.ha-shelf-trigger')).toBeHidden();
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
   await expect(search).toBeFocused();
-  await expect(guide).toBeVisible();
-
   await expect(dock).toBeVisible();
 });
 

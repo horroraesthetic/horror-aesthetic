@@ -5,7 +5,13 @@
   if (!location.pathname.startsWith(base) || path === 'app/' || document.querySelector('.ha-route-shell')) return;
 
   const nativeApp = navigator.userAgent.includes('HorrorAestheticApp');
-  const fromApp = nativeApp || new URLSearchParams(location.search).get('from') === 'app';
+  const searchParams = new URLSearchParams(location.search);
+  const fromApp = nativeApp || searchParams.get('from') === 'app';
+  const personalList = ['watchlist', 'liked'].includes(searchParams.get('view')) && path === 'screening-room/';
+  const sharing = document.createElement('script');
+  sharing.src = base + 'share-links.js?v=1';
+  document.head.append(sharing);
+
   const primary = [
     ['', 'Главная', 'Home', 'home', 'M3 11l9-8 9 8v9h-6v-6H9v6H3z'],
     ['catalogue/', 'Фильмы', 'Films', 'films', 'M4 4h16v16H4zm4 0v16m8-16v16M4 9h4m-4 6h4m8-6h4m-4 6h4'],
@@ -22,6 +28,7 @@
       ['timeline/', 'Хронология', 'Timeline'],
     ]],
     ['Что посмотреть', 'What to watch', [
+      ['similar/?mode=tonight', 'Подбери на вечер', 'Pick for tonight'],
       ['collections/', 'Подборки', 'Collections'],
       ['similar/?mode=ai', 'ИИ-подбор', 'AI picks'],
       ['blind/', 'Слепой сеанс', 'Blind screening'],
@@ -30,6 +37,7 @@
     ]],
     ['Личное и общение', 'You and the community', [
       ['screening-room/', 'Дневник', 'Diary'],
+      ['screening-room/?view=watchlist', 'Хочу посмотреть', 'Watchlist'],
       ['my-lists/', 'Мои списки', 'My lists'],
       ['account/', 'Мой профиль', 'My profile'],
       ['profiles/', 'Люди', 'People'],
@@ -48,7 +56,9 @@
       ['team/', 'Команда', 'The team'],
     ]],
   ];
-  const appLinks = {'catalogue/':'catalogue', 'collections/':'lists', 'my-lists/':'my-lists', 'screening-room/':'diary'};
+  const appLinks = {'catalogue/':'catalogue', 'collections/':'lists', 'my-lists/':'my-lists', 'screening-room/':'diary',
+    'screening-room/?view=watchlist':'lists/watchlist', 'screening-room/?view=liked':'lists/liked',
+    'similar/?mode=tonight':'tonight'};
   const icon = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
   const lang = () => (root.dataset.l || root.lang).toLowerCase().startsWith('ru') ? 0 : 1;
   const t = (ru, en) => lang() === 0 ? ru : en;
@@ -60,7 +70,7 @@
     'similar/': 'films', 'connections/': 'films', 'blind/': 'films', 'double-feature/': 'films',
     'directors/': 'films', 'timeline/': 'films',
   };
-  const activeSection = () => sections[exactPath] ||
+  const activeSection = () => personalList ? 'lists' : sections[exactPath] ||
     (!path && /^#(?:catalog|reviews|duel)(?:$|-)/.test(location.hash) ? 'films' : 'home');
   function urlFor(page) {
     if (!fromApp) return base + page;
@@ -128,7 +138,31 @@
     });
     directory.append(group);
   });
-  panel.append(heading, directory);
+  const quickActions = element('div', 'ha-route-quick-actions');
+  const tools = [
+    ['.ha-shelf-trigger', 'Мой архив', 'My archive'],
+    ['.ha-cinema-toggle', 'Режим кино', 'Cinema mode'],
+    ['#ga-fab', 'Проводник', 'Guide'],
+  ].map(([selector, ru, en]) => {
+    const button = element('button');
+    button.type = 'button';
+    button.hidden = true;
+    translations.push([button, ru, en]);
+    button.addEventListener('click', () => {
+      dialog.close('action');
+      document.querySelector(selector)?.click();
+    });
+    quickActions.append(button);
+    return {selector, button};
+  });
+  const share = element('button');
+  share.type = 'button';
+  share.dataset.haShare = base;
+  share.dataset.shareTitle = 'HORROR AESTHETIC';
+  translations.push([share, 'Поделиться сайтом', 'Share the site']);
+  share.addEventListener('click', () => dialog.close('share'));
+  quickActions.append(share);
+  panel.append(heading, quickActions, directory);
   dialog.append(panel);
   const homeTools = document.getElementById('hdtools');
   const homeHero = document.querySelector('.mast > .hero');
@@ -137,9 +171,10 @@
     const summary = element('summary');
     translations.push([summary, 'Атмосфера', 'Atmosphere']);
     effects.append(summary, homeTools);
-    homeHero.after(effects);
+    (document.querySelector('.mast > .ha-start-links') || homeHero).after(effects);
   }
   open.addEventListener('click', () => {
+    for (const {selector, button} of tools) button.hidden = !document.querySelector(selector);
     dialog.showModal();
     close.focus();
   });
@@ -149,7 +184,10 @@
     const link = event.target.closest('a');
     if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) dialog.close();
   });
-  dialog.addEventListener('close', () => open.focus({preventScroll:true}));
+  dialog.addEventListener('close', () => {
+    if (dialog.returnValue !== 'action' && dialog.returnValue !== 'share') open.focus({preventScroll:true});
+    dialog.returnValue = '';
+  });
 
   const parents = {
     'reviews/': ['Все рецензии', 'All reviews'],
@@ -159,15 +197,55 @@
     'creepypasta/': ['Все истории', 'All stories'],
     'magazine/': ['Журнал', 'Magazine'],
   };
-  const parent = path !== exactPath && parents[exactPath];
+  const defaultParent = path !== exactPath && parents[exactPath];
+  let back = null;
+  if (defaultParent && exactPath === 'reviews/' && document.referrer) {
+    const previous = new URL(document.referrer);
+    if (previous.origin === location.origin && previous.pathname.startsWith(base)) {
+      const source = previous.pathname.slice(base.length);
+      if (/^collections\/[a-z0-9-]+\.html$/.test(source)) back = [previous.href, 'К подборке', 'Back to collection'];
+      if (source === 'similar/' && previous.searchParams.get('mode') === 'tonight') {
+        back = [previous.href, 'К подбору на вечер', 'Back to tonight’s picks'];
+      }
+      if (source === 'screening-room/' && previous.searchParams.get('view') === 'watchlist') {
+        back = [previous.href, 'К списку просмотра', 'Back to watchlist'];
+      }
+    }
+  }
+  const parent = back || (defaultParent && [urlFor(exactPath), ...defaultParent]);
   if (parent) {
     const trail = element('nav', 'ha-route-trail');
     const link = element('a');
-    link.href = urlFor(exactPath);
+    link.href = parent[0];
     link.innerHTML = icon('M15 5l-7 7 7 7') + '<span></span>';
     trail.append(link);
-    translations.push([link.lastElementChild, ...parent]);
+    translations.push([link.lastElementChild, parent[1], parent[2]]);
+    if (back) link.addEventListener('click', event => {
+      if (history.length <= 1 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.back();
+    });
     document.body.prepend(trail);
+  }
+
+  if (path === 'collections/' || path === 'my-lists/' || personalList) {
+    const tabs = element('nav', 'ha-route-list-tabs');
+    translations.push([tabs, 'Разделы списков', 'List sections', 'aria-label']);
+    const selected = personalList ? searchParams.get('view') : path;
+    for (const [view, page, ru, en] of [
+      ['collections/', 'collections/', 'Подборки', 'Collections'],
+      ['watchlist', 'screening-room/?view=watchlist', 'Хочу посмотреть', 'Watchlist'],
+      ['liked', 'screening-room/?view=liked', 'Нравится', 'Liked'],
+      ['my-lists/', 'my-lists/', 'Мои списки', 'My lists'],
+    ]) {
+      const link = element('a');
+      link.href = urlFor(page);
+      if (view === selected) link.setAttribute('aria-current', 'page');
+      translations.push([link, ru, en]);
+      tabs.append(link);
+    }
+    const anchor = document.querySelector('.ha-collection-intro, .sr-hero, #film-lists');
+    anchor?.before(tabs);
   }
   document.body.prepend(shell);
   document.body.append(dialog);
@@ -179,7 +257,10 @@
     close.setAttribute('aria-label', t('Закрыть меню разделов', 'Close the section menu'));
     open.lastElementChild.textContent = t('Разделы', 'Sections');
     title.textContent = t('Разделы сайта', 'Site sections');
-    translations.forEach(([node, ru, en]) => { node.textContent = t(ru, en); });
+    translations.forEach(([node, ru, en, attr]) => {
+      if (attr) node.setAttribute(attr, t(ru, en));
+      else node.textContent = t(ru, en);
+    });
     links.forEach(({link, view, ru, en}) => {
       link.lastElementChild.textContent = t(ru, en);
       if (view === activeSection()) link.setAttribute('aria-current', 'page');

@@ -7,6 +7,11 @@ const byId = id => document.getElementById(id);
 const grid = byId('sr-grid');
 const editor = byId('sr-editor');
 const form = byId('sr-form');
+const filter = byId('sr-filter');
+const order = byId('sr-sort');
+const params = new URLSearchParams(location.search);
+const view = params.get('view');
+const listFilter = view === 'watchlist' ? 'planned' : view === 'liked' ? 'liked' : '';
 const languages = document.querySelectorAll('[data-language]');
 const fields = form.elements;
 const status = byId('sr-status');
@@ -122,25 +127,26 @@ function render() {
   const saved = Object.entries(diary.all()).map(([id, entry]) => rowFor(id, entry));
   const visible = saved.filter(({entry}) => ({
     seen:entry.w, planned:diary.status(entry) === 'want', liked:entry.l, all:true,
-  })[byId('sr-filter').value]);
-  const sort = byId('sr-sort').value;
+  })[filter.value]);
+  const sort = order.value;
   const sorters = {
     title:(a, b) => a.name.localeCompare(b.name, language),
     year:(a, b) => (b.year || 0) - (a.year || 0),
     rating:(a, b) => (b.entry.r || 0) - (a.entry.r || 0),
-    recent:(a, b) => (b.last || '').localeCompare(a.last || '') || (b.entry.t || 0) - (a.entry.t || 0),
+    recent:listFilter ? (a, b) => (b.entry.t || 0) - (a.entry.t || 0) :
+      (a, b) => (b.last || '').localeCompare(a.last || '') || (b.entry.t || 0) - (a.entry.t || 0),
   };
   visible.sort((a, b) => sorters[sort](a, b) || sorters.title(a, b));
-  renderStats(saved);
+  if (!listFilter) renderStats(saved);
   grid.replaceChildren();
   if (!visible.length) {
-    grid.append(element('p', 'sr-empty', t(
-      'Здесь пока нет записей. Откройте фильм в каталоге, чтобы добавить его в дневник.',
-      'This view has no entries yet. Open a film from the catalogue to start your diary.'
-    )));
+    const empty = listFilter === 'planned' ? t('Сохрани фильм кнопкой «Хочу посмотреть» в его карточке.', 'Save a film using the Watchlist button on its page.') :
+      listFilter === 'liked' ? t('Отметь фильм кнопкой «Нравится» в его карточке.', 'Like a film on its page to see it here.') :
+        t('Здесь пока нет записей. Открой фильм в каталоге, чтобы начать дневник.', 'This view has no entries yet. Open a film from the catalogue to start your diary.');
+    grid.append(element('p', 'sr-empty', empty));
     return;
   }
-  const grouped = byId('sr-filter').value === 'seen' && sort === 'recent';
+  const grouped = filter.value === 'seen' && sort === 'recent';
   let previous;
   let section = grid;
   for (const row of visible) {
@@ -159,10 +165,15 @@ function render() {
 
 function localize() {
   root.lang = language;
+  if (listFilter) {
+    const title = listFilter === 'planned' ? statusText('want') : t('Нравится', 'Liked');
+    byId('sr-title').textContent = title;
+    document.title = title + ' | HORROR AESTHETIC';
+  }
   for (const button of languages) button.setAttribute('aria-pressed', String(button.dataset.language === language));
   const setOptions = (select, labels) => [...select.options].forEach((option, i) => { option.textContent = labels[i]; });
-  setOptions(byId('sr-filter'), [statusText('seen'), statusText('want'), t('Понравилось', 'Liked'), t('Все записи', 'All entries')]);
-  setOptions(byId('sr-sort'), [t('По дате просмотра', 'By viewing date'), t('По названию', 'By title'),
+  setOptions(filter, [statusText('seen'), statusText('want'), t('Понравилось', 'Liked'), t('Все записи', 'All entries')]);
+  setOptions(order, [listFilter ? t('Сначала последние', 'Most recent first') : t('По дате просмотра', 'By viewing date'), t('По названию', 'By title'),
     t('По году выхода', 'By release year'), t('По оценке', 'By rating')]);
   setOptions(fields.state, ['seen', 'want', ''].map(statusText));
   fields.rating.replaceChildren(...Array.from({length:11}, (_, value) => {
@@ -178,8 +189,8 @@ for (const button of languages) button.addEventListener('click', () => {
   localize();
   render();
 });
-byId('sr-filter').addEventListener('change', render);
-byId('sr-sort').addEventListener('change', render);
+filter.addEventListener('change', render);
+order.addEventListener('change', render);
 fields.state.addEventListener('change', () => { fields.date.disabled = fields.state.value !== 'seen'; });
 byId('sr-cancel').addEventListener('click', () => editor.close());
 byId('sr-remove').addEventListener('click', () => {
@@ -189,7 +200,7 @@ byId('sr-remove').addEventListener('click', () => {
     return;
   }
   editor.close();
-  byId('sr-filter').focus();
+  (listFilter ? order : filter).focus();
 });
 form.addEventListener('submit', event => {
   event.preventDefault();
@@ -205,12 +216,12 @@ form.addEventListener('submit', event => {
     error.textContent = t('Не удалось сохранить запись.', 'Could not save this entry.');
     return;
   }
-  if (state === 'seen') byId('sr-filter').value = 'seen';
-  if (state === 'want') byId('sr-filter').value = 'planned';
+  if (!listFilter && state === 'seen') filter.value = 'seen';
+  if (!listFilter && state === 'want') filter.value = 'planned';
   render();
   editor.close();
   const stored = [...grid.querySelectorAll('.sr-card')].find(card => card.dataset.id === editing);
-  (stored?.querySelector('[data-control="edit"]') || byId('sr-filter')).focus();
+  (stored?.querySelector('[data-control="edit"]') || (listFilter ? order : filter)).focus();
   status.textContent = t('Запись сохранена.', 'Entry saved.');
 });
 
@@ -246,6 +257,12 @@ byId('sr-file').addEventListener('change', async event => {
   } finally { event.target.value = ''; }
 });
 
+if (listFilter) {
+  document.body.classList.add('sr-list-view');
+  filter.value = listFilter;
+  filter.hidden = document.querySelector('label[for="sr-filter"]').hidden = true;
+  byId('sr-stats').hidden = byId('sr-chart').hidden = document.querySelector('.sr-backup').hidden = true;
+}
 localize();
 const [films] = await Promise.all([loadFilmIndex().catch(() => new Map()), diary.ready()]);
 index = films;
@@ -255,10 +272,12 @@ window.addEventListener('pageshow', event => { if (event.persisted) render(); })
 render();
 byId('sr-export').disabled = false;
 byId('sr-import').disabled = false;
-const requested = new URL(location.href).searchParams.get('film');
+const requested = params.get('film');
 if (requested && (index.has(requested) || diary.film(requested))) {
   editorFor(rowFor(requested), true);
-  history.replaceState(null, '', new URL('./', import.meta.url));
+  const url = new URL(location.href);
+  url.searchParams.delete('film');
+  history.replaceState(null, '', url);
 }
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register(new URL('../sw.js', import.meta.url)).catch(() => {});

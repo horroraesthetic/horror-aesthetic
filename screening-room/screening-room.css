@@ -16,6 +16,11 @@
   margin: 0;
   font: 900 clamp(32px, 6vw, 72px)/1.04 var(--similar-display);
 }
+.sr-list-view .sr-hero { min-height: 0; }
+.sr-list-view .sr-filters { grid-template-columns: max-content minmax(0, 1fr); }
+.sr-list-view .sr-filters label[for="sr-sort"] { grid-area: auto; }
+.sr-list-view [hidden] { display: none; }
+.ha-route-ready .ha-similar-top nav > a { display: none; }
 .sr-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));

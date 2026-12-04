@@ -177,7 +177,25 @@
     }
     renderPaths(wrap, () => lang() === 'ru');
     const slug = location.pathname.match(/\/reviews\/([a-z0-9_-]+)\.html$/)?.[1];
-    if (slug && heading) mountReviewLead(article, heading);
+    if (slug && heading) {
+      mountReviewLead(article, heading);
+      const share = document.createElement('button');
+      share.className = 'ha-film-share';
+      share.type = 'button';
+      share.dataset.haShare = location.pathname;
+      const image = article.querySelector('.hpst img');
+      if (image) share.dataset.shareImage = image.src;
+      for (const [language, label] of [['ru', 'Поделиться'], ['en', 'Share']]) {
+        const text = document.createElement('span');
+        text.className = 'l-' + language;
+        text.lang = language;
+        text.textContent = label;
+        share.append(text);
+      }
+      const lead = article.querySelector('.ha-review-lead-info');
+      if (lead) lead.append(share);
+      else heading.after(share);
+    }
     if (slug && heading) {
       const guide = document.createElement('div');
       (article.querySelector('.dek') || heading).after(guide);
