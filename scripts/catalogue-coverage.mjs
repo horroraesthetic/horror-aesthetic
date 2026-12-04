@@ -4,6 +4,7 @@ const load = name => JSON.parse(readFileSync(new URL('../data/' + name + '.json'
 const catalogue = load('catalogue');
 const posters = load('posters');
 const guides = load('viewing-guides');
+const imports = load('world-catalogue').weeklyImports || {};
 const reviews = new Set(catalogue.map(row => row[4]).filter(Boolean));
 const withoutReview = catalogue.filter(row => !row[4]);
 const withoutPoster = [...reviews].filter(id => !posters[id]);
@@ -18,5 +19,22 @@ if (withoutPoster.length) {
   console.log('\n### Reviews awaiting a poster\n');
   for (const id of withoutPoster.slice(0, 20)) {
     console.log('- ' + id);
+  }
+}
+
+const pendingImports = catalogue.flatMap(([id, title, , year, review, , metadata]) => {
+  const source = metadata?.[0];
+  if (!Object.hasOwn(imports, source)) return [];
+  const needs = [];
+  if (!review) needs.push('review');
+  if (!posters[id] && !posters[review]) needs.push('poster');
+  return needs.length ? [{id, title, year, release: imports[source].release, needs}] : [];
+});
+if (pendingImports.length) {
+  pendingImports.sort((a, b) => b.release.localeCompare(a.release) || a.title.localeCompare(b.title));
+  console.log(`\n### Imported films awaiting editorial work (${pendingImports.length})\n`);
+  for (const {id, title, year, needs} of pendingImports.slice(0, 25)) {
+    const name = title.replace(/[\\[\]]/g, '\\$&');
+    console.log(`- [${name} (${year})](https://horroraesthetic.github.io/horror-aesthetic/catalogue/?film=${encodeURIComponent(id)}) · ${needs.join(', ')}`);
   }
 }
