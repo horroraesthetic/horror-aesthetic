@@ -1,600 +1,787 @@
 [
-  {
-    "id": "wd124355779",
-    "en": "Chime",
-    "ru": "Звон",
-    "year": 2024,
-    "dir_en": "Kiyoshi Kurosawa",
-    "dir_ru": "Киёси Куросава",
-    "country": {
-      "en": "Japan",
-      "ru": "Япония"
-    },
-    "poster": "wd124355779-archive.webp",
-    "tone": "teal",
-    "h": 216,
-    "r": 4.5,
-    "g": 3,
-    "gn": [
-      "jhorror",
-      "thriller"
-    ],
-    "tags_ru": "Япония, психологический хоррор, звук",
-    "tags_en": "Japan, psychological horror, sound design",
-    "dek_ru": "Преподаватель кулинарной школы слышит от ученика о странном звоне. Вскоре даже самые обычные разговоры начинают звучать тревожно.",
-    "dek_en": "A culinary instructor hears a student describe a strange chime. Before long, even ordinary conversations begin to sound ominous.",
-    "warn_ru": "Внезапное насилие и самоповреждение.",
-    "warn_en": "Sudden violence and self-harm.",
-    "ru_p": [
-      "Киёси Куросава показывает учебную кухню как место, где люди заняты точными, привычными действиями. У каждой поверхности своя функция, и у каждого разговора вроде бы есть понятная цель. Поэтому рассказ ученика о странном звоне тревожит уже тем, что для него в этом распорядке невозможно найти места.",
-      "Самые напряжённые паузы возникают, когда Мацуока выслушивает собеседника и даёт ему закончить. Широкий кадр предлагает следить за всей комнатой, а звук удерживает внимание у детали, которую трудно локализовать. Внезапные вспышки насилия меняют смысл этих пауз. После них спокойное поведение героя само становится поводом присмотреться.",
-      "У фильма короткий хронометраж, и Куросава даёт бытовым сценам ровно столько времени, чтобы разговор об устройстве на работу или ужин дома успел стать тревожным. Чем меньше в последующих сценах требуется объяснений, тем большее значение получают исполнительская сдержанность и ритм переходов между комнатами."
-    ],
-    "en_p": [
-      "Kiyoshi Kurosawa presents the teaching kitchen as a place for exact, familiar tasks. Every surface has a purpose, and every conversation seems to have a destination. The student's account of a strange chime is unsettling at once because there is no place for it in that routine.",
-      "Some of the most tense pauses come when Matsuoka listens and lets somebody finish speaking. The wide frame asks you to watch the whole room, while the sound holds your attention on a detail you cannot quite locate. Sudden bursts of violence change how those pauses register. Afterward, the instructor's composure becomes something to examine.",
-      "The compact runtime gives domestic scenes just enough time for a conversation about work or a meal at home to turn uncomfortable. As the film relies on fewer explanations, the performers' restraint and the rhythm of movement from room to room take on more of the work."
-    ],
-    "related": [
-      "cure",
-      "kairo",
-      "marebito"
-    ],
-    "sources": [
-      {
-        "label": "Berlinale",
-        "url": "https://www.berlinale.de/en/2024/programme/202414894.html"
-      },
-      {
-        "label": "Janus Films",
-        "url": "https://www.janusfilms.com/films/2303"
-      }
-    ]
-  },
-  {
-    "id": "ekoeko",
-    "en": "Eko Eko Azarak: Wizard of Darkness",
-    "ru": "Эко Эко Азарак: Колдунья тьмы",
-    "year": 1995,
-    "dir_en": "Shimako Satō",
-    "dir_ru": "Симако Сато",
-    "country": {
-      "en": "Japan",
-      "ru": "Япония"
-    },
-    "poster": "ekoeko-archive.webp",
-    "tone": "red",
-    "h": 286,
-    "r": 3.5,
-    "g": 3,
-    "gn": [
-      "jhorror",
-      "supernatural",
-      "slasher"
-    ],
-    "tags_ru": "Япония, оккультизм, школьный хоррор",
-    "tags_en": "Japan, occult horror, school horror",
-    "dek_ru": "Новенькая Миса Курои оказывается заперта с одноклассниками в школе. Кто-то готовит обряд, и у Мисы есть причина знать его правила.",
-    "dek_en": "New student Misa Kuroi is trapped at school with her classmates. Someone is preparing a ritual, and Misa has reason to know its rules.",
-    "ru_p": [
-      "Симако Сато заимствует у манги Синъити Коги героиню, которая понимает правила школьного кошмара раньше предполагаемых жертв. Миса Курои входит в класс как новенькая. Незнакомая для остальных девочка оказывается человеком, способным объяснить хотя бы часть происходящего, и доверять ей приходится на ходу.",
-      "После того как школьное здание перестаёт выпускать детей, обычные коридоры дают хоррору ясную географию. Герои проверяют двери, разделяются и снова оказываются на знакомых участках. Повторение помогает понять, насколько сократилось пространство для побега. Оккультная линия придаёт этому движению направление, и фильм быстро меняет объяснения на действие.",
-      "У экранной Мисы есть сдержанность, которая выделяет её на фоне разгорячённой группы. Когда обрядовая часть становится громче и зрелищнее, эта разница в игре продолжает держать фильм. Самая интересная интрига здесь связана с тем, когда одноклассники признают за Мисой право самой решать, как использовать свои знания."
-    ],
-    "en_p": [
-      "From Shinichi Koga's manga, Shimako Satō brings over a heroine who understands the rules of the school nightmare before its prospective victims do. Misa Kuroi enters the classroom as a transfer student. The unfamiliar girl turns out to be one of the few people who can explain part of what is happening, and her classmates have to decide whether to trust her on the move.",
-      "Once the school stops letting people out, its ordinary corridors give the horror a clear geography. The students test doors, split up and reappear on familiar ground. Repetition shows how much room they have lost. The occult plot gives this movement direction, and the film quickly trades discussion for action.",
-      "Misa's quiet delivery sets her apart from the increasingly frantic group. That contrast in performance holds even when the ritual becomes louder and more spectacular. The most interesting question is when the other students will let Misa decide for herself what to do with her knowledge."
-    ],
-    "related": [
-      "whispering-corridors-1998",
-      "tetsuo",
-      "noroi"
-    ],
-    "sources": [
-      {
-        "label": "National Film Archive of Japan",
-        "url": "https://www.nfaj.go.jp/program/women202502-2/"
-      }
-    ]
-  },
-  {
-    "id": "wd22099473",
-    "en": "Keeper of Darkness",
-    "ru": "Хранитель тьмы",
-    "year": 2015,
-    "dir_en": "Nick Cheung",
-    "dir_ru": "Ник Чун",
-    "country": {
-      "en": "Hong Kong",
-      "ru": "Гонконг"
-    },
-    "poster": "wd22099473-archive.webp",
-    "tone": "teal",
-    "h": 205,
-    "r": 4,
-    "g": 2,
-    "gn": [
-      "supernatural",
-      "thriller",
-      "comedy"
-    ],
-    "tags_ru": "Гонконг, призраки, экзорцизм",
-    "tags_en": "Hong Kong, ghosts, exorcism",
-    "dek_ru": "Гонконгский экзорцист договаривается с призраками. Появление мстительного духа заставляет его выяснить, у кого остались старые счёты.",
-    "dek_en": "A Hong Kong exorcist negotiates with ghosts. A vengeful spirit forces him to work out whose old grievances are still unresolved.",
-    "ru_p": [
-      "Герой Ника Чуна разговаривает с призраками почти с той же интонацией, с какой мог бы улаживать спор между живыми. Эта привычка задаёт и тон съёмки. Семейная ссора или встреча в тесном помещении успевает стать отдельной драмой, даже когда перед героем находится тот, кого другие предпочли бы изгнать.",
-      "Гонконг здесь принимает духов в знакомых городских местах. Поэтому разница между бытовой сценой и хоррором зависит от того, кто способен увидеть собеседника, и кого в комнате замечает камера. Юмор возникает из профессиональной уверенности героя. Когда разговор с очередным духом заходит в тупик, исчезает и эта привычная передышка.",
-      "В крупных сверхъестественных сценах фильм охотно переходит к зрелищным эффектам. Личное измерение истории лучше всего слышно в том, как меняется голос героя рядом с призраком, которому он давно позволил остаться. С этой близостью становится понятнее, почему ему важно выслушивать чужие истории до конца."
-    ],
-    "en_p": [
-      "Nick Cheung's exorcist addresses ghosts in much the same voice he might use to settle a dispute among the living. The habit sets the tone of the framing too. A family quarrel or a meeting in a cramped room can become a small drama of its own, even when the person opposite him is somebody others would try to expel.",
-      "Hong Kong accommodates spirits in familiar urban settings. The difference between an everyday scene and horror depends on who can see the other person and whom the camera notices in the room. Much of the humor comes from the exorcist's professional assurance. When a conversation with a spirit stalls, that familiar respite vanishes with it.",
-      "The larger supernatural sequences willingly give themselves over to spectacle. The personal stakes are clearest when the man's voice changes in the company of a ghost he has long allowed to stay. That closeness makes it easier to understand why he bothers to hear other people's stories through."
-    ],
-    "related": [
-      "theeye02",
-      "shutter",
-      "a-chinese-ghost-story-1987"
-    ],
-    "sources": [
-      {
-        "label": "One Cool Group",
-        "url": "https://www.onecool.com/film/keeper-of-darkness/"
-      },
-      {
-        "label": "Film at Lincoln Center",
-        "url": "https://www.filmlinc.org/films/keeper-of-darkness/"
-      }
-    ]
-  },
-  {
-    "id": "wd19657235",
-    "en": "The Haunted Wedding Dress",
-    "ru": "Проклятое свадебное платье",
-    "year": 1981,
-    "dir_en": "Park Yun-gyo",
-    "dir_ru": "Пак Юн-гё",
-    "country": {
-      "en": "South Korea",
-      "ru": "Южная Корея"
-    },
-    "poster": "wd19657235-archive.webp",
-    "tone": "red",
-    "h": 28,
-    "r": 3.5,
-    "g": 2,
-    "gn": [
-      "supernatural",
-      "thriller"
-    ],
-    "tags_ru": "Южная Корея, призрак, месть",
-    "tags_en": "South Korea, ghost story, revenge",
-    "dek_ru": "Машина промышленника сбивает манекен, похожий на погибшую женщину. После этого в доме начинают происходить странные вещи.",
-    "dek_en": "An industrialist runs into a mannequin resembling a dead woman. Afterward, strange things begin to happen at his home.",
-    "warn_ru": "Сексуализированное насилие, убийство и жестокое обращение.",
-    "warn_en": "Sexual violence, murder and abuse.",
-    "ru_p": [
-      "Пак Юн-гё начинает с манекена, в котором промышленник Ён-ха узнаёт женщину из своего прошлого. Эта похожесть важнее самого столкновения. Герой видит перед собой вещь, которую можно убрать с дороги, и одновременно вынужден вспомнить живого человека, судьбу которого он уже попытался скрыть.",
-      "Связь между вспышками сверхъестественного и прошлыми событиями создаёт характерный ритм. После странности в настоящем фильм отступает к очередному фрагменту воспоминаний. Мелодраматический напор со временем становится понятнее. Это единственный способ вывести на поверхность историю, которой в привычной жизни Ён-ха полагалось оставаться невидимой.",
-      "В фильме особенно хорошо работают неодушевлённые свидетели. Манекен можно передвинуть, а возле могилы можно поискать объяснение, но обе вещи возвращают героя к одному вопросу. К тому, что произошло между ним и Чон-им, Пак подходит с разных сторон и постепенно лишает Ён-ха возможности самому определять смысл увиденного."
-    ],
-    "en_p": [
-      "Park Yun-gyo begins with a mannequin in which industrialist Young-ha recognizes a woman from his past. The resemblance matters more than the collision. He has encountered something that can simply be moved from the road, and it has also forced him to remember a person whose fate he has already tried to conceal.",
-      "The connection between the uncanny visitations and earlier events creates a distinctive rhythm. After another disturbance in the present, the story steps back into a fragment of memory. The force of its melodrama becomes clearer over time. That is how the film brings to the surface a history that Young-ha's comfortable life has kept hidden.",
-      "The film gets particular mileage out of inanimate witnesses. A mannequin can be moved and a grave can be inspected, yet both return him to the same question. Park approaches what happened between Young-ha and Jeong-im from several directions until the man can no longer decide on his own what the evidence means."
-    ],
-    "related": [
-      "tale2sisters",
-      "darkwater",
-      "shutter"
-    ],
-    "sources": [
-      {
-        "label": "Korean Film Archive",
-        "url": "https://www.koreafilm.or.kr/movie/PM_003207"
-      },
-      {
-        "label": "Bucheon International Fantastic Film Festival",
-        "url": "https://www.bifan.kr/bifan/history_program_view.asp?pk_seq=4759&sc_category1=&sc_year=2003"
-      }
-    ]
-  },
-  {
-    "id": "wd324615",
-    "en": "The House That Dripped Blood",
-    "ru": "Дом, где стекает кровь",
-    "year": 1971,
-    "dir_en": "Peter Duffell",
-    "dir_ru": "Питер Даффелл",
-    "country": {
-      "en": "United Kingdom",
-      "ru": "Великобритания"
-    },
-    "poster": "wd324615-archive.webp",
-    "tone": "red",
-    "h": 338,
-    "r": 4,
-    "g": 2,
-    "gn": [
-      "supernatural",
-      "vampire",
-      "comedy"
-    ],
-    "tags_ru": "антология, проклятый дом, готика",
-    "tags_en": "anthology, haunted house, Gothic horror",
-    "dek_ru": "Розыск пропавшего актёра приводит инспектора в старый дом. О прежних жильцах рассказывают четыре истории.",
-    "dek_en": "An inspector looking for a missing actor visits an old house. Four stories account for the people who lived there before him.",
-    "ru_p": [
-      "Питер Даффелл связывает четыре новеллы Роберта Блоха работой инспектора. Каждый рассказ о прежних жильцах оставляет след, который инспектору тяжело объяснить. Сам дом сразу кажется обжитым, и смена жильцов позволяет заметить, как разные люди приспосабливают его к собственным привычкам.",
-      "Писатель приносит с собой образ вымышленного преступника, а пристрастие двух знакомых к восковой фигуре создаёт совсем другой ритм ожидания. В новелле о девочке пугает избирательная строгость её отца. Эти истории держатся на разной дистанции от сверхъестественного, поэтому переход из одной в другую меняет сам тип тревоги.",
-      "Эпизод с актёром и плащом особенно удачно использует репутацию жанрового кино. Его горделивые рассуждения о вампирах придают происходящему комический темп. Эта перемена делает заключительный отрезок лёгким даже рядом с более мрачной семейной историей. Антология сохраняет цельность благодаря возвращению в одни и те же комнаты."
-    ],
-    "en_p": [
-      "Peter Duffell connects Robert Bloch's four stories through the inspector's work. Each account of a former tenant adds something to the investigation that resists a straightforward explanation. The house feels lived in from the start. As its occupants change, you notice how differently they adapt it to their habits.",
-      "A writer brings the idea of an invented criminal with him. The fascination two acquaintances have with a wax figure creates a different rhythm of expectation. In the story about the little girl, her father's selective strictness is frightening in its own right. Each episode stands at a different distance from the supernatural, and the transitions change what you fear.",
-      "The actor and his cloak put the reputation of the horror picture to especially good use. His lofty opinions about vampires set a comic pace. That change gives the final stretch a lightness the darker family story makes welcome. Returning to the same rooms holds the anthology together."
-    ],
-    "related": [
-      "blacksabbath",
-      "creepshow",
-      "blacksunday"
-    ],
-    "sources": [
-      {
-        "label": "American Genre Film Archive",
-        "url": "https://www.americangenrefilm.com/theatrical-film-catalog/the-house-that-dripped-blood/"
-      }
-    ]
-  },
-  {
-    "id": "wd1218001",
-    "en": "The Gorgon",
-    "ru": "Горгона",
-    "year": 1964,
-    "dir_en": "Terence Fisher",
-    "dir_ru": "Теренс Фишер",
-    "country": {
-      "en": "United Kingdom",
-      "ru": "Великобритания"
-    },
-    "poster": "wd1218001-archive.webp",
-    "tone": "teal",
-    "h": 68,
-    "r": 3.5,
-    "g": 1,
-    "gn": [
-      "supernatural",
-      "creature"
-    ],
-    "tags_ru": "Hammer, готика, мифология",
-    "tags_en": "Hammer, Gothic horror, mythology",
-    "dek_ru": "В деревне Вандорф происходят странные смерти. След ведёт к замку и легенде о существе, чей взгляд обращает человека в камень.",
-    "dek_en": "Strange deaths trouble the village of Vandorf. The trail leads to a castle and a creature believed to turn anyone who meets its gaze to stone.",
-    "ru_p": [
-      "В картине Теренса Фишера греческая Горгона оказывается в привычной для Hammer готической деревне. Миф получает местные адреса. Старый замок, кабинеты и запертые двери задают порядок, в котором давно удобно скрывать неприятные сведения. Поэтому до самого появления чудовища напряжение создаёт молчание тех, кто мог бы помочь с расследованием.",
-      "Угроза окаменеть меняет отношение к неподвижным изображениям. Персонажи ищут следы живого человека в том, что теперь похоже на вещь. Интерьеры с тёмными углами и ярко высвеченными лицами позволяют зрителю делить с ними это сомнение. Фишер умело пользуется временем, пока ещё можно представить себе самый страшный вариант увиденного.",
-      "Когда существо становится различимо, материальность старых эффектов ощущается сильнее. К этому моменту фильм уже успел выстроить трагедию вокруг людей, которым опасно смотреть друг на друга прямо. Изображение и мелодрама здесь поддерживают друг друга. Наиболее сильные сцены оставляют место и для страха перед взглядом, и для страха остаться в одиночестве."
-    ],
-    "en_p": [
-      "Terence Fisher places a Greek Gorgon inside a familiar Hammer village. The myth acquires local addresses. An old castle, several offices and doors that stay shut establish a community that has grown comfortable withholding awkward information. The silence of people who could help the investigation creates tension well before the creature appears.",
-      "The threat of petrification alters the way you look at still images. Characters search for traces of a person in what now resembles an object. Interiors with dark corners and strongly lit faces let the audience share their doubt. Fisher makes good use of the time in which you can still imagine the worst version of what you saw.",
-      "Once the creature comes into view, the physical limitations of the period effects become more apparent. By then the film has built a tragedy around people for whom a direct look has become dangerous. Image and melodrama support one another. The strongest scenes have room for the fear of being seen and the fear of being left alone."
-    ],
-    "related": [
-      "blacksunday",
-      "blacksabbath",
-      "viy-1967"
-    ],
-    "sources": [
-      {
-        "label": "British Film Institute",
-        "url": "https://www.bfi.org.uk/lists/news-opinion/news-bfi/lists/great-hammer-horror-film-every-year"
-      }
-    ]
-  },
-  {
-    "id": "wd1630801",
-    "en": "Hotel",
-    "ru": "Отель",
-    "year": 2004,
-    "dir_en": "Jessica Hausner",
-    "dir_ru": "Джессика Хаузнер",
-    "country": {
-      "en": "Austria, Germany",
-      "ru": "Австрия, Германия"
-    },
-    "poster": "wd1630801-archive.webp",
-    "tone": "teal",
-    "h": 225,
-    "r": 4,
-    "g": 0,
-    "gn": [
-      "thriller",
-      "supernatural"
-    ],
-    "tags_ru": "альпийский отель, изоляция, психологический хоррор",
-    "tags_en": "Alpine hotel, isolation, psychological horror",
-    "dek_ru": "Ирен устраивается в альпийский отель и узнаёт, что её предшественница исчезла. Среди коллег и в окрестном лесу ей становится не по себе.",
-    "dek_en": "Irene takes a job at an Alpine hotel and learns her predecessor vanished. Her colleagues and the surrounding woods put her on edge.",
-    "ru_p": [
-      "У Джессики Хаузнер Ирен входит в уже действующий распорядок. За стойкой нужно отвечать на вопросы, коллеги знают свои обязанности, а о прежней сотруднице говорят так, будто её отсутствие давно перестало кого-либо занимать. Спокойный тон делает исчезновение тревожным. Ирен приходится угадывать, где проходит граница между обычной сдержанностью и тем, о чём окружающие предпочитают умолчать.",
-      "У отеля и леса разные способы оставить героиню одну. Внутри чужие шаги и закрытые двери подсказывают, что рядом могут быть люди. За пределами гостиницы темнота быстро убирает такие ориентиры. Хаузнер даёт обоим пространствам время и оставляет звуку достаточно места, чтобы одна и та же тишина могла показаться то нейтральной, то угрожающей.",
-      "В этом коротком фильме пробелы становятся частью переживания. Местная легенда слегка изменяет то, как Ирен слушает лес, а тайна исчезновения ощущается в том, как люди смотрят друг на друга на работе. В финале особенно заметно, как мало информации требуется, чтобы место, куда человек пришёл устраиваться, перестало казаться безопасным."
-    ],
-    "en_p": [
-      "Irene walks into a routine that is already in motion. The front desk has questions to answer, the employees know their duties, and her predecessor is spoken of as though her absence stopped mattering long ago. The measured tone makes the disappearance disquieting. Irene has to guess where ordinary reserve ends and the staff's omissions begin.",
-      "The hotel and the woods have different ways of leaving Irene alone. Inside, footsteps and shut doors suggest other people are near. Outdoors, darkness quickly takes such bearings away. Hausner gives both spaces time and lets the sound make a stretch of quiet feel indifferent in one moment and threatening in the next.",
-      "Gaps in the story become part of the experience of watching this short feature. A local legend alters the way Irene listens to the woods, and the mystery of the disappearance lives in the glances people exchange at work. By the end, very little information is enough to make the place where she came looking for a job feel unsafe."
-    ],
-    "related": [
-      "shining",
-      "kairo",
-      "wd27964344"
-    ],
-    "sources": [
-      {
-        "label": "Festival de Cannes",
-        "url": "https://www.festival-cannes.com/en/f/hotel/"
-      },
-      {
-        "label": "International Film Festival Rotterdam",
-        "url": "https://iffr.com/en/iffr/2005/films/hotel"
-      }
-    ]
-  },
-  {
-    "id": "wd12124716",
-    "en": "Haunter",
-    "ru": "Лимб",
-    "year": 2013,
-    "dir_en": "Vincenzo Natali",
-    "dir_ru": "Винченцо Натали",
-    "country": {
-      "en": "Canada, France",
-      "ru": "Канада, Франция"
-    },
-    "poster": "wd12124716-archive.webp",
-    "tone": "teal",
-    "h": 211,
-    "r": 3.5,
-    "g": 1,
-    "gn": [
-      "supernatural",
-      "thriller"
-    ],
-    "tags_ru": "дом с привидениями, временная петля, семейный кошмар",
-    "tags_en": "haunted house, time loop, family horror",
-    "dek_ru": "Лиза замечает, что её семья проживает один и тот же день. Маленькие изменения в доме дают ей повод попытаться разорвать этот круг.",
-    "dek_en": "Lisa notices her family is living the same day again and again. Small changes in the house give her a reason to try to break the loop.",
-    "ru_p": [
-      "Винченцо Натали встраивает временную петлю в обыденный семейный распорядок. Слышно знакомые реплики, действия повторяются в ожидаемом порядке, и Лиза быстро становится человеком, с чьей точки зрения весь день уже выучен. Повторение даёт возможность почувствовать её усталость и одновременно превращает каждое отклонение от привычного в повод насторожиться.",
-      "Один дом приходится изучать несколько раз с разной степенью внимания. Дополнительная деталь в знакомой обстановке может показать, сколько семей были связаны с этим местом. За счёт неподвижности комнат переходы между временами остаются понятными. Самые тревожные сцены возникают там, где Лиза узнаёт обстоятельства чужой жизни раньше, чем обитатели комнаты готовы ей поверить.",
-      "Объяснения ближе к финалу звучат чаще, и домашняя загадка становится прямолинейнее. У фильма всё равно остаётся важная интонация подростковой истории, где невнимание взрослых причиняет боль ещё до первых пугающих событий. В исполнении Эбигейл Бреслин повторение одного дня удерживает одновременно любопытство и ощущение одиночества."
-    ],
-    "en_p": [
-      "Vincenzo Natali fits the time loop into a family's unremarkable routine. Lines sound familiar and actions follow their expected order. Lisa is soon the person through whose eyes the day has already been memorized. Repetition communicates her fatigue and makes every departure from the routine worth noticing.",
-      "The same house has to be studied several times with a different degree of attention. A detail in familiar surroundings can reveal how many families have been tied to the place. The rooms provide constant points of reference that make the movement through time legible. The most unsettling moments come when Lisa understands part of another person's circumstances before anybody in the room will believe her.",
-      "Explanations come more frequently late in the film, and the domestic mystery becomes more direct. The story retains the quality of an adolescent drama in which being ignored by adults can hurt long before anything frightening happens. Abigail Breslin manages to keep both curiosity and loneliness alive in the repetitions of the day."
-    ],
-    "related": [
-      "others",
-      "innocents",
-      "darkwater"
-    ],
-    "sources": [
-      {
-        "label": "Independent Film Company",
-        "url": "https://www.independentfilmco.com/films/haunter"
-      }
-    ]
-  },
-  {
-    "id": "wd2411766",
-    "en": "Citadel",
-    "ru": "Цитадель",
-    "year": 2012,
-    "dir_en": "Ciarán Foy",
-    "dir_ru": "Киран Фой",
-    "country": {
-      "en": "Ireland, United Kingdom",
-      "ru": "Ирландия, Великобритания"
-    },
-    "poster": "wd2411766-archive.webp",
-    "tone": "teal",
-    "h": 218,
-    "r": 3.5,
-    "g": 2,
-    "gn": [
-      "thriller",
-      "creature"
-    ],
-    "tags_ru": "агорафобия, городская глушь, хоррор выживания",
-    "tags_en": "agoraphobia, urban isolation, survival horror",
-    "dek_ru": "После нападения на жену Томми боится выходить из дома. Ему приходится заботиться о маленькой дочери, когда опасность возвращается.",
-    "dek_en": "After an attack on his wife, Tommy is afraid to leave home. He has to care for his infant daughter as the danger returns.",
-    "warn_ru": "Насилие, угроза ребёнку и сцены паники.",
-    "warn_en": "Violence, threat to a child and scenes of panic.",
-    "ru_p": [
-      "Киран Фой даёт страху точную городскую географию. Томми приходится просчитывать дорогу до двери и время, которое он проведёт снаружи, когда окружающим это движение даётся почти автоматически. За счёт подобных эпизодов заброшенные этажи и открытые площадки становятся равно тревожными. Обе среды дают герою слишком мало уверенности в том, что до следующего укрытия удастся добраться.",
-      "С появлением младенца любая задержка важнее. Томми слушает звуки за пределами кадра и одновременно пытается расслышать, что происходит с дочерью. Этот конфликт помогает понять его состояние через внимание к простым задачам. Игра Анайрина Барнарда особенно точна в сценах, где нужно убедить окружающих, что сдержанный голос ещё не означает, что он справился с паникой.",
-      "Ближе к концу характер угрозы обозначен явнее, и часть ранней неопределённости уходит. Самобытность дебюта Фоя лучше всего заметна тогда, когда зрителю отмеряют пространство на уровне человеческого шага. Фильму удаётся передать огромное усилие, которое может потребоваться для выхода за порог."
-    ],
-    "en_p": [
-      "Ciarán Foy gives fear a precise urban geography. Tommy has to consider the route to a door and how long he will be outside while everybody around him makes that trip almost automatically. Episodes like these make empty floors and open courtyards equally threatening. Both leave him uncertain that he can reach the next place where he feels protected.",
-      "With a baby depending on him, every delay matters more. Tommy listens to sounds beyond the frame while trying to hear what is happening to his daughter. That conflict makes his distress legible through ordinary tasks. Aneurin Barnard is particularly convincing when Tommy has to persuade others that a steady voice says little about how he is coping.",
-      "The nature of the threat becomes clearer late in the film, and some of the early uncertainty falls away. Foy's debut is most distinctive when it measures space one human step at a time. It conveys the considerable effort it can take to go through a doorway."
-    ],
-    "related": [
-      "babadook",
-      "descent",
-      "under-the-shadow-2016"
-    ],
-    "sources": [
-      {
-        "label": "British Council",
-        "url": "https://filmsandfestivals.britishcouncil.org/projects/citadel"
-      },
-      {
-        "label": "BFI London Film Festival",
-        "url": "https://whatson.bfi.org.uk/lff/Online/default.asp?BOparam%3A%3AWScontent%3A%3AloadArticle%3A%3Acontext_id=61B0E9FA-BECA-4997-A47D-0D4AC6E6311C&doWork%3A%3AWScontent%3A%3AloadArticle=Load"
-      }
-    ]
-  },
-  {
-    "id": "wd121947463",
-    "en": "Mimì: Prince of Darkness",
-    "ru": "Мими: Принц тьмы",
-    "year": 2023,
-    "dir_en": "Brando De Sica",
-    "dir_ru": "Брандо де Сика",
-    "country": {
-      "en": "Italy",
-      "ru": "Италия"
-    },
-    "poster": "wd121947463-archive.webp",
-    "tone": "red",
-    "h": 340,
-    "r": 3.5,
-    "g": 3,
-    "gn": [
-      "vampire",
-      "supernatural",
-      "thriller"
-    ],
-    "tags_ru": "Неаполь, вампиры, готическая сказка",
-    "tags_en": "Naples, vampires, Gothic fairy tale",
-    "dek_ru": "Парень из неаполитанской пиццерии знакомится с Кармиллой. Она называет себя потомком Дракулы, и вместе они ищут выход из жестокой среды.",
-    "dek_en": "A young man working in a Naples pizzeria meets Carmilla, who claims descent from Dracula. Together they look for a way out of a violent world.",
-    "warn_ru": "Жестокие сцены и травля.",
-    "warn_en": "Graphic violence and bullying.",
-    "ru_p": [
-      "Брандо де Сика начинает с маленького неаполитанского заведения, где Мими привык держаться в стороне. Знакомство с Кармиллой даёт его молчанию другое значение. Двум людям интересно, что собеседник придумает о себе, и рассказ о родстве с Дракулой постепенно становится частью доверия между ними.",
-      "Вампирская сказка складывается внутри города, где опасность от людей уже достаточно убедительна. Фильм сохраняет на экране тесные улицы и рабочие интерьеры, даже когда герои примеряют себе более крупную легенду. Поэтому романтическая линия и жестокость остаются рядом. У мечты сбежать отсюда есть конкретный адрес, от которого надо уйти.",
-      "Изменения тона иногда ощущаются резче, чем того требуют отношения Мими и Кармиллы. Наиболее точные сцены позволяют им фантазировать вдвоём и сохраняют время для ответа другого человека. В эти минуты вампирская тема помогает понять, откуда у героев берётся смелость переписать историю о себе."
-    ],
-    "en_p": [
-      "Brando De Sica begins in a small Naples pizzeria, where Mimì is accustomed to keeping apart. Meeting Carmilla changes the meaning of his quiet. Both are curious about what the other might invent about themselves, and her claim of a connection to Dracula slowly becomes part of the trust between them.",
-      "The vampire tale develops in a city where ordinary people are already capable of credible threats. Cramped streets and workplaces stay in view when the pair try on a larger legend. Romance and cruelty remain close together. Their dream of escape has a definite address to leave behind.",
-      "Changes of tone sometimes come more sharply than the relationship between Mimì and Carmilla calls for. The most precise scenes let them imagine things together and leave time for another person to respond. In those moments, the vampire story helps explain where the two find the courage to change the stories they tell about themselves."
-    ],
-    "related": [
-      "letmein",
-      "cronos",
-      "girl-walks-home-2014"
-    ],
-    "sources": [
-      {
-        "label": "Sitges Film Festival",
-        "url": "https://sitgesfilmfestival.com/en/film/2023/mimi-prince-darkness"
-      },
-      {
-        "label": "Filmitalia",
-        "url": "https://filmitalia.org/en/film/123/98837/"
-      }
-    ]
-  },
-  {
-    "id": "wd7757937",
-    "en": "The Power of Darkness",
-    "ru": "Власть тьмы",
-    "year": 1979,
-    "dir_en": "Mario Sábato",
-    "dir_ru": "Марио Сабато",
-    "country": {
-      "en": "Argentina",
-      "ru": "Аргентина"
-    },
-    "poster": "wd7757937-archive.webp",
-    "tone": "teal",
-    "h": 195,
-    "r": 4,
-    "g": 1,
-    "gn": [
-      "thriller"
-    ],
-    "tags_ru": "аргентинский хоррор, паранойя, литературная экранизация",
-    "tags_en": "Argentine horror, paranoia, literary adaptation",
-    "dek_ru": "Фернандо уверен, что раскрыл заговор. Поиски доказательств уводят его в подземные переходы и пустые улицы Буэнос-Айреса.",
-    "dek_en": "Fernando believes he has uncovered a conspiracy. His search for proof takes him into underground passages and the empty streets of Buenos Aires.",
-    "ru_p": [
-      "Для фильма Марио Сабато берёт часть романа Эрнесто Сабато, написанную как отчёт человека, убеждённого в существовании заговора. Фернандо придаёт встречам и случайным мелочам значение, которое способен увидеть только он. Его стремление записать найденное превращает рассказ в спор о том, что вообще могло бы считаться доказательством.",
-      "Ночной Буэнос-Айрес помогает сохранить узость этой точки зрения. Спуск под землю или переход в новую улицу сулит разгадку, а на деле даёт Фернандо ещё одно пространство, которое можно толковать в свою пользу. Подозрительность героя связывает угрозу со слепотой. Смотреть на этот предрассудок интереснее всего как на часть его одержимости, ведь именно она всё дальше уводит от проверяемых вещей.",
-      "Экранизация сохраняет ощущение, что следующее объяснение уже готово вытеснить предыдущее. В ней много времени отдано самому поиску, и такой темп оставляет зрителю возможность усомниться в уверенности рассказчика. Улицы продолжают выглядеть как часть города, даже когда Фернандо уже отвёл им определённую роль в своём отчёте."
-    ],
-    "en_p": [
-      "Mario Sábato draws on the part of Ernesto Sabato's novel written as the report of a man convinced that a conspiracy exists. Fernando invests meetings and passing details with a significance only he can see. His determination to record his findings turns the account into an argument about what could count as evidence in the first place.",
-      "Buenos Aires after dark helps sustain that narrow perspective. A descent underground or a move to a new street promises an answer and gives Fernando another space he can interpret to his advantage. His suspicion associates blindness with danger. The most revealing way to read that prejudice is as part of the obsession that takes him further away from anything he can test.",
-      "The adaptation preserves the feeling that the next explanation is already poised to replace the last. It devotes considerable time to searching, and that pace allows the viewer to question the narrator's assurance. The streets still look like part of a city even after Fernando has assigned them specific roles in his report."
-    ],
-    "related": [
-      "cure",
-      "possession",
-      "session9"
-    ],
-    "sources": [
-      {
-        "label": "Cine Nacional",
-        "url": "https://cinenacional.com/pelicula/el-poder-de-las-tinieblas"
-      },
-      {
-        "label": "Biblioteca CUN",
-        "url": "https://biblioteca.cun.edu.co/cgi-bin/koha/opac-detail.pl?biblionumber=50016"
-      }
-    ]
-  },
-  {
-    "id": "wd1961817",
-    "en": "The Manitou",
-    "ru": "Маниту",
-    "year": 1978,
-    "dir_en": "William Girdler",
-    "dir_ru": "Уильям Гёрдлер",
-    "country": {
-      "en": "United States",
-      "ru": "США"
-    },
-    "poster": "wd1961817-archive.webp",
-    "tone": "red",
-    "h": 131,
-    "r": 3.5,
-    "g": 3,
-    "gn": [
-      "body",
-      "supernatural",
-      "scifi"
-    ],
-    "tags_ru": "боди-хоррор, больница, практические эффекты",
-    "tags_en": "body horror, hospital horror, practical effects",
-    "dek_ru": "Врачи обследуют странное образование на шее Карен. Её знакомый медиум пытается понять, почему обычное лечение даёт такие пугающие сбои.",
-    "dek_en": "Doctors examine a strange growth on Karen's neck. A psychic friend tries to work out why ordinary treatment keeps going alarmingly wrong.",
-    "warn_ru": "Тревожные медицинские сцены и стереотипное изображение коренных народов.",
-    "warn_en": "Distressing medical scenes and stereotyped depictions of Indigenous peoples.",
-    "ru_p": [
-      "Уильям Гёрдлер вводит сверхъестественное через медицинский распорядок. Снимки, измерения и подготовка к процедуре дают врачам способы действовать, пока странное образование остаётся понятным хотя бы по своим размерам. Страх Карен задаёт другой масштаб. Она чувствует происходящее непосредственно, и в первых сценах обсуждение результатов постоянно отстаёт от её тревоги.",
-      "Тони Кёртис играет Гарри с лёгкостью человека, который привык производить впечатление, и теперь ему приходится разбираться с угрозой, которую трудно превратить в номер. Общение Гарри с Карен удерживает человеческую сторону фильма, когда больничная загадка разрастается в эффектную сверхъестественную историю. Обращение с представлениями коренных народов заметно упрощено и выдаёт эпоху экранизации.",
-      "Самые запоминающиеся сцены возникают там, где устаревает сама уверенность людей в назначении приборов. Аппараты по-прежнему занимают положенные места, а происходящее уже невозможно описать привычным языком. Эта потеря контроля делает раннюю больничную часть тревожной и готовит переход к безудержному зрелищу финала."
-    ],
-    "en_p": [
-      "William Girdler introduces the supernatural through a hospital's routines. Imaging, measurements and preparation for a procedure give the doctors something to do for as long as the growth can at least be understood in terms of its size. Karen's fear sets a different scale. She feels the changes directly, and the discussion of the findings keeps lagging behind her alarm.",
-      "Tony Curtis plays Harry with the ease of a man accustomed to making an impression. This time he has to contend with a threat that is difficult to turn into a performance. Harry's exchanges with Karen keep the hospital mystery personal as it grows into a supernatural spectacle. The movie's treatment of Indigenous beliefs is reductive and very much of its period.",
-      "The most memorable scenes come when familiar assumptions about the equipment begin to fail. The machines remain in their places while events outgrow the language ordinarily used to describe them. That loss of control gives the early hospital scenes their unease and prepares the film for the outsize spectacle of its ending."
-    ],
-    "related": [
-      "fly",
-      "videodrome",
-      "wd1200483"
-    ],
-    "sources": [
-      {
-        "label": "American Film Institute",
-        "url": "https://catalog.afi.com/Film/55239-THE-MANITOU"
-      },
-      {
-        "label": "Turner Classic Movies",
-        "url": "https://www.tcm.com/watchtcm/titles/4704"
-      }
-    ]
-  }
+ {
+  "id": "vhs-2012",
+  "ru": "V/H/S",
+  "en": "V/H/S",
+  "year": 2012,
+  "dir_ru": "Разные режиссёры",
+  "dir_en": "Various directors",
+  "tags_ru": "Антология, Найденная плёнка",
+  "tags_en": "Anthology, Found footage",
+  "tone": "red",
+  "h": 150,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "foundfootage",
+   "shock"
+  ],
+  "warn_ru": "Жестокие сцены",
+  "warn_en": "Violent scenes",
+  "dek_ru": "Компания воров проникает в дом ради одной кассеты и находит кучу видеоплёнок.",
+  "dek_en": "A gang of thieves breaks into a house for one tape and finds a pile of VHS cassettes.",
+  "ru_p": [
+   "Компания мелких хулиганов нанимается добыть редкую кассету из дома, где их встречает мёртвый хозяин и стопка плёнок. Пока один из них копается в запасах, остальные по очереди смотрят записи, и каждая оказывается отдельной короткой историей.",
+   "Новеллы сняты разными режиссёрами и очень неровны, но в этом и смысл антологии. Есть ночная гулянка с камерой в очках, лесной слэшер, звонок по видеосвязи и хэллоуинская вечеринка, которая оборачивается изгнанием.",
+   "Эстетика намеренно грязная: помехи, сбитый трекинг, дрожащая камера. Для любителей найденной плёнки это приятная ностальгия, а страх рождается из того, что мы видим всё глазами людей, которые не успевают понять, что происходит.",
+   "Лучшие эпизоды цепляют, слабые просто проходят мимо. Если нравятся антологии вроде «Калейдоскопа ужасов», то это современный дешёвый и злой родственник."
+  ],
+  "en_p": [
+   "A group of petty crooks is hired to retrieve a rare tape from a house, where they find a dead owner and a stack of cassettes. While one of them rummages around, the others take turns watching recordings, and each turns out to be its own short story.",
+   "The segments are made by different directors and are very uneven, which is the point of an anthology. There is a night out filmed through camera glasses, a slasher in the woods, a video call gone wrong and a Halloween party that turns into an exorcism.",
+   "The look is deliberately grubby: static, bad tracking, shaky handheld shots. For found-footage fans it is pleasant nostalgia, and the fear comes from seeing everything through people who have no time to grasp what is happening.",
+   "The best episodes hook you and the weak ones simply pass. If you like anthologies such as Creepshow, this is its cheap and nasty modern cousin."
+  ],
+  "related": [
+   "creepshow",
+   "blairwitch",
+   "rec",
+   "hell-house-llc-2015"
+  ]
+ },
+ {
+  "id": "geralds-game-2017",
+  "ru": "Игра Джералда",
+  "en": "Gerald's Game",
+  "year": 2017,
+  "dir_ru": "Майк Фланаган",
+  "dir_en": "Mike Flanagan",
+  "tags_ru": "Психологический хоррор, Выживание",
+  "tags_en": "Psychological horror, Survival",
+  "tone": "teal",
+  "h": 150,
+  "r": 4,
+  "g": 3,
+  "gn": [
+   "thriller",
+   "body"
+  ],
+  "warn_ru": "Тяжёлые сцены",
+  "warn_en": "Disturbing scenes",
+  "dek_ru": "Жена прикована наручниками к кровати в пустом доме, и муж уже не придёт на помощь.",
+  "dek_en": "A wife is handcuffed to a bed in an empty lake house, and her husband is no help any more.",
+  "ru_p": [
+   "Джесси и Джералд едут в загородный дом, чтобы спасти брак. Он приковывает её к кровати, она не хочет игры, они ссорятся, и у него случается сердечный приступ. Она остаётся одна, без ключа, с бродячей собакой за дверью.",
+   "Фильм по роману Стивена Кинга почти целиком идёт в одной комнате и держится на актёрской игре Карлы Гуджино. Голос мужа и её собственные трезвые реплики возникают в её голове, и спор между ними оказывается ключом к тому, что с ней когда-то случилось.",
+   "Фланаган не торопится и не боится затянуть сцену. Кульминация с попыткой освободиться тяжела физически, и многие зрители отворачиваются.",
+   "Это страшная история про выживание и про то, как человек наконец называет вещи своими именами. Для зрителей, которым хватает одной комнаты."
+  ],
+  "en_p": [
+   "Jessie and Gerald go to a lake house to save their marriage. He cuffs her to the bed, she does not want the game, they argue, and he has a heart attack. She is left alone, with no key and a stray dog outside the door.",
+   "The film, based on the Stephen King novel, takes place almost entirely in one room and leans on Carla Gugino's performance. Her husband's voice and her own sharper voice appear in her head, and the argument between them unlocks what happened to her long ago.",
+   "Flanagan is in no hurry and is not afraid to stretch a scene. The climax, her attempt to get free, is physically hard to watch, and many viewers look away.",
+   "It is a scary survival story about a person finally calling things by their names. Good for viewers who need only one room."
+  ],
+  "related": [
+   "lighthouse",
+   "thelma",
+   "session9",
+   "oculus-2013"
+  ]
+ },
+ {
+  "id": "color-out-of-space-2019",
+  "ru": "Цвет из иных миров",
+  "en": "Color Out of Space",
+  "year": 2019,
+  "dir_ru": "Ричард Стэнли",
+  "dir_en": "Richard Stanley",
+  "tags_ru": "Лавкрафтовский хоррор, Телесный хоррор",
+  "tags_en": "Lovecraftian horror, Body horror",
+  "tone": "red",
+  "h": 150,
+  "r": 3.5,
+  "g": 4,
+  "gn": [
+   "scifi",
+   "body",
+   "supernatural"
+  ],
+  "warn_ru": "Телесные трансформации",
+  "warn_en": "Body transformations",
+  "dek_ru": "На ферму падает метеорит, и вся семья постепенно искажается вместе с землёй.",
+  "dek_en": "A meteorite lands on a farm, and the whole family slowly warps along with the land.",
+  "ru_p": [
+   "Семья Гарднер живёт на отдалённой ферме и разводит альпак. Ночью в колодец падает метеорит, и вокруг появляется странный цвет, которого нет ни в одном спектре. Вода, растения и животные начинают меняться, а затем меняются и люди.",
+   "По мотивам рассказа Лавкрафта режиссёр Ричард Стэнли делает вещь яркую, ядовито-розовую, совсем не готическую. Николас Кейдж играет отца, который теряет контроль постепенно, и его перегибы здесь работают на картину.",
+   "Гидролог Уорд и отшельник Эзра выступают наблюдателями, а ужас показан как мутации, которые нельзя вернуть назад. Некоторые сцены напоминают «Нечто» и очень противны.",
+   "Это визуально насыщенный и местами трэшовый фильм о том, что человек не может защититься от того, что не понимает."
+  ],
+  "en_p": [
+   "The Gardner family lives on a remote farm and raises alpacas. One night a meteorite falls into the well, and a strange colour appears that exists in no spectrum. The water, plants and animals begin to change, and then the people do.",
+   "Based on a Lovecraft story, director Richard Stanley makes something bright, toxic pink and not at all gothic. Nicolas Cage plays a father who loses control by degrees, and his excesses work for the picture here.",
+   "The hydrologist Ward and the hermit Ezra act as observers, while the horror is shown as mutations that cannot be reversed. Some scenes recall The Thing and are very unpleasant.",
+   "It is a visually saturated and sometimes trashy film about how a person cannot defend against what he does not understand."
+  ],
+  "related": [
+   "annihilation-2018",
+   "mandy",
+   "alien",
+   "n2undertheskin13"
+  ]
+ },
+ {
+  "id": "starry-eyes-2014",
+  "ru": "Звёздные глаза",
+  "en": "Starry Eyes",
+  "year": 2014,
+  "dir_ru": "Кевин Кёльш, Деннис Уидмайер",
+  "dir_en": "Kevin Kolsch, Dennis Widmyer",
+  "tags_ru": "Телесный хоррор, Голливуд",
+  "tags_en": "Body horror, Hollywood",
+  "tone": "red",
+  "h": 150,
+  "r": 3.5,
+  "g": 4,
+  "gn": [
+   "body",
+   "supernatural"
+  ],
+  "warn_ru": "Телесные трансформации",
+  "warn_en": "Body transformations",
+  "dek_ru": "Начинающая актриса в Лос-Анджелесе готова на всё ради роли, и цена оказывается страшной.",
+  "dek_en": "An aspiring actress in Los Angeles will do anything for a role, and the price is horrible.",
+  "ru_p": [
+   "Сара работает официанткой, ходит на пробы и терпит друзей, которые ей мало помогают. Однажды её приглашают на кастинг хоррор-фильма студии «Астреус», и пробы идут всё страннее и унизительнее.",
+   "Это притча о том, что индустрия съедает тех, кто слишком хочет быть замеченным. Режиссёры показывают превращение героини как болезнь: сначала волосы, потом кожа, потом отношения с друзьями.",
+   "Саундтрек в духе синтезаторных восьмидесятых и холодный свет делают Лос-Анджелес пустым и враждебным. Главная героиня то беззащитна, то опасна, и актриса Алекса Уоллес убедительно проводит между ними.",
+   "Финал жесток и грязен, но логичен. Для тех, кто любит «Побудь в моей шкуре» и истории о цене успеха."
+  ],
+  "en_p": [
+   "Sarah waits tables, goes to auditions and puts up with friends who do little to help her. One day she is invited to a casting for a horror film by a studio called Astraeus, and the tryouts get steadily stranger and more humiliating.",
+   "It is a parable about an industry that devours those who want too badly to be noticed. The directors show the heroine's change as an illness: first the hair, then the skin, then the relationships with her friends.",
+   "A synth-heavy eighties-style score and cold lighting make Los Angeles empty and hostile. The heroine is by turns defenceless and dangerous, and Alex Essoe moves convincingly between the two.",
+   "The ending is cruel and messy but logical. For those who like Under the Skin and stories about the cost of success."
+  ],
+  "related": [
+   "n2undertheskin13",
+   "titane",
+   "raw",
+   "mandy"
+  ]
+ },
+ {
+  "id": "the-invitation-2015",
+  "ru": "Приглашение",
+  "en": "The Invitation",
+  "year": 2015,
+  "dir_ru": "Карин Кусама",
+  "dir_en": "Karyn Kusama",
+  "tags_ru": "Психологический триллер, Культ",
+  "tags_en": "Psychological thriller, Cult",
+  "tone": "teal",
+  "h": 150,
+  "r": 4,
+  "g": 2,
+  "gn": [
+   "thriller"
+  ],
+  "dek_ru": "Ужин у бывшей жены, на который он идёт с тревогой, постепенно превращается в ловушку.",
+  "dek_en": "A dinner at his ex-wife's house, approached with unease, slowly turns into a trap.",
+  "ru_p": [
+   "Уилл с подругой приезжает на ужин в холмы Голливуда к бывшей жене Иден и её новому мужу. Они давно не виделись, на ужине собрались старые друзья, а Уилла не покидает ощущение, что дом хранит память о трагедии, которая разрушила их брак.",
+   "Хозяева слишком любезны, говорят о том, что нашли утешение, показывают странное видео и затевают игру. Режиссёр Карин Кусама строит напряжение на мелочах: запертых дверях, чужих взглядах, фразах, которые звучат чуть слишком мягко.",
+   "Весь фильм держится на вопросе, прав ли Уилл или же его мучит горе. Мы не знаем, и это, пожалуй, главное достоинство картины.",
+   "Это тихий и очень точный триллер. Развязка резка, и лучше не знать о ней заранее."
+  ],
+  "en_p": [
+   "Will and his girlfriend arrive for a dinner party in the Hollywood Hills at the home of his ex-wife Eden and her new husband. They have not seen each other for a long time, old friends are gathered, and Will cannot shake the feeling that the house holds the memory of the tragedy that broke their marriage.",
+   "The hosts are too gracious, talk about having found consolation, show a strange video and start a game. Director Karyn Kusama builds tension out of small things: locked doors, glances, phrases that sound slightly too soft.",
+   "The whole film rests on one question: is Will right, or is he just tormented by grief? We do not know, and that is perhaps the picture's chief merit.",
+   "It is a quiet and very precise thriller. The ending is sharp and best not known in advance."
+  ],
+  "related": [
+   "midsommar",
+   "itfollows",
+   "thelma",
+   "green-room-2015"
+  ]
+ },
+ {
+  "id": "honeymoon-2014",
+  "ru": "Медовый месяц",
+  "en": "Honeymoon",
+  "year": 2014,
+  "dir_ru": "Лей Дженик",
+  "dir_en": "Leigh Janiak",
+  "tags_ru": "Психологический хоррор, Паранойя",
+  "tags_en": "Psychological horror, Paranoia",
+  "tone": "teal",
+  "h": 150,
+  "r": 3,
+  "g": 2,
+  "gn": [
+   "thriller",
+   "scifi"
+  ],
+  "dek_ru": "Молодожёны отдыхают в домике у озера, и жена с каждым утром всё меньше похожа на себя.",
+  "dek_en": "Newlyweds stay in a lakeside cabin, and the wife is a little less herself each morning.",
+  "ru_p": [
+   "Би и Пол отправляются в её семейный домик у озера сразу после свадьбы. Всё мило и немного скучно, пока однажды ночью Пол не находит жену в лесу голой и растерянной. Потом она ведёт себя странно, не может вспомнить мелочи и начинает забывать слова.",
+   "Фильм состоит почти из двух актёров, и он строится на недоверии: Пол видит перемены, но не знает, считать их болезнью или чем-то хуже. Мелкие детали, вроде того, как она чистит зубы или готовит завтрак, становятся источником тревоги.",
+   "Дебют Лей Дженик не про монстров, а про то, как близкий человек вдруг оказывается чужим. Развязка телесна и неприятна, хоть и не слишком оригинальна.",
+   "Для тех, кто любит камерные истории о паранойе в браке. Не спешите, и тогда фильм сработает."
+  ],
+  "en_p": [
+   "Bea and Paul go to her family's lakeside cabin right after the wedding. It is sweet and a little dull until one night Paul finds his wife naked and disoriented in the woods. After that she acts oddly, cannot remember small things and begins to lose words.",
+   "The film is essentially two actors, and it is built on distrust: Paul sees the changes but cannot decide whether to call them an illness or something worse. Small details, like how she brushes her teeth or makes breakfast, become sources of dread.",
+   "Leigh Janiak's debut is not about monsters but about how a loved one suddenly turns out to be a stranger. The resolution is bodily and unpleasant, though not especially original.",
+   "For those who like intimate stories of marital paranoia. Do not rush, and the film will work."
+  ],
+  "related": [
+   "mama",
+   "session9",
+   "thelma",
+   "n2cloverlane16"
+  ]
+ },
+ {
+  "id": "the-lords-of-salem-2012",
+  "ru": "Лорды Салема",
+  "en": "The Lords of Salem",
+  "year": 2012,
+  "dir_ru": "Роб Зомби",
+  "dir_en": "Rob Zombie",
+  "tags_ru": "Ведьмы, Сюрреалистический хоррор",
+  "tags_en": "Witches, Surreal horror",
+  "tone": "red",
+  "h": 150,
+  "r": 2.5,
+  "g": 3,
+  "gn": [
+   "supernatural",
+   "shock"
+  ],
+  "warn_ru": "Тревожные образы",
+  "warn_en": "Disturbing imagery",
+  "dek_ru": "Диджей получает загадочную пластинку, и город Салем вспоминает своё прошлое.",
+  "dek_en": "A radio DJ receives a mysterious record, and the town of Salem remembers its past.",
+  "ru_p": [
+   "Хайди работает ночной ведущей на рок-радио в Салеме и пытается держаться подальше от наркотиков. Однажды ей присылают деревянную коробку с пластинкой группы «Лорды». Звук странный, низкий, и он что-то делает с ней, а потом и с городом.",
+   "Роб Зомби уходит от привычной грязи в сторону холодных, почти театральных образов: пустые коридоры, красные занавеси, ведьмы старых времён. Хайди видит прошлое Салема и собственное будущее, и грань между ними стирается.",
+   "Фильм медленный и намеренно странный, сюжет в нём важнее образов не всегда. Многим он кажется недожатым, но у него есть свои поклонники из-за атмосферы и музыки.",
+   "Это не лучший, но самый стильный фильм Зомби. Смотреть стоит с терпением и без ожидания слэшера."
+  ],
+  "en_p": [
+   "Heidi is a night host on a rock radio station in Salem and tries to stay away from drugs. One day a wooden box arrives with a record by a band called The Lords. The sound is strange and low, and it does something to her, and then to the town.",
+   "Rob Zombie moves away from his usual grime toward cold, almost theatrical images: empty corridors, red curtains, witches of old. Heidi sees Salem's past and her own future, and the line between them wears away.",
+   "The film is slow and deliberately odd, and the plot does not always matter more than the images. Many find it underdone, but it has its fans because of the atmosphere and the music.",
+   "It is not Zombie's best, but it is his most stylish film. Watch it with patience and no expectation of a slasher."
+  ],
+  "related": [
+   "midsommar",
+   "hereditary",
+   "sinister",
+   "insidious"
+  ]
+ },
+ {
+  "id": "absentia-2011",
+  "ru": "Отсутствие",
+  "en": "Absentia",
+  "year": 2011,
+  "dir_ru": "Майк Фланаган",
+  "dir_en": "Mike Flanagan",
+  "tags_ru": "Сверхъестественный хоррор, Малобюджетный",
+  "tags_en": "Supernatural horror, Low budget",
+  "tone": "teal",
+  "h": 150,
+  "r": 3.5,
+  "g": 1,
+  "gn": [
+   "supernatural",
+   "thriller"
+  ],
+  "dek_ru": "Муж беременной женщины пропал семь лет назад, а рядом с домом есть тоннель.",
+  "dek_en": "A pregnant woman's husband vanished seven years ago, and there is a tunnel near the house.",
+  "ru_p": [
+   "Триша на сносях и собирается признать мужа Дэниела умершим: он пропал семь лет назад. К ней приезжает сестра Калли, бывшая наркоманка, помогать с бумагами и нервами. Рядом с домом есть пешеходный тоннель, который сестра берёт за привычку обходить.",
+   "Фильм снят на деньги от краудфандинга и держится на актёрах, диалогах и звуке. Фланаган не показывает чудовище сразу, зато даёт понять, что с тоннелем что-то не так, и почти всё остальное делает воображение зрителя.",
+   "Это история о горе и неопределённости: что хуже, знать о потере или не знать? Страх здесь опирается на ожидание.",
+   "Дебют Фланагана, показывающий почерк, который он потом использует в «Игре Джералда». Скромный и умный фильм."
+  ],
+  "en_p": [
+   "Tricia is heavily pregnant and about to declare her husband Daniel dead: he vanished seven years ago. Her sister Callie, a recovering addict, comes to help with the paperwork and the nerves. Near the house there is a pedestrian tunnel, and the sisters take to avoiding it.",
+   "The film was financed by crowdfunding and runs on actors, dialogue and sound. Flanagan does not show the creature right away but makes clear that something is wrong with the tunnel, and the viewer's imagination does almost everything else.",
+   "It is a story of grief and uncertainty: which is worse, knowing about a loss or not knowing? The fear here rests on waiting.",
+   "Flanagan's debut shows the touch he later uses in Gerald's Game. A modest and clever film."
+  ],
+  "related": [
+   "oculus-2013",
+   "lakemungo",
+   "housebound-2014",
+   "session9"
+  ]
+ },
+ {
+  "id": "we-are-still-here-2015",
+  "ru": "Мы всё ещё здесь",
+  "en": "We Are Still Here",
+  "year": 2015,
+  "dir_ru": "Тед Геогеган",
+  "dir_en": "Ted Geoghegan",
+  "tags_ru": "Дом с привидениями, Ретро-хоррор",
+  "tags_en": "Haunted house, Retro horror",
+  "tone": "red",
+  "h": 150,
+  "r": 3.5,
+  "g": 4,
+  "gn": [
+   "supernatural",
+   "gore"
+  ],
+  "warn_ru": "Жестокие сцены",
+  "warn_en": "Violent scenes",
+  "dek_ru": "Пара переезжает в старый дом после смерти сына, и подвал помнит о прежних хозяевах.",
+  "dek_en": "A couple moves into an old house after their son's death, and the basement remembers its earlier owners.",
+  "ru_p": [
+   "Энн и Пол Сакетти переезжают в дом в Новой Англии после гибели сына. Энн кажется, что мальчик рядом, и она зовёт друзей-медиумов. В подвале горит печь, а соседи ведут себя так, будто знают о доме больше положенного.",
+   "Фильм сделан в духе семидесятых: зима, тёплые тона, медленное начало и внезапная жестокость к финалу. Барбара Крэмптон, знакомая по «Реаниматору», играет мать с достоинством, а роль второго плана достаётся ветеранам жанра.",
+   "Тед Геогеган сочетает тихое горе и кровавую развязку с юмором, и неожиданно это работает. Привидения здесь не добрые и не бесплотные, они настойчивые.",
+   "Это любовное письмо старому хоррору, которое не забывает про настоящий страх."
+  ],
+  "en_p": [
+   "Anne and Paul Sacchetti move into a house in New England after the death of their son. Anne feels the boy is near and calls in medium friends. The furnace burns in the basement, and the neighbours act as though they know more about the house than they should.",
+   "The film is made in a seventies spirit: winter, warm tones, a slow start and sudden cruelty toward the end. Barbara Crampton, known from Re-Animator, plays the mother with dignity, and supporting roles go to genre veterans.",
+   "Ted Geoghegan combines quiet grief and a bloody finale with some humour, and unexpectedly it works. The ghosts here are neither kind nor bodiless, they are insistent.",
+   "It is a love letter to old horror that does not forget real fear."
+  ],
+  "related": [
+   "sinister",
+   "insidious",
+   "reanimator",
+   "the-orphanage-2007"
+  ]
+ },
+ {
+  "id": "antlers-2021",
+  "ru": "Оленьи рога",
+  "en": "Antlers",
+  "year": 2021,
+  "dir_ru": "Скотт Купер",
+  "dir_en": "Scott Cooper",
+  "tags_ru": "Монстр-хоррор, Фольклор",
+  "tags_en": "Creature feature, Folklore",
+  "tone": "teal",
+  "h": 150,
+  "r": 3,
+  "g": 3,
+  "gn": [
+   "creature",
+   "supernatural"
+  ],
+  "warn_ru": "Жестокие сцены",
+  "warn_en": "Violent scenes",
+  "dek_ru": "Учительница замечает странности в мальчике из шахтёрского городка, и дело не только в бедности.",
+  "dek_en": "A teacher notices oddities in a boy from a mining town, and it is not only about poverty.",
+  "ru_p": [
+   "Джулия возвращается в родной городок в Орегоне и преподаёт в школе. Её ученик Лукас приходит голодным, рисует жуткие картинки и скрывает что-то дома. Её брат, местный шериф, пытается разобраться с исчезновениями.",
+   "Картина продюсера Гильермо дель Торо берёт фольклор вендиго и делит его на две части: страшное существо и вполне реальные беды — заброшенные шахты, наркотики, детская безнадёжность. Кинематографически это очень красивый и мрачный фильм.",
+   "Монстр показан поздно, и это хорошо, хотя его облик запоминается. Куда сильнее сцены, где ребёнок один остаётся с тайной, которую не способен вынести.",
+   "Не самая оригинальная история, но уважительная к теме и снятая со вкусом."
+  ],
+  "en_p": [
+   "Julia returns to her small hometown in Oregon and teaches at the school. Her pupil Lucas arrives hungry, draws horrifying pictures and hides something at home. Her brother, the local sheriff, tries to understand the disappearances.",
+   "The film, produced by Guillermo del Toro, takes the Wendigo legend and splits it in two: a frightening creature and very real troubles, such as abandoned mines, drugs and childhood hopelessness. Cinematically it is beautiful and bleak.",
+   "The monster appears late, which is good, though its design is memorable. Far stronger are the scenes in which a child is left alone with a secret he cannot bear.",
+   "Not the most original story, but respectful of its theme and made with taste."
+  ],
+  "related": [
+   "the-ritual-2017",
+   "relic-2020",
+   "the-mist-2007",
+   "barbarian-2022"
+  ]
+ },
+ {
+  "id": "dont-breathe-2016",
+  "ru": "Не дыши",
+  "en": "Don't Breathe",
+  "year": 2016,
+  "dir_ru": "Феде Альварес",
+  "dir_en": "Fede Alvarez",
+  "tags_ru": "Хоррор-триллер, Ограбление",
+  "tags_en": "Home-invasion thriller, Heist",
+  "tone": "teal",
+  "h": 150,
+  "r": 4,
+  "g": 3,
+  "gn": [
+   "thriller",
+   "shock"
+  ],
+  "warn_ru": "Жестокие сцены",
+  "warn_en": "Violent scenes",
+  "dek_ru": "Трое грабителей лезут в дом слепого ветерана, и охотники быстро становятся добычей.",
+  "dek_en": "Three burglars break into a blind veteran's house, and the hunters quickly become the prey.",
+  "ru_p": [
+   "В Детройте трое молодых воров берутся за дом старика, о котором говорят, что у него в сейфе крупная сумма. Он слеп, живёт один, и это кажется простым делом. Оказывается, дом устроен хитрее, а хозяин вовсе не беспомощен.",
+   "Феде Альварес превращает ограбление в охоту в замкнутом пространстве. Камера скользит по комнатам, мы запоминаем каждую дверь и каждую ступеньку, и потому каждая погоня работает. Сцена в полной темноте, где слепой становится сильнейшим, особенно хороша.",
+   "Фильм не боится быть жестоким и ближе к финалу делает поворот, после которого симпатии зрителя дрожат. Мораль здесь не прямая, и это интереснее привычной схемы.",
+   "Это плотный, ловко сделанный триллер на девяносто минут."
+  ],
+  "en_p": [
+   "In Detroit three young thieves target the house of an old man who is said to keep a large sum in his safe. He is blind and lives alone, which looks like an easy job. The house turns out to be cleverer than expected, and its owner is far from helpless.",
+   "Fede Alvarez turns a burglary into a hunt in an enclosed space. The camera glides through rooms, we memorise every door and step, and so each chase works. The scene in total darkness, where the blind man becomes the strongest, is especially good.",
+   "The film is not afraid to be cruel and, closer to the end, makes a turn after which the viewer's sympathies waver. The morality here is not direct, which is more interesting than the usual scheme.",
+   "It is a tight, cleverly made ninety-minute thriller."
+  ],
+  "related": [
+   "the-strangers-2008",
+   "hush-2016",
+   "green-room-2015",
+   "saw"
+  ]
+ },
+ {
+  "id": "a-ghost-story-2017",
+  "ru": "История призрака",
+  "en": "A Ghost Story",
+  "year": 2017,
+  "dir_ru": "Дэвид Лоури",
+  "dir_en": "David Lowery",
+  "tags_ru": "Арт-хаус, Призраки",
+  "tags_en": "Arthouse, Ghosts",
+  "tone": "teal",
+  "h": 150,
+  "r": 4,
+  "g": 0,
+  "gn": [
+   "supernatural"
+  ],
+  "dek_ru": "Погибший муж возвращается домой под простынёй и наблюдает, как проходит время.",
+  "dek_en": "A dead husband returns home under a bedsheet and watches time pass.",
+  "ru_p": [
+   "С гибнет в аварии, и жена М видит его в морге. Он поднимается, накидывает простыню и бредёт домой. Он тихо наблюдает, как она горюет, а потом уходит, оставив его с домом.",
+   "Это почти беззвучное кино в узком формате с закруглёнными углами. Камера неподвижна, сцены длинные: знаменитая сцена, где М ест пирог, идёт много минут и пугает по-своему.",
+   "Лоури использует образ детского привидения, чтобы говорить о памяти и забвении. Время течёт скачками, дом сменяет жильцов, а призрак продолжает ждать неизвестно чего.",
+   "Это не хоррор в привычном смысле, но жуткий. Фильм требует тишины и согласия на медленный ритм."
+  ],
+  "en_p": [
+   "C dies in a car crash, and his wife M identifies him in the morgue. He rises, pulls the sheet over himself and walks home. He quietly watches her grieve, and then she leaves him with the house.",
+   "It is nearly silent cinema in a narrow frame with rounded corners. The camera is still and the scenes are long: the famous scene in which M eats a pie runs for many minutes and is disturbing in its own way.",
+   "Lowery uses the childish ghost image to talk about memory and oblivion. Time moves in jumps, the house changes tenants and the ghost keeps waiting for something unknown.",
+   "It is not horror in the usual sense, but it is eerie. The film demands silence and consent to a slow rhythm."
+  ],
+  "related": [
+   "lighthouse",
+   "lakemungo",
+   "the-orphanage-2007",
+   "skinamarink-2022"
+  ]
+ },
+ {
+  "id": "the-eyes-of-my-mother-2016",
+  "ru": "Глаза моей матери",
+  "en": "The Eyes of My Mother",
+  "year": 2016,
+  "dir_ru": "Николас Песче",
+  "dir_en": "Nicolas Pesce",
+  "tags_ru": "Артхаус, Готика",
+  "tags_en": "Arthouse, Gothic",
+  "tone": "teal",
+  "h": 140,
+  "r": 4,
+  "g": 3,
+  "gn": [
+   "extreme",
+   "thriller"
+  ],
+  "warn_ru": "Жестокие сцены",
+  "warn_en": "Violent scenes",
+  "dek_ru": "Девочка растёт на ферме с матерью-хирургом, и после трагедии её мир искажается.",
+  "dek_en": "A girl grows up on a farm with her surgeon mother, and after a tragedy her world warps.",
+  "ru_p": [
+   "Франсиска живёт с родителями на уединённой ферме в Португалии. Мать, бывшая окулист-хирург, учит её анатомии, разделывая коров. Однажды в дом заходит чужак, и всё меняется.",
+   "Чёрно-белая картина Николаса Песче очень красива и очень жестока. Он не показывает насилие напрямую, но оставляет достаточно, чтобы зритель остался один с тем, что видел.",
+   "Героиня страдает от одиночества, и её желание близости принимает чудовищные формы. Одиночество здесь не оправдание, а причина, и от этого её жальче и страшнее.",
+   "Это тяжёлый фильм для подготовленных зрителей. Он длится чуть больше часа, но запоминается надолго: тишина, чёрно-белая плёнка и спокойная манера героини делают происходящее куда страшнее, чем громкий крик."
+  ],
+  "en_p": [
+   "Francisca lives with her parents on a remote farm in Portugal. Her mother, a former eye surgeon, teaches her anatomy by butchering cows. One day a stranger enters the house, and everything changes.",
+   "Nicolas Pesce's black-and-white picture is beautiful and very cruel. He does not show the violence directly, but leaves enough that the viewer is alone with what was seen.",
+   "The heroine suffers from loneliness, and her longing for closeness takes monstrous forms. Loneliness is not an excuse here but a cause, which makes her both more pitiable and more frightening.",
+   "It is a hard film for prepared viewers. It is short and stays with you for a long time."
+  ],
+  "related": [
+   "raw",
+   "maniac",
+   "society",
+   "lighthouse"
+  ]
+ },
+ {
+  "id": "creepshow-2-1987",
+  "ru": "Калейдоскоп ужасов 2",
+  "en": "Creepshow 2",
+  "year": 1987,
+  "dir_ru": "Майкл Горник",
+  "dir_en": "Michael Gornick",
+  "tags_ru": "Антология, Комикс-хоррор",
+  "tags_en": "Anthology, Comic horror",
+  "tone": "red",
+  "h": 150,
+  "r": 3,
+  "g": 3,
+  "gn": [
+   "supernatural",
+   "gore"
+  ],
+  "warn_ru": "Жестокие сцены",
+  "warn_en": "Violent scenes",
+  "dek_ru": "Три истории по Стивену Кингу в рамке комикса, который читает мальчик.",
+  "dek_en": "Three Stephen King tales framed by a comic book a boy reads.",
+  "ru_p": [
+   "Сиквел «Калейдоскопа ужасов» снова собирает комиксы-новеллы с анимированным ведущим-Крипом. Сценарий Джорджа Ромеро по рассказам Стивена Кинга состоит из трёх историй, а между ними мальчик читает свой журнал и прячется от хулиганов.",
+   "В первой деревянный индеец оживает ради мести за убитых хозяев. Во второй четверо подростков заплывают на плот и находят в озере хищное чёрное пятно, которое пожирает всё живое. Третья история о женщине, которая сбила автостопщика и не может от него избавиться.",
+   "Бюджет скромен, эффекты простоваты, но виньетки милы и придуманы остроумно. «Автостопщик» особенно запоминается своей повторяющейся фразой и чёрным юмором.",
+   "Это слабее первой части, но хороший пример доброго трэша восьмидесятых."
+  ],
+  "en_p": [
+   "The sequel to Creepshow again gathers comic-book tales with an animated host, the Creep. George Romero's script, drawn from Stephen King stories, has three segments, and between them a boy reads his magazine and hides from bullies.",
+   "In the first, a wooden Indian figure comes to life to avenge its murdered owners. In the second, four teenagers swim to a raft and find a predatory slick in the lake. The third is about a woman who hits a hitchhiker and cannot get rid of him.",
+   "The budget is modest and the effects simple, but the vignettes are cute and wittily devised. The Hitchhiker is especially memorable for its repeated line and black humour.",
+   "It is weaker than the first, but a good example of friendly eighties trash."
+  ],
+  "related": [
+   "creepshow",
+   "cabinwoods",
+   "tcm",
+   "americanwerewolf"
+  ]
+ },
+ {
+  "id": "twilight-zone-the-movie-1983",
+  "ru": "Сумеречная зона",
+  "en": "Twilight Zone: The Movie",
+  "year": 1983,
+  "dir_ru": "Джон Лэндис, Стивен Спилберг, Джо Данте, Джордж Миллер",
+  "dir_en": "John Landis, Steven Spielberg, Joe Dante, George Miller",
+  "tags_ru": "Антология, Фантастика",
+  "tags_en": "Anthology, Science fiction",
+  "tone": "teal",
+  "h": 150,
+  "r": 3.5,
+  "g": 2,
+  "gn": [
+   "scifi",
+   "supernatural"
+  ],
+  "warn_ru": "Тяжёлая история создания",
+  "warn_en": "Troubled production",
+  "dek_ru": "Четыре режиссёра перерабатывают классические сюжеты телесериала.",
+  "dek_en": "Four directors remake classic stories from the TV series.",
+  "ru_p": [
+   "Фильм открывается разговором двух мужчин в машине, который заканчивается шуткой с ужасным подтекстом. Затем идут четыре истории, снятые разными режиссёрами по эпизодам знаменитого телесериала. Первая, Лэндиса, о расисте, которого переносит в чужие судьбы.",
+   "Спилберг рассказывает тёплую сказку о стариках в доме престарелых. Джо Данте превращает эпизод о ребёнке с властью в безумный мультяшный кошмар. Джордж Миллер ставит «Кошмар на высоте 20 000 футов» с Джоном Литгоу, где пассажир видит на крыле самолёта чудовище.",
+   "История создания омрачена гибелью актёра Вика Морроу и двух детей на съёмках первой новеллы, поэтому на фильм многие смотрят с горечью. Эпизоды неравны, но у Миллера и Данте настоящее мастерство.",
+   "Это интересный документ эпохи и одна из удачных кинематографических антологий."
+  ],
+  "en_p": [
+   "The film opens with two men talking in a car, which ends with a joke with a horrible undertone. Then come four stories made by different directors from episodes of the famous TV series. The first, by Landis, is about a bigot who is thrown into other people's fates.",
+   "Spielberg tells a warm fairy tale about old people in a nursing home. Joe Dante turns the episode about a child with power into a mad cartoon nightmare. George Miller stages Nightmare at 20,000 Feet with John Lithgow, whose passenger sees a creature on the plane's wing.",
+   "The film's history is darkened by the deaths of actor Vic Morrow and two children during filming of the first segment, so many view it with bitterness. The segments are unequal, but Miller and Dante show real craft.",
+   "It is an interesting document of its era and one of the better cinematic anthologies."
+  ],
+  "related": [
+   "creepshow",
+   "quietplace",
+   "americanwerewolf",
+   "alien"
+  ]
+ },
+ {
+  "id": "cats-eye-1985",
+  "ru": "Кошачий глаз",
+  "en": "Cat's Eye",
+  "year": 1985,
+  "dir_ru": "Льюис Тиг",
+  "dir_en": "Lewis Teague",
+  "tags_ru": "Антология, Стивен Кинг",
+  "tags_en": "Anthology, Stephen King",
+  "tone": "red",
+  "h": 140,
+  "r": 3,
+  "g": 2,
+  "gn": [
+   "supernatural",
+   "thriller"
+  ],
+  "dek_ru": "Бродячий кот проходит через три истории по Стивену Кингу.",
+  "dek_en": "A stray cat passes through three Stephen King stories.",
+  "ru_p": [
+   "Рыжий кот убегает с улицы, и каждая из трёх новелл ловит его в новом месте. В первой, «Курильщики Инк.», человек, желающий бросить курить, обращается в клинику с жёсткими методами. Во второй богатый муж заставляет любовника жены пройти по карнизу небоскрёба.",
+   "Третья история самая милая: маленькая Аманда, которую играет Дрю Бэрримор, слышит ночью тролля, который хочет украсть её дыхание, и кот становится её защитником. Эпизоды связаны не только животным, но и общей игрой с жанром.",
+   "Фильм не страшен по меркам хоррора, он скорее насмешлив и изобретателен. Лучшая новелла, пожалуй, первая: она держится на чёрном юморе и холодной логике.",
+   "Лёгкая, живая антология, которую приятно смотреть с друзьями."
+  ],
+  "en_p": [
+   "A ginger cat escapes from the street, and each of three stories catches him in a new place. In the first, Quitters, Inc., a man who wants to stop smoking turns to a clinic with harsh methods. In the second, a rich husband makes his wife's lover walk the ledge of a skyscraper.",
+   "The third is the sweetest: little Amanda, played by Drew Barrymore, hears a troll at night who wants to steal her breath, and the cat becomes her protector. The episodes are linked not only by the animal but by a shared play with genre.",
+   "By horror standards it is not scary, being rather mocking and inventive. The best segment is perhaps the first, which rests on black humour and cold logic.",
+   "A light, lively anthology that is pleasant to watch with friends."
+  ],
+  "related": [
+   "creepshow",
+   "carrie",
+   "petsematary",
+   "shining"
+  ]
+ },
+ {
+  "id": "tales-from-the-darkside-the-movie-1990",
+  "ru": "Сказки Тёмной стороны",
+  "en": "Tales from the Darkside: The Movie",
+  "year": 1990,
+  "dir_ru": "Джон Харрисон",
+  "dir_en": "John Harrison",
+  "tags_ru": "Антология, Комикс-хоррор",
+  "tags_en": "Anthology, Comic horror",
+  "tone": "red",
+  "h": 150,
+  "r": 3,
+  "g": 3,
+  "gn": [
+   "supernatural",
+   "gore"
+  ],
+  "warn_ru": "Жестокие сцены",
+  "warn_en": "Violent scenes",
+  "dek_ru": "Мальчик рассказывает истории ведьме, которая собирается его съесть.",
+  "dek_en": "A boy tells stories to a witch who plans to eat him.",
+  "ru_p": [
+   "Рамка фильма в духе «Тысячи и одной ночи»: ведьма в исполнении Деборы Харри держит мальчика в клетке, готовит его на ужин, а он рассказывает ей три истории, чтобы выиграть время. Каждая новелла по-своему скалится в сторону жанра.",
+   "В первой, по Конан Дойлу, студент находит в университете мумию и просит её отомстить. Вторая, по Кингу, о киллере, которого нанимают убить злого кота. Третья, «Обет любовника», о человеке, который видел страшное и поклялся молчать.",
+   "Сценарий к одному из эпизодов писал Джордж Ромеро, и это чувствуется в насмешливой манере. Кот-эпизод жесток и физиологичен, а мумия запомнится гротескным видом.",
+   "Это не шедевр, но весёлая антология для любителей старого трэша."
+  ],
+  "en_p": [
+   "The frame is in the spirit of the Arabian Nights: a witch, played by Deborah Harry, keeps a boy in a cage, preparing him for dinner, and he tells her three stories to buy time. Each segment grins in its own way at the genre.",
+   "In the first, based on Conan Doyle, a student finds a mummy at a university and asks it for revenge. The second, from King, concerns a hitman hired to kill an evil cat. The third, Lover's Vow, is about a man who saw something horrible and swore to stay silent.",
+   "George Romero wrote the script for one of the segments, and it shows in the mocking manner. The cat segment is cruel and visceral, and the mummy is remembered for its grotesque look.",
+   "It is not a masterpiece, but a cheerful anthology for fans of old trash."
+  ],
+  "related": [
+   "creepshow",
+   "reanimator",
+   "fright",
+   "americanwerewolf"
+  ]
+ },
+ {
+  "id": "coherence-2013",
+  "ru": "Когерентность",
+  "en": "Coherence",
+  "year": 2013,
+  "dir_ru": "Джеймс Уорд Биркит",
+  "dir_en": "James Ward Byrkit",
+  "tags_ru": "Фантастический триллер, Параллельные миры",
+  "tags_en": "Sci-fi thriller, Parallel worlds",
+  "tone": "teal",
+  "h": 140,
+  "r": 4,
+  "g": 0,
+  "gn": [
+   "scifi",
+   "thriller"
+  ],
+  "dek_ru": "Во время ужина в ночь кометы свет гаснет, и компания друзей встречает самих себя.",
+  "dek_en": "During a dinner on the night of a comet the lights go out, and a group of friends meets themselves.",
+  "ru_p": [
+   "Восемь друзей собираются на ужин в ту ночь, когда над городом пролетает комета. Гаснет свет, телефоны отказывают, и в одном из соседних домов горит единственный огонёк. Кто-то идёт посмотреть и возвращается с новостями, от которых становится не по себе.",
+   "Фильм снимали в одной комнате и почти без сценария: актёры получали листки с заметками. Благодаря этому диалоги звучат живо, а паника нарастает естественно.",
+   "Это умная и строгая научная фантастика, где ужас рождается из логики: если есть много версий тебя, чем ты лучше другой? Подозрения и ссоры разрастаются.",
+   "Для тех, кто любит камерные истории с одной идеей и одной локацией. Лучше смотреть вслепую."
+  ],
+  "en_p": [
+   "Eight friends gather for dinner on the night a comet passes over the city. The lights go out, phones fail, and in one nearby house a single light still burns. Someone goes to look and returns with news that makes everyone uneasy.",
+   "The film was shot in one room and almost without a script: actors received sheets of notes. Thanks to this the dialogue sounds alive and the panic grows naturally.",
+   "It is smart and strict science fiction in which horror comes out of logic: if there are many versions of you, what makes you better than another? Suspicion and quarrels spread.",
+   "For those who like intimate stories with one idea and one location. Best watched blind."
+  ],
+  "related": [
+   "annihilation-2018",
+   "n2cube97",
+   "n2cloverlane16",
+   "the-mist-2007"
+  ]
+ },
+ {
+  "id": "excision-2012",
+  "ru": "Эксцизия",
+  "en": "Excision",
+  "year": 2012,
+  "dir_ru": "Ричард Бейтс-младший",
+  "dir_en": "Richard Bates Jr.",
+  "tags_ru": "Тёмная комедия, Телесный хоррор",
+  "tags_en": "Dark comedy, Body horror",
+  "tone": "red",
+  "h": 140,
+  "r": 3.5,
+  "g": 5,
+  "gn": [
+   "body",
+   "shock"
+  ],
+  "warn_ru": "Очень жестокий финал",
+  "warn_en": "Very violent ending",
+  "dek_ru": "Угловатая девочка-подросток мечтает стать хирургом и втайне готовит операцию.",
+  "dek_en": "An awkward teenage girl dreams of being a surgeon and secretly plans an operation.",
+  "ru_p": [
+   "Полина учится в школе, где её не любят, и живёт с матерью, которая пытается сделать из неё образцовую дочь. Девочка ведёт дневник, грезит кровавыми фантазиями и мечтает о медицине. Её младшая сестра Грейс страдает муковисцидозом, и именно к ней Полина привязана больше всех.",
+   "Фильм сочетает чёрный юмор, гротескные сны и бытовую злость. Аннали Эшфорд играет Полину так, что мы то смеёмся, то съёживаемся. В эпизодах появляются известные лица, например Траси Лордз.",
+   "Развязка отсылает к понятию «операции» буквально и очень жестока. Она заставляет задуматься, где между хорошими намерениями и безумием проходит граница.",
+   "Это неприятное, умное кино для зрителей с крепкими нервами."
+  ],
+  "en_p": [
+   "Pauline attends a school where she is disliked and lives with a mother who tries to make her a model daughter. The girl keeps a diary, dreams bloody fantasies and wants to be in medicine. Her younger sister Grace has cystic fibrosis, and Pauline is more attached to her than to anyone.",
+   "The film mixes black humour, grotesque dreams and domestic anger. AnnaLynne McCord plays Pauline so that we alternately laugh and shrink. Familiar faces appear in the cast, such as Traci Lords.",
+   "The climax takes the idea of an operation literally and is very cruel. It makes one wonder where the line runs between good intentions and madness.",
+   "It is an unpleasant, clever film for viewers with strong nerves."
+  ],
+  "related": [
+   "maniac",
+   "raw",
+   "society",
+   "titane"
+  ]
+ },
+ {
+  "id": "spring-2014",
+  "ru": "Весна",
+  "en": "Spring",
+  "year": 2014,
+  "dir_ru": "Джастин Бенсон, Аарон Мурхед",
+  "dir_en": "Justin Benson, Aaron Moorhead",
+  "tags_ru": "Романтический хоррор, Монстр",
+  "tags_en": "Romantic horror, Creature",
+  "tone": "teal",
+  "h": 140,
+  "r": 4,
+  "g": 2,
+  "gn": [
+   "creature",
+   "scifi"
+  ],
+  "dek_ru": "Американец бежит от проблем в Италию и влюбляется в женщину, у которой есть тайна.",
+  "dek_en": "An American flees his problems to Italy and falls in love with a woman who has a secret.",
+  "ru_p": [
+   "Эван теряет мать, работу и ощущение, что его что-то держит дома. Он улетает в Италию, находит подённую работу на ферме и встречает Луизу, умную и немного странную студентку. Между ними вспыхивает чувство, но Луиза то исчезает, то меняется.",
+   "Режиссёры снимают итальянский юг с прекрасными видами и почти не торопятся, чтобы мы успели привязаться к героям. Монстр приходит как часть истории любви, а не наоборот.",
+   "Сюжет вращается вокруг вопроса, можно ли принять другого таким, какой он есть, даже если он не человек. Это нежно и вместе с тем страшно, и одно не мешает другому.",
+   "Для тех, кто любит гибрид романтики и фантастики. Хорошая находка для зрителей, которым надоели монстры без характера."
+  ],
+  "en_p": [
+   "Evan loses his mother, his job and any sense that something keeps him at home. He flies to Italy, finds casual work on a farm and meets Louise, a clever and slightly odd student. A feeling sparks between them, but Louise keeps vanishing or changing.",
+   "The directors shoot the Italian south with beautiful views and take their time so that we can grow attached to the characters. The monster arrives as part of a love story, not the other way round.",
+   "The plot turns on the question of whether you can accept another as they are, even if they are not human. It is tender and frightening at once, and neither spoils the other.",
+   "For those who love a hybrid of romance and science fiction. A good find for viewers tired of monsters without character."
+  ],
+  "related": [
+   "annihilation-2018",
+   "n2undertheskin13",
+   "titane",
+   "thelma"
+  ]
+ }
 ]
