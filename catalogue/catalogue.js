@@ -1,8 +1,8 @@
-import {loadCatalogue, matchTitles, normalize} from '../film-library.js?v=3';
+import {letterboxdFilmURL, loadCatalogue, matchTitles, normalize} from '../film-library.js?v=4';
 
 const base = '/horror-aesthetic/';
 const pageSize = 30;
-const filterKeys = ['q', 'country', 'decade', 'year', 'genre', 'coverage', 'diary', 'sort'];
+const filterKeys = ['q', 'country', 'decade', 'year', 'genre', 'coverage', 'source', 'diary', 'sort'];
 
 export function catalogueFilters(params) {
   return Object.fromEntries(filterKeys.map(key => [key, params.get(key) || '']));
@@ -19,6 +19,11 @@ function link(label, href, className) {
   const element = node('a', className, label);
   element.href = href;
   return element;
+}
+
+export function letterboxdLink(film, language, className = 'wc-secondary') {
+  const url = letterboxdFilmURL(film);
+  return url ? link(language === 'ru' ? 'На Letterboxd' : 'On Letterboxd', url, className) : null;
 }
 
 function catalogueFilms(rows) {
@@ -162,6 +167,8 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
   select('genre', t('Поджанр', 'Subgenre'), [['', t('Все поджанры', 'All subgenres')], ...sortLabels(genres)]);
   select('coverage', t('Рецензии', 'Reviews'), [['', t('Все фильмы', 'All films')],
     ['editorial', t('С рецензией редакции', 'With an editorial review')]]);
+  select('source', t('Кинобаза', 'Film database'), [['', t('Все карточки', 'All films')],
+    ['letterboxd', t('Есть на Letterboxd', 'Listed on Letterboxd')]]);
   select('diary', t('Мои отметки', 'My activity'), [['', t('Любые отметки', 'Any activity')],
     ['unseen', t('Не смотрел', 'Unwatched')], ['seen', t('Смотрел', 'Watched')],
     ['want', t('Хочу посмотреть', 'Watchlist')], ['liked', t('Нравится', 'Liked')],
@@ -239,7 +246,7 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
     clearTimeout(queryTimer);
     if (!host.isConnected) return;
     const criteria = Object.fromEntries(filterKeys.map(key => [key, fields[key].value.trim()]));
-    const {q, country, decade, year, genre, coverage, diary: activity, sort} = criteria;
+    const {q, country, decade, year, genre, coverage, source, diary: activity, sort} = criteria;
     marks = diaryReady ? diary.all() : {};
     const candidates = films.filter(film =>
       (!country || film.countries.some(label => label[0] === country)) &&
@@ -247,6 +254,7 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
       (!year || film.year === Number(year)) &&
       (!genre || film.genres.some(label => label[0] === genre)) &&
       (!coverage || film.review) &&
+      (!source || film.letterboxd) &&
       (!activity || activityPredicates[activity](entryFor(film))));
     if (q) {
       const candidateIds = new Set(candidates.map(film => film.id));
@@ -349,6 +357,8 @@ async function mountFilm(host, id, language, listUrl) {
   }
   actions.append(link(t('Рецензии зрителей', 'Viewer reviews'),
     base + 'film-reviews/?film=' + encodeURIComponent(film.id), 'wc-secondary'));
+  const external = letterboxdLink(film, language);
+  if (external) actions.append(external);
   body.append(actions);
   if (film.source && /^Q\d+$/.test(film.source)) {
     body.append(link(t('Данные о фильме на Wikidata', 'Film metadata on Wikidata'),
