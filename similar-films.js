@@ -256,7 +256,7 @@ export function mountReviewRecommendations(anchor, id) {
   jump.href = href;
   const aiUrl = new URL(href);
   aiUrl.searchParams.set('mode', 'ai');
-  const aiPicks = element('a', 'ha-similar-open-review');
+  const aiPicks = element('a', 'ha-ai-open-review');
   aiPicks.href = aiUrl;
   const map = new URL('connections/', base);
   map.searchParams.set('film', id);
@@ -277,7 +277,7 @@ export function mountReviewRecommendations(anchor, id) {
 
   const stylesheet = element('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('similar-films.css?v=4', base);
+  stylesheet.href = new URL('similar-films.css?v=5', base);
   document.head.append(stylesheet);
 
   const root = document.documentElement;
