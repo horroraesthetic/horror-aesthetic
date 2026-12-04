@@ -83,3 +83,23 @@ test('a corrected release year keeps the existing catalogue and review links', a
   await expect(page).toHaveURL(/\?year=2018$/);
   await expect(page.getByRole('combobox', { name: 'Год выпуска' })).toHaveValue('2018');
 });
+
+test('a new Letterboxd-linked film is available in both catalogues', async ({ page }) => {
+  const search = 'A Terrible Night 1896';
+  const letterboxd = 'https://letterboxd.com/film/a-terrible-night/';
+  await page.goto('./catalogue/?source=letterboxd&q=' + encodeURIComponent(search));
+  await expect(page.getByRole('combobox', { name: 'Кинобаза' })).toHaveValue('letterboxd');
+  const result = page.locator('.wc-film');
+  await expect(result).toHaveCount(1);
+  await result.click();
+  await expect(page.getByRole('heading', { name: 'Ужасная ночь', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'На Letterboxd' })).toHaveAttribute('href', letterboxd);
+  await page.getByRole('link', { name: 'Все фильмы' }).click();
+  await expect(page.getByRole('combobox', { name: 'Кинобаза' })).toHaveValue('letterboxd');
+
+  await page.goto('./app/#catalogue/source=letterboxd&q=' + encodeURIComponent(search));
+  await expect(result).toHaveCount(1);
+  await result.click();
+  await expect(page.getByRole('heading', { name: 'Ужасная ночь', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'На Letterboxd' })).toHaveAttribute('href', letterboxd);
+});

@@ -28,7 +28,8 @@ export function loadCatalogue() {
         const films = new Map(rows.map(([id, en, ru, year, review, director, metadata = []]) => [
           id, {id, en, ru, year, review, director, aliases: filmAliases(id),
             source: metadata[0], countries: metadata[1] || [], genres: metadata[2] || [],
-            original: metadata[3] || '', directorRu: metadata[4] || ''},
+            original: metadata[3] || '', directorRu: metadata[4] || '',
+            letterboxd: metadata[5] || ''},
         ]));
         for (const {id, ru, en, y} of updates.films || []) {
           if (!id || !en || !y || films.has(id)) continue;
@@ -44,6 +45,11 @@ export function loadCatalogue() {
 export function catalogueLink(id) {
   if (/^wd\d+$/.test(id)) return base + 'catalogue/?film=' + encodeURIComponent(id);
   return base + '?film=' + encodeURIComponent(id) + '#catalog';
+}
+
+export function letterboxdFilmURL(film) {
+  const slug = film.letterboxd;
+  return slug && /^[a-z0-9][a-z0-9-]*$/.test(slug) ? 'https://letterboxd.com/film/' + slug + '/' : '';
 }
 
 function oneEdit(a, b) {

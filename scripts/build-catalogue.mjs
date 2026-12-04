@@ -64,6 +64,8 @@ const world = JSON.parse(read('data/world-catalogue.json'));
 const titleKey = title => normalize(title.replace(/\s*\(\d{4}\)\s*$/, ''));
 const keysFor = (...titles) => [...new Set(titles.filter(Boolean).map(titleKey).filter(Boolean))];
 const worldTitles = new Map();
+const allWorldTitles = new Map();
+const supplements = new Set(world.letterboxdAdded || []);
 const dated = new Map();
 const undated = new Map();
 function index(map, key, value) {
@@ -77,13 +79,17 @@ for (const row of films.values()) {
   }
 }
 for (const [qid, en, ru, , , , , , original] of world.films) {
-  for (const key of keysFor(en, ru, original)) index(worldTitles, key, qid);
+  for (const key of keysFor(en, ru, original)) {
+    if (!supplements.has(qid)) index(worldTitles, key, qid);
+    index(allWorldTitles, key, qid);
+  }
 }
 const matchingDirector = (existing, en, ru) => existing && [en, ru].some(names =>
   keysFor(...names.split(',')).includes(normalize(existing)));
 for (const [qid, en, ru, year, director, directorRu, countries, genres, original] of world.films) {
   const id = 'wd' + qid.slice(1);
   const keys = keysFor(en, ru, original);
+  const knownTitles = supplements.has(qid) ? allWorldTitles : worldTitles;
   const sameYear = keys.flatMap(key => [...(dated.get(year + ':' + key) || [])]);
   const adjacentYears = keys.flatMap(key => [year - 1, year + 1]
     .flatMap(y => [...(dated.get(y + ':' + key) || [])]));
@@ -94,11 +100,12 @@ for (const [qid, en, ru, year, director, directorRu, countries, genres, original
   if (reviewedImport) candidates.add(reviewedImport);
   const metadata = [qid, countries.map(id => [id, ...world.countries[id]]),
     genres.map(id => [id, ...world.genres[id]]), original, directorRu];
+  if (world.letterboxd?.[qid]) metadata.push(world.letterboxd[qid]);
   for (const key of keys) {
-    if (key.length < 9 || worldTitles.get(key).size !== 1) continue;
+    if (key.length < 9 || knownTitles.get(key).size !== 1) continue;
     for (const row of undated.get(key) || []) {
-      if (!row[6] && keysFor(row[1], row[2]).every(alias => !worldTitles.has(alias) ||
-        (worldTitles.get(alias).size === 1 && worldTitles.get(alias).has(qid)))) candidates.add(row);
+      if (!row[6] && keysFor(row[1], row[2]).every(alias => !knownTitles.has(alias) ||
+        (knownTitles.get(alias).size === 1 && knownTitles.get(alias).has(qid)))) candidates.add(row);
     }
   }
   const available = [...candidates].filter(row => !row[6]);

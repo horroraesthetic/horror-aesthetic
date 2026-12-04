@@ -95,7 +95,7 @@
  }
  function prepare(){
   if(preparing)return preparing;
-  preparing=import("/horror-aesthetic/film-library.js?v=3").then(module=>module.loadCatalogue()).then(rows=>{
+  preparing=import("/horror-aesthetic/film-library.js?v=4").then(module=>module.loadCatalogue()).then(rows=>{
    for(const film of rows){
     catalogue.set(film.id,film);
     if(film.review)catalogue.set(film.review,film);

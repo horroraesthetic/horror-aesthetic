@@ -167,7 +167,7 @@
    "../yokai.js?v=9","../yokai-hd.js?v=9","../yokai.css?v=4",
    "film-matcher.js?v=1","../similar-films.js?v=3","../similar/ai-picker.js?v=2",
    "../film-finder.js?v=1","../film-library.js?v=2","../similar-films.js?v=4","../film-finder.css?v=1",
-   "../film-library.js?v=3","../data/catalogue.json","../catalogue/catalogue.js?v=2","../catalogue/catalogue.css?v=2",
+   "../film-library.js?v=4","../data/catalogue.json","../catalogue/catalogue.js?v=3","../catalogue/catalogue.css?v=2",
    "../img/ha-film-database-hero.webp",
    "../film-lists.js?v=2","../film-list-store.js?v=2","../film-lists.css?v=1",
    "../data/curated-collections.json","../data/world-horror-filters.json",
@@ -374,10 +374,12 @@
   var el=$("#fd");
   if(!el)return;
   var metadata=D.film(sl),facetHost=$("#film-catalogue-facets");
-  if(metadata&&facetHost)import("../catalogue/catalogue.js?v=2").then(function(module){
+  if(metadata&&facetHost)import("../catalogue/catalogue.js?v=3").then(function(module){
    if(!facetHost.isConnected)return;
    var facets=module.catalogueFacets(metadata,lang(),function(params){return "#catalogue/"+params});
    if(facets)facetHost.append(facets);
+   var external=module.letterboxdLink(metadata,lang(),"btn");
+   if(external)facetHost.append(external);
   }).catch(function(){});
   if(!BY[sl]){
    var film=D.film(sl);
@@ -506,7 +508,7 @@
    A.innerHTML='<div id="app-catalogue" class="world-catalogue"><p role="status">'+
     T("Загружаем каталог…","Loading the catalogue…")+'</p></div>';
    var catalogueHost=$("#app-catalogue");
-   viewLoad=import("../catalogue/catalogue.js?v=2").then(function(module){
+   viewLoad=import("../catalogue/catalogue.js?v=3").then(function(module){
     if(!catalogueHost.isConnected)return;
     if(arg&&!catalogueEntries.has(entry.id)){
      catalogueEntries.set(entry.id,module.catalogueFilters(new URLSearchParams(arg)));
