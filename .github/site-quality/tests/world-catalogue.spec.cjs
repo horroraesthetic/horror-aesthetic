@@ -103,3 +103,53 @@ test('a new Letterboxd-linked film is available in both catalogues', async ({ pa
   await expect(page.getByRole('heading', { name: 'Ужасная ночь', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'На Letterboxd' })).toHaveAttribute('href', letterboxd);
 });
+
+test('catalogue AI only ranks films in the current filters and clears stale picks', async ({ page }) => {
+  const guide = 'https://horror-guide.phenomenonevil.workers.dev/';
+  let prompt;
+  await page.route(guide, async route => {
+    prompt = route.request().postDataJSON();
+    await route.fulfill({json: {codes: ['F2', 'F99', 'F1', 'F1']}});
+  });
+  await page.goto('./catalogue/?country=Q17&year=2025');
+  const panel = page.locator('.wc-ai');
+  await panel.getByText('Подбор с ИИ', {exact:true}).click();
+  await panel.getByRole('textbox').fill('Посоветуй фильмы на вечер');
+  expect(prompt).toBeUndefined();
+  await panel.getByRole('button', {name:'Подобрать', exact:true}).click();
+  await expect(panel.getByRole('heading', {name:'Выбор ИИ'})).toBeVisible();
+  const rows = prompt.ctx.split('\n');
+  expect(prompt.mode).toBe('rank');
+  expect(rows.length).toBeGreaterThanOrEqual(2);
+  expect(rows.every(row => /\(2025\)/.test(row) && /J-Horror|Японский хоррор/.test(row))).toBe(true);
+  await expect(panel.locator('.wc-film')).toHaveCount(2);
+  await expect(panel.locator('.wc-film').first()).toHaveAttribute('href', /country=Q17&year=2025&film=/);
+  await page.getByRole('combobox', {name:'Год выпуска'}).selectOption('2024');
+  await expect(panel.locator('.wc-film')).toHaveCount(0);
+  await expect(panel.getByRole('status')).toContainText('Фильтры изменились');
+});
+
+test('the Android catalogue-only film picks fall back to real films', async ({ page }) => {
+  const guide = 'https://horror-guide.phenomenonevil.workers.dev/';
+  let prompt;
+  await page.route(guide, async route => {
+    prompt = route.request().postDataJSON();
+    await route.fulfill({status: 503, json: {error:'unavailable'}});
+  });
+  await page.goto('./app/#film/wd133844433');
+  const panel = page.locator('.wc-ai');
+  await panel.getByText('Похожие фильмы с ИИ', {exact:true}).click();
+  await panel.getByRole('button', {name:'Подобрать', exact:true}).click();
+  await expect(panel.getByRole('heading', {name:'Подборка каталога'})).toBeVisible();
+  expect(prompt.q).toContain('Qodrat 2 (2025)');
+  expect(prompt.ctx).not.toMatch(/^F\d+ Qodrat 2 \(2025\)/m);
+  await expect(panel.locator('.wc-film').first()).toHaveAttribute('href', /^#film\//);
+});
+
+test('the editorial review opens AI picks with that film selected', async ({ page }) => {
+  await page.goto('./reviews/kairo.html');
+  await page.getByRole('link', {name:'Подобрать с ИИ', exact:true}).click();
+  await expect(page).toHaveURL(/\/similar\/\?film=kairo&mode=ai$/);
+  await expect(page.locator('#similar-ai-panel')).toBeVisible();
+  await expect(page.locator('#similar-ai-source-name')).toContainText('Пульс');
+});

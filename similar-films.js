@@ -254,6 +254,10 @@ export function mountReviewRecommendations(anchor, id) {
   href.searchParams.set('film', id);
   const jump = element('a', 'ha-similar-open-review');
   jump.href = href;
+  const aiUrl = new URL(href);
+  aiUrl.searchParams.set('mode', 'ai');
+  const aiPicks = element('a', 'ha-similar-open-review');
+  aiPicks.href = aiUrl;
   const map = new URL('connections/', base);
   map.searchParams.set('film', id);
   const connections = element('a', 'ha-connection-open-review');
@@ -263,7 +267,7 @@ export function mountReviewRecommendations(anchor, id) {
   const addToList = element('a', 'ha-list-open-review');
   addToList.href = lists;
   const links = element('div', 'ha-similar-review-links');
-  links.append(jump, connections, addToList);
+  links.append(jump, aiPicks, connections, addToList);
   const heading = anchor.parentElement.querySelector('h1');
   const synopsis = anchor.parentElement.querySelector('.dek');
   (synopsis || heading)?.after(links);
@@ -282,6 +286,7 @@ export function mountReviewRecommendations(anchor, id) {
     const language = (root.dataset.l || root.lang).startsWith('ru') ? 'ru' : 'en';
     const title = language === 'ru' ? 'Похожие фильмы' : 'Similar films';
     jump.textContent = title;
+    aiPicks.textContent = language === 'ru' ? 'Подобрать с ИИ' : 'Find films with AI';
     connections.textContent = language === 'ru' ? 'Карта связей' : 'Film connections';
     addToList.textContent = language === 'ru' ? 'Добавить в список' : 'Add to a list';
     if (!matches.length) return;

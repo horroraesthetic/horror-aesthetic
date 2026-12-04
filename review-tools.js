@@ -218,7 +218,7 @@
     }
     const related = slug && wrap.querySelector('.rel');
     if (related) {
-      import('./similar-films.js?v=5').then(module => module.mountReviewRecommendations(related, slug)).catch(() => {});
+      import('./similar-films.js?v=6').then(module => module.mountReviewRecommendations(related, slug)).catch(() => {});
     }
     if (slug && heading) {
       import('./viewer-reviews.js?v=1').then(async module => {
