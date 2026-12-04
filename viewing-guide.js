@@ -1,20 +1,8 @@
 import {element, filmName, filmPoster, loadFilmIndex, reviewURL} from './similar-films.js?v=5';
-import {loadGuides, getDiary, paceLabels, watchlistButton} from './viewing-data.js?v=1';
+import {loadGuides, getDiary, paceLabels, motifLabels as labels, watchlistButton} from './viewing-data.js?v=2';
 
 const base = new URL('./', import.meta.url);
 const sizes = [70, 90, 100, 120];
-const labels = {
-  technology: ['Техно-хоррор', 'Techno-horror'], ghosts: ['Призраки', 'Ghosts'],
-  curses: ['Проклятия', 'Curses'], isolation: ['Изоляция', 'Isolation'],
-  home: ['Зловещий дом', 'Uncanny homes'], family: ['Семейный кошмар', 'Family horror'],
-  found: ['Найденная плёнка', 'Found footage'], rituals: ['Обряды и культы', 'Rituals and cults'],
-  paranoia: ['Паранойя', 'Paranoia'], body: ['Боди-хоррор', 'Body horror'],
-  surreal: ['Сюрреализм', 'Surreal horror'], comedy: ['Чёрный юмор', 'Dark comedy'],
-  possession: ['Одержимость', 'Possession'], creatures: ['Чудовища', 'Creatures'],
-  gothic: ['Готика', 'Gothic horror'], survival: ['Выживание', 'Survival'],
-  outbreak: ['Эпидемии', 'Outbreaks'], bereavement: ['Утрата', 'Grief'],
-  doubles: ['Двойники', 'Doubles'], slasher: ['Убийца и преследование', 'Killers and pursuit'],
-};
 const paces = paceLabels;
 const warnings = {
   'child-harm': ['Насилие над детьми или угроза детям', 'Child harm or endangerment'],

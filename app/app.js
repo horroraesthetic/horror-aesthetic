@@ -212,6 +212,7 @@
   '<h2 class="sh">'+T("Что посмотреть","What to watch")+'</h2><div class="app-route-grid">'+
     appLink('#lists','Подборки','Collections','list')+
     appLink('../similar/?mode=ai&from=app','ИИ-подбор','AI picks','film')+
+    appLink('../double-feature/?programme=today&from=app','Сеанс дня','Today’s double feature','film')+
     appLink('../blind/?from=app','Слепой сеанс','Blind screening','eye')+
     appLink('../connections/?from=app','Карта связей','Film connections','book')+'</div>'+
   (NIGHT?NIGHT.dailyCard():"")+

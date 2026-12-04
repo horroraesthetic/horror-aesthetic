@@ -18,6 +18,19 @@ export const paceLabels = {
   fast: ['Быстрый', 'Fast'],
 };
 
+export const motifLabels = {
+  technology: ['Техно-хоррор', 'Techno-horror'], ghosts: ['Призраки', 'Ghosts'],
+  curses: ['Проклятия', 'Curses'], isolation: ['Изоляция', 'Isolation'],
+  home: ['Зловещий дом', 'Uncanny homes'], family: ['Семейный кошмар', 'Family horror'],
+  found: ['Найденная плёнка', 'Found footage'], rituals: ['Обряды и культы', 'Rituals and cults'],
+  paranoia: ['Паранойя', 'Paranoia'], body: ['Боди-хоррор', 'Body horror'],
+  surreal: ['Сюрреализм', 'Surreal horror'], comedy: ['Чёрный юмор', 'Dark comedy'],
+  possession: ['Одержимость', 'Possession'], creatures: ['Чудовища', 'Creatures'],
+  gothic: ['Готика', 'Gothic horror'], survival: ['Выживание', 'Survival'],
+  outbreak: ['Эпидемии', 'Outbreaks'], bereavement: ['Утрата', 'Grief'],
+  doubles: ['Двойники', 'Doubles'], slasher: ['Убийца и преследование', 'Killers and pursuit'],
+};
+
 export async function getDiary() {
   if (!window.HA_DIARY) await import('./diary.js?v=14');
   return await window.HA_DIARY?.ready() ? window.HA_DIARY : null;
