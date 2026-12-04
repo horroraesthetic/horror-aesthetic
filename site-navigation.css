@@ -218,7 +218,11 @@ body.ha-route-ready:has(.ha-route-shell[data-mode="app"]) :is(.ha-cinema-toggle,
   :root:has(.ha-route-shell) { scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px)); }
   body.ha-route-ready { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)) !important; }
   body.ha-route-ready :is(.ha-cinema-toggle, .ha-shelf-trigger, #ga-fab, .ha-back-top) { display: none !important; }
-  body.ha-route-ready #toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important; }
+  body.ha-route-ready #toast {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+    transform: translateX(-50%);
+    transition: opacity .25s ease;
+  }
   .ha-route-list-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 360px) {
