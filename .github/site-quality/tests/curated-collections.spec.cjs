@@ -39,7 +39,7 @@ test('the world horror collection displays the same artwork on the web and in th
   const image = new RegExp('/img/posters/' + slug + '-archive\\.webp$');
 
   await page.goto('./collections/world-horror.html');
-  await expect(page.locator('.ha-world-posters img')).toHaveCount(252);
+  await expect(page.locator('.ha-world-posters img')).toHaveCount(264);
   const websiteFilm = page.locator('.ha-world-posters a[href="../reviews/' + slug + '.html"]');
   await expect(websiteFilm.locator('img')).toHaveAttribute('src', image);
   await websiteFilm.click();
@@ -48,7 +48,7 @@ test('the world horror collection displays the same artwork on the web and in th
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', image);
 
   await page.goto('./app/#collection/world-horror');
-  await expect(page.locator('#cg .pc img')).toHaveCount(252);
+  await expect(page.locator('#cg .pc img')).toHaveCount(264);
   const appFilm = page.locator('#cg a[href="#film/' + slug + '"]');
   await expect(appFilm.locator('img')).toHaveAttribute('src', image);
   await appFilm.click();
@@ -73,28 +73,28 @@ test('the world horror filters find bilingual titles and keep selections when re
   await expect(websiteFilms.locator('a[href="../reviews/wd77999190.html"]')).toBeVisible();
   await query.fill('Friendly Beast 2017');
   await expect(websiteFilms).toHaveCount(1);
-  await expect(filters.getByRole('status')).toHaveText('1 of 252 films');
+  await expect(filters.getByRole('status')).toHaveText('1 of 264 films');
   await query.fill('Achoura');
-  await expect(filters.getByRole('status')).toHaveText('0 of 252 films');
+  await expect(filters.getByRole('status')).toHaveText('0 of 264 films');
   await country.selectOption('France');
   await expect(websiteFilms.locator('a[href="../reviews/wd107577449.html"]')).toBeVisible();
   await filters.getByRole('button', { name: 'Clear' }).click();
-  await expect(websiteFilms).toHaveCount(252);
+  await expect(websiteFilms).toHaveCount(264);
   if (isMobile) {
     expect(await filters.evaluate(form => form.scrollWidth)).toBeLessThanOrEqual(320);
   }
 
   await page.goto('./app/#collection/world-horror');
   await country.selectOption('Japan');
-  await query.fill('Озеро Дракулы 1971');
+  await query.fill('Звон 2024');
   const appFilms = page.locator('#cg .pc:not([hidden])');
   await expect(appFilms).toHaveCount(1);
   await appFilms.click();
-  await expect(page).toHaveURL(/#film\/wd11416975$/);
-  await expect(page.locator('.fp img')).toHaveAttribute('src', /wd11416975-archive\.webp$/);
-  await expect(page.getByRole('link', { name: 'Read the full review' })).toHaveAttribute('href', '#review/wd11416975');
+  await expect(page).toHaveURL(/#film\/wd124355779$/);
+  await expect(page.locator('.fp img')).toHaveAttribute('src', /wd124355779-archive\.webp$/);
+  await expect(page.getByRole('link', { name: 'Read the full review' })).toHaveAttribute('href', '#review/wd124355779');
   await page.getByRole('link', { name: 'Back to collection', exact: true }).click();
-  await expect(query).toHaveValue('Озеро Дракулы 1971');
+  await expect(query).toHaveValue('Звон 2024');
   await expect(country).toHaveValue('Japan');
   await expect(appFilms).toHaveCount(1);
 });
