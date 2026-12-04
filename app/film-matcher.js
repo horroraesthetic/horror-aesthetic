@@ -1,5 +1,6 @@
 import {createFilmIndex, element, filmName, recommendFilms} from '../similar-films.js?v=3';
-import {resolveGuideFilms} from '../similar/ai-picker.js?v=2';
+import {resolveGuideFilms} from '../similar/ai-picker.js?v=3';
+import {watchlistButton} from '../viewing-data.js?v=1';
 
 let index;
 let indexedCollections;
@@ -46,7 +47,8 @@ export function mountFilmMatcher(host, {rows, collections, posters, gore, id, la
   input.id = 'app-matcher-prompt';
   input.rows = 2;
   input.maxLength = 200;
-  input.placeholder = t('Например, без жести или больше мистики', 'For example, less gore or more mystery');
+  input.placeholder = t('Например, до 100 минут, без жести и только то, что я ещё не смотрел',
+    'For example, under 100 minutes, with little gore, that I haven’t seen');
   label.htmlFor = input.id;
   const reference = element('p', 'app-matcher-reference',
     t('На основе фильма «' + filmName(film, language) + '»', 'Based on “' + filmName(film, language) + '”'));
@@ -83,13 +85,30 @@ export function mountFilmMatcher(host, {rows, collections, posters, gore, id, la
     input.readOnly = submit.disabled = false;
     form.setAttribute('aria-busy', 'false');
     if (!result.matches.length) {
-      status.textContent = t('В архиве нет фильмов с такими условиями.', 'No films in the archive meet these conditions.');
+      status.textContent = result.outcome === 'unavailable' ?
+        t('Не удалось проверить условия. Попробуй ещё раз.', 'Could not verify the requested conditions. Try again.') :
+        t('В архиве нет подтверждённых совпадений. Попробуй изменить условия.',
+          'The archive has no confirmed matches. Try adjusting the request.');
       return;
     }
     status.textContent = result.outcome === 'ai' ? '' : t('ИИ не смог выбрать фильмы.', 'AI could not pick films.');
     const heading = element('h3', '', result.outcome === 'ai' ?
       t('Выбор ИИ', 'AI picks') : t('Подборка из архива', 'Archive picks'));
-    output.append(heading, row(result.matches));
+    const films = row(result.matches);
+    const diary = window.HA_DIARY;
+    if (diary) {
+      [...films.children].forEach((link, index) => {
+        const {film: match} = result.matches[index];
+        const save = watchlistButton(diary, match.id, filmName(match, language), language, () => {
+          status.textContent = t('Не удалось сохранить отметку.', 'Could not save your selection.');
+        });
+        const item = element('div', 'app-matcher-pick');
+        save.className = 'btn';
+        link.replaceWith(item);
+        item.append(link, save);
+      });
+    }
+    output.append(heading, films);
   });
   host.replaceChildren(title, controls, related, ai);
   switchMode(false);

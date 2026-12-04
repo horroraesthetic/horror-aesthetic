@@ -1,0 +1,11 @@
+{
+  "name": "horror-guide",
+  "main": "horror-guide.js",
+  "compatibility_date": "2026-12-04",
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  }
+}

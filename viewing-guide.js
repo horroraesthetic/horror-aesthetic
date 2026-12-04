@@ -1,4 +1,5 @@
 import {element, filmName, filmPoster, loadFilmIndex, reviewURL} from './similar-films.js?v=5';
+import {loadGuides, getDiary, paceLabels, watchlistButton} from './viewing-data.js?v=1';
 
 const base = new URL('./', import.meta.url);
 const sizes = [70, 90, 100, 120];
@@ -14,9 +15,7 @@ const labels = {
   outbreak: ['Эпидемии', 'Outbreaks'], bereavement: ['Утрата', 'Grief'],
   doubles: ['Двойники', 'Doubles'], slasher: ['Убийца и преследование', 'Killers and pursuit'],
 };
-const paces = {
-  slow: ['Медленный', 'Slow burn'], steady: ['Постепенный', 'Steady'], fast: ['Быстрый', 'Fast'],
-};
+const paces = paceLabels;
 const warnings = {
   'child-harm': ['Насилие над детьми или угроза детям', 'Child harm or endangerment'],
   'animal-harm': ['Гибель или жестокое обращение с животными', 'Animal death or cruelty'],
@@ -31,18 +30,6 @@ const warnings = {
 };
 const filterKeys = ['motif', 'country', 'minutes', 'pace', 'tension', 'gore', 'unseen', 'like'];
 const tt = (language, pair) => pair[language === 'ru' ? 0 : 1];
-let guidesPromise;
-
-function loadGuides() {
-  guidesPromise ||= fetch(new URL('data/viewing-guides.json', base)).then(response => {
-    if (!response.ok) throw new Error('Viewing guide unavailable');
-    return response.json();
-  }).catch(error => {
-    guidesPromise = null;
-    throw error;
-  });
-  return guidesPromise;
-}
 
 function style() {
   if (document.getElementById('ha-viewing-style')) return;
@@ -113,11 +100,6 @@ export async function mountViewingGuide(host, {id, language, fromApp = false, go
     tonightURL({like:id}, fromApp), 'ha-viewing-action'));
   host.replaceChildren(section);
   return true;
-}
-
-async function getDiary() {
-  if (!window.HA_DIARY) await import('./diary.js?v=14');
-  return await window.HA_DIARY?.ready() ? window.HA_DIARY : null;
 }
 
 export async function mountTonight(host, {language, index, params, fromApp = false, update}) {
@@ -246,23 +228,10 @@ export async function mountTonight(host, {language, index, params, fromApp = fal
           reasons.map(motif => tt(language, labels[motif])).join(' · ')),
         element('p', 'ha-tonight-note', tt(language, guide.notes)));
       if (diary) {
-        const save = button('', 'ha-viewing-action ha-tonight-save');
-        const updateSave = () => {
-          const status = diary.status(diary.get(film.id));
-          save.textContent = status === 'seen' ? t('Смотрел', 'Watched') :
-            status === 'want' ? t('В списке', 'In watchlist') : t('Хочу посмотреть', 'Watchlist');
-          save.setAttribute('aria-label', save.textContent + ' — ' + filmName(film, language));
-          save.disabled = status === 'seen';
-          save.setAttribute('aria-pressed', String(status === 'want'));
-        };
-        save.addEventListener('click', () => {
-          if (diary.status(diary.get(film.id)) === 'seen') return;
-          if (diary.toggleStatus(film.id, 'want') === false) {
-            count.textContent = t('Не удалось сохранить отметку.', 'Could not save your selection.');
-          }
-          updateSave();
+        const save = watchlistButton(diary, film.id, filmName(film, language), language, () => {
+          count.textContent = t('Не удалось сохранить отметку.', 'Could not save your selection.');
         });
-        updateSave();
+        save.className = 'ha-viewing-action ha-tonight-save';
         copy.append(save);
       }
       item.append(image, copy);

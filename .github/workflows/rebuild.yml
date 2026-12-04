@@ -6,6 +6,9 @@ on:
     paths:
       - 'reviews/**'
       - 'articles/**'
+      - 'scripts/build-*.py'
+      - 'scripts/build-catalogue.mjs'
+      - '.github/workflows/rebuild.yml'
   pull_request:
     branches: [main]
     paths:
@@ -16,6 +19,8 @@ on:
       - 'scripts/check-rebuild-diff.py'
       - 'scripts/test-check-rebuild-diff.py'
       - '.github/workflows/rebuild.yml'
+  schedule:
+    - cron: '23 4 * * *'
   workflow_dispatch:
 
 permissions:
@@ -63,6 +68,8 @@ jobs:
           git diff --check HEAD
           node scripts/build-catalogue.mjs --check
           node scripts/site-audit.mjs
+      - name: Summarize catalogue coverage
+        run: node scripts/catalogue-coverage.mjs >> "$GITHUB_STEP_SUMMARY"
       - name: Package validated changes
         id: package
         run: |
