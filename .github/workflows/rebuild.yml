@@ -102,6 +102,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: write
+      deployments: read
       pages: write
     steps:
       - uses: actions/checkout@v7
@@ -137,10 +138,24 @@ jobs:
             exit 0
           fi
 
-          # Branch-source Pages ignores pushes made with the workflow token.
-          # A later run also repairs a failed request after an otherwise successful push.
-          pages="repos/$GITHUB_REPOSITORY/pages/builds"
           revision="$(git rev-parse HEAD)"
+          api="repos/$GITHUB_REPOSITORY"
+          # A cancelled branch build can remain the latest legacy build even
+          # after a replacement deployment succeeds. Check the deployment first.
+          deployment="$(gh api "$api/deployments?environment=github-pages&sha=$revision&per_page=1" --jq '.[0].id // empty')"
+          if [ -n "$deployment" ]; then
+            state="$(gh api "$api/deployments/$deployment/statuses?per_page=1" --jq '.[0].state // empty')"
+            case "$state" in
+              success|queued|pending|in_progress)
+                echo "Pages deployment for $revision: $state"
+                exit 0
+                ;;
+            esac
+          fi
+
+          # Request a branch build when the revision has no active deployment.
+          # A later run can repair a failed build after a successful push.
+          pages="$api/pages/builds"
           latest="$(gh api "$pages/latest" --jq 'select(.status != "errored") | .commit')"
           if [ "$latest" != "$revision" ]; then
             gh api --method POST "$pages" --jq '{status,url}'
