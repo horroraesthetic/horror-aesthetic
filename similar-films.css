@@ -12,7 +12,7 @@
   unicode-range: U+0400-052F;
 }
 
-.ha-similar-page, .ha-similar-embedded, .ha-similar-open-review, .ha-ai-open-review, .ha-list-open-review, .ha-connection-open-review {
+.ha-similar-page, .ha-similar-open-review, .ha-list-open-review, .ha-connection-open-review {
   --similar-ink: #100b10;
   --similar-bone: #eee5db;
   --similar-dim: #c3aeac;
@@ -28,8 +28,8 @@
   background: radial-gradient(ellipse at 38% -20%, #32121f, transparent 53%), #080609;
   font: 16px/1.5 system-ui, sans-serif;
 }
-.ha-similar-page *, .ha-similar-embedded * { box-sizing: border-box; }
-.ha-similar-page [hidden], .ha-similar-embedded[hidden] { display: none; }
+.ha-similar-page * { box-sizing: border-box; }
+.ha-similar-page [hidden] { display: none; }
 html:lang(ru) .ha-similar-page [lang="en"], html:lang(en) .ha-similar-page [lang="ru"] { display: none; }
 .ha-similar-top, .ha-similar-page main { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
 .ha-similar-top {
@@ -164,7 +164,7 @@ html:lang(ru) .ha-similar-page [lang="en"], html:lang(en) .ha-similar-page [lang
   overflow-wrap: anywhere;
 }
 .ha-similar-selection p { margin: 5px 0; }
-.ha-similar-results h3, #similar-ai-heading, .ha-similar-panel-head h2 {
+.ha-similar-results h3, #similar-ai-heading {
   margin: 22px 0 12px;
   font: 800 clamp(20px, 4vw, 31px)/1.2 var(--similar-display);
 }
@@ -216,7 +216,7 @@ html:lang(ru) .ha-similar-page [lang="en"], html:lang(en) .ha-similar-page [lang
   cursor: pointer;
 }
 .ha-similar-chain:hover { background: #341923; }
-.ha-similar-more, .ha-similar-open-review, .ha-ai-open-review, .ha-list-open-review, .ha-connection-open-review {
+.ha-similar-more, .ha-similar-open-review, .ha-list-open-review, .ha-connection-open-review {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -224,20 +224,11 @@ html:lang(ru) .ha-similar-page [lang="en"], html:lang(en) .ha-similar-page [lang
   font: 600 12px/1.4 var(--similar-mono);
   text-underline-offset: 3px;
 }
-.ha-similar-open-review, .ha-ai-open-review, .ha-list-open-review, .ha-connection-open-review {
+.ha-similar-open-review, .ha-list-open-review, .ha-connection-open-review {
   padding: 8px 13px;
   border: 1px solid var(--similar-line);
   background: var(--similar-ink);
   text-decoration: none;
 }
-.ha-similar-open-review:hover, .ha-ai-open-review:hover, .ha-list-open-review:hover, .ha-connection-open-review:hover, .ha-similar-more:hover { color: var(--similar-bone); }
+.ha-similar-open-review:hover, .ha-list-open-review:hover, .ha-connection-open-review:hover, .ha-similar-more:hover { color: var(--similar-bone); }
 .ha-similar-review-links { display: flex; flex-wrap: wrap; gap: 7px; }
-.ha-similar-embedded { margin-top: 24px; padding-top: 10px; border-top: 1px solid var(--similar-line); }
-.ha-similar-panel-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0 16px;
-}
-.ha-similar-panel-head h2 { color: var(--similar-bone); }
