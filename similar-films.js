@@ -250,14 +250,8 @@ export function recommendationCards(matches, language, choose) {
 }
 
 export function mountReviewRecommendations(anchor, id) {
-  const href = new URL('similar/', base);
-  href.searchParams.set('film', id);
   const jump = element('a', 'ha-similar-open-review');
-  jump.href = href;
-  const aiUrl = new URL(href);
-  aiUrl.searchParams.set('mode', 'ai');
-  const aiPicks = element('a', 'ha-ai-open-review');
-  aiPicks.href = aiUrl;
+  jump.href = '#review-related-films';
   const map = new URL('connections/', base);
   map.searchParams.set('film', id);
   const connections = element('a', 'ha-connection-open-review');
@@ -267,13 +261,13 @@ export function mountReviewRecommendations(anchor, id) {
   const addToList = element('a', 'ha-list-open-review');
   addToList.href = lists;
   const links = element('div', 'ha-similar-review-links');
-  links.append(jump, aiPicks, connections, addToList);
+  links.append(jump, connections, addToList);
   const heading = anchor.parentElement.querySelector('h1');
   const synopsis = anchor.parentElement.querySelector('.dek');
   (synopsis || heading)?.after(links);
-  const panel = element('section', 'ha-similar-embedded');
-  panel.hidden = true;
-  anchor.before(panel);
+  const panel = element('section');
+  panel.id = 'review-related-films';
+  anchor.after(panel);
 
   const stylesheet = element('link');
   stylesheet.rel = 'stylesheet';
@@ -281,37 +275,18 @@ export function mountReviewRecommendations(anchor, id) {
   document.head.append(stylesheet);
 
   const root = document.documentElement;
-  let matches = [];
+  let shelf;
   const paint = () => {
     const language = (root.dataset.l || root.lang).startsWith('ru') ? 'ru' : 'en';
-    const title = language === 'ru' ? 'Похожие фильмы' : 'Similar films';
-    jump.textContent = title;
-    aiPicks.textContent = language === 'ru' ? 'Подобрать с ИИ' : 'Find films with AI';
+    jump.textContent = language === 'ru' ? 'Похожие фильмы' : 'Similar films';
     connections.textContent = language === 'ru' ? 'Карта связей' : 'Film connections';
     addToList.textContent = language === 'ru' ? 'Добавить в список' : 'Add to a list';
-    if (!matches.length) return;
-    panel.setAttribute('aria-label', title);
-    const more = element('a', 'ha-similar-more', language === 'ru' ? 'Открыть подбор' : 'Open film matcher');
-    more.href = href;
-    const head = element('div', 'ha-similar-panel-head');
-    head.append(element('h2', '', title), more);
-    panel.replaceChildren(head, recommendationCards(matches, language));
-    panel.hidden = false;
+    shelf?.localize(language);
+    return language;
   };
   paint();
   new MutationObserver(paint).observe(root, {attributes: true, attributeFilter: ['lang', 'data-l']});
-  const load = () => loadFilmIndex().then(index => {
-    matches = recommendFilms(index, id, 4);
-    paint();
+  import('./related-films.js?v=1').then(({mountRelatedShelf}) => {
+    shelf = mountRelatedShelf(panel, {id, language:paint()});
   }).catch(() => {});
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      load();
-    }, {rootMargin: '350px'});
-    observer.observe(anchor);
-  } else {
-    load();
-  }
 }

@@ -25,10 +25,10 @@ test('world catalogue filters source records and preserves the diary and filter 
   await expect(page.locator('.wc-detail img')).toHaveAttribute('src', /wd3208-archive\.webp$/);
   await expect(page.getByRole('link', { name: 'Читать рецензию' })).toHaveAttribute('href', /reviews\/wd3208\.html$/);
   await expect(page.getByRole('link', { name: 'Рецензии зрителей' })).toHaveAttribute('href', /film=wd3208$/);
-  await page.getByRole('button', { name: 'Хочу посмотреть' }).click();
-  await expect(page.getByRole('button', { name: 'Хочу посмотреть' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Хочу посмотреть', exact:true }).click();
+  await expect(page.getByRole('button', { name: 'Хочу посмотреть', exact:true })).toHaveAttribute('aria-pressed', 'true');
   await page.reload();
-  await expect(page.getByRole('button', { name: 'Хочу посмотреть' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Хочу посмотреть', exact:true })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('link', { name: 'Все фильмы' }).click();
   await expect(page.getByRole('searchbox')).toHaveValue('Alien Raiders');
   await expect(page.getByRole('combobox', { name: 'Страна', exact: true })).toHaveValue('Q30');
@@ -129,7 +129,7 @@ test('catalogue AI only ranks films in the current filters and clears stale pick
   await expect(panel.getByRole('status')).toContainText('Фильтры изменились');
 });
 
-test('the Android catalogue-only film picks fall back to real films', async ({ page }) => {
+test('the Android catalogue-only film automatically shows real films if AI is unavailable', async ({ page }) => {
   const guide = 'https://horror-guide.phenomenonevil.workers.dev/';
   let prompt;
   await page.route(guide, async route => {
@@ -137,21 +137,37 @@ test('the Android catalogue-only film picks fall back to real films', async ({ p
     await route.fulfill({status: 503, json: {error:'unavailable'}});
   });
   await page.goto('./app/#film/wd133844433');
-  const panel = page.locator('.wc-ai');
-  await panel.getByText('Похожие фильмы с ИИ', {exact:true}).click();
-  await panel.getByRole('textbox').fill('Посоветуй индонезийские хорроры похожей атмосферы.');
-  await panel.getByRole('button', {name:'Подобрать', exact:true}).click();
-  await expect(panel.getByRole('heading', {name:'Подборка каталога'})).toBeVisible();
+  const panel = page.locator('#app-related-films');
+  await panel.scrollIntoViewIfNeeded();
+  await expect(panel).toHaveAttribute('data-order','catalogue');
   expect(prompt.q).toContain('Qodrat 2 (2025)');
   expect(prompt.ctx).not.toMatch(/^F\d+ Qodrat 2 \(2025\)/m);
-  expect(prompt.ctx.split('\n').every(row => row.includes('Индонезия'))).toBe(true);
-  await expect(panel.locator('.wc-film').first()).toHaveAttribute('href', /^#film\//);
+  expect(prompt.ctx).toContain('Indonesia');
+  await expect(panel.locator('.ha-shelf-card').first()).toHaveAttribute('href', /^#film\//);
+  await expect(panel.getByRole('textbox')).toHaveCount(0);
 });
 
-test('the editorial review opens AI picks with that film selected', async ({ page }) => {
+test('the editorial review fills a poster shelf at the bottom', async ({ page, isMobile }) => {
+  if (isMobile) await page.setViewportSize({width:320,height:800});
+  const guide = 'https://horror-guide.phenomenonevil.workers.dev/';
+  await page.route(guide, async route => {
+    const prompt = route.request().postDataJSON();
+    expect(prompt.automatic).toBe(true);
+    expect(prompt.q).toContain('(2001)');
+    await route.fulfill({json: {codes: ['F1', 'F3']}});
+  });
   await page.goto('./reviews/kairo.html');
-  await page.getByRole('link', {name:'Подобрать с ИИ', exact:true}).click();
-  await expect(page).toHaveURL(/\/similar\/\?film=kairo&mode=ai$/);
-  await expect(page.locator('#similar-ai-panel')).toBeVisible();
-  await expect(page.locator('#similar-ai-source-name')).toContainText('Пульс');
+  const panel = page.locator('#review-related-films');
+  await panel.scrollIntoViewIfNeeded();
+  await expect(panel).toHaveAttribute('data-order','ai');
+  await expect(panel.locator('.ha-shelf-card')).toHaveCount(6);
+  await expect(panel.locator('.ha-shelf-art img')).toHaveCount(6);
+  await expect(panel.locator('.ha-shelf-reason').first()).toBeVisible();
+  await expect(page.getByRole('link', {name:'Подобрать с ИИ', exact:true})).toHaveCount(0);
+  expect(await panel.evaluate(node => node.previousElementSibling.className)).toBe('rel');
+  if (isMobile) {
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await panel.getByRole('button', {name:'Следующие фильмы'}).click();
+    await expect.poll(() => panel.locator('.ha-shelf-track').evaluate(track => track.scrollLeft)).toBeGreaterThan(0);
+  }
 });

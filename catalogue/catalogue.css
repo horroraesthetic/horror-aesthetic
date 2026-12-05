@@ -143,11 +143,12 @@
   gap: clamp(12px, 3vw, 28px);
   align-items: flex-start;
   padding: clamp(16px, 4vw, 36px);
-  background: #1b1119;
+  background: linear-gradient(118deg, #391923 0%, #21121d 55%, #1b1119 95%);
   border: 1px solid #633240;
+  border-top: 2px solid #bd4d65;
   border-radius: 6px;
 }
-.wc-detail .wc-poster { width: clamp(66px, 20vw, 144px); flex-shrink: 0; }
+.wc-detail .wc-poster { width: clamp(66px, 20vw, 160px); flex-shrink: 0; box-shadow: 0 12px 30px #0a050ab3; }
 .wc-detail-body { min-width: 0; }
 .wc-detail h1 { font-size: clamp(26px, 5vw, 48px); }
 .wc-detail p { margin: 0.65rem 0; }
