@@ -1,5 +1,5 @@
 import {letterboxdFilmURL, loadCatalogue, matchTitles, normalize} from '../film-library.js?v=4';
-import {mountCatalogueAI} from './ai-picks.js?v=2';
+import {mountCatalogueAI} from './ai-picks.js?v=3';
 
 const base = '/horror-aesthetic/';
 const pageSize = 30;
@@ -386,9 +386,11 @@ async function mountFilm(host, id, language, listUrl) {
       'https://www.wikidata.org/wiki/' + film.source, 'wc-source'));
   }
   card.append(body);
-  const ai = node('div');
-  host.replaceChildren(back, card, ai);
-  mountCatalogueAI(ai, {language, reference: film});
+  const related = node('section');
+  host.replaceChildren(back, card, related);
+  import('../related-films.js?v=1').then(({mountRelatedShelf}) => {
+    if (related.isConnected) mountRelatedShelf(related, {id:film.id, reference:film, language});
+  }).catch(() => {});
   const diary = window.HA_DIARY;
   if (!diary || !await diary.ready() || !actions.isConnected) return;
   for (const [value, label] of [['want', t('Хочу посмотреть', 'Watchlist')], ['seen', t('Смотрел', 'Watched')]]) {

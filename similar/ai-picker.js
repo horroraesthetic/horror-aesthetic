@@ -185,6 +185,14 @@ async function askGuide(payload, candidates, signal) {
   return typeof reply === 'string' ? readGuideChoices(reply, candidates) : [];
 }
 
+export function rankRelatedFilms(index, reference, candidates, signal) {
+  const source = index.get(reference);
+  const motifs = source.features.slice(0, 5).map(([, en]) => en).join(', ');
+  const query = 'Rank by shared themes, subgenre and atmosphere.' + (motifs ? ' Reference traits: ' + motifs + '.' : '');
+  const payload = promptFor(index, reference, candidates, query, 'en');
+  return askGuide({...payload, automatic: true}, candidates, signal);
+}
+
 export async function resolveGuideFilms(index, query, selectedId, language, signal) {
   const criteria = constraints(query);
   const [guides, diary] = await Promise.all([

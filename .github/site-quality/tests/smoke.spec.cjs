@@ -77,7 +77,9 @@ test('similar films retain the selected review and distinguish remakes by year',
   await page.addInitScript(() => localStorage.setItem('ha-lang', 'en'));
   await page.goto('./reviews/ringu.html', { waitUntil: 'domcontentloaded' });
   await page.locator('.ha-similar-open-review').click();
-  await expect(page).toHaveURL(/similar\/\?film=ringu$/);
+  await expect(page).toHaveURL(/reviews\/ringu.html#review-related-films$/);
+  await expect(page.locator('#review-related-films').getByRole('heading', {name:'Similar films'})).toBeVisible();
+  await page.goto('./similar/?film=ringu', {waitUntil:'domcontentloaded'});
   await expect(page.locator('#similar-heading')).toHaveText('Ringu');
   await expect(page.locator('.ha-similar-card').first()).toContainText('Pulse');
 
@@ -117,10 +119,9 @@ test('AI picks use archive films and fall back when the guide is unavailable', a
 
 test('AI checks the requested runtime and diary before offering films to save', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('ha-lang', 'ru'));
-  await page.goto('./app/#film/ringu');
-  await page.getByRole('button', {name:'Смотрел', exact:true}).click();
   await page.route('https://horror-guide.phenomenonevil.workers.dev/', route => {
-    const {ctx, mode} = route.request().postDataJSON();
+    const {ctx, mode, automatic} = route.request().postDataJSON();
+    if (automatic) return route.fulfill({json:{codes:['F1']}});
     expect(mode).toBe('rank');
     expect(ctx).not.toContain('Звонок (1998)');
     const minutes = Array.from(ctx.matchAll(/≈ (\d+) мин/g), match => Number(match[1]));
@@ -128,6 +129,8 @@ test('AI checks the requested runtime and diary before offering films to save', 
     expect(minutes.every(value => value <= 100)).toBe(true);
     return route.fulfill({json:{codes:['F1','F1','F99']}});
   });
+  await page.goto('./app/#film/ringu');
+  await page.getByRole('button', {name:'Смотрел', exact:true}).click();
   await page.goto('./similar/?mode=ai');
   await page.locator('#similar-ai-query').fill('Японский хоррор до 100 минут, без жести, который я ещё не смотрел');
   await page.locator('#similar-ai-send').click();
@@ -168,28 +171,26 @@ test('film connections distinguish remakes, directors and motifs', async ({ page
   await expect(page.locator('#connection-title')).toHaveText(/Ringu|Звонок/);
 });
 
-test('the app recommends films and runs the AI picker inside the selected film screen', async ({ page }) => {
+test('the app automatically ranks similar films at the bottom of the selected film screen', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('ha-lang', 'ru'));
   await page.route('https://horror-guide.phenomenonevil.workers.dev/', async route => {
-    const {q, ctx} = route.request().postDataJSON();
-    expect(q).toContain('Звонок (1998)');
-    expect(q.toLowerCase()).toContain('без жести');
-    expect(ctx).not.toContain('Звонок (1998)');
-    await route.fulfill({json: {reply: 'F1 и F99.'}});
+    const {q, ctx, automatic} = route.request().postDataJSON();
+    expect(automatic).toBe(true);
+    if (q.includes('Ringu (1998)')) expect(ctx).not.toMatch(/^F\d+ Ringu \(1998\)/m);
+    await route.fulfill({json: {codes: ['F2', 'F99', 'F2']}});
   });
   await page.goto('./app/#film/ringu', {waitUntil:'domcontentloaded'});
-  const matcher = page.locator('#film-matcher');
-  await expect(matcher.getByRole('heading', {name:'Похожие фильмы'})).toBeVisible();
-  await expect(matcher.locator('a[href="#film/kairo"]')).toContainText('Техно-хоррор');
-  await matcher.getByRole('button', {name:'ИИ-подбор', exact:true}).click();
-  await matcher.getByRole('textbox').fill('Без жести');
-  await matcher.getByRole('button', {name:'Подобрать с ИИ'}).click();
-  const output = matcher.locator('.app-matcher-results');
-  await expect(output.getByRole('heading', {name:'Выбор ИИ'})).toBeVisible();
-  await expect(output.locator('a[href^="#film/"]')).toHaveCount(1);
-  await output.getByRole('link').click();
+  const shelf = page.locator('#app-related-films');
+  await shelf.scrollIntoViewIfNeeded();
+  await expect(shelf).toHaveAttribute('data-order', 'ai');
+  await expect(shelf.getByRole('heading', {name:'Похожие фильмы'})).toBeVisible();
+  await expect(shelf.locator('.ha-shelf-card')).toHaveCount(6);
+  await expect(shelf.locator('a[href="#film/kairo"]')).toContainText('Техно-хоррор');
+  await expect(shelf.getByRole('textbox')).toHaveCount(0);
+  expect(await shelf.evaluate(node => node.previousElementSibling.id)).toBe('film-viewer-reviews');
+  await shelf.locator('.ha-shelf-card').first().click();
   await expect(page).toHaveURL(/\/app\/#film\/(?!ringu$).+$/);
-  await expect(matcher.getByRole('heading', {name:'Похожие фильмы'})).toBeVisible();
+  await expect(shelf.getByRole('heading', {name:'Похожие фильмы'})).toBeVisible();
 });
 
 test('app header search finds a specific release and preserves the watchlist on return', async ({ page }) => {

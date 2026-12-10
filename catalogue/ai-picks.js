@@ -1,5 +1,3 @@
-import {loadCatalogue} from '../film-library.js?v=4';
-
 const base = '/horror-aesthetic/';
 const regionalTags = {Q17: 'japanese horror', Q884: 'korean horror', Q38: 'italian horror'};
 const countryWords = {
@@ -28,7 +26,7 @@ function countryScope(rows, query, normalize) {
   return requested.size ? rows.filter(film => film.countries.some(([id]) => requested.has(id))) : rows;
 }
 
-function catalogueIndex(rows, reference, reviewed, createFilmIndex, normalize) {
+export function catalogueIndex(rows, reference, reviewed, createFilmIndex, normalize) {
   const films = new Map();
   for (const film of rows) {
     const key = film.source || film.id;
@@ -71,21 +69,17 @@ function node(tag, className = '', label = '') {
   return element;
 }
 
-export function mountCatalogueAI(host, {language, reference, getFilms = loadCatalogue, fromApp = false}) {
+export function mountCatalogueAI(host, {language, getFilms, fromApp = false}) {
   const t = (ru, en) => language === 'ru' ? ru : en;
   const box = node('details', 'wc-ai');
-  const summary = node('summary', '', reference ?
-    t('Похожие фильмы с ИИ', 'Similar films with AI') : t('Подбор с ИИ', 'AI picks'));
+  const summary = node('summary', '', t('Подбор с ИИ', 'AI picks'));
   const form = node('form', 'wc-ai-form');
   const label = node('label');
-  label.append(node('span', '', reference ? t('Что важно в подборе?', 'What should the picks match?') :
-    t('Какой хоррор хочется посмотреть?', 'What horror are you looking for?')));
+  label.append(node('span', '', t('Какой хоррор хочется посмотреть?', 'What horror are you looking for?')));
   const input = node('textarea');
   input.rows = 2;
   input.maxLength = 200;
-  input.placeholder = reference ?
-    t('Например, в таком же духе, но до 100 минут', 'For example, the same mood but under 100 minutes') :
-    t('Например, фолк-хоррор с медленным темпом', 'For example, slow-burn folk horror');
+  input.placeholder = t('Например, фолк-хоррор с медленным темпом', 'For example, slow-burn folk horror');
   label.append(input);
   const send = node('button', 'wc-primary', t('Подобрать', 'Find films'));
   send.type = 'submit';
@@ -93,7 +87,7 @@ export function mountCatalogueAI(host, {language, reference, getFilms = loadCata
   const status = node('p', 'wc-ai-status');
   status.setAttribute('role', 'status');
   const results = node('div', 'wc-ai-results');
-  if (!reference) form.prepend(node('p', 'wc-credits',
+  form.prepend(node('p', 'wc-credits',
     t('Подбирает среди фильмов, которые подходят под текущие фильтры и поиск.',
       'Picks from films that match the current filters and search.')));
   box.append(summary, form, status, results);
@@ -154,9 +148,8 @@ export function mountCatalogueAI(host, {language, reference, getFilms = loadCata
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (request) return;
-    const query = input.value.trim() || (reference ?
-      t('Подбери по поджанру и атмосфере исходного фильма.', 'Match this film’s subgenre and mood.') :
-      t('Выбери разные интересные хорроры из этой выборки.', 'Pick a varied set of horror films from this selection.'));
+    const query = input.value.trim() || t('Выбери разные интересные хорроры из этой выборки.',
+      'Pick a varied set of horror films from this selection.');
     const controller = new AbortController();
     request = controller;
     busy(true);
@@ -169,9 +162,8 @@ export function mountCatalogueAI(host, {language, reference, getFilms = loadCata
       const reviewed = await library.loadFilmIndex().catch(() => new Map());
       if (controller.signal.aborted || !host.isConnected) return;
       const candidates = countryScope(rows, query, library.normalize);
-      const index = catalogueIndex(candidates, reference, reviewed, library.createFilmIndex, library.normalize);
-      const referenceId = reference && (reference.review || reference.id);
-      const {matches, outcome} = await resolveGuideFilms(index, query, referenceId, language, controller.signal);
+      const index = catalogueIndex(candidates, null, reviewed, library.createFilmIndex, library.normalize);
+      const {matches, outcome} = await resolveGuideFilms(index, query, null, language, controller.signal);
       if (controller.signal.aborted || !host.isConnected) return;
       status.textContent = ({
         ai: '',
