@@ -2,6 +2,7 @@
 (function(){
  var root=document.documentElement,$=function(s){return document.querySelector(s)},A=$("#app"),D=window.HA_DIARY;
  var NIGHT=null,shownDay="",GR={},PO={},FD=null,COLS=null,FILMS=[],BY=Object.create(null),recent=[],shown=60,filt={g:"",q:"",dec:"",set:"",sort:"rating"};
+ var importedEditorial=null,filmNotes={};
  var clearRelatedShelf=null,clearViewerReviews=null;
  var previousEntry=null,entryNumber=0,entryPrefix=Date.now()+"-",positions=new Map();
  if("scrollRestoration" in history)history.scrollRestoration="manual";
@@ -16,7 +17,7 @@
  function name(f){return lang()==="ru"&&f[2]?f[2]:f[1]}
  function filmTitle(f){return name(f).replace(/\s*\(\d{4}\)\s*$/,"")}
  function pageTitle(title){return '<h1 class="page-title">'+esc(title)+'</h1>'}
- function posterPath(slug){return PO[slug]?"../img/posters/"+encodeURI(PO[slug]):""}
+ function posterPath(slug){return PO[slug]?"../img/posters/"+encodeURI(PO[slug]):importedEditorial?.importedCover(slug,filmNotes)||""}
  function posterImage(path,lazy){return '<img src="'+esc(path)+'" alt="" decoding="async"'+(lazy?' loading="lazy"':'')+'>'}
  function filmInfo(id,entry){
   if(BY[id])return BY[id];
@@ -166,7 +167,8 @@
    "../yokai.js?v=9","../yokai-hd.js?v=9","../yokai.css?v=4",
    "../related-films.js?v=1","../related-films.css?v=1","../similar-films.js?v=3","../similar/ai-picker.js?v=3",
    "../film-finder.js?v=1","../film-library.js?v=2","../similar-films.js?v=4","../film-finder.css?v=1",
-   "../film-library.js?v=4","../data/catalogue.json","../catalogue/catalogue.js?v=9","../catalogue/catalogue.css?v=4",
+   "../film-library.js?v=4","../data/catalogue.json","../catalogue/catalogue.js?v=10","../catalogue/catalogue.css?v=5",
+   "../catalogue/imported-editorial.js?v=1","../data/imported-editorial.json",
    "../catalogue/ai-picks.js?v=3","../similar/ai-picker.js?v=4","../similar/ai-picker.js?v=5",
    "../viewing-data.js?v=1","../viewing-guide.js?v=2","../viewing-guide.css?v=1","../data/viewing-guides.json","../similar-films.js?v=5",
    "../img/ha-film-database-hero.webp","../journeys.css?v=1","../share-links.js?v=1",
@@ -176,6 +178,9 @@
    ...COLL.map(function(c){return c.cover}),...(NIGHT?.storyAssets||[])];
   FILMS.forEach(function(f){urls.push("../reviews/"+f[0]+".html")});
   Object.values(PO).forEach(function(path){urls.push("../img/posters/"+encodeURI(path))});
+  Object.keys(filmNotes).forEach(function(id){
+   var cover=importedEditorial?.importedCover(id,filmNotes);if(cover)urls.push(cover);
+  });
   urls=[...new Set(urls.map(function(url){return new URL(url,location.href).href}))];
   var next=0,done=0,failed=0;
   btn.disabled=true;
@@ -360,6 +365,7 @@
    '<div class="ft">'+(f[5]?'<div class="rt">★ '+esc(f[5])+' / 5</div>':"")+'<h1>'+esc(title)+'</h1>'+
    '<small>'+esc(credits)+'</small>'+(lang()==="ru"&&f[1]!==title?'<small>'+esc(f[1])+'</small>':"")+
    share+'</div></div><div id="fact">'+actHTML(sl)+'</div><div id="app-viewing-guide"></div><div class="world-catalogue" id="film-catalogue-facets"></div>'+
+   '<div class="world-catalogue" id="app-film-facts"></div>'+
    (record.note?'<p class="syn">'+esc(record.note)+'</p>':'')+
    (BY[sl]?'<a class="btn" href="#my-lists/add/'+encodeURIComponent(sl)+'">'+T("Добавить в список","Add to a list")+'</a>'+
     '<div id="film-synopsis"></div>':'')+
@@ -395,13 +401,22 @@
   if(guide&&BY[reviewId])import("../viewing-guide.js?v=2").then(function(module){
    return module.mountViewingGuide(guide,{id:reviewId,language:lang(),fromApp:true,gore:BY[reviewId][8]??GR[reviewId]});
   }).catch(function(){});
-  if(metadata&&facetHost)import("../catalogue/catalogue.js?v=9").then(function(module){
+  if(metadata&&facetHost)import("../catalogue/catalogue.js?v=10").then(function(module){
    if(!facetHost.isConnected)return;
    var facets=module.catalogueFacets(metadata,lang(),function(params){return "#catalogue/"+params});
    if(facets)facetHost.append(facets);
    var external=module.letterboxdLink(metadata,lang(),"btn");
    if(external)facetHost.append(external);
   }).catch(function(){});
+  var imported=filmNotes[metadata?.id||sl],factsHost=$("#app-film-facts");
+  if(imported&&importedEditorial&&factsHost){
+   importedEditorial.renderImportedFacts(factsHost,imported,lang());
+   if(imported.cover&&!PO[sl]){
+    var credit=document.createElement("p");credit.className="wc-art-credit";
+    credit.textContent=T("Обложка каталога HORROR AESTHETIC","HORROR AESTHETIC catalogue artwork");
+    factsHost.append(credit);
+   }
+  }
   mountAppRelated(sl,metadata);
   if(!BY[sl]){
    var film=D.film(sl);
@@ -519,7 +534,7 @@
    A.innerHTML='<div id="app-catalogue" class="world-catalogue"><p role="status">'+
     T("Загружаем каталог…","Loading the catalogue…")+'</p></div>';
    var catalogueHost=$("#app-catalogue");
-   viewLoad=import("../catalogue/catalogue.js?v=9").then(function(module){
+   viewLoad=import("../catalogue/catalogue.js?v=10").then(function(module){
     if(!catalogueHost.isConnected)return;
     if(arg&&!catalogueEntries.has(entry.id)){
      catalogueEntries.set(entry.id,module.catalogueFilters(new URLSearchParams(arg)));
@@ -669,7 +684,10 @@
  document.addEventListener("visibilitychange",refreshDay);
  /* ---------- data ---------- */
  Promise.all([fetch("../data/daily.json").then(function(r){return r.json()}),fetch("../feed-reviews.xml").then(function(r){return r.text()}).catch(function(){return""}),fetch("../data/posters.json").then(function(r){return r.json()}).catch(function(){return{}}),fetch("../data/gore.json").then(function(r){return r.json()}).catch(function(){return{}}),D.ready(),HANightApp.load().catch(function(){return null}),
-  fetch("../data/curated-collections.json").then(function(r){return r.json()}).catch(function(){return []})
+  fetch("../data/curated-collections.json").then(function(r){return r.json()}).catch(function(){return []}),
+  import("../catalogue/imported-editorial.js?v=1").then(function(module){
+   return module.loadImportedEditorial().then(function(notes){importedEditorial=module;filmNotes=notes;});
+  }).catch(function(){})
  ]).then(function(r){
   PO=r[2]||{};GR=r[3]||{};FILMS=r[0];FILMS.forEach(function(f){BY[f[0]]=f});
   if(Array.isArray(r[6]))COLL=COLL.concat(r[6].map(function(c){return {...c,cover:"../"+c.cover}}));

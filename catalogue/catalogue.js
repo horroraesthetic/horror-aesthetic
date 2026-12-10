@@ -1,5 +1,6 @@
 import {letterboxdFilmURL, loadCatalogue, matchTitles, normalize} from '../film-library.js?v=4';
 import {mountCatalogueAI} from './ai-picks.js?v=3';
+import {importedCover, loadImportedEditorial, renderImportedFacts} from './imported-editorial.js?v=1';
 
 const base = '/horror-aesthetic/';
 const pageSize = 30;
@@ -68,10 +69,12 @@ export function catalogueFacets(film, language, hrefFor = params => base + 'cata
   return section;
 }
 
-function poster(film, posters) {
-  if (!film.review || !Object.hasOwn(posters, film.review)) return null;
+function poster(film, posters, notes) {
+  const editorial = posters[film.review] || posters[film.id];
+  const cover = importedCover(film.id, notes);
+  if (!editorial && !cover) return null;
   const image = node('img', 'wc-poster');
-  image.src = base + 'img/posters/' + encodeURIComponent(posters[film.review]);
+  image.src = editorial ? base + 'img/posters/' + encodeURIComponent(editorial) : cover;
   image.alt = '';
   image.width = 120;
   image.height = 180;
@@ -197,7 +200,7 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
   attribution.append(source);
   host.append(attribution);
 
-  const posterMap = posters || await getPosters();
+  const [posterMap, notes] = await Promise.all([posters || getPosters(), loadImportedEditorial()]);
   if (!host.isConnected) return;
   let matches = [];
   const invalidatePicks = mountCatalogueAI(ai, {language, fromApp, getFilms: () => matches});
@@ -220,7 +223,7 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
       const href = fromApp ? '#film/' + encodeURIComponent(film.review || film.id) :
         '?film=' + encodeURIComponent(film.id);
       const card = link('', href, 'wc-film');
-      const image = poster(film, posterMap);
+      const image = poster(film, posterMap, notes);
       if (image) card.append(image);
       const copy = node('span', 'wc-film-copy');
       const alternate = language === 'ru' ? filmName(film, 'en') : film.original;
@@ -334,7 +337,7 @@ async function mountFilm(host, id, language, listUrl) {
   const t = (ru, en) => language === 'ru' ? ru : en;
   const back = link(t('‹ Все фильмы', '‹ All films'), listUrl, 'wc-back');
   host.replaceChildren(back, node('p', 'wc-results-count', t('Загружаем карточку…', 'Loading the film…')));
-  const [rows, posters] = await Promise.all([loadCatalogue(), getPosters()]);
+  const [rows, posters, notes] = await Promise.all([loadCatalogue(), getPosters(), loadImportedEditorial()]);
   if (!host.isConnected || language !== document.documentElement.lang) return;
   const film = rows.find(row => row.id === id || row.review === id);
   if (!film) {
@@ -342,7 +345,7 @@ async function mountFilm(host, id, language, listUrl) {
     return;
   }
   const card = node('article', 'wc-detail');
-  const image = poster(film, posters);
+  const image = poster(film, posters, notes);
   if (image) card.append(image);
   const body = node('div', 'wc-detail-body');
   const title = filmName(film, language);
@@ -375,13 +378,18 @@ async function mountFilm(host, id, language, listUrl) {
   const external = letterboxdLink(film, language);
   if (external) actions.append(external);
   body.append(actions);
+  const facts = notes[film.id];
+  if (facts) renderImportedFacts(body, facts, language);
+  if (facts?.cover && !posters[film.review] && !posters[film.id]) {
+    body.append(node('p', 'wc-art-credit', t('Обложка каталога HORROR AESTHETIC', 'HORROR AESTHETIC catalogue artwork')));
+  }
   if (film.review) {
     const guide = node('div');
     body.append(guide);
     import('../viewing-guide.js?v=2').then(module =>
       module.mountViewingGuide(guide, {id:film.review, language})).catch(() => {});
   }
-  if (film.source && /^Q\d+$/.test(film.source)) {
+  if (!facts && film.source && /^Q\d+$/.test(film.source)) {
     body.append(link(t('Данные о фильме на Wikidata', 'Film metadata on Wikidata'),
       'https://www.wikidata.org/wiki/' + film.source, 'wc-source'));
   }

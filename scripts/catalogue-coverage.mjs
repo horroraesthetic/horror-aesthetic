@@ -1,10 +1,11 @@
-import {readFileSync} from 'node:fs';
+import {existsSync, readFileSync} from 'node:fs';
 
 const load = name => JSON.parse(readFileSync(new URL('../data/' + name + '.json', import.meta.url), 'utf8'));
 const catalogue = load('catalogue');
 const posters = load('posters');
 const guides = load('viewing-guides');
 const imports = load('world-catalogue').weeklyImports || {};
+const filmNotes = existsSync(new URL('../data/imported-editorial.json', import.meta.url)) ? load('imported-editorial') : {};
 const reviews = new Set(catalogue.map(row => row[4]).filter(Boolean));
 const withoutReview = catalogue.filter(row => !row[4]);
 const withoutPoster = [...reviews].filter(id => !posters[id]);
@@ -26,8 +27,8 @@ const pendingImports = catalogue.flatMap(([id, title, , year, review, , metadata
   const source = metadata?.[0];
   if (!Object.hasOwn(imports, source)) return [];
   const needs = [];
-  if (!review) needs.push('review');
-  if (!posters[id] && !posters[review]) needs.push('poster');
+  if (!review) needs.push('editorial review');
+  if (!posters[id] && !posters[review]) needs.push(filmNotes[id]?.cover ? 'catalogue cover ready' : 'poster');
   return needs.length ? [{id, title, year, release: imports[source].release, needs}] : [];
 });
 if (pendingImports.length) {

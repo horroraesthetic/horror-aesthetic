@@ -129,6 +129,29 @@ test('catalogue AI only ranks films in the current filters and clears stale pick
   await expect(panel.getByRole('status')).toContainText('Фильтры изменились');
 });
 
+test('imported film facts and artwork appear on the website and in the app', async ({ page }) => {
+  const film = 'wd133844433';
+  await page.route('**/data/imported-editorial.json', route => route.fulfill({ json: {
+    [film]: { source:'Q133844433', release:'2025-03-31', imdb:'tt32433566', minutes:115,
+      languages:[['Indonesian', 'индонезийский язык']], cover:`${film}.webp` },
+  } }));
+
+  for (const [url, coverSelector] of [
+    [`./catalogue/?film=${film}`, '.wc-detail img'],
+    [`./app/#film/${film}`, '.fp img'],
+  ]) {
+    await page.goto(url);
+    const facts = page.locator('.wc-film-facts');
+    await expect(facts.getByRole('heading', { name:'Сведения о фильме' })).toBeVisible();
+    await expect(facts.getByText('31 марта 2025', { exact:false })).toBeVisible();
+    await expect(facts.getByText('115 мин')).toBeVisible();
+    await expect(facts.getByText('индонезийский язык')).toBeVisible();
+    await expect(facts.getByRole('link', { name:'IMDb' })).toHaveAttribute('href', 'https://www.imdb.com/title/tt32433566/');
+    await expect(page.locator(coverSelector)).toHaveAttribute('src', new RegExp(`/img/imported-covers/${film}\\.webp$`));
+    await expect(page.getByText('Обложка каталога HORROR AESTHETIC', { exact:true })).toBeVisible();
+  }
+});
+
 test('the Android catalogue-only film automatically shows real films if AI is unavailable', async ({ page }) => {
   const guide = 'https://horror-guide.phenomenonevil.workers.dev/';
   let prompt;

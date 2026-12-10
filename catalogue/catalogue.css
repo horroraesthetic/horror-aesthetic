@@ -153,6 +153,26 @@
 .wc-detail h1 { font-size: clamp(26px, 5vw, 48px); }
 .wc-detail p { margin: 0.65rem 0; }
 .wc-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 6px; }
+.wc-film-facts {
+  margin: 14px 0 8px;
+  padding: 12px 14px;
+  border: 1px solid #633441;
+  border-radius: 5px;
+  background: #170f18;
+}
+.wc-film-facts h2 { margin: 0 0 8px; color: #ffe2db; font: 750 20px/1.2 Catalogue Serif, Georgia, serif; }
+.wc-film-facts dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr));
+  gap: 8px 14px;
+  margin: 0;
+  font: 600 13px/1.5 system-ui, sans-serif;
+}
+.wc-film-facts dt { color: #cbb8c0; }
+.wc-film-facts dd { margin: 0; color: #f9e3da; overflow-wrap: anywhere; }
+.wc-fact-sources { display: flex; flex-wrap: wrap; gap: 3px 14px; margin-top: 5px; }
+.wc-fact-sources a { display: inline-flex; align-items: center; min-height: 36px; color: #f3aabb; font-size: 13px; }
+.wc-art-credit { color: #cbb8c0; font: 500 12px/1.4 system-ui, sans-serif; }
 .wc-ai {
   margin: 12px 0 16px;
   border: 1px solid #774353;

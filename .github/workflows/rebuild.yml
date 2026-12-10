@@ -12,6 +12,7 @@ on:
       - 'viewing-data.js'
       - 'scripts/check-rebuild-diff.py'
       - 'scripts/wikidata_refresh.py'
+      - 'scripts/imported_editorial.py'
       - 'scripts/catalogue-coverage.mjs'
       - '.github/workflows/rebuild.yml'
   pull_request:
@@ -26,6 +27,7 @@ on:
       - 'scripts/check-rebuild-diff.py'
       - 'scripts/test-check-rebuild-diff.py'
       - 'scripts/wikidata_refresh.py'
+      - 'scripts/imported_editorial.py'
       - 'scripts/catalogue-coverage.mjs'
       - '.github/workflows/rebuild.yml'
   schedule:
@@ -84,6 +86,13 @@ jobs:
           python3 scripts/build-og.py
           python3 scripts/build-feed.py
           node scripts/build-daily-programme.mjs
+      - name: Prepare film notes, covers and editorial drafts
+        run: |
+          options=(--draft-dir "$RUNNER_TEMP/editorial-drafts")
+          if [ "$REFRESH_WORLD" = "true" ] || [ ! -f data/imported-editorial.json ]; then
+            options+=(--refresh-metadata)
+          fi
+          python3 scripts/imported_editorial.py "${options[@]}" >> "$GITHUB_STEP_SUMMARY"
       - name: Validate generated files
         run: |
           git add -N -- .
@@ -96,6 +105,13 @@ jobs:
           node scripts/site-audit.mjs
       - name: Summarize catalogue coverage
         run: node scripts/catalogue-coverage.mjs >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the editorial drafts
+        uses: actions/upload-artifact@v4
+        with:
+          name: film-editorial-drafts
+          path: ${{ runner.temp }}/editorial-drafts/
+          if-no-files-found: ignore
+          retention-days: 30
       - name: Package validated changes
         id: package
         run: |
