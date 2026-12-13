@@ -1,6 +1,6 @@
 /* "Tonight" card: a film and a yokai of the night, rotating daily with no server (deterministic by UTC date). */
 (function(){
- var anchor=document.getElementById("mag-soon")||document.querySelector("main>section:last-of-type");if(!anchor)return;
+ var anchor=document.getElementById("first-watch")||document.getElementById("mag-soon")||document.querySelector("main>section:last-of-type");if(!anchor)return;
  var day=Math.floor(Date.now()/864e5);
  function pick(n,salt){return(Math.imul(day+salt,2654435761)>>>0)%n}
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
