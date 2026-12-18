@@ -33,6 +33,29 @@ test('New Year opens first, respects a new choice and links to the winter films 
   await expect(scene).toBeHidden();
 });
 
+test('winter lights pause across visits and respect reduced motion', async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2026, 11, 30, 12));
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('./app/#home');
+  const snow = page.locator('ha-winter-scene canvas');
+  const pause = page.locator('.ny-motion');
+  const lights = () => page.locator('.ab').evaluate(el => getComputedStyle(el, '::before').animationName);
+  await expect(snow).toHaveAttribute('width', /^\d+$/);
+  expect(await lights()).toBe('ny-lights');
+  await pause.click();
+  await expect(snow).toBeHidden();
+  expect(await lights()).toBe('none');
+  await page.reload();
+  await expect(pause).toBeVisible();
+  await expect(snow).toBeHidden();
+  await pause.click();
+  await expect(snow).toBeVisible();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(pause).toBeHidden();
+  await expect(snow).toBeHidden();
+  expect(await lights()).toBe('none');
+});
+
 test('the app lists curated and original collections with working film links', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('ha-lang', 'ru'));
   await page.goto('./app/#lists');
