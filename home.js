@@ -2340,7 +2340,7 @@ var BG=[
  ["mirror",34,a("Зеркало","Mirror"),a("Дожить до конца записи с камеры","Make it to the end of the camera feed")],
  ["corridor",35,a("Коридор","The corridor"),a("Досмотреть запись коридора","Watch the corridor tape to the end")],
  ["room",36,a("Запертая комната","The locked room"),a("Дойти до любой концовки","Reach any ending")],
- ["decay",37,a("Вы заметили","You noticed"),a("Дожить до лица в углу","Live to see the face in the corner"),1],
+ ["decay",37,a("Снова здесь","Back again"),a("Вернуться спустя неделю после первого визита","Visit again a week after your first visit"),1],
  ["gone",38,a("Пустая карточка","The empty card"),a("Найти фильм, которого больше нет","Find the film that is gone"),1],
  ["cursed",39,a("Семь дней","Seven days"),a("Посмотреть кассету и дождаться звонка","Watch the tape and answer the call"),1],
  ["tape2",40,a("Кассета II","The Tape II"),a("Досмотреть вторую кассету до конца","Watch the second tape to the end")],
@@ -3159,49 +3159,9 @@ try {
  },5000);
  window.__peek=function(){var v=visiblePs();if(v.length)peek(v[0])};
 
- /* ===== 8. the page slowly decays ===== */
+ /* Keep the original first-visit timestamp for the dossier and the existing week-old badge. */
  var first=st("ha-first",0);if(!first){first=Date.now();ss("ha-first",first)}
- var dq=/[?&]decay=(\d)/.exec(location.search);
- var level=dq?+dq[1]:Math.min(7,Math.floor((Date.now()-first)/864e5));
- var dec=mk("canvas","dec","");dec.setAttribute("aria-hidden","true");
- var dcx=dec.getContext("2d"),eyesClosed=false;
- function drawDecay(){
-  var W=dec.width=innerWidth,H=dec.height=innerHeight;dcx.clearRect(0,0,W,H);
-  if(level<=0)return;
-  var r=rng(hash("decay"+first));
-  var nS=level*3,nH=Math.round(level*1.6),nB=level;
-  dcx.lineCap="round";
-  for(var i=0;i<nS;i++){ // scratches
-   var x=r()*W,y=r()*H*.5,len=H*(.18+r()*.4),dx=(r()-.5)*40;
-   dcx.strokeStyle="rgba(210,215,205,"+(.06+r()*.14+level*.01)+")";dcx.lineWidth=.6+r()*1.1;
-   dcx.beginPath();dcx.moveTo(x,y);dcx.quadraticCurveTo(x+dx*2,y+len*.5,x+dx,y+len);dcx.stroke()}
-  for(var j=0;j<nH;j++){ // hairs
-   var sx=r()<.5?r()*W*.2:W-r()*W*.2,sy=r()*H,seg=40+r()*90,ang=(r()-.5)*2;
-   dcx.strokeStyle="rgba(8,8,8,"+(.4+r()*.3)+")";dcx.lineWidth=.9+r()*.9;dcx.beginPath();dcx.moveTo(sx,sy);
-   var cx=sx,cy=sy;for(var k=0;k<5;k++){ang+=(r()-.5)*1.8;cx+=Math.cos(ang)*seg/5*(sx<W/2?1:-1);cy+=Math.sin(ang)*seg/5+4;dcx.lineTo(cx,cy)}dcx.stroke()}
-  for(var b=0;b<nB;b++){ // stains
-   var bx=r()<.5?r()*W*.25:W-r()*W*.25,by=r()<.5?r()*H*.25:H-r()*H*.25,br=30+r()*70+level*6;
-   var g=dcx.createRadialGradient(bx,by,2,bx,by,br);g.addColorStop(0,"rgba(60,6,8,"+(.12+level*.02)+")");g.addColorStop(1,"rgba(60,6,8,0)");dcx.fillStyle=g;dcx.fillRect(bx-br,by-br,br*2,br*2)}
-  if(level>=5){var sp=level*40;for(var q=0;q<sp;q++){dcx.fillStyle="rgba(200,200,190,"+(.05+r()*.12)+")";dcx.fillRect(r()*W,r()*H,1+r()*1.4,1+r()*1.4)}}
-  if(level>=6){ // a face coming up through the stains, bottom-right
-   var fx=W-Math.min(190,W*.3),fy=H-Math.min(230,H*.34),fw=Math.min(150,W*.24),al=level>=7?.34:.2;
-   var gg=dcx.createRadialGradient(fx,fy+30,5,fx,fy+30,fw*1.1);gg.addColorStop(0,"rgba(30,4,6,"+al*.9+")");gg.addColorStop(1,"rgba(30,4,6,0)");dcx.fillStyle=gg;dcx.fillRect(fx-fw*1.2,fy-fw*1.2,fw*2.4,fw*2.8);
-   dcx.fillStyle="rgba(0,0,0,"+(al+.2)+")";
-   var ey=fy+4,ex=fw*.28;
-   function eye(cx2,open){dcx.beginPath();if(open)dcx.ellipse(cx2,ey,fw*.1,fw*.2,0,0,6.283);else dcx.ellipse(cx2,ey+fw*.1,fw*.12,fw*.012,0,0,6.283);dcx.fill()}
-   eye(fx-ex,!eyesClosed);eye(fx+ex,!eyesClosed);
-   dcx.beginPath();dcx.ellipse(fx,fy+fw*.62,fw*.13,fw*.22,0,0,6.283);dcx.fill();
-   dcx.strokeStyle="rgba(0,0,0,"+(al+.1)+")";dcx.lineWidth=2.4;
-   for(var hh=-4;hh<=4;hh++){dcx.beginPath();dcx.moveTo(fx+hh*fw*.17,fy-fw*.45);dcx.quadraticCurveTo(fx+hh*fw*.26,fy+fw*.4,fx+hh*fw*.2,fy+fw*1.2);dcx.stroke()}
-  }
- }
- function applyDecay(){dec.style.display=(calm()||level<=0)?"none":"block";if(!calm()&&level>0)drawDecay()}
- applyDecay();window.addEventListener("resize",function(){if(!calm()&&level>0)drawDecay()});
- if(level>=6&&!RM)setInterval(function(){if(!ok()||level<6)return;if(Math.random()<.35){eyesClosed=true;drawDecay();setTimeout(function(){eyesClosed=false;drawDecay()},180)}},9000);
- var seenLv=st("ha-dlv",0);
- if(level>seenLv&&!dq){ss("ha-dlv",level);setTimeout(function(){if(ok())toast(TM("Что-то на странице не так","Something on the page is wrong"),TM("Это заметно не сразу.","It is not obvious at first."))},9000)}
- if(level>=7)setTimeout(function(){try{ach("decay")}catch(e){}},12000);
- window.__decay=function(n){level=n;applyDecay()};
+ if(Date.now()-first>=7*864e5)setTimeout(function(){ach("decay")},12000);
 
  /* ===== 10. a believable error ===== */
  var herr=null,errDone=false;
@@ -3235,7 +3195,7 @@ try {
  }
  var _rc=window.renderCards;if(_rc)window.renderCards=function(){_rc.apply(this,arguments);applyGone()};
  applyGone();
- window.HA.onCalm=function(){applyDecay();if(window.renderCards)renderCards()};
+ window.HA.onCalm=function(){if(window.renderCards)renderCards()};
 })();
 
 (function(){
