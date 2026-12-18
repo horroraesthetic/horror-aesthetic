@@ -1,12 +1,33 @@
-/* HORROR AESTHETIC — "Guide / Проводник": a small on-site helper.
-   No network, no AI service: it reads the site's own film list (F) and review list (REVIEWS). */
 (function(){
 "use strict";
-if(typeof F==="undefined"||typeof REVIEWS==="undefined")return;
+const inApp = document.body.classList.contains('app-shell');
+let F = window.F, REVIEWS = window.REVIEWS;
+if (!inApp && (!F || !REVIEWS)) return;
+
+// The Android home already has the reviewed films. Only load the longer
+// Russian descriptions on opening the Guide, using the app's offline cache.
+let prepareFilms;
+if (inApp) {
+ window.HAAppGuide = (films, loadDescriptions) => {
+  prepareFilms = () => {
+   F = Object.create(null);
+   const tags = {'j-horror':'jhorror', 'japanese horror':'jhorror', 'body horror':'body', exploitation:'exploit'};
+   REVIEWS = films.map(([id,en,ru,year,director,rating,genres,summary,gore,directorRu]) => {
+    F[id] = {n:{ru,en}, y:Number(year)};
+    return {id, d:{en:director,ru:directorRu || director}, r:Number(rating), g:gore,
+      gn:genres.map(tag=>tags[tag] || tag), s:{en:summary,ru:''}};
+   });
+   loadDescriptions().then(data => {
+    for (const film of REVIEWS) film.s.ru = data[film.id]?.[1] || '';
+    IDX = null;
+   }).catch(()=>{}); // Film names and metadata are available without this file.
+  };
+ };
+}
 /* Free AI: URL of the Cloudflare Worker (see worker/horror-guide.js). Empty = local helper only. */
 var AI_URL="https://horror-guide.phenomenonevil.workers.dev/";
 var hist=[];
-var ru=function(){return typeof LANG!=="undefined"&&LANG==="ru"};
+var ru=function(){return document.documentElement.lang.startsWith("ru")};
 var T=function(a,b){return ru()?a:b};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function norm(s){return String(s||"").toLowerCase().replace(/ё/g,"е").replace(/[^a-zа-я0-9À-ɏ ]+/g," ").replace(/\s+/g," ").trim()}
@@ -78,8 +99,12 @@ function describe(o){
 var box,list,inp,btn,last={items:[],off:0},open=false,started=false;
 function el(t,c,p){var e=document.createElement(t);if(c)e.className=c;if(p)p.appendChild(e);return e}
 function say(html,who){var m=el("div","ga-m "+(who||"bot"),list);m.innerHTML=html;list.scrollTop=list.scrollHeight;return m}
-function card(x){var r=x.r,t=ru()?(x.tr||x.te):x.te,d=ru()?(r.d.ru||r.d.en):r.d.en,s=ru()?r.s.ru:r.s.en;
- return '<a class="ga-c" href="reviews/'+esc(x.id)+'.html"><b>'+esc(t)+' <i>('+x.y+')</i></b><span>'+esc(d)+' · ★ '+stars(r.r)+' · Gore '+r.g+'/5</span><em>'+esc(s)+'</em></a>'}
+function card(x){
+ const r=x.r, title=ru()?(x.tr||x.te):x.te, director=ru()?(x.dr||x.de):x.de;
+ const href=inApp ? '#film/'+encodeURIComponent(x.id) : 'reviews/'+encodeURIComponent(x.id)+'.html';
+ const summary=ru()?r.s.ru:r.s.en;
+ return '<a class="ga-c" href="'+href+'"><b>'+esc(title)+' <i>('+x.y+')</i></b><span>'+esc(director)+' · ★ '+stars(r.r)+' · Gore '+r.g+'/5</span>'+(summary?'<em>'+esc(summary)+'</em>':'')+'</a>';
+}
 function showList(items,intro,more){
  var page=items.slice(last.off,last.off+4);
  var h=(intro?'<p>'+intro+'</p>':'')+page.map(card).join("");
@@ -123,21 +148,101 @@ function answer(q){
 function send(q){q=(q||inp.value).trim();if(!q)return;inp.value="";say(esc(q),"me");setTimeout(function(){try{answer(q)}catch(e){say(T("Что-то пошло не так. Попробуй иначе.","Something went wrong. Try again."))}},250)}
 function init(){
  if(box)return;
- btn=el("button","ga-fab",document.body);btn.type="button";btn.id="ga-fab";btn.innerHTML='<svg viewBox="0 0 52 74" aria-hidden="true" focusable="false"><path d="M26 0V8" stroke="#9fd6c8" stroke-opacity=".6" stroke-width="1.2"/><rect x="14" y="8" width="24" height="5" rx="1" fill="#1a1010" stroke="#6e2518"/><path d="M12 13Q1 36 12 58H40Q51 36 40 13Z" fill="#2a0e10" stroke="#d8232b" stroke-opacity=".85" stroke-width="1.3"/><path d="M9 25Q26 30 43 25M5 36Q26 42 47 36M9 47Q26 52 43 47" fill="none" stroke="#d8232b" stroke-opacity=".35"/><g class="ga-eye"><path d="M14 35Q26 22 38 35Q26 48 14 35Z" fill="#e8dbcf"/><ellipse cx="26" cy="35" rx="3.6" ry="7.5" fill="#9c0f1a"/><ellipse cx="26" cy="35" rx="1.2" ry="6" fill="#050808"/></g><text x="26" y="56" text-anchor="middle" font-size="9" fill="#9fd6c8" font-family="serif" opacity=".85">導</text><rect x="14" y="58" width="24" height="4" rx="1" fill="#1a1010" stroke="#6e2518"/><path d="M26 62V70" stroke="#d8232b" stroke-width="1.3"/><circle cx="26" cy="71" r="2" fill="#d8232b"/></svg><span></span>';
- box=el("section","ga-box",document.body);box.id="ga-box";box.hidden=true;box.setAttribute("role","dialog");box.setAttribute("aria-label","Guide");
- box.innerHTML='<div class="ga-h"><b></b><button type="button" class="ga-x" aria-label="Close">×</button></div><div class="ga-list" aria-live="polite"></div><form class="ga-f"><input type="text" autocomplete="off" enterkeyhint="send"><button type="submit">➤</button></form>';
- list=box.querySelector(".ga-list");inp=box.querySelector("input");
- function labels(){btn.querySelector("span").textContent=T("Проводник","Guide");btn.setAttribute("aria-label",T("Помощник Проводник","Guide helper"));box.querySelector(".ga-h b").textContent=T("導 Проводник","導 Guide");inp.placeholder=T("Что хочется посмотреть?","What do you feel like watching?");box.setAttribute("aria-label",T("Проводник","Guide"))}
- labels();
- btn.addEventListener("click",function(){toggle()});
- box.querySelector(".ga-x").addEventListener("click",function(){toggle(false)});
+ if(!inApp){
+  btn=el("button","ga-fab",document.body);
+  btn.type="button";
+  btn.id="ga-fab";
+  btn.innerHTML='<ha-yokai aria-hidden="true"></ha-yokai><span></span>';
+  btn.setAttribute('aria-haspopup','dialog');
+  btn.setAttribute('aria-controls','ga-box');
+  btn.addEventListener("click",()=>toggle(true));
+ }
+ box=el("dialog","ga-box",document.body);
+ box.id="ga-box";
+ box.setAttribute('aria-labelledby','ga-title');
+ box.innerHTML=`
+  <div class="ga-h"><ha-yokai aria-hidden="true"></ha-yokai><b id="ga-title"></b><button type="button" class="ga-x">×</button></div>
+  <div class="ga-list" aria-live="polite"></div>
+  <form class="ga-f"><input type="text" autocomplete="off" enterkeyhint="send" autofocus><button type="submit">➤</button></form>`;
+ list=box.querySelector(".ga-list");
+ inp=box.querySelector("input");
+ function labels(){
+  if(btn){
+   btn.querySelector("span").textContent=T("Проводник","Guide");
+   btn.setAttribute("aria-label",T("ИИ-проводник","AI Guide"));
+  }
+  box.querySelector("#ga-title").textContent=T("ИИ-проводник","AI Guide");
+  box.querySelector(".ga-x").setAttribute("aria-label",T("Закрыть","Close"));
+  box.querySelector(".ga-f button").setAttribute("aria-label",T("Отправить","Send"));
+  inp.placeholder=T("Что хочется посмотреть?","What do you feel like watching?");
+  inp.setAttribute("aria-label",inp.placeholder);
+  document.querySelector("ha-guide-card")?.localize();
+  if(started && !list.querySelector('.me')){
+   list.replaceChildren();
+   greet();
+  }
+ }
+ box.addEventListener("cancel",e=>{e.preventDefault();toggle(false)});
+ box.querySelector(".ga-x").addEventListener("click",()=>toggle(false));
  box.querySelector("form").addEventListener("submit",function(e){e.preventDefault();send()});
- box.addEventListener("click",function(e){var b=e.target.closest("[data-q]");if(b){e.preventDefault();send(b.getAttribute("data-q"))}});
- document.addEventListener("keydown",function(e){if(e.key==="Escape"&&open)toggle(false)});
- new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:["data-l","lang"]});
- window.__guide=function(q){toggle(true);send(q)}}
-function toggle(v){init();open=v===undefined?!open:v;box.hidden=!open;btn.classList.toggle("on",open);document.documentElement.classList.toggle("ga-open",open);
- if(open){if(!started){started=true;say(T("Я Проводник. Помогу выбрать, что смотреть: по настроению, жанру, десятилетию, режиссёру или по фильму, на который это должно быть похоже.","I am the Guide. I will help you pick what to watch: by mood, genre, decade, director or a film it should resemble."));chips()}setTimeout(function(){try{inp.focus({preventScroll:true})}catch(e){}},80)}}
-function boot(){init()}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+ box.addEventListener("click",function(e){
+  if(e.target===box){
+   const area=box.getBoundingClientRect();
+   if(e.clientX<area.left || e.clientX>area.right || e.clientY<area.top || e.clientY>area.bottom)toggle(false);
+  }
+  const b=e.target.closest("[data-q]");
+  if(b){e.preventDefault();send(b.getAttribute("data-q"))}
+  if(e.target.closest("a.ga-c"))toggle(false);
+ });
+ if(inApp)window.addEventListener("hashchange",()=>{if(open)toggle(false)});
+ new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+ labels();
+ window.__guide=function(q){toggle(true);send(q)};
+}
+function greet(){
+ say(T("Я тётин-обакэ, оживший бумажный фонарь. Какой хоррор ищешь? Назови фильм, жанр или настроение.",
+       "I’m a chōchin-obake, a living paper lantern. What kind of horror are you looking for? Give me a film, a genre or a mood."));
+ chips();
+}
+function toggle(value){
+ init();
+ if(open===value)return;
+ open=value;
+ document.documentElement.classList.toggle("ga-open",open);
+ if(!open){box.close();return}
+ if(prepareFilms){prepareFilms();prepareFilms=null}
+ box.showModal();
+ if(!started){
+  started=true;
+  greet();
+ }
+ inp.focus({preventScroll:true});
+}
+
+customElements.define("ha-guide-card",class extends HTMLElement {
+ connectedCallback(){
+  this.innerHTML=`<button type="button" class="ga-invite" aria-haspopup="dialog" aria-controls="ga-box">
+    <ha-yokai aria-hidden="true"></ha-yokai>
+    <span class="ga-copy"><strong></strong><span></span></span>
+    <svg class="ga-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+     <path d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-6 4v-4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/><path d="M7.5 11h.1m4.4 0h.1m4.4 0h.1" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+   </button>`;
+  this.localize();
+  this.querySelector('button').onclick=()=>toggle(true);
+  if('IntersectionObserver' in window){
+   this.observer=new IntersectionObserver(([entry])=>{
+    this.classList.toggle("ga-rest",!entry.isIntersecting);
+    btn?.classList.toggle("ga-rest",entry.isIntersecting);
+   });
+   this.observer.observe(this);
+  }
+ }
+ disconnectedCallback(){this.observer?.disconnect()}
+ localize(){
+  this.querySelector("strong").textContent=T("ИИ-проводник","AI Guide");
+  this.querySelector(".ga-copy span").textContent=T("Помогу выбрать хоррор","Find your next horror film");
+ }
+});
+init();
 })();

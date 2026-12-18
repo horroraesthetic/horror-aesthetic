@@ -163,6 +163,7 @@
   if(!window.caches){status.textContent=T("Офлайн недоступен в этом браузере.","Offline is unavailable in this browser.");return}
   var urls=["./","../folklore/","../data/daily.json","../data/films.json","../data/collections.json","../data/posters.json","../data/gore.json",
    "night-data/rituals.json?v=1","night-data/stories.json?v=1","night-data/yokai.webp?v=1","night-data/challenge.webp?v=1",
+   "../assistant.css?v=7","../assistant.js?v=7","../guide-yokai.js?v=1",
    "../new-year.css?v=2","../new-year.js?v=2","../winter-lights.js?v=1","../img/new-year-portrait.webp","../img/new-year.webp",
    "../yokai.js?v=10","../yokai-hd.js?v=10","../yokai.css?v=4",
    "../related-films.js?v=1","../related-films.css?v=1","../similar-films.js?v=3","../similar/ai-picker.js?v=3",
@@ -203,7 +204,7 @@
  function vHome(){
   var f=pickTonight(),d=D.all(),wl=savedFilms(d).filter(function(x){return D.status(d[x[0]])==="want"}),top=FILMS.filter(function(x){return +x[5]>=4.5}).sort(function(a,b){return b[5]-a[5]||a[3]-b[3]}).slice(0,14);
   var rec=recent.map(function(s){return BY[s]}).filter(Boolean).slice(0,14);
-  return '<ha-winter-scene></ha-winter-scene>'+searchEntry()+'<nav class="ha-start-links" aria-label="'+T("Что посмотреть","What to watch")+'">'+
+  return '<ha-winter-scene></ha-winter-scene><ha-guide-card></ha-guide-card>'+searchEntry()+'<nav class="ha-start-links" aria-label="'+T("Что посмотреть","What to watch")+'">'+
    appLink('#tonight','Подбери на вечер','Pick for tonight','eye')+
    appLink('#catalogue','Мировой каталог','World catalogue','film')+
    appLink('#lists/watchlist','Хочу посмотреть','Watchlist','list')+'</nav><section class="hero"><div class="hero-content"><span class="hero-tag">EXTREME J-HORROR</span>'+
@@ -682,6 +683,7 @@
   fetch("../data/curated-collections.json").then(function(r){return r.json()}).catch(function(){return []})
  ]).then(function(r){
   PO=r[2]||{};GR=r[3]||{};FILMS=r[0];FILMS.forEach(function(f){BY[f[0]]=f});
+  window.HAAppGuide?.(FILMS,loadFD);
   if(Array.isArray(r[6])){
    for(const c of r[6]){
     const collection={...c,cover:"../"+c.cover};

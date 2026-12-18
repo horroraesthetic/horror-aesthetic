@@ -40,6 +40,9 @@ test('the welcome badge clears bottom navigation and tools remain in the section
   const dock = page.locator('.ha-route-main');
   await expect(toast).toHaveClass(/\bon\b/);
   await expect(dock).toBeVisible();
+  const guide = await page.locator('ha-guide-card').boundingBox();
+  const badge = await toast.boundingBox();
+  expect(badge.y + badge.height <= guide.y || badge.y >= guide.y + guide.height).toBe(true);
   expect(await page.evaluate(() => {
     const toast = document.querySelector('#toast').getBoundingClientRect();
     const dock = document.querySelector('.ha-route-main').getBoundingClientRect();
