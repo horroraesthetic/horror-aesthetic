@@ -55,22 +55,27 @@ nav_assets=('<link rel="stylesheet" href="../site-navigation.css?v=1">'
 
 def write_page(path, en, ru, den, dru, body):
     assets = nav_assets
-    if path in ('collections/world-horror.html', 'collections/winter-midnight.html'):
-        assets += '<link rel="stylesheet" href="world-horror.css?v=2">'
     if path == 'collections/world-horror.html':
+        assets += '<link rel="stylesheet" href="world-horror.css?v=2">'
         assets += '<script type="module" src="world-horror-filter.js?v=1"></script>'
+    if path == 'collections/winter-midnight.html':
+        assets += '<link rel="stylesheet" href="winter.css?v=1"><script type="module" src="winter.js?v=1"></script>'
     with open(path, 'w', encoding='utf8') as output:
         output.write(page(path, en, ru, den, dru, 'og-creepy.jpg', body, path, covers=True)
                      .replace('</head>', assets + '</head>', 1))
     urls.append(BASE + (path if not path.endswith('index.html') else 'collections/'))
 
-def write_collection(tid, kj, en, ru, den, dru, cover, items, count):
-    grid_class = ' ha-world-posters' if tid in ('world-horror', 'winter-midnight') else ''
+def write_collection(tid, kj, en, ru, den, dru, cover, items, count, chapters=None):
+    grid_class = ' ha-world-posters' if tid == 'world-horror' else ''
+    attributes = ''
+    if chapters:
+        grid_class = ' winter-grid'
+        attributes = ' data-chapters="' + html.escape(json.dumps(chapters, ensure_ascii=False)) + '"'
     count_attribute = ' data-world-count' if tid == 'world-horror' else ''
     body=f'''<div class="ha-collection-feature"><img src="../{cover}" alt="" decoding="async">
 <div><div class="k">{L("Подборка","Collection")} · {kj}</div><h1>{L(ru,en)}</h1><p>{L(dru,den)}</p></div></div>
 <p class="m"{count_attribute}>{L("Фильмы","Films")} · {count}</p>
-<ul class="hub ha-collection-films{grid_class}">{items}</ul>
+<ul class="hub ha-collection-films{grid_class}"{attributes}>{items}</ul>
 <div class="rel"><a href="./">{L("← Все подборки","← All collections")}</a> · <a href="../app/#collection/{tid}">{L("Открыть в приложении","Open in the app")}</a></div>'''
     write_page(f'collections/{tid}.html', en + ' (collection)', ru + ' (подборка)', den, dru, body)
     copy=f'<span class="n">{kj} · {count}</span><b>{L(ru,en)}</b>'
@@ -89,6 +94,8 @@ with open('data/curated-collections.json', encoding='utf8') as source:
     curated = json.load(source)
 with open('data/catalogue.json', encoding='utf8') as source:
     catalogue = json.load(source)
+    by_id = {film[0]: film for film in catalogue}
+    by_id.update({film[4]: film for film in catalogue if film[4]})
     review_ids = {film[0]: film[4] for film in catalogue}
     catalogue_origins = {
         film[0]: [country[1:3] for country in film[6][1]]
@@ -107,7 +114,53 @@ for path in sorted(glob.glob('scripts/review-batches/batch*.json')):
                 country = review['country']
                 world_review_origins[review['id']] = list(zip(country['en'].split(', '), country['ru'].split(', '), strict=True))
 world_filters = {}
+
+def winter_cards(collection):
+    ids = collection['films']
+    first = [chapter['first'] for chapter in collection['chapters']]
+    if first[0] != ids[0] or [item for item in ids if item in first] != first:
+        raise ValueError('Winter chapters must start at consecutive groups of films')
+    seen = set()
+    for film_id in ids:
+        _, en, ru, year, review, director, metadata = by_id[film_id]
+        identity = metadata[0] or (en.casefold(), year)
+        if identity in seen or not year or not director or not metadata[1]:
+            raise ValueError(f'Duplicate or incomplete winter film {film_id}')
+        seen.add(identity)
+        if review and not os.path.isfile(f'reviews/{review}.html'):
+            raise ValueError(f'Missing review for {film_id}')
+        href = f'../reviews/{review}.html' if review else f'../catalogue/?film={film_id}'
+        poster = posters.get(film_id)
+        art = (f'<img src="../img/posters/{html.escape(poster)}" alt="" width="400" height="600"'
+               ' loading="lazy" decoding="async">') if poster else ''
+        countries = [entry[1:3] for entry in metadata[1]]
+        regions = html.escape(json.dumps(countries, ensure_ascii=False))
+        origin = L(html.escape(', '.join(ru for _, ru in countries)),
+                   html.escape(', '.join(en for en, _ in countries)))
+        aliases = html.escape(' '.join(filter(None, metadata[3:5])))
+        title = L(html.escape(ru), html.escape(en))
+        label = 'winter-poster' if poster else 'winter-entry'
+        yield (f'<li data-world-film="{film_id}" class="{label}" data-regions="{regions}" data-aliases="{aliases}">'
+               f'<a href="{href}">{art}<span><b>{title}</b>'
+               f'<small>{year} · {origin} · {html.escape(director)}</small></span></a></li>')
+
 for collection in curated:
+    if collection['id'] == 'winter-midnight':
+        count = len(collection['films'])
+        desc_ru, desc_en = collection['description']
+        write_collection(collection['id'], collection['glyph'], collection['en'], collection['ru'],
+                         desc_en, desc_ru, collection['cover'], '\n'.join(winter_cards(collection)), count,
+                         collection['chapters'])
+        # The homepage needs the count without downloading the archive.
+        with open('index.html', encoding='utf8') as source:
+            home = source.read()
+        home, replacements = re.subn(r'<ha-winter-scene(?: data-count="\d+")?>',
+                                     f'<ha-winter-scene data-count="{count}">', home)
+        if replacements != 1:
+            raise ValueError('Expected one winter scene on the homepage')
+        with open('index.html', 'w', encoding='utf8') as output:
+            output.write(home)
+        continue
     items = []
     for film_id in collection['films']:
         _, en, ru, year, director, *_ = films[film_id]
@@ -115,13 +168,12 @@ for collection in curated:
         href = f'../reviews/{review}.html' if review else f'../?film={film_id}#catalog'
         title = L(html.escape(ru), html.escape(en))
         credits = html.escape(director)
-        if collection['id'] in ('world-horror', 'winter-midnight'):
+        if collection['id'] == 'world-horror':
             poster = posters.get(film_id)
             art = (f'<img src="../img/posters/{html.escape(poster)}" alt="" width="400" height="600"'
                    ' loading="lazy" decoding="async">') if poster else ''
-            if collection['id'] == 'world-horror':
-                countries = world_review_origins.get(film_id) or catalogue_origins.get(film_id, [])
-                world_filters[film_id] = [en, ru, year, countries]
+            countries = world_review_origins.get(film_id) or catalogue_origins.get(film_id, [])
+            world_filters[film_id] = [en, ru, year, countries]
             items.append(f'<li data-world-film="{html.escape(film_id)}"><a href="{href}">{art}<span><b>{title}</b><small>{year} · {credits}</small></span></a></li>')
         else:
             items.append(f'<li><a href="{href}"><b>{title}</b><small>{year} · {credits}</small></a></li>')

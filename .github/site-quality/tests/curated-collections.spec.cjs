@@ -1,4 +1,6 @@
 const { test, expect } = require('@playwright/test');
+const winter = require('../../../data/curated-collections.json').find(c => c.id === 'winter-midnight');
+const posters = require('../../../data/posters.json');
 
 test('New Year opens first, respects a new choice and links to the winter films in both editions', async ({ page }) => {
   await page.route('https://fonts.googleapis.com/**', route => route.abort());
@@ -16,6 +18,7 @@ test('New Year opens first, respects a new choice and links to the winter films 
   await expect(scene.locator('.ny-edition')).toHaveText('Новый год · 2027');
   await expect(scene.locator('.ny-count')).toContainText('До Нового года');
   await expect(scene.locator('a')).toHaveAttribute('href', /collections\/winter-midnight\.html$/);
+  await expect(scene.locator('.ny-watch span')).toHaveText(winter.films.length + ' зимних хорроров');
   await page.locator('.ha-route-effects summary').click();
   await page.locator('#tnb').click();
   await expect(scene).toBeHidden();
@@ -28,8 +31,10 @@ test('New Year opens first, respects a new choice and links to the winter films 
   await expect(scene.locator('.ny-count')).toHaveText('С Новым годом!');
   await page.locator('#ab-l').click();
   await expect(scene.locator('.ny-count')).toHaveText('Happy New Year!');
+  await expect(scene.locator('.ny-watch span')).toHaveText(winter.films.length + ' winter horror films');
   await scene.locator('a').click();
-  await expect(page.locator('#cg .pc img')).toHaveCount(12);
+  await expect(page.locator('#cg .pc img')).toHaveCount(winter.films.filter(id => posters[id]).length);
+  await expect(page.locator('.winter-tools .winter-reviewed')).toHaveText('With review');
   await expect(sky).toBeVisible();
   await page.goto('./app/#me');
   await page.locator('#app-season').click();
@@ -37,6 +42,48 @@ test('New Year opens first, respects a new choice and links to the winter films 
   await page.goto('./app/#home');
   await expect(scene).toBeHidden();
 });
+
+for (const app of [false, true]) {
+  test('winter catalogue filters, opens and restores films on ' + (app ? 'Android' : 'web'), async ({page, baseURL}) => {
+    const origin = new URL(baseURL).origin;
+    await page.route('**/*', route =>
+      new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+    await page.addInitScript(() => localStorage.setItem('ha-lang', 'ru'));
+    await page.goto(app ? './app/#collection/winter-midnight' : './collections/winter-midnight.html');
+    const tools = page.locator('.winter-tools');
+    const entries = page.locator('.winter-grid > [data-world-film]');
+    const visible = page.locator('.winter-grid > [data-world-film]:visible');
+    await expect(tools).toBeVisible();
+    expect(winter.films.length).toBeGreaterThanOrEqual(220);
+    expect(await entries.evaluateAll(nodes => nodes.map(n => n.dataset.worldFilm).sort())).toEqual([...winter.films].sort());
+    await expect(visible).toHaveCount(24);
+    await page.locator('.winter-more').click();
+    await expect(visible).toHaveCount(48);
+    await tools.locator('.winter-reviewed').click();
+    await expect(tools.locator('[role=status]')).toHaveText('Найдено 44 из ' + winter.films.length);
+    await tools.locator('button[type=reset]').click();
+    const search = tools.locator('input');
+    await search.fill('The Snow Woman 1968');
+    await expect(visible).toHaveAttribute('data-world-film', 'winter-the-snow-woman-1968');
+    await search.fill('Снежная женщина 1968');
+    await expect(visible).toHaveAttribute('data-world-film', 'winter-the-snow-woman-1968');
+    await search.fill('no-matching-film-9999');
+    const pick = tools.locator('.winter-random');
+    await expect(pick).toBeDisabled();
+    await search.fill('');
+    await tools.locator('select[name=chapter]').selectOption('midnight');
+    const country = tools.locator('select[name=country]');
+    await country.selectOption('Thailand');
+    await expect(visible).toHaveAttribute('data-world-film','winter-countdown-2012');
+    await pick.click();
+    await expect(page.locator(app ? '.ft h1' : '.wc-detail h1')).toContainText('Обратный отсчёт');
+    await page.goBack({waitUntil:'domcontentloaded'});
+    await expect(country).toHaveValue('Thailand');
+    await expect(visible).toHaveCount(1);
+    await tools.locator('button[type=reset]').click();
+    await expect(visible).toHaveCount(24);
+  });
+}
 
 test('winter lights pause across visits and respect reduced motion', async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 11, 30, 12));

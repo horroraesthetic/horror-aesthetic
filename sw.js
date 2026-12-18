@@ -1,5 +1,5 @@
 /* HORROR AESTHETIC — offline-first shell, network-first pages */
-const CACHE_VERSION = 'ha-v372';
+const CACHE_VERSION = 'ha-v373';
 const MAX_RUNTIME_ENTRIES = 180;
 const BASE = '/horror-aesthetic/';
 const OFFLINE_URL = BASE + 'offline.html';
@@ -10,11 +10,12 @@ const SHELL = [
   BASE + 'site-navigation.css?v=1', BASE + 'site-navigation.js?v=1', BASE + 'site-navigation.js?v=2',
   BASE + 'main-site-upgrade.css?v=4', BASE + 'creator-profile.css?v=1', BASE + 'verified-badge.css?v=1', BASE + 'reviews-more.js?v=27', BASE + 'home.js?v=223',
   BASE + 'lollipop.js?v=4', BASE + 'footer-scene.js?v=1', BASE + 'ambient.js?v=2', BASE + 'psy-banner.js?v=1', BASE + 'yokai.js?v=10', BASE + 'yokai-hd.js?v=10', BASE + 'yokai.css?v=4', BASE + 'daily.js?v=3', BASE + 'diary.js?v=7', BASE + 'data/updates.json', BASE + 'data/daily.json', BASE + 'data/films.json', BASE + 'data/posters.json', BASE + 'data/gore.json', BASE + 'data/collections.json', BASE + 'listen.js?v=1', BASE + 'story-sound.js?v=1', BASE + 'daily.css?v=3', BASE + 'psy-banner.css?v=1', BASE + 'ambient.css?v=2', BASE + 'footer-scene.css?v=1', BASE + 'guide-yokai.js?v=1', BASE + 'assistant.js?v=7', BASE + 'assistant.css?v=7', BASE + 'tone-fixes.css?v=3', BASE + 'mag-gallery.css?v=1', BASE + 'lollipop.css?v=1', BASE + 'flashlight.css?v=1', BASE + 'flashlight.js?v=2', BASE + 'ha-effects.css?v=5', BASE + 'ha-effects.js?v=4', BASE + 'mobile-dock-fix.css?v=5',
-  BASE + 'new-year.js?v=3', BASE + 'new-year.css?v=3', BASE + 'winter-lights.js?v=2', BASE + 'img/new-year.webp',
+  BASE + 'new-year.js?v=4', BASE + 'new-year.css?v=3', BASE + 'winter-lights.js?v=2', BASE + 'img/new-year.webp',
   BASE + 'img/new-year-portrait.webp', BASE + 'img/winter-midnight.webp', BASE + 'collections/winter-midnight.html',
+  BASE + 'new-year.js?v=3', BASE + 'collections/winter.css?v=1', BASE + 'collections/winter.js?v=1',
   BASE + 'comments.css?v=2', BASE + 'comments.js?v=2', BASE + 'diary.js?v=5',
   BASE + 'enhancements.js', BASE + 'enhancements.css',
-  // Keep the 12 winter reviews and their artwork available after the first online visit.
+  // Preload the original winter picks. Additional reviews and artwork cache on demand.
   ...[
     'gremlins', 'blackxmas', 'n2krampus15', 'silent-night-deadly-night-1984-archive',
     'shining-archive', 'thelodge', 'misery', 'wd19427405-archive', 'kwaidan-archive',
@@ -25,7 +26,7 @@ const SHELL = [
   ]),
   BASE + 'journeys.css?v=1', BASE + 'share-links.js?v=1',
   BASE + 'apk-card.css?v=2', BASE + 'apk-card.js?v=1', BASE + 'img/brand/android-launcher.webp',
-  BASE + 'app/', BASE + 'app/index.html', BASE + 'app/app.css?v=18', BASE + 'app/app.js?v=47', BASE + 'diary.js?v=14', BASE + 'diary.js?v=15',
+  BASE + 'app/', BASE + 'app/index.html', BASE + 'app/app.css?v=18', BASE + 'app/app.js?v=48', BASE + 'diary.js?v=14', BASE + 'diary.js?v=15',
   BASE + 'catalogue/', BASE + 'catalogue/index.html', BASE + 'catalogue/catalogue.js?v=9', BASE + 'catalogue/ai-picks.js?v=3',
   BASE + 'catalogue/catalogue.css?v=4', BASE + 'img/ha-film-database-hero.webp', BASE + 'film-library.js?v=4',
   BASE + 'related-films.js?v=1', BASE + 'related-films.css?v=1', BASE + 'diary.js?v=11', BASE + 'data/curated-collections.json',
@@ -71,7 +72,7 @@ const SHELL = [
   BASE + 'account/sync.js?v=1', BASE + 'account/sync-state.js?v=1', BASE + 'account/vendor/supabase-2.120.0.js',
   BASE + 'data/poster-rights.json', BASE + 'data/film-strip.json',
   BASE + 'viewer-reviews.js?v=1', BASE + 'viewer-reviews.js?v=2', BASE + 'viewer-reviews.css?v=1',
-  BASE + 'film-reviews/', BASE + 'film-reviews/index.html', BASE + 'film-reviews/page.js?v=2',
+  BASE + 'film-reviews/', BASE + 'film-reviews/index.html', BASE + 'film-reviews/page.js?v=3',
   BASE + 'review-tools.js', BASE + 'review-tools.js?v=2', BASE + 'reviews-index.js?v=2',
   BASE + 'similar/', BASE + 'similar/index.html', BASE + 'similar/picker.js?v=6', BASE + 'similar/ai-picker.js?v=3',
   BASE + 'similar/ai-picker.js?v=4', BASE + 'similar/ai-picker.js?v=5',

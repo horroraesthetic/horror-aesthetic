@@ -1,0 +1,125 @@
+/* Midnight in the Snow, shared by the standalone collection and the Android app. */
+.winter-tools, .winter-grid, .winter-more {
+  --frost: #bed6e6;
+  --ember: #ffcf95;
+  --edge: #34495c;
+  --midnight: #0a1623;
+  color: #fff6e8;
+}
+.winter-tools {
+  margin: 15px 0 12px;
+  font: 600 14px/1.3 system-ui,sans-serif;
+  color-scheme: dark;
+}
+.winter-fields, .winter-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 9px;
+}
+.winter-tools :is(input, select, button), button.winter-more {
+  box-sizing: border-box;
+  min-height: 44px;
+  min-width: 0;
+  padding: 8px 11px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  font: inherit;
+  color: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+  background: var(--midnight);
+}
+.winter-fields input {
+  grid-column: 1/-1;
+  width: 100%;
+  font-size: 16px;
+  font-weight: 400;
+  padding-left: 39px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffcf95' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E") 12px center/19px no-repeat var(--midnight);
+}
+.winter-fields input::placeholder { color: #a1b7c8; }
+.winter-fields select { width:100%; text-overflow: ellipsis; }
+.winter-actions { margin-top: 9px; }
+.winter-tools button, button.winter-more { cursor:pointer; }
+.winter-tools button.winter-random {
+  border-color: #db5e63;
+  background: linear-gradient(#bd2036,#86132b);
+}
+.winter-tools button[aria-pressed="true"] { border-color:var(--ember); color:var(--ember); background:#302331; }
+.winter-tools button[aria-pressed="true"]::before { content:"✓ "; }
+.winter-info { display:flex; align-items:center; justify-content:space-between; color:var(--frost); font-size:13px; }
+.winter-info button { border:0; color:var(--ember); padding-right:0; background:none; }
+.winter-tools button:disabled { opacity:.5; cursor:default; }
+.winter-grid, .hub.ha-collection-films.winter-grid {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:12px 9px;
+  margin:0;
+  list-style:none;
+  padding:0;
+}
+.winter-grid > [hidden], .winter-more[hidden] {display:none!important}
+.winter-grid > .winter-poster {
+  grid-column:span 2;
+  min-width:0;
+  overflow:hidden;
+}
+.winter-grid .winter-poster img { display:block; width:100%; height:auto; aspect-ratio:2/3; object-fit:cover; }
+.hub.winter-grid .winter-poster > a { display:block; padding:0; }
+.hub.winter-grid .winter-poster > a > span { display:block; padding:9px; overflow-wrap:anywhere; }
+.hub.winter-grid .winter-poster b { font-size:16px; }
+.hub.winter-grid .winter-poster small { font: 12px/1.45 system-ui,sans-serif; }
+.winter-grid > .winter-entry {
+  grid-column:1/-1;
+  min-width:0;
+  border:1px solid var(--edge);
+  border-radius:6px;
+  background:linear-gradient(120deg,#102439,var(--midnight));
+}
+.winter-grid a { text-decoration:none; color:inherit; }
+.winter-grid > a.winter-entry, .hub.winter-grid .winter-entry > a {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:13px;
+  gap:10px;
+  overflow-wrap:anywhere;
+}
+.winter-grid > a.winter-entry::after, .winter-grid .winter-entry > a::after {
+  content:"›";
+  color:var(--ember);
+  font:22px/1 system-ui,sans-serif;
+}
+.winter-entry b { display:block; font:700 17px/1.25 Georgia,serif; }
+.winter-grid .winter-entry small { display:block; margin-top:5px; font:13px/1.45 system-ui,sans-serif; color:var(--frost); }
+button.winter-more { display:block; margin:18px auto; width:100%; font:600 15px/1.3 system-ui,sans-serif; color:var(--ember); }
+:is(.winter-tools,.winter-grid) :focus-visible, button.winter-more:focus-visible { outline:2px solid var(--ember); outline-offset:-2px; }
+@media(max-width:599px){
+  .hub.ha-collection-films.winter-grid > .winter-poster {grid-column:span 3}
+}
+@media(min-width:600px){
+  .winter-fields { grid-template-columns:2fr 1fr 1fr; }
+  .winter-fields input { grid-column:auto; }
+  .winter-grid, .hub.ha-collection-films.winter-grid { grid-template-columns:repeat(12,minmax(0,1fr)); gap:14px; }
+  .winter-grid > .winter-poster {grid-column:span 3}
+  .winter-grid > .winter-entry {grid-column:span 6}
+}
+@media(min-width:920px){
+  .winter-grid > .winter-poster {grid-column:span 2}
+  .winter-grid > .winter-entry {grid-column:span 4}
+}
+/* A single illustrated result becomes a horizontal feature above the list. */
+.winter-grid.winter-single > .winter-poster,
+.hub.ha-collection-films.winter-single > .winter-poster { grid-column:1/-1; }
+.hub.winter-single .winter-poster > a, .winter-single > a.winter-poster {
+  display:grid;
+  grid-template-columns:84px minmax(0,1fr);
+  gap:4px 14px;
+  align-items:center;
+  padding:10px;
+  background:linear-gradient(120deg,#102439,var(--midnight));
+  border-radius:6px;
+}
+.winter-single .pc-cover { grid-row:1/3; }
+.winter-single .pt { align-self:end; font-size:18px; }
+.winter-single .py { align-self:start; }
