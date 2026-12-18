@@ -105,5 +105,17 @@ test.describe('offline shell', () => {
     await page.locator('.ga-invite').click();
     await page.getByRole('button', {name:'Случайный фильм'}).click();
     await expect(page.locator('.ga-c').first()).toHaveAttribute('href', /^#film\//);
+    await page.goto('./collections/winter-midnight.html');
+    await expect(page.locator('.winter-tools')).toBeVisible();
+    const missing = await page.locator('.winter-grid').evaluate(async grid => {
+      const assets = [...grid.querySelectorAll('img, a[href*="/reviews/"]')].map(el => el.src || el.href);
+      const cached = await Promise.all(assets.map(url => caches.match(url)));
+      return assets.filter((_,index) => !cached[index]?.ok);
+    });
+    expect(missing).toEqual([]);
+    await page.goto('./app/#collection/winter-midnight');
+    await page.locator('.winter-tools input').fill('Countdown 2012');
+    await page.locator('.winter-random').click();
+    await expect(page.locator('.ft h1')).toContainText('Обратный отсчёт');
   });
 });

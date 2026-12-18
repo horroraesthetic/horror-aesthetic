@@ -15,15 +15,6 @@ const SHELL = [
   BASE + 'new-year.js?v=3', BASE + 'collections/winter.css?v=1', BASE + 'collections/winter.js?v=1',
   BASE + 'comments.css?v=2', BASE + 'comments.js?v=2', BASE + 'diary.js?v=5',
   BASE + 'enhancements.js', BASE + 'enhancements.css',
-  // Preload the original winter picks. Additional reviews and artwork cache on demand.
-  ...[
-    'gremlins', 'blackxmas', 'n2krampus15', 'silent-night-deadly-night-1984-archive',
-    'shining-archive', 'thelodge', 'misery', 'wd19427405-archive', 'kwaidan-archive',
-    'letmein', 'dead-snow-2009-archive', 'ravenous-1999-archive'
-  ].flatMap(poster => [
-    BASE + 'img/posters/' + poster + '.webp',
-    BASE + 'reviews/' + poster.replace(/-archive$/, '') + '.html'
-  ]),
   BASE + 'journeys.css?v=1', BASE + 'share-links.js?v=1',
   BASE + 'apk-card.css?v=2', BASE + 'apk-card.js?v=1', BASE + 'img/brand/android-launcher.webp',
   BASE + 'app/', BASE + 'app/index.html', BASE + 'app/app.css?v=18', BASE + 'app/app.js?v=48', BASE + 'diary.js?v=14', BASE + 'diary.js?v=15',
@@ -99,7 +90,28 @@ const SHELL = [
     'img/ha-jhorror-hero-v2.jpg','img/ha-reviews-cover-v2.jpg',
     'img/ha-jhorror-poster-v2.jpg','img/ha-dark-archive-cover-v2.jpg',
     'img/ha-library-cover-v2.jpg','img/posters/onibaba-archive.webp','img/posters/kuroneko-archive.webp','img/posters/hausu.webp','img/posters/ringu-archive.webp','img/posters/audition-archive.webp','img/posters/cure-archive.webp','img/posters/perfectblue-archive.webp','img/ha-games-cover-v2.jpg','img/ha-directors-cover-v2.jpg','img/ha-culture-cover-v2.jpg','img/ha-timeline-cover-v2.jpg'
-  ].map(path => BASE + path)
+  ].map(path => BASE + path),
+  // Save winter artwork and editorial pages at low priority after the core shell.
+  ...[
+    'gremlins', 'hansel-and-gretel-2007-archive', 'n2krampus15',
+    'the-day-of-the-beast-1995-archive', 'inside', 'calvaire-2004-archive',
+    'dead-of-night-1945-archive', 'the-curse-of-the-cat-people-1944-archive', 'blackxmas',
+    'silent-night-deadly-night-1984-archive', 'the-phantom-carriage-1921-archive', 'thing-archive',
+    'the-thing-from-another-world-1951-archive', 'wd124426106-archive', 'dead-snow-2009-archive',
+    'shining-archive', 'thelodge', 'misery', 'wd19427405-archive', 'climax-2018-archive',
+    'pontypool', 'brood', 'kwaidan-archive', 'letmein', 'wd1767142-archive', 'wd627295-archive',
+    'n3letmein10', 'trollhunter-2010-archive', 'wd98925323-archive', 'november-2017-archive',
+    'ravenous-1999-archive', 'isawdevil', 'wd1199722-archive', 'deadzone',
+    'the-invisible-man-1933-archive'
+  ].flatMap(poster => [
+    BASE + 'img/posters/' + poster + '.webp',
+    BASE + 'reviews/' + poster.replace(/-archive$/, '') + '.html'
+  ]),
+  ...[
+    'rare-exports-2010', 'tales-from-the-crypt-1972', 'terror-train-1980', 'cold-prey-2006',
+    'blood-glacier-2013', 'horror-express-1972', 'we-are-still-here-2015', 'ginger-snaps-2-2004',
+    'ginger-snaps-back-2004'
+  ].map(id => BASE + 'reviews/' + id + '.html')
 ];
 
 // Compare full request URLs so query-versioned shell assets are never evicted as runtime entries.
