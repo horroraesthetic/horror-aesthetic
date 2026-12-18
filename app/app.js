@@ -163,7 +163,7 @@
   if(!window.caches){status.textContent=T("Офлайн недоступен в этом браузере.","Offline is unavailable in this browser.");return}
   var urls=["./","../folklore/","../data/daily.json","../data/films.json","../data/collections.json","../data/posters.json","../data/gore.json",
    "night-data/rituals.json?v=1","night-data/stories.json?v=1","night-data/yokai.webp?v=1","night-data/challenge.webp?v=1",
-   "../new-year.css?v=1","../new-year.js?v=1","../img/new-year-portrait.webp","../img/new-year.webp",
+   "../new-year.css?v=2","../new-year.js?v=2","../winter-lights.js?v=1","../img/new-year-portrait.webp","../img/new-year.webp",
    "../yokai.js?v=9","../yokai-hd.js?v=9","../yokai.css?v=4",
    "../related-films.js?v=1","../related-films.css?v=1","../similar-films.js?v=3","../similar/ai-picker.js?v=3",
    "../film-finder.js?v=1","../film-library.js?v=2","../similar-films.js?v=4","../film-finder.css?v=1",
