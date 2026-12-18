@@ -1,14 +1,14 @@
 /* HORROR AESTHETIC — offline-first shell, network-first pages */
-const CACHE_VERSION = 'ha-v370';
+const CACHE_VERSION = 'ha-v371';
 const MAX_RUNTIME_ENTRIES = 180;
 const BASE = '/horror-aesthetic/';
 const OFFLINE_URL = BASE + 'offline.html';
 const SHELL = [
   BASE, BASE + 'index.html', OFFLINE_URL, BASE + 'posters/',
   BASE + 'manifest.webmanifest', BASE + 'favicon-48.png',
-  BASE + 'home.css?v=210', BASE + 'enhancements.css?v=195', BASE + 'visual-refresh.css?v=3', BASE + 'enhancements.js?v=204',
+  BASE + 'home.css?v=210', BASE + 'enhancements.css?v=196', BASE + 'visual-refresh.css?v=3', BASE + 'enhancements.js?v=205',
   BASE + 'site-navigation.css?v=1', BASE + 'site-navigation.js?v=1', BASE + 'site-navigation.js?v=2',
-  BASE + 'main-site-upgrade.css?v=4', BASE + 'creator-profile.css?v=1', BASE + 'verified-badge.css?v=1', BASE + 'reviews-more.js?v=27', BASE + 'home.js?v=222',
+  BASE + 'main-site-upgrade.css?v=4', BASE + 'creator-profile.css?v=1', BASE + 'verified-badge.css?v=1', BASE + 'reviews-more.js?v=27', BASE + 'home.js?v=223',
   BASE + 'lollipop.js?v=4', BASE + 'footer-scene.js?v=1', BASE + 'ambient.js?v=2', BASE + 'psy-banner.js?v=1', BASE + 'yokai.js?v=10', BASE + 'yokai-hd.js?v=10', BASE + 'yokai.css?v=4', BASE + 'daily.js?v=3', BASE + 'diary.js?v=7', BASE + 'data/updates.json', BASE + 'data/daily.json', BASE + 'data/films.json', BASE + 'data/posters.json', BASE + 'data/gore.json', BASE + 'data/collections.json', BASE + 'listen.js?v=1', BASE + 'story-sound.js?v=1', BASE + 'daily.css?v=3', BASE + 'psy-banner.css?v=1', BASE + 'ambient.css?v=2', BASE + 'footer-scene.css?v=1', BASE + 'guide-yokai.js?v=1', BASE + 'assistant.js?v=7', BASE + 'assistant.css?v=7', BASE + 'tone-fixes.css?v=3', BASE + 'mag-gallery.css?v=1', BASE + 'lollipop.css?v=1', BASE + 'flashlight.css?v=1', BASE + 'flashlight.js?v=2', BASE + 'ha-effects.css?v=5', BASE + 'ha-effects.js?v=4', BASE + 'mobile-dock-fix.css?v=5',
   BASE + 'new-year.js?v=2', BASE + 'new-year.css?v=2', BASE + 'winter-lights.js?v=1', BASE + 'img/new-year.webp',
   BASE + 'img/new-year-portrait.webp', BASE + 'img/winter-midnight.webp', BASE + 'collections/winter-midnight.html',
@@ -25,7 +25,7 @@ const SHELL = [
   ]),
   BASE + 'journeys.css?v=1', BASE + 'share-links.js?v=1',
   BASE + 'apk-card.css?v=2', BASE + 'apk-card.js?v=1', BASE + 'img/brand/android-launcher.webp',
-  BASE + 'app/', BASE + 'app/index.html', BASE + 'app/app.css?v=18', BASE + 'app/app.js?v=45', BASE + 'diary.js?v=14',
+  BASE + 'app/', BASE + 'app/index.html', BASE + 'app/app.css?v=18', BASE + 'app/app.js?v=46', BASE + 'diary.js?v=14', BASE + 'diary.js?v=15',
   BASE + 'catalogue/', BASE + 'catalogue/index.html', BASE + 'catalogue/catalogue.js?v=9', BASE + 'catalogue/ai-picks.js?v=3',
   BASE + 'catalogue/catalogue.css?v=4', BASE + 'img/ha-film-database-hero.webp', BASE + 'film-library.js?v=4',
   BASE + 'related-films.js?v=1', BASE + 'related-films.css?v=1', BASE + 'diary.js?v=11', BASE + 'data/curated-collections.json',
@@ -70,7 +70,7 @@ const SHELL = [
   BASE + 'account/profile-labels.js?v=1', BASE + 'img/mag/stairwell-red.webp',
   BASE + 'account/sync.js?v=1', BASE + 'account/sync-state.js?v=1', BASE + 'account/vendor/supabase-2.120.0.js',
   BASE + 'data/poster-rights.json', BASE + 'data/film-strip.json',
-  BASE + 'viewer-reviews.js?v=1', BASE + 'viewer-reviews.css?v=1',
+  BASE + 'viewer-reviews.js?v=1', BASE + 'viewer-reviews.js?v=2', BASE + 'viewer-reviews.css?v=1',
   BASE + 'film-reviews/', BASE + 'film-reviews/index.html', BASE + 'film-reviews/page.js?v=2',
   BASE + 'review-tools.js', BASE + 'review-tools.js?v=2', BASE + 'reviews-index.js?v=2',
   BASE + 'similar/', BASE + 'similar/index.html', BASE + 'similar/picker.js?v=6', BASE + 'similar/ai-picker.js?v=3',
@@ -107,17 +107,32 @@ const SHELL_URLS = new Set(SHELL.map(url => new URL(url, self.location.origin).h
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_VERSION);
-    // Cache each shell entry independently: one missing optional page must
-    // not prevent the new worker from installing.
-    await Promise.all(SHELL.map(url => {
-      // These stable URLs can change together when new reviews are published.
-      const needsRefresh = url.startsWith(BASE + 'data/') || url === BASE + 'feed-reviews.xml' ||
-        [BASE, BASE + 'index.html', BASE + 'app/', BASE + 'app/index.html'].includes(url) ||
-        url.startsWith(BASE + 'review-tools.js') || url.startsWith(BASE + 'site-navigation.js') ||
-        url.startsWith(BASE + 'film-library.js') || url.startsWith(BASE + 'site-navigation.css');
-      const request = needsRefresh ? new Request(url, {cache: 'reload'}) : url;
-      return cache.add(request).catch(() => null);
-    }));
+    // Let foreground navigation take priority over offline artwork and archives.
+    // Share a small queue instead of competing for hundreds of connections.
+    const urls = [...new Set([BASE, OFFLINE_URL, BASE + 'app/', BASE + 'data/daily.json', ...SHELL])];
+    let next = 0;
+    async function download() {
+      while (next < urls.length) {
+        const url = urls[next++];
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 20000);
+        try {
+          const refresh = url.endsWith('/') || /\.(html|xml|json)$/.test(url) ||
+            url.startsWith(BASE + 'review-tools.js') || url.startsWith(BASE + 'site-navigation.') ||
+            url.startsWith(BASE + 'film-library.js');
+          await cache.add(new Request(url, {
+            cache: refresh ? 'no-cache' : 'default', priority: 'low', signal: controller.signal,
+          }));
+        } catch {
+          // A temporary outage during an update must not discard the last good copy.
+          try {
+            const previous = await caches.match(url);
+            if (previous) await cache.put(url, previous);
+          } catch { /* Optional asset, or storage is full. */ }
+        } finally { clearTimeout(timer); }
+      }
+    }
+    await Promise.all(Array.from({length: self.navigator.connection?.saveData ? 2 : 4}, download));
     await self.skipWaiting();
   })());
 });
@@ -135,6 +150,7 @@ self.addEventListener('activate', event => {
 async function storeBounded(cache, request, response) {
   if (!response || !response.ok || response.type === 'opaque' || response.status === 206) return;
   await cache.put(request, response);
+  if (SHELL_URLS.has(request.url)) return;
   const keys = await cache.keys();
   const runtimeKeys = keys.filter(key => !SHELL_URLS.has(new URL(key.url).href));
   if (runtimeKeys.length > MAX_RUNTIME_ENTRIES) {
@@ -142,79 +158,74 @@ async function storeBounded(cache, request, response) {
   }
 }
 
+// A manual offline download can be older than the active application shell.
+// Only consult it for files absent from the current release.
+async function saved(request) {
+  try {
+    return await caches.match(request, {cacheName: CACHE_VERSION}) ||
+      await caches.match(request, {cacheName: 'ha-offline'});
+  } catch { return undefined; }
+}
+
+const unavailable = () => new Response('', {status: 504, statusText: 'Gateway Timeout'});
+
+async function fetchPageOrData(event, url) {
+  const request = event.request;
+  const page = request.mode === 'navigate';
+  const fallback = (async () => {
+    const exact = await saved(request);
+    if (exact || !page || !url.search) return exact;
+    // The static page reads filters, film IDs and app return links from location.
+    if (url.pathname.endsWith('/') || url.pathname.endsWith('.html')) return saved(url.pathname);
+  })();
+  const network = (async () => {
+    const response = await fetch(request);
+    if (response.status >= 500 || [408, 429].includes(response.status)) {
+      return (await fallback) || response;
+    }
+    if (response.ok && response.status !== 206) {
+      // Do not replace good JSON with a portal's HTML sign-in/error page.
+      if (url.pathname.endsWith('.json') && response.headers.get('content-type')?.includes('text/html')) {
+        return (await fallback) || unavailable();
+      }
+      const copy = response.clone();
+      event.waitUntil(caches.open(CACHE_VERSION).then(cache => storeBounded(cache, request, copy)).catch(() => {}));
+    }
+    return response;
+  })().catch(async () => (await fallback) || (page && await saved(OFFLINE_URL)) || unavailable());
+
+  // Always refresh, but a stalled network shouldn't freeze a return visit.
+  event.waitUntil(network.then(() => {}));
+  let timer;
+  const slow = new Promise(resolve => {
+    timer = setTimeout(async () => resolve((await fallback) || network), 2000);
+  });
+  try { return await Promise.race([network, slow]); }
+  finally { clearTimeout(timer); }
+}
+
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
-
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith(BASE + 'media/')) return;
+  if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE) ||
+      url.pathname.startsWith(BASE + 'media/')) return;
 
-  if (request.mode === 'navigate') {
-    event.respondWith((async () => {
-      try {
-        const response = await fetch(request);
-        if (response && response.ok) {
-          const cache = await caches.open(CACHE_VERSION);
-          storeBounded(cache, request, response.clone()).catch(() => {});
-        }
-        return response;
-      } catch (error) {
-        const cachedPage = await caches.match(request);
-        if (cachedPage) return cachedPage;
-        if ((url.pathname === BASE || url.pathname === BASE + 'index.html') && url.searchParams.has('film')) {
-          const cataloguePage = await caches.match(BASE);
-          if (cataloguePage) return cataloguePage;
-        }
-        if (url.search && ['reviews/', 'archives/', 'similar/', 'similar/index.html', 'connections/', 'connections/index.html',
-          'my-lists/', 'my-lists/index.html', 'double-feature/', 'double-feature/index.html',
-          'screening-room/', 'screening-room/index.html', 'account/', 'account/index.html', 'profiles/', 'profiles/index.html', 'find/', 'find/index.html',
-          'film-reviews/', 'film-reviews/index.html']
-          .some(path => url.pathname === BASE + path)) {
-          const indexPage = await caches.match(url.pathname);
-          if (indexPage) return indexPage;
-        }
-        const offlinePage = await caches.match(OFFLINE_URL);
-        if (offlinePage) return offlinePage;
-        return new Response('Offline', {
-          status: 503,
-          statusText: 'Service Unavailable',
-          headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-        });
-      }
-    })());
-    return;
-  }
-
-  if (url.pathname.startsWith(BASE + 'data/') || url.pathname.endsWith('.xml')) {
-    event.respondWith((async () => {
-      try {
-        const response = await fetch(request);
-        if (response && response.ok) {
-          const cache = await caches.open(CACHE_VERSION);
-          cache.put(request, response.clone()).catch(() => {});
-        }
-        return response;
-      } catch (error) {
-        const cached = await caches.match(request);
-        return cached || new Response('', { status: 504 });
-      }
-    })());
+  if (request.mode === 'navigate' || url.pathname.startsWith(BASE + 'data/') || url.pathname.endsWith('.xml')) {
+    event.respondWith(fetchPageOrData(event, url));
     return;
   }
 
   event.respondWith((async () => {
-    const cached = await caches.match(request);
+    const cached = await saved(request);
     if (cached) return cached;
     try {
       const response = await fetch(request);
-      if (response && response.ok) {
-        const cache = await caches.open(CACHE_VERSION);
-        storeBounded(cache, request, response.clone()).catch(() => {});
+      if (response.ok && response.status !== 206) {
+        const copy = response.clone();
+        event.waitUntil(caches.open(CACHE_VERSION).then(cache => storeBounded(cache, request, copy)).catch(() => {}));
       }
       return response;
-    } catch (error) {
-      return new Response('', { status: 504, statusText: 'Gateway Timeout' });
-    }
+    } catch { return unavailable(); }
   })());
 });

@@ -7,7 +7,9 @@
  if("scrollRestoration" in history)history.scrollRestoration="manual";
  var finderPromise=null,findReviews=null,reviewIndex=null,searchState={query:"",genre:"",gore:""},catalogueState={};
  var catalogueEntries=new Map();
- try{if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("/horror-aesthetic/sw.js").catch(function(){})}catch(e){}
+ function registerOffline(){
+  if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("/horror-aesthetic/sw.js").catch(function(){});
+ }
  function lang(){return root.dataset.l==="ru"?"ru":"en"}
  function T(ru,en){return lang()==="ru"?ru:en}
  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -27,8 +29,8 @@
  function savedFilms(data){
   return Object.keys(data).map(id=>filmInfo(id,data[id])).filter(Boolean);
  }
- function card(f){
-  var slug=f[0],e=D.get(slug),po=posterPath(slug),title=esc(filmTitle(f)),icons=window.HA_ICONS,marks="";
+ function card(f,entries){
+  var slug=f[0],e=D.get(slug,entries),po=posterPath(slug),title=esc(filmTitle(f)),icons=window.HA_ICONS,marks="";
   function mark(icon,label){return '<span role="img" aria-label="'+esc(label)+'">'+icons[icon]+'</span>'}
   if(e.w)marks+=mark("eye",T("Просмотрено","Watched"));
   if(e.l)marks+=mark("heart",T("Нравится","Liked"));
@@ -39,7 +41,7 @@
    (marks?'<span class="pm">'+marks+'</span>':'')+
    '</span><span class="pt">'+title+'</span><span class="py">'+esc(f[3])+'</span></a>';
  }
- function cards(list){return list.map(function(f){return card(f)}).join("")}
+ function cards(list){var entries=D.all();return list.map(function(f){return card(f,entries)}).join("")}
  var COLL=[
   ["haunted-houses","家","Проклятые дома","Haunted houses"],
   ["cursed-objects","呪","Проклятые вещи","Cursed objects"],
@@ -57,10 +59,24 @@
   return BY[NIGHT?.tonight()]||FILMS[(Math.imul(day,2654435761)>>>0)%FILMS.length];
  }
 
- function hist(){try{return JSON.parse(localStorage.getItem("ha-hist")||"[]")}catch(e){return[]}}
+ function hist(){try{var value=JSON.parse(localStorage.getItem("ha-hist"));return Array.isArray(value)?value:[]}catch(e){return[]}}
  function pushHist(sl){try{var h=hist().filter(function(x){return x!==sl});h.unshift(sl);localStorage.setItem("ha-hist",JSON.stringify(h.slice(0,24)))}catch(e){}}
- function loadFD(){return FD?Promise.resolve(FD):fetch("../data/films.json").then(function(r){return r.json()}).then(function(j){FD=j;return j})}
- function loadCols(){return COLS?Promise.resolve(COLS):fetch("../data/collections.json").then(function(r){return r.json()}).then(function(j){COLS=j;return j})}
+ async function request(url,format="json",timeout=12000){
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),timeout);
+  try{
+   const response=await fetch(url,{signal:ctrl.signal});
+   if(!response.ok)throw new Error("HTTP "+response.status);
+   return await response[format]();
+  }finally{clearTimeout(timer)}
+ }
+ function loadFD(){
+  if(!FD)FD=request("../data/films.json").catch(error=>{FD=null;throw error});
+  return FD;
+ }
+ function loadCols(){
+  if(!COLS)COLS=request("../data/collections.json").catch(error=>{COLS=null;throw error});
+  return COLS;
+ }
  function loadFinder(){
   if(!finderPromise){
    finderPromise=Promise.all([import("../film-finder.js?v=1"),import("../similar-films.js?v=4"),loadCols().catch(function(){return {}})])
@@ -133,6 +149,7 @@
 
  var MOODS=[["classic","Классика до 1980","Classics before 1980"],["new","С 2015 года","2015 and later"],["top","Лучшее (4.5+)","Top rated (4.5+)"],["j-horror","Японский хоррор","Japanese horror"],["haunted-houses","Дома с призраками","Haunted houses"],["folk-horror","Фолк-хоррор","Folk horror"],["ghost-children","Дети и призраки","Ghost children"],["wl","Из «Хочу»","From my watchlist"]];
  function pick(key){
+  var version=routeVersion;
   var d=D.all(),seen=function(f){return d[f[0]]&&d[f[0]].w};
   function go(pool){var u=pool.filter(function(f){return !seen(f)});if(!u.length)u=pool;if(!u.length){location.replace("#home");alert(T("Тут пока пусто","Nothing here yet"));return}var r=u[Math.floor(Math.random()*u.length)];location.replace("#film/"+r[0])}
   var mood=NIGHT?.moodIds(key);
@@ -141,7 +158,10 @@
   else if(key==="new")go(FILMS.filter(function(f){return +f[3]>=2015}));
   else if(key==="top")go(FILMS.filter(function(f){return +f[5]>=4.5}));
   else if(key==="wl")go(savedFilms(d).filter(function(f){return D.status(d[f[0]])==="want"}));
-  else loadCols().then(function(J){go((J[key]||[]).map(function(x){return BY[x]}).filter(Boolean))})}
+  else loadCols().then(function(J){
+   if(version===routeVersion)go((J[key]||[]).map(function(x){return BY[x]}).filter(Boolean));
+  }).catch(function(){if(version===routeVersion)location.replace("#home")});
+ }
 
  function loadYokai(){
   if(!document.getElementById("yk-css")){var l=document.createElement("link");l.id="yk-css";l.rel="stylesheet";l.href="../yokai.css?v=4";document.head.appendChild(l)}
@@ -376,7 +396,7 @@
   var panel=$("#film-viewer-reviews"),jump=$("#viewer-reviews-jump");
   if(!panel||!jump)return;
   jump.addEventListener("click",function(){panel.scrollIntoView({block:"start"})});
-  import("../viewer-reviews.js?v=1").then(async function(module){
+  import("../viewer-reviews.js?v=2").then(async function(module){
    var film=await module.canonicalReviewFilm(sl);
    if(!panel.isConnected)return;
    if(!film){jump.hidden=true;return}
@@ -419,18 +439,22 @@
    return;
   }
   var synopsis=$("#film-synopsis");
+  // The reader is available even if the optional synopsis file is offline.
+  el.innerHTML='<a class="btn" href="#review/'+esc(sl)+'">'+T("Читать полную рецензию","Read the full review")+'</a>';
   loadFD().then(function(J){var x=J[sl];if(!x||!el.isConnected)return;
    synopsis.innerHTML='<p class="syn">'+esc(T(x[1],x[0]))+'</p>';
-   el.innerHTML=(x[2]?'<h2 class="sh">'+T("Из рецензии","From the review")+'</h2><p class="ex">'+esc(T(x[3],x[2]))+'</p>':'')+(x[4]>=0?'<p class="gore">'+T("Жестокость","Gore")+': '+"●".repeat(x[4])+"○".repeat(5-x[4])+' '+x[4]+' / 5</p>':'')+
-   '<a class="btn" href="#review/'+esc(sl)+'">'+T("Читать полную рецензию","Read the full review")+'</a>'})}
+   el.insertAdjacentHTML("afterbegin",(x[2]?'<h2 class="sh">'+T("Из рецензии","From the review")+'</h2><p class="ex">'+esc(T(x[3],x[2]))+'</p>':'')+(x[4]>=0?'<p class="gore">'+T("Жестокость","Gore")+': '+"●".repeat(x[4])+"○".repeat(5-x[4])+' '+x[4]+' / 5</p>':''));
+  }).catch(function(){
+   if(el.isConnected&&lang()==="en")synopsis.textContent=BY[sl][7]||"";
+  });
+ }
  // Render the project's own review text inside the app, including from the offline bundle.
  async function fillReview(id, el){
   if(!BY[id]){el.textContent=T("Рецензия не найдена.","Review not found.");return}
   var selected=lang();
   try{
-   var response=await fetch("../reviews/"+encodeURIComponent(id)+".html");
-   if(!response.ok)throw new Error("Review unavailable");
-   var page=new DOMParser().parseFromString(await response.text(),"text/html");
+   var text=await request("../reviews/"+encodeURIComponent(id)+".html","text");
+   var page=new DOMParser().parseFromString(text,"text/html");
    var body=page.querySelector('.body.l-'+selected)||page.querySelector('.body[lang="'+selected+'"]');
    if(!el.isConnected)return;
    var allowed=new Set(["P","H2","H3","H4","BLOCKQUOTE","UL","OL","LI","EM","STRONG","B","I","BR","CODE"]);
@@ -503,15 +527,18 @@
   if(view==="film"||view==="search"||view==="catalogue")return ["#films","К фильмам","Back to films"];
   return ["#home","На главную","Back home"];
  }
- function route(){
+ var catalogueReady=false,routeVersion=0;
+ function route(skipLookup=false){
   if(!FILMS.length)return;
+  const version=++routeVersion;
   if(clearRelatedShelf){clearRelatedShelf();clearRelatedShelf=null}
   if(clearViewerReviews){clearViewerReviews();clearViewerReviews=null}
   var parts=(location.hash||"#home").slice(1).split("/"),v=parts[0],arg=parts[1]||"";
   if(v==="random"){var r=FILMS[Math.floor(Math.random()*FILMS.length)];location.replace("#film/"+r[0]);return}
   if(v==="pick"){pick(arg);return}
-  var main={home:1,films:1,diary:1,lists:1,me:1};var sub=["search","catalogue","tonight","film","collection","my-lists","yokai","yokai-card","challenge","stories","story","review"].includes(v);if(!main[v]&&!sub)v="home";
-  var entry=appEntry(location.hash||"#home"),parent=parentView(v,arg,entry.from),viewLoad;
+  var main=["home","films","diary","lists","me"];var sub=["search","catalogue","tonight","film","collection","my-lists","yokai","yokai-card","challenge","stories","story","review"].includes(v);if(!main.includes(v)&&!sub)v="home";
+  var entry=skipLookup===true?previousEntry:appEntry(location.hash||"#home");
+  var parent=parentView(v,arg,entry.from),viewLoad;
   if(v!=="story"&&v!=="review")NIGHT?.stopSound();
   $("#ab-b").hidden=!sub;
   $("#ab-b").setAttribute("aria-label",T("Назад","Back"));
@@ -519,6 +546,16 @@
   if(v==="search")$("#ab-s").setAttribute("aria-current","page");else $("#ab-s").removeAttribute("aria-current");
   $("#ab-l").textContent=lang()==="ru"?"EN":"RU";
   $("#ab-l").setAttribute("aria-label",T("Switch to English","Переключить на русский"));
+  // Only film details need the full catalogue on a fresh install. A late
+  // response must never replace a newer screen after a back/swipe gesture.
+  if((v==="film"||v==="review")&&!catalogueReady&&skipLookup!==true){
+   A.innerHTML='<p class="empty" role="status">'+T("Загружаем фильм…","Loading film…")+'</p>';
+   D.ready().then(function(loaded){
+    catalogueReady=loaded;
+    if(version===routeVersion)route(true);
+   });
+   return;
+  }
   if(v==="film"){A.innerHTML=vFilm(arg);fillFilm(arg);fillViewerReviews(arg)}
   else if(v==="catalogue"){
    A.innerHTML='<div id="app-catalogue" class="world-catalogue"><p role="status">'+
@@ -661,6 +698,7 @@
   var v=(location.hash||"#home").slice(1).split("/")[0];
   if(v==="films"){fillFilms();return}
   if(v==="catalogue"||v==="tonight")return;
+  if((v==="film"||v==="review")&&!catalogueReady&&$("#app > [role=status]"))return;
   if((v!=="film"||!event.detail)&&!A.querySelector("input"))route();
  });
  document.addEventListener("ha-account-data",function(event){
@@ -679,19 +717,62 @@
  setInterval(refreshDay,60000);
  document.addEventListener("visibilitychange",refreshDay);
  /* ---------- data ---------- */
- Promise.all([fetch("../data/daily.json").then(function(r){return r.json()}),fetch("../feed-reviews.xml").then(function(r){return r.text()}).catch(function(){return""}),fetch("../data/posters.json").then(function(r){return r.json()}).catch(function(){return{}}),fetch("../data/gore.json").then(function(r){return r.json()}).catch(function(){return{}}),D.ready(),HANightApp.load().catch(function(){return null}),
-  fetch("../data/curated-collections.json").then(function(r){return r.json()}).catch(function(){return []})
- ]).then(function(r){
-  PO=r[2]||{};GR=r[3]||{};FILMS=r[0];FILMS.forEach(function(f){BY[f[0]]=f});
-  window.HAAppGuide?.(FILMS,loadFD);
-  if(Array.isArray(r[6])){
-   for(const c of r[6]){
-    const collection={...c,cover:"../"+c.cover};
-    if(c.id==="winter-midnight"&&root.dataset.tone==="newyear")COLL.unshift(collection);
-    else COLL.push(collection);
+ const loading=A.innerHTML;
+ let starting=false;
+ async function start(){
+  if(starting||FILMS.length)return;
+  starting=true;
+  const optional=url=>request(url,"json",5000).catch(()=>null);
+  try{
+   const [films,feed,posters,gore,prepared,night,collections]=await Promise.all([
+    request("../data/daily.json"),
+    request("../feed-reviews.xml","text",5000).catch(()=>""),
+    optional("../data/posters.json"),optional("../data/gore.json"),
+    D.initial,
+    Promise.all([optional("night-data/rituals.json?v=1"),optional("night-data/stories.json?v=1")]),
+    optional("../data/curated-collections.json")
+   ]);
+   if(!Array.isArray(films)||!films.length||!films.every(f=>Array.isArray(f)&&f[0]&&f[1]&&Array.isArray(f[6]))){
+    throw new Error("Missing film data");
    }
-  }
-  var m,re=/reviews\/([a-z0-9_-]+)\.html<\/link>/gi;while((m=re.exec(r[1])))recent.push(m[1]);
-  if(r[5])NIGHT=HANightApp.create(r[5][0],r[5][1],{D:D,T:T,lang:lang,esc:esc,film:filmInfo,filmTitle:filmTitle,posterPath:posterPath});
-  route()}).catch(function(){A.innerHTML='<div class="empty">'+T("Нет соединения. Откройте приложение с интернетом хотя бы раз.","No connection. Open the app online at least once.")+'</div>'});
+   PO=posters||{};GR=gore||{};
+   films.forEach(function(f){BY[f[0]]=f});
+   // Most returning viewers' watchlists and history are fully covered by
+   // the daily index. Resolve additional worldwide titles only when needed.
+   const outsideIndex=id=>!BY[id];
+   catalogueReady=prepared;
+   if(!prepared&&(Object.keys(D.all()).some(outsideIndex)||hist().some(outsideIndex))){
+    catalogueReady=await D.ready();
+   }
+   FILMS=films;
+   window.HAAppGuide?.(FILMS,loadFD);
+   if(Array.isArray(collections)){
+    for(const c of collections){
+     if(!c?.id||!c.cover||COLL.some(existing=>existing.id===c.id))continue;
+     const collection={...c,cover:"../"+c.cover};
+     if(c.id==="winter-midnight"&&root.dataset.tone==="newyear")COLL.unshift(collection);
+     else COLL.push(collection);
+    }
+   }
+   recent=Array.from(feed.matchAll(/reviews\/([a-z0-9_-]+)\.html<\/link>/gi),match=>match[1]);
+   if(night[0]&&Array.isArray(night[1])){
+    try{NIGHT=HANightApp.create(night[0],night[1],{D:D,T:T,lang:lang,esc:esc,film:filmInfo,filmTitle:filmTitle,posterPath:posterPath})}
+    catch(_){NIGHT=null}
+   }
+   route();
+   if(document.readyState==="complete")registerOffline();
+   else addEventListener("load",registerOffline,{once:true});
+  }catch(error){
+   FILMS=[];
+   A.innerHTML='<div class="empty" role="alert">'+T("Не удалось загрузить фильмы. Проверь подключение.","Could not load films. Check your connection.")+
+    '<button type="button" class="btn" id="app-retry">'+T("Повторить","Try again")+'</button></div>';
+   $("#app-retry").onclick=retry;
+  }finally{starting=false}
+ }
+ function retry(){
+  if(!$("#app-retry")||starting)return;
+  A.innerHTML=loading;start();
+ }
+ addEventListener("online",retry);
+ start();
 })();

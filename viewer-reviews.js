@@ -1,4 +1,4 @@
-import {loadCatalogue} from './film-library.js?v=2';
+import {loadCatalogue} from './film-library.js?v=4';
 import * as account from './account/sync.js?v=1';
 
 const base = new URL('./', import.meta.url);
