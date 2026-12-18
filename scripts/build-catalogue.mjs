@@ -68,6 +68,8 @@ for (const theme of JSON.parse(read('data/home-themes.json'))) {
 }
 
 const world = JSON.parse(read('data/world-catalogue.json'));
+const winter = JSON.parse(read('scripts/winter-titles.json'));
+const localWinterIds = new Set(winter.add.map(([id]) => id));
 const titleKey = title => normalize(title.replace(/\s*\(\d{4}\)\s*$/, ''));
 const keysFor = (...titles) => [...new Set(titles.filter(Boolean).map(titleKey).filter(Boolean))];
 const worldTitles = new Map();
@@ -80,6 +82,9 @@ function index(map, key, value) {
   map.get(key).add(value);
 }
 for (const row of films.values()) {
+  // A review can introduce a local title before the import. Keep these records
+  // separate even on exact title/year matches (two different films called Virus, 1980).
+  if (localWinterIds.has(row[0])) continue;
   for (const key of keysFor(row[1], row[2])) {
     if (row[3]) index(dated, row[3] + ':' + key, row);
     else index(undated, key, row);
@@ -129,7 +134,6 @@ for (const [qid, en, ru, year, director, directorRu, countries, genres, original
 
 // Seasonal additions have stable local IDs. Keep editorial records separate
 // from the Wikidata import and never manufacture a review, rating or QID.
-const winter = JSON.parse(read('scripts/winter-titles.json'));
 function originLabels(codes) {
   return codes.map(code => [code, ...world.countries[code]]);
 }
