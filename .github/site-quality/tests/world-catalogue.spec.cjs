@@ -136,12 +136,12 @@ test('the Android catalogue-only film automatically shows real films if AI is un
     prompt = route.request().postDataJSON();
     await route.fulfill({status: 503, json: {error:'unavailable'}});
   });
-  await page.goto('./app/#film/wd133844433');
+  await page.goto('./app/#film/wd136783450');
   const panel = page.locator('#app-related-films');
   await panel.scrollIntoViewIfNeeded();
   await expect(panel).toHaveAttribute('data-order','catalogue');
-  expect(prompt.q).toContain('Qodrat 2 (2025)');
-  expect(prompt.ctx).not.toMatch(/^F\d+ Qodrat 2 \(2025\)/m);
+  expect(prompt.q).toContain('Pamali: Tumbal (2025)');
+  expect(prompt.ctx).not.toMatch(/^F\d+ Pamali: Tumbal \(2025\)/m);
   expect(prompt.ctx).toContain('Indonesia');
   await expect(panel.locator('.ha-shelf-card').first()).toHaveAttribute('href', /^#film\//);
   await expect(panel.getByRole('textbox')).toHaveCount(0);

@@ -17,6 +17,8 @@ import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
+import java.util.Calendar;
+
 public class MainActivity extends Activity {
     private static final String HOST = "horroraesthetic.github.io";
     private WebView web;
@@ -38,15 +40,22 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        Calendar now = Calendar.getInstance();
+        int month = now.get(Calendar.MONTH);
+        boolean newYear = month == Calendar.DECEMBER ||
+                (month == Calendar.JANUARY && now.get(Calendar.DAY_OF_MONTH) <= 14);
+        int background = newYear ? Color.parseColor("#060F1C") : getColor(R.color.bg);
+        getWindow().setStatusBarColor(background);
+        getWindow().setNavigationBarColor(background);
         web = new WebView(this);
-        web.setBackgroundColor(Color.parseColor("#0A0606"));
+        web.setBackgroundColor(background);
         FrameLayout content = new FrameLayout(this);
         content.addView(web, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         ImageView startup = state == null ? new ImageView(this) : null;
         if (startup != null) {
-            startup.setBackgroundResource(R.color.bg);
-            startup.setImageResource(R.drawable.startup_illustration);
+            startup.setBackgroundColor(background);
+            startup.setImageResource(newYear ? R.drawable.new_year : R.drawable.startup_illustration);
             startup.setScaleType(ImageView.ScaleType.FIT_CENTER);
             startup.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             content.addView(startup, new FrameLayout.LayoutParams(

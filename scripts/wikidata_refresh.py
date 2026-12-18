@@ -158,6 +158,8 @@ def append_candidates(world, catalogue, candidates, movies, credits, today):
         known_names.update((film[3], name_key(title)) for title in [*film[1:3], *aliases] if title)
     previous_imports = world.get('weeklyImports', {})
     imdb_ids = {record['imdb'] for record in previous_imports.values()}
+    excluded = world.get('excludedImports', {})
+    imdb_ids.update(excluded.values())
     letterboxd_ids = set(world.get('letterboxd', {}).values())
     accepted, deferred = [], []
 
@@ -237,6 +239,9 @@ def validate_append(before, after):
         imports.get(key) != record for key, record in old_imports.items()
     ):
         raise ValueError('catalogue source changed earlier import records')
+    excluded = before.get('excludedImports', {})
+    if added_ids & excluded.keys() or {imports[key]['imdb'] for key in added_ids} & set(excluded.values()):
+        raise ValueError('catalogue source reintroduced an excluded film')
     country_ids = {key for row in additions for key in row[6]}
     if not country_ids <= countries.keys() or countries.keys() - old_countries.keys() - country_ids:
         raise ValueError('catalogue source has missing or unreferenced country data')
@@ -264,7 +269,8 @@ def main():
     today = datetime.now(timezone.utc).date()
     source = ROOT / WORLD_PATH
     world = read_json(source)
-    candidates = candidates_from(discover(world, today), {row[0] for row in world['films']})
+    known = {row[0] for row in world['films']} | world.get('excludedImports', {}).keys()
+    candidates = candidates_from(discover(world, today), known)
     movies = entities(candidates, 'labels|aliases|claims')
     related = set().union(*(ids_for(entity, prop) for entity in movies.values() for prop in ('P495', 'P57')))
     credits = entities(sorted(related), 'labels')

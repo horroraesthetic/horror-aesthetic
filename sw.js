@@ -1,18 +1,31 @@
 /* HORROR AESTHETIC — offline-first shell, network-first pages */
-const CACHE_VERSION = 'ha-v365';
+const CACHE_VERSION = 'ha-v366';
 const MAX_RUNTIME_ENTRIES = 180;
 const BASE = '/horror-aesthetic/';
 const OFFLINE_URL = BASE + 'offline.html';
 const SHELL = [
   BASE, BASE + 'index.html', OFFLINE_URL, BASE + 'posters/',
   BASE + 'manifest.webmanifest', BASE + 'favicon-48.png',
-  BASE + 'home.css?v=209', BASE + 'enhancements.css?v=195', BASE + 'visual-refresh.css?v=3', BASE + 'enhancements.js?v=203',
+  BASE + 'home.css?v=209', BASE + 'enhancements.css?v=195', BASE + 'visual-refresh.css?v=3', BASE + 'enhancements.js?v=204',
   BASE + 'site-navigation.css?v=1', BASE + 'site-navigation.js?v=1', BASE + 'site-navigation.js?v=2',
-  BASE + 'main-site-upgrade.css?v=4', BASE + 'creator-profile.css?v=1', BASE + 'verified-badge.css?v=1', BASE + 'reviews-more.js?v=27', BASE + 'home.js?v=219',
+  BASE + 'main-site-upgrade.css?v=4', BASE + 'creator-profile.css?v=1', BASE + 'verified-badge.css?v=1', BASE + 'reviews-more.js?v=27', BASE + 'home.js?v=220',
   BASE + 'lollipop.js?v=4', BASE + 'footer-scene.js?v=1', BASE + 'ambient.js?v=2', BASE + 'psy-banner.js?v=1', BASE + 'yokai.js?v=9', BASE + 'yokai-hd.js?v=9', BASE + 'yokai.css?v=4', BASE + 'daily.js?v=3', BASE + 'diary.js?v=7', BASE + 'data/updates.json', BASE + 'data/daily.json', BASE + 'data/films.json', BASE + 'data/posters.json', BASE + 'data/gore.json', BASE + 'data/collections.json', BASE + 'listen.js?v=1', BASE + 'story-sound.js?v=1', BASE + 'daily.css?v=3', BASE + 'psy-banner.css?v=1', BASE + 'ambient.css?v=2', BASE + 'footer-scene.css?v=1', BASE + 'assistant.js?v=6', BASE + 'assistant.css?v=6', BASE + 'tone-fixes.css?v=3', BASE + 'mag-gallery.css?v=1', BASE + 'lollipop.css?v=1', BASE + 'flashlight.css?v=1', BASE + 'flashlight.js?v=2', BASE + 'ha-effects.css?v=5', BASE + 'ha-effects.js?v=4', BASE + 'mobile-dock-fix.css?v=5',
+  BASE + 'new-year.js?v=1', BASE + 'new-year.css?v=1', BASE + 'img/new-year.webp',
+  BASE + 'img/new-year-portrait.webp', BASE + 'img/winter-midnight.webp', BASE + 'collections/winter-midnight.html',
+  BASE + 'comments.css?v=2', BASE + 'comments.js?v=2', BASE + 'diary.js?v=5',
+  BASE + 'enhancements.js', BASE + 'enhancements.css',
+  // Keep the 12 winter reviews and their artwork available after the first online visit.
+  ...[
+    'gremlins', 'blackxmas', 'n2krampus15', 'silent-night-deadly-night-1984-archive',
+    'shining-archive', 'thelodge', 'misery', 'wd19427405-archive', 'kwaidan-archive',
+    'letmein', 'dead-snow-2009-archive', 'ravenous-1999-archive'
+  ].flatMap(poster => [
+    BASE + 'img/posters/' + poster + '.webp',
+    BASE + 'reviews/' + poster.replace(/-archive$/, '') + '.html'
+  ]),
   BASE + 'journeys.css?v=1', BASE + 'share-links.js?v=1',
   BASE + 'apk-card.css?v=2', BASE + 'apk-card.js?v=1', BASE + 'img/brand/android-launcher.webp',
-  BASE + 'app/', BASE + 'app/index.html', BASE + 'app/app.css?v=18', BASE + 'app/app.js?v=42', BASE + 'diary.js?v=14',
+  BASE + 'app/', BASE + 'app/index.html', BASE + 'app/app.css?v=18', BASE + 'app/app.js?v=43', BASE + 'diary.js?v=14',
   BASE + 'catalogue/', BASE + 'catalogue/index.html', BASE + 'catalogue/catalogue.js?v=9', BASE + 'catalogue/ai-picks.js?v=3',
   BASE + 'catalogue/catalogue.css?v=4', BASE + 'img/ha-film-database-hero.webp', BASE + 'film-library.js?v=4',
   BASE + 'related-films.js?v=1', BASE + 'related-films.css?v=1', BASE + 'diary.js?v=11', BASE + 'data/curated-collections.json',
@@ -84,7 +97,7 @@ const SHELL = [
     'img/ha-home-hero-v2.jpg','img/ha-folklore-hero-v2.jpg','img/editorial/nightmare-archive/hero.webp',
     'img/ha-jhorror-hero-v2.jpg','img/ha-reviews-cover-v2.jpg',
     'img/ha-jhorror-poster-v2.jpg','img/ha-dark-archive-cover-v2.jpg',
-    'img/ha-library-cover-v2.jpg','img/posters/kwaidan-archive.webp','img/posters/onibaba-archive.webp','img/posters/kuroneko-archive.webp','img/posters/hausu.webp','img/posters/ringu-archive.webp','img/posters/audition-archive.webp','img/posters/cure-archive.webp','img/posters/perfectblue-archive.webp','img/ha-games-cover-v2.jpg','img/ha-directors-cover-v2.jpg','img/ha-culture-cover-v2.jpg','img/ha-timeline-cover-v2.jpg'
+    'img/ha-library-cover-v2.jpg','img/posters/onibaba-archive.webp','img/posters/kuroneko-archive.webp','img/posters/hausu.webp','img/posters/ringu-archive.webp','img/posters/audition-archive.webp','img/posters/cure-archive.webp','img/posters/perfectblue-archive.webp','img/ha-games-cover-v2.jpg','img/ha-directors-cover-v2.jpg','img/ha-culture-cover-v2.jpg','img/ha-timeline-cover-v2.jpg'
   ].map(path => BASE + path)
 ];
 
