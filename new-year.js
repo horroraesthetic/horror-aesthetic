@@ -143,7 +143,11 @@
       } else {
         count.textContent = ru ? 'С Новым годом!' : 'Happy New Year!';
       }
-      this.querySelector('.ny-watch span').textContent = ru ? '12 зимних хорроров' : '12 winter horror films';
+      const films = Number(this.dataset.count);
+      const forms = {one:'зимний хоррор', few:'зимних хоррора', many:'зимних хорроров'};
+      this.querySelector('.ny-watch span').textContent = films
+        ? films + ' ' + (ru ? forms[new Intl.PluralRules('ru').select(films)] : 'winter horror films')
+        : (ru ? 'Зимние хорроры' : 'Winter horror films');
       const paused = root.hasAttribute('data-ny-paused');
       const label = paused ? (ru ? 'Включить снег и огни' : 'Play snow and lights') : (ru ? 'Остановить снег и огни' : 'Pause snow and lights');
       const control = this.querySelector('.ny-motion');

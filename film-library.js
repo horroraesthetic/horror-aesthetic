@@ -47,7 +47,7 @@ export function loadCatalogue() {
 }
 
 export function catalogueLink(id) {
-  if (/^wd\d+$/.test(id)) return base + 'catalogue/?film=' + encodeURIComponent(id);
+  if (/^(?:wd\d+$|winter-)/.test(id)) return base + 'catalogue/?film=' + encodeURIComponent(id);
   return base + '?film=' + encodeURIComponent(id) + '#catalog';
 }
 

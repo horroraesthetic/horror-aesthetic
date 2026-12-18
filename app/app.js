@@ -184,7 +184,7 @@
   var urls=["./","../folklore/","../data/daily.json","../data/films.json","../data/collections.json","../data/posters.json","../data/gore.json",
    "night-data/rituals.json?v=1","night-data/stories.json?v=1","night-data/yokai.webp?v=1","night-data/challenge.webp?v=1",
    "../assistant.css?v=7","../assistant.js?v=7","../guide-yokai.js?v=1",
-   "../new-year.css?v=3","../new-year.js?v=3","../winter-lights.js?v=2","../img/new-year-portrait.webp","../img/new-year.webp",
+   "../new-year.css?v=3","../new-year.js?v=4","../winter-lights.js?v=2","../img/new-year-portrait.webp","../img/new-year.webp",
    "../yokai.js?v=10","../yokai-hd.js?v=10","../yokai.css?v=4",
    "../related-films.js?v=1","../related-films.css?v=1","../similar-films.js?v=3","../similar/ai-picker.js?v=3",
    "../film-finder.js?v=1","../film-library.js?v=2","../similar-films.js?v=4","../film-finder.css?v=1",
@@ -194,7 +194,7 @@
    "../img/ha-film-database-hero.webp","../journeys.css?v=1","../share-links.js?v=1",
    "../film-lists.js?v=2","../film-list-store.js?v=2","../film-lists.css?v=1",
    "../data/curated-collections.json","../data/world-horror-filters.json",
-   "../collections/world-horror.css?v=2","../collections/world-horror-filter.js?v=1",
+   "../collections/winter.css?v=1","../collections/winter.js?v=1","../collections/world-horror.css?v=2","../collections/world-horror-filter.js?v=1",
    ...COLL.map(function(c){return c.cover}),...(NIGHT?.storyAssets||[])];
   FILMS.forEach(function(f){urls.push("../reviews/"+f[0]+".html")});
   Object.values(PO).forEach(function(path){urls.push("../img/posters/"+encodeURI(path))});
@@ -224,7 +224,8 @@
  function vHome(){
   var f=pickTonight(),d=D.all(),wl=savedFilms(d).filter(function(x){return D.status(d[x[0]])==="want"}),top=FILMS.filter(function(x){return +x[5]>=4.5}).sort(function(a,b){return b[5]-a[5]||a[3]-b[3]}).slice(0,14);
   var rec=recent.map(function(s){return BY[s]}).filter(Boolean).slice(0,14);
-  return '<ha-winter-scene></ha-winter-scene><ha-guide-card></ha-guide-card>'+searchEntry()+'<nav class="ha-start-links" aria-label="'+T("Что посмотреть","What to watch")+'">'+
+  var winter=COLL.find(c=>c.id==="winter-midnight");
+  return '<ha-winter-scene data-count="'+(winter?.films?.length||0)+'"></ha-winter-scene><ha-guide-card></ha-guide-card>'+searchEntry()+'<nav class="ha-start-links" aria-label="'+T("Что посмотреть","What to watch")+'">'+
    appLink('#tonight','Подбери на вечер','Pick for tonight','eye')+
    appLink('#catalogue','Мировой каталог','World catalogue','film')+
    appLink('#lists/watchlist','Хочу посмотреть','Watchlist','list')+'</nav><section class="hero"><div class="hero-content"><span class="hero-tag">EXTREME J-HORROR</span>'+
@@ -484,6 +485,20 @@
   var grid=$("#cg");
   if(!grid)return;
   var c=COLL.find(function(collection){return collection.id===id});
+  if(id==="winter-midnight"&&c?.chapters){
+   try{
+    const [module,ready]=await Promise.all([import("../collections/winter.js?v=1"),D.ready()]);
+    if(!grid.isConnected)return;
+    if(!ready)throw new Error("Missing winter catalogue");
+    module.renderAppWinter(grid,c,{diary:D,card,posterPath,byId:BY,lang:lang()});
+   }catch(error){
+    if(!grid.isConnected)return;
+    grid.innerHTML='<p class="empty">'+T("Не удалось загрузить зимние фильмы.","Could not load the winter collection.")+
+      ' <button type="button" class="btn">'+T("Повторить","Try again")+'</button></p>';
+    grid.querySelector("button").onclick=function(){fillCollection(id)};
+   }
+   return;
+  }
   try{
    var slugs=c.films||(await loadCols())[id]||[];
    if(!grid.isConnected)return;
@@ -697,7 +712,7 @@
   NIGHT?.sync();
   var v=(location.hash||"#home").slice(1).split("/")[0];
   if(v==="films"){fillFilms();return}
-  if(v==="catalogue"||v==="tonight")return;
+  if(v==="catalogue"||v==="tonight"||location.hash==="#collection/winter-midnight")return;
   if((v==="film"||v==="review")&&!catalogueReady&&$("#app > [role=status]"))return;
   if((v!=="film"||!event.detail)&&!A.querySelector("input"))route();
  });

@@ -120,6 +120,28 @@ for (const [qid, en, ru, year, director, directorRu, countries, genres, original
   }
 }
 
+// Seasonal additions have stable local IDs. Keep editorial records separate
+// from the Wikidata import and never manufacture a review, rating or QID.
+const winter = JSON.parse(read('scripts/winter-titles.json'));
+function originLabels(codes) {
+  return codes.map(code => [code, ...world.countries[code]]);
+}
+for (const [id, en, ru, year, director, codes] of winter.add) {
+  if (films.has(id) || !id.startsWith('winter-')) throw new Error('Invalid winter film ID ' + id);
+  films.set(id, [id, en, ru, year, '', director, ['', originLabels(codes), []]]);
+}
+for (const [id, details] of Object.entries(winter.complete)) {
+  const row = films.get(id);
+  if (!row) throw new Error('Missing catalogue film ' + id);
+  if (details.ru) row[2] = details.ru;
+  row[3] ||= details.year;
+  row[5] ||= details.director;
+  if (details.countries && !row[6]?.[1]?.length) {
+    row[6] ??= ['', [], []];
+    row[6][1] = originLabels(details.countries);
+  }
+}
+
 const rows = [...films.values()];
 if (!rows.length || rows.some(([id, en, ru, year]) => !/^[a-z0-9_-]+$/i.test(id) || !en || !ru || !Number.isInteger(year))) {
   throw new Error('Invalid film catalogue entry');
