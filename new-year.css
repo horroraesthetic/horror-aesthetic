@@ -145,6 +145,19 @@ ha-winter-scene canvas.ny-flakes {
   height:100%;
   pointer-events:none;
 }
+/* Above the cards, below the navigation, chats and dialogs. */
+:root[data-tone="newyear"] body > canvas.ny-snowfall {
+  inset:0;
+  z-index:800;
+  width:100%;
+  height:100%;
+  display:block;
+  user-select:none;
+  contain:strict;
+}
+@media print {
+  body > canvas.ny-snowfall { display:none !important; }
+}
 :root[data-ny-paused] .ny-flakes, .ha-calm .ny-flakes, .ha-calm ha-winter-scene .ny-motion { display:none; }
 @media (prefers-reduced-motion: reduce) {
   ha-winter-scene canvas.ny-flakes, ha-winter-scene .ny-motion { display:none; }

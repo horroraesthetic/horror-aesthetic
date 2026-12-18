@@ -32,17 +32,14 @@ function sprite(color, core) {
   return tile;
 }
 
-export function startWinter(canvas) {
+// The tree and fireworks stay aligned with the illustration. They share the
+// snowfall's clock but need no drawing work when the header is off screen.
+function shrine(canvas, gold, ice) {
   const ctx = canvas.getContext('2d');
-  if (!ctx) return () => {};
-  const gold = sprite('#ffad43', .1);
+  if (!ctx) return;
   const ruby = sprite('#ff4522', .07);
-  const ice = sprite('#d6efff', .43);
-  const haze = sprite('#cbe7ff', .04);
   const phone = matchMedia('(max-width:760px)');
-  const random = Math.random;
-  let art, scale, left, top, width, height, snow;
-  let frame = 0, last = 0, time = 0, visible = false;
+  let art, scale, left, top, width, height, time, visible = false;
 
   function resize() {
     width = canvas.clientWidth;
@@ -57,9 +54,6 @@ export function startWinter(canvas) {
     scale = Math.max(width / art.width, height / art.height);
     left = (width - art.width * scale) * (phone.matches ? .5 : .7);
     top = phone.matches ? (height - art.height * scale) * (innerWidth < 500 ? .30 : .15) : 0;
-    snow = Array.from({length: Math.min(230, Math.ceil(width * height / 1450))}, () => ({
-      x: random() * width, y: random() * height, depth: random(), phase: random() * Math.PI * 2
-    }));
   }
 
   function glow(tile, x, y, radius, alpha) {
@@ -118,29 +112,9 @@ export function startWinter(canvas) {
     });
   }
 
-  function snowfall(dt) {
-    const wind = 6 + 9 * Math.sin(time * .65);
-    for (const flake of snow) {
-      const z = flake.depth;
-      flake.y += (14 + 49*z*z) * dt;
-      flake.x += (wind + 10 * Math.cos(time + flake.phase)) * (.4 + z) * dt;
-      if (flake.y > height+6) flake.y = -6;
-      if (flake.x > width+6) flake.x = -6;
-      if (flake.x < -6) flake.x = width+6;
-      // Keep the text clear, especially on narrow phones.
-      const dim = phone.matches ? flake.y > height-205 : flake.x < width*.42;
-      const brightness = (.5 + .36 * z + .11 * Math.sin(time*2 + flake.phase)) * (dim ? .24 : 1);
-      const near = z > .89;
-      glow(near ? haze : ice, flake.x,flake.y, near ? 5.2 : .95 + 1.75*z, near ? brightness*.65 : brightness);
-    }
-  }
-
-  function draw(now) {
-    frame = requestAnimationFrame(draw);
-    if (!width || !height || now - last < 32) return;
-    const dt = Math.min((now-last)/1000,.065);
-    last = now;
-    time += dt;
+  function draw(elapsed) {
+    if (!visible || !width || !height) return;
+    time = elapsed;
     ctx.clearRect(0,0,width,height);
     ctx.save();
     ctx.translate(left,top);
@@ -149,30 +123,179 @@ export function startWinter(canvas) {
     illumination();
     fireworks();
     ctx.restore();
-    snowfall(dt);
   }
 
-  function sync() {
-    if (visible && !document.hidden) {
-      if (!frame) frame = requestAnimationFrame(draw);
-    } else {
-      cancelAnimationFrame(frame);
-      frame = 0;
-    }
-  }
   const onscreen = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    sync();
   });
   const sizes = new ResizeObserver(resize);
   sizes.observe(canvas);
   onscreen.observe(canvas);
-  document.addEventListener('visibilitychange',sync);
-  return () => {
+  function stop() {
     onscreen.disconnect();
     sizes.disconnect();
-    document.removeEventListener('visibilitychange',sync);
-    cancelAnimationFrame(frame);
     ctx.clearRect(0,0,width,height);
-  };
+  }
+  return {draw, stop};
+}
+
+// Draw each six-armed crystal and four-point lantern glint once at high resolution.
+function sparkle(crystal) {
+  const tile = document.createElement('canvas');
+  tile.width = tile.height = 64;
+  const brush = tile.getContext('2d');
+  brush.translate(32,32);
+  brush.lineCap = 'round';
+  brush.lineWidth = 3.2;
+  brush.strokeStyle = '#e0f6ff';
+  brush.fillStyle = '#ffefbf';
+  brush.beginPath();
+  const rays = crystal ? 6 : 4;
+  for (let i=0; i<rays; i++) {
+    brush.rotate(Math.PI*2/rays);
+    brush.moveTo(0,0);
+    if (crystal) {
+      brush.lineTo(0,-29);
+      for (const side of [-1,1]) {
+        brush.moveTo(0,-15);
+        brush.lineTo(side*8,-22);
+        brush.moveTo(0,-6);
+        brush.lineTo(side*5,-9);
+      }
+    } else {
+      brush.lineTo(-4,-4);
+      brush.quadraticCurveTo(0,-10,0,-31);
+      brush.quadraticCurveTo(0,-10,4,-4);
+    }
+  }
+  if (crystal) brush.stroke();
+  else brush.fill();
+  return tile;
+}
+
+export function startWinter() {
+  const sky = document.createElement('canvas');
+  const ctx = sky.getContext('2d');
+  if (!ctx) return;
+  sky.className = 'ny-snowfall';
+  sky.setAttribute('aria-hidden', 'true');
+  // Stay out of the layout even if the seasonal stylesheet is still loading.
+  sky.style.position = 'fixed';
+  sky.style.pointerEvents = 'none';
+  document.body.append(sky);
+
+  const gold = sprite('#ffad43', .1);
+  const ice = sprite('#d6efff', .43);
+  const haze = sprite('#b1dfff', .04);
+  const crystal = sparkle(true);
+  const glint = sparkle(false);
+  const snow = [];
+  let scene, width, height, frame, last = 0, time = 0;
+
+  function resize() {
+    width = sky.clientWidth;
+    height = sky.clientHeight;
+    if (!width || !height) return;
+    // Limit pixel fill on high-DPI phones and large monitors. Store positions as
+    // fractions so the Android address bar changing height never resets a storm.
+    const density = Math.min(1.5, devicePixelRatio || 1, Math.sqrt(1900000/(width*height)));
+    sky.width = Math.round(width*density);
+    sky.height = Math.round(height*density);
+    ctx.setTransform(density,0,0,density,0,0);
+    const count = Math.min(360, Math.ceil(width*height/2200));
+    if (snow.length > count) snow.length = count;
+    while (snow.length < count) {
+      snow.push({
+        x: Math.random(), y: Math.random(), depth: Math.random(),
+        phase: Math.random()*Math.PI*2, crystal: snow.length%24 === 0
+      });
+    }
+  }
+
+  function paint(tile, x, y, radius, alpha) {
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(tile, x-radius, y-radius, radius*2, radius*2);
+  }
+
+  function snowfall(dt) {
+    const wind = 4 + 8*Math.sin(time*.47);
+    for (const flake of snow) {
+      const z = flake.depth;
+      const sway = Math.cos(time*(.55 + z*.4) + flake.phase);
+      flake.y += (flake.crystal ? 31 + 18*z : 14 + 50*z*z)*dt/(height+28);
+      flake.x += (wind + 13*sway)*(.4 + z)*dt/(width+28);
+      if (flake.y > 1) {
+        flake.y -= 1;
+        flake.x = Math.random();
+      }
+      if (flake.x > 1) flake.x -= 1;
+      if (flake.x < 0) flake.x += 1;
+      const x = flake.x*(width+28)-14;
+      const y = flake.y*(height+28)-14;
+      const shimmer = .5 + .5*Math.sin(time*1.6 + flake.phase);
+      // The centre stays quieter for synopses, controls and diary entries.
+      const light = (.66 + .34*Math.abs(flake.x*2-1))*(.71 + .29*shimmer);
+      if (flake.crystal) {
+        ctx.save();
+        ctx.translate(x,y);
+        ctx.rotate(flake.phase + time*(z-.5) + .4*sway);
+        paint(haze,0,0,13,.28*light);
+        paint(crystal,0,0,6+5*z,.63*light);
+        ctx.restore();
+      } else if (z > .91) {
+        paint(haze,x,y,5 + 2*shimmer,.57*light);
+      } else {
+        paint(ice,x,y,1.15 + 1.8*z,(.53 + .46*z)*light);
+      }
+    }
+  }
+
+  // Lantern reflections rise gently along either side of the reading column.
+  function reflections() {
+    const band = Math.min(width*.22,156);
+    for (let i=0; i<12; i++) {
+      const phase = i*2.4;
+      const drift = (time*(.016 + i%3*.006) + i*.38197)%1;
+      const inset = band*(.49 + .43*Math.sin(time*.37 + phase));
+      const x = i%2 ? width-inset : inset;
+      const y = height*(1-drift);
+      const pulse = .5 + .5*Math.cos(time*(1 + i%3*.3) + phase);
+      const light = Math.sin(drift*Math.PI)*(.25 + .75*pulse*pulse);
+      paint(gold,x,y,11 + 12*pulse,.63*light);
+      paint(glint,x,y,3 + 5*pulse,light);
+    }
+  }
+
+  function draw(now) {
+    frame = requestAnimationFrame(draw);
+    if (!width || !height || now-last < 32) return;
+    const dt = Math.min((now-last)/1000,.065);
+    last = now;
+    time += dt;
+    ctx.clearRect(0,0,width,height);
+    snowfall(dt);
+    reflections();
+    scene?.draw(time);
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    if (!document.hidden) frame = requestAnimationFrame(draw);
+  }
+  function setScene(canvas) {
+    scene?.stop();
+    scene = canvas ? shrine(canvas, gold, ice) : null;
+  }
+  const sizes = new ResizeObserver(resize);
+  sizes.observe(sky);
+  document.addEventListener('visibilitychange',sync);
+  sync();
+
+  function stop() {
+    cancelAnimationFrame(frame);
+    document.removeEventListener('visibilitychange',sync);
+    sizes.disconnect();
+    scene?.stop();
+    sky.remove();
+  }
+  return {setScene, stop};
 }

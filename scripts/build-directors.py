@@ -52,6 +52,7 @@ for r in rows:
 <div class="rel"><a href="./">{L("← Все режиссёры","← All directors")}</a> · <a href="../timeline/">{L("Хронология","Timeline")}</a> · <a href="/horror-aesthetic/">{L("На главную","Back to the site")}</a></div>'''
     out=page('directors/'+r['page'],html.escape(n)+' — films',html.escape(n)+' — фильмы',f'Films by {html.escape(n)} reviewed on Horror Aesthetic.',f'Фильмы режиссёра {html.escape(n)} в архиве Horror Aesthetic.','og-creepy.jpg',body,'directors/'+r['page'])
     out=out.replace('property="og:type" content="article"','property="og:type" content="profile"')
+    out=out.replace('<title>','<script defer src="/horror-aesthetic/new-year.js?v=3"></script>\n<title>',1)
     if has_emblem:
         out=out.replace('</head>','<link rel="stylesheet" href="../editorial-covers.css?v=2"></head>',1)
     open('directors/'+r['page'],'w',encoding='utf8').write(out);urls.append(BASE+'directors/'+r['page'])

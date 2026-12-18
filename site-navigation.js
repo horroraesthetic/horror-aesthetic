@@ -6,7 +6,7 @@
 
   if (!window.HASeason) {
     const season = document.createElement('script');
-    season.src = base + 'new-year.js?v=2';
+    season.src = base + 'new-year.js?v=3';
     document.head.append(season);
   }
 
