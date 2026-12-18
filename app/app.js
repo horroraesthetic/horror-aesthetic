@@ -163,6 +163,7 @@
   if(!window.caches){status.textContent=T("Офлайн недоступен в этом браузере.","Offline is unavailable in this browser.");return}
   var urls=["./","../folklore/","../data/daily.json","../data/films.json","../data/collections.json","../data/posters.json","../data/gore.json",
    "night-data/rituals.json?v=1","night-data/stories.json?v=1","night-data/yokai.webp?v=1","night-data/challenge.webp?v=1",
+   "../new-year.css?v=1","../new-year.js?v=1","../img/new-year-portrait.webp","../img/new-year.webp",
    "../yokai.js?v=9","../yokai-hd.js?v=9","../yokai.css?v=4",
    "../related-films.js?v=1","../related-films.css?v=1","../similar-films.js?v=3","../similar/ai-picker.js?v=3",
    "../film-finder.js?v=1","../film-library.js?v=2","../similar-films.js?v=4","../film-finder.css?v=1",
@@ -202,7 +203,7 @@
  function vHome(){
   var f=pickTonight(),d=D.all(),wl=savedFilms(d).filter(function(x){return D.status(d[x[0]])==="want"}),top=FILMS.filter(function(x){return +x[5]>=4.5}).sort(function(a,b){return b[5]-a[5]||a[3]-b[3]}).slice(0,14);
   var rec=recent.map(function(s){return BY[s]}).filter(Boolean).slice(0,14);
-  return searchEntry()+'<nav class="ha-start-links" aria-label="'+T("Что посмотреть","What to watch")+'">'+
+  return '<ha-winter-scene></ha-winter-scene>'+searchEntry()+'<nav class="ha-start-links" aria-label="'+T("Что посмотреть","What to watch")+'">'+
    appLink('#tonight','Подбери на вечер','Pick for tonight','eye')+
    appLink('#catalogue','Мировой каталог','World catalogue','film')+
    appLink('#lists/watchlist','Хочу посмотреть','Watchlist','list')+'</nav><section class="hero"><div class="hero-content"><span class="hero-tag">EXTREME J-HORROR</span>'+
@@ -340,6 +341,9 @@
   '<h2 class="sh">'+T("Оценки","Ratings")+'</h2><div class="hist">'+hist.map(function(c,i){return '<div style="--value:'+Math.round(c/mx*100)+'%" title="'+((i+1)/2)+' · '+c+'"><span>'+((i+1)/2)+'</span></div>'}).join("")+'</div>'+
   '<div class="stats stats-text"><div class="stat"><b>'+esc(top(dec))+'</b><small>'+T("Любимое десятилетие","Favourite decade")+'</small></div><div class="stat"><b>'+esc(top(dir))+'</b><small>'+T("Любимый режиссёр","Favourite director")+'</small></div></div>'+
   (NIGHT?'<h2 class="sh">Horror Wrapped</h2><div class="night-actions"><button class="go" type="button" data-wrap="week">'+T("За 7 дней","Last 7 days")+'</button><button class="go" id="wrap" type="button" data-wrap="year">'+T("За год","This year")+'</button></div><p class="night-muted" id="wrap-note" role="status"></p>'+NIGHT.award()+NIGHT.notifications():"")+
+  '<h2 class="sh">'+T("Оформление","Appearance")+'</h2>'+
+  '<button class="btn" type="button" id="app-season" aria-pressed="'+(root.dataset.tone==="newyear")+'">'+
+   T("Новогодняя тема","New Year theme")+' · '+(root.dataset.tone==="newyear"?T("Вкл.","On"):T("Выкл.","Off"))+'</button>'+
   '<h2 class="sh">'+T("Без интернета","Offline")+'</h2><button class="btn" id="off">'+T("Скачать офлайн-пакет","Download offline pack")+'</button><p id="offs" role="status" style="color:var(--dim);font-size:14px">'+offStatus()+'</p>'+
   '<h2 class="sh">'+T("Данные","Data")+'</h2><button class="btn" id="exp">'+T("Скопировать резервную копию","Copy a backup")+'</button><button class="btn" id="imp">'+T("Восстановить из копии","Restore from a backup")+'</button><p style="color:var(--dim);font-size:14px">'+T("Чтобы перенести записи на другое устройство, войдите в аккаунт или используйте резервную копию.","Sign in or use a backup to move your diary to another device.")+'</p>'+
   profileLink('../','Весь сайт','Full website')+apkCard()}
@@ -639,6 +643,12 @@
    A.querySelectorAll("[data-set]").forEach(function(button){button.setAttribute("aria-pressed",String(button===b))});
    fillFilms();
   }
+  else if(b.id==="app-season"){
+   var enable=root.dataset.tone!=="newyear";
+   window.HASeason.choose(enable?"newyear":"kaidan");
+   b.setAttribute("aria-pressed",String(enable));
+   b.textContent=T("Новогодняя тема","New Year theme")+" · "+(enable?T("Вкл.","On"):T("Выкл.","Off"));
+  }
   else if(b.id==="more"){shown+=60;fillFilms()}
   else if(b.id==="exp"){var s=JSON.stringify(D.all());(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){alert(T("Копия в буфере обмена. Сохраните её в заметках.","Copied to the clipboard. Save it in your notes."))},function(){prompt(T("Скопируйте текст:","Copy the text:"),s)})}
   else if(b.id==="imp"){var t=prompt(T("Вставьте копию:","Paste your backup:"));if(!t)return;try{if(!D.replace(JSON.parse(t)))throw new Error("Invalid diary backup")}catch(x){alert(T("Не получилось прочитать копию.","Could not read the backup."))}}});
@@ -672,7 +682,13 @@
   fetch("../data/curated-collections.json").then(function(r){return r.json()}).catch(function(){return []})
  ]).then(function(r){
   PO=r[2]||{};GR=r[3]||{};FILMS=r[0];FILMS.forEach(function(f){BY[f[0]]=f});
-  if(Array.isArray(r[6]))COLL=COLL.concat(r[6].map(function(c){return {...c,cover:"../"+c.cover}}));
+  if(Array.isArray(r[6])){
+   for(const c of r[6]){
+    const collection={...c,cover:"../"+c.cover};
+    if(c.id==="winter-midnight"&&root.dataset.tone==="newyear")COLL.unshift(collection);
+    else COLL.push(collection);
+   }
+  }
   var m,re=/reviews\/([a-z0-9_-]+)\.html<\/link>/gi;while((m=re.exec(r[1])))recent.push(m[1]);
   if(r[5])NIGHT=HANightApp.create(r[5][0],r[5][1],{D:D,T:T,lang:lang,esc:esc,film:filmInfo,filmTitle:filmTitle,posterPath:posterPath});
   route()}).catch(function(){A.innerHTML='<div class="empty">'+T("Нет соединения. Откройте приложение с интернетом хотя бы раз.","No connection. Open the app online at least once.")+'</div>'});

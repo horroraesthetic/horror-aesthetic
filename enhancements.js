@@ -354,8 +354,9 @@
   const button = document.getElementById('tnb');
   if (!button || button.dataset.haToneSwitchReady) return;
   button.dataset.haToneSwitchReady = '1';
-  const tones = ['kaidan','ringu','blue','green','juon','tomie','blood','psy','clean','techno'];
+  const tones = ['newyear','kaidan','ringu','blue','green','juon','tomie','blood','psy','clean','techno'];
   const labels = {
+    newyear:['Тон: Новый год','Tone: New Year'],
     kaidan:['🎞 Тон: Кайдан','🎞 Tone: Kaidan'],
     ringu:['🎞 Тон: Звонок','🎞 Tone: Ringu'],
     blue:['🎞 Тон: Синий','🎞 Tone: Blue'],
@@ -368,23 +369,25 @@
     techno:['🎞 Тон: Техно','🎞 Tone: Techno']
   };
   const ru = () => (document.documentElement.lang || document.documentElement.dataset.l || 'en').toLowerCase().startsWith('ru');
-  let current = document.documentElement.dataset.tone || 'kaidan';
-  try { const saved = localStorage.getItem('ha-tone'); if (tones.includes(saved)) current = saved; } catch (_) {}
+  const saved = window.HASeason?.initialTone();
+  let current = tones.includes(saved) ? saved : 'kaidan';
   const apply = () => {
-    document.documentElement.dataset.tone = current;
+    if (document.documentElement.dataset.tone !== current) document.documentElement.dataset.tone = current;
     button.textContent = labels[current][ru() ? 0 : 1];
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#0b1213';
     button.setAttribute('aria-label', labels[current][ru() ? 0 : 1] + ' — ' + (ru() ? 'нажмите, чтобы сменить оформление' : 'click to change theme'));
   };
-  button.addEventListener('click', event => {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    const index = tones.indexOf(current);
-    current = tones[(index < 0 ? 0 : index + 1) % tones.length];
-    try { localStorage.setItem('ha-tone', current); } catch (_) {}
+  window.renderTone = apply;
+  window.setHomeTone = tone => {
+    if (!tones.includes(tone)) return;
+    current = tone;
+    window.HASeason?.choose(tone);
     apply();
-  }, true);
+  };
+  button.addEventListener('click', () => {
+    window.setHomeTone(tones[(tones.indexOf(current) + 1) % tones.length]);
+  });
   window.addEventListener('storage', event => {
     if (event.key === 'ha-tone' && tones.includes(event.newValue)) { current = event.newValue; apply(); }
   });

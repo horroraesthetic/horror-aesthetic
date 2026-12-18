@@ -69,6 +69,7 @@ class GuardTests(unittest.TestCase):
         existing = ['Q123', 'Existing', '', 2019, 'Director', '', ['Q30'], [], '']
         new = ['Q456', 'New Film', '', 2026, 'Director', '', ['Q30'], [], '']
         world = {'countries': {'Q30': ['United States', 'США']}, 'genres': {}, 'films': [existing]}
+        world['excludedImports'] = {'Q789': 'tt7654321'}
         self.write(source, json.dumps(world))
         self.write(public, '[]')
         self.git('add', '.')
@@ -81,6 +82,11 @@ class GuardTests(unittest.TestCase):
         self.write(public, json.dumps([['wd456', 'New Film', 'New Film', 2026, '', 'Director', ['Q456']]]))
         self.verdict(False)
         self.verdict(True, '--allow-world-import')
+
+        world['weeklyImports']['Q456']['imdb'] = 'tt7654321'
+        self.write(source, json.dumps(world))
+        self.verdict(False, '--allow-world-import')
+        world['weeklyImports']['Q456']['imdb'] = 'tt1234567'
 
         existing[1] = 'Changed film'
         self.write(source, json.dumps(world))

@@ -1,0 +1,264 @@
+/* New Year's Eve at the shrine */
+@font-face {
+  font-family: "Midnight Display";
+  src: url("app/fonts/playfair-latin.woff2") format("woff2");
+  font-weight: 700 900;
+  font-display: swap;
+}
+
+ha-winter-scene { display: none; }
+:root[data-tone="newyear"] {
+  --bg: #060f1c;
+  --panel: #0e1e2c;
+  --line: #344755;
+  --bone: #f9f4e9;
+  --dim: #bdcddd;
+  --blood: #da3044;
+  --bile: #ffd194;
+  --red: #ffc184;
+  --red2: #a31028;
+  --ny-gold: #ffd397;
+  --ny-ruby: #a7172d;
+  --ny-glass: linear-gradient(130deg, #142735f5, #0b1522f5);
+  --ny-active: linear-gradient(120deg, #94162a, #5b1121);
+  background: var(--bg);
+}
+:root[data-tone="newyear"] body:is(.ha-route-ready,.app-shell),
+:root[data-tone="newyear"] body:has(.mast) {
+  color: var(--bone);
+  background: radial-gradient(ellipse at 83% 8%, #671b202e, transparent 38%),
+              radial-gradient(ellipse at 11% 22%, #1646644a, transparent 58%),
+              linear-gradient(175deg, #081728, #040b13 95%) fixed !important;
+  background-size: 100% 100vh !important;
+  background-attachment: fixed !important;
+}
+:root[data-tone="newyear"] body:has(.mast) :is(.vig, .hairs, .ha-mobile-firefly, .jx-hero, .petals, #rec) { display:none !important; }
+:root[data-tone="newyear"] .mast .hero > :not(ha-winter-scene),
+:root[data-tone="newyear"] .mast .hero::before,
+:root[data-tone="newyear"] .mast .hero::after { display:none !important; }
+:root[data-tone="newyear"] .mast .hero {
+  isolation:isolate;
+  background: #05111c;
+  border: 0;
+  box-shadow: none;
+  border-radius: 9px;
+}
+:root[data-tone="newyear"] ha-winter-scene {
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  position: relative;
+  min-height: 322px;
+  aspect-ratio: 5 / 2;
+  width: 100%;
+  margin: 0;
+  padding: clamp(24px, 4vw, 58px) 5.5%;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 9px;
+  color: #fff6e6;
+  text-align: left;
+  background: linear-gradient(90deg, #030c17aa 0%, #06111f5c 32%, transparent 58%),
+              url("img/new-year.webp") 70% top / cover no-repeat #06111c;
+  box-shadow: inset 0 0 0 1px #e6ba7c55, 0 18px 46px -24px #010811;
+  container-type: inline-size;
+}
+ha-winter-scene .ny-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-shadow: 0 2px 12px #02070c;
+}
+ha-winter-scene .ny-edition {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 clamp(11px,1.4cqw,15px)/1.4 system-ui,sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  color: var(--ny-gold);
+}
+.ny-edition::before, .ny-edition::after {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffca7e);
+}
+.ny-edition::after { transform: rotate(180deg); }
+ha-winter-scene .ny-logo {
+  margin: 15px 0 17px;
+  font: 900 clamp(36px,6.65cqw,79px)/.98 "Midnight Display",Georgia,serif;
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+  color: #fff6e6;
+}
+.ny-count {
+  color: #f3e7d6;
+  letter-spacing: .015em;
+  font: 550 clamp(13px,1.56cqw,17px)/1.5 system-ui,sans-serif;
+  white-space: pre-wrap;
+  font-variant-numeric: tabular-nums;
+}
+html ha-winter-scene a.ny-watch {
+  margin: clamp(15px,2.4cqw,28px) 0 0;
+  min-height: 47px;
+  padding: 10px 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: linear-gradient(#bd2235,#941329);
+  border: 1px solid #ee7866;
+  border-radius: 5px;
+  box-shadow: 0 5px 25px #73070944;
+  color: #fff8eb;
+  text-decoration: none;
+  font: 700 clamp(14px,1.6cqw,17px)/1.25 system-ui,sans-serif;
+  text-shadow: none;
+  letter-spacing: 0;
+}
+html ha-winter-scene a.ny-watch:hover { background:#c92339; border-color:#ffce90; }
+.ny-watch i { font: 22px/1 system-ui,sans-serif; color: #ffe3b6; }
+html ha-winter-scene :is(.ny-watch,.ny-motion):focus-visible { outline: 2px solid #ffe6bc; outline-offset:3px; }
+ha-winter-scene .ny-motion {
+  position:absolute;
+  right:12px;
+  bottom:12px;
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border:1px solid #ffdfba70;
+  border-radius:50%;
+  color:#fff1d9;
+  background:#030d1ab0;
+  cursor:pointer;
+}
+.ny-motion span { width:10px; height:12px; box-sizing:border-box; border-inline:3px solid currentColor; }
+.ny-still .ny-motion span { width:0; height:0; border:7px solid transparent; border-left:11px solid currentColor; margin-left:9px; }
+.ny-flakes { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.ny-flakes::before, .ny-flakes::after {
+  content:"";
+  position:absolute;
+  inset:-260px -70px 0;
+  background-image:
+    radial-gradient(circle at 8% 44%, #eef9ffdd 1px, transparent 2px),
+    radial-gradient(circle at 28% 6%, #e1f4ff99 .7px, transparent 1.6px),
+    radial-gradient(circle at 51% 79%, #fff8dfbb 1.2px, transparent 2px),
+    radial-gradient(circle at 68% 30%, #fff9 1px, transparent 1.5px),
+    radial-gradient(circle at 86% 87%, #fff8 1.3px, transparent 2.8px),
+    radial-gradient(circle at 99% 54%, #fff8 1px, transparent 2px);
+  background-size: 223px 260px;
+  animation: ny-fall 10s linear infinite;
+}
+.ny-flakes::after {
+  background-size: 136px 130px;
+  background-position: 14px 33px;
+  animation-duration: 17s;
+  opacity: .58;
+}
+@keyframes ny-fall {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(26px,130px); }
+  100% { transform: translate(0,260px); }
+}
+.ny-still .ny-flakes, .ha-calm .ny-flakes, .ha-calm ha-winter-scene .ny-motion { display:none; }
+@media (prefers-reduced-motion: reduce) {
+  .ny-flakes, ha-winter-scene .ny-motion { display:none; }
+}
+
+/* A string of amber and ruby bulbs along the bottom of the navigation. */
+:root[data-tone="newyear"] :is(.ha-route-shell,.ha-route-dialog,.ha-route-trail,.ha-route-list-tabs) {
+  --route-ink: #fff3df;
+  --route-dim: #d3e2ec;
+  --route-accent: var(--ny-gold);
+  --route-line: #415364;
+  --route-bg: #071321;
+}
+:root[data-tone="newyear"] :is(.ha-route-shell,.ab,.ha-tabs) {
+  background: #071220f7;
+  border-color: #775344;
+}
+:root[data-tone="newyear"] :is(.ha-route-shell,.ab)::after {
+  content:"";
+  position:absolute;
+  height: 8px;
+  inset: auto 0 -4px;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 10% 50%, #fff0ae 1px, #d98338a8 2px, transparent 4px) 0 0 / 82px 8px,
+    radial-gradient(circle at 60% 50%, #ffb08d 1px, #be2031aa 2px, transparent 4px) 0 0 / 82px 8px;
+  filter:drop-shadow(0 0 4px #ff8e4a);
+}
+:root[data-tone="newyear"] :is(.ha-route-brand,.app-brand,.ha-route-open svg,.ha-start-links svg,.ab-search,.ha-route-search svg,.ha-route-main a[aria-current] svg,.ha-route-effects summary) { color:var(--ny-gold); }
+:root[data-tone="newyear"] :is(.ha-route-actions a,.ha-route-actions button,.ha-route-group,.ha-route-close,.ha-route-quick-actions button,.ha-route-list-tabs a,.ha-start-links a,.app-route-card,.ha-route-effects,.ab button,.ab-search,.profile-link,.app-list-nav a,.chips a,.chips button,.app-shell .btn,.apk-card,.ha-creator-card,.ha-collection-films > li) {
+  background:var(--ny-glass);
+  color:var(--bone);
+  border-color:var(--line);
+}
+:root[data-tone="newyear"] :is(.ha-route-main a[aria-current],.app-shell .ha-tabs a[aria-current],.ha-route-list-tabs a[aria-current],.ha-start-links a:first-child,.app-list-nav a[aria-current],.app-shell .btn[aria-pressed=true],.lang button[aria-pressed=true],.lg button[aria-pressed=true]) {
+  color:#fff5e0;
+  background:var(--ny-active);
+  border-color:#b8564c;
+  box-shadow: inset 0 -2px #e7aa68;
+}
+:root[data-tone="newyear"] .ha-tabs a[aria-current]::before { background:var(--ny-gold); }
+:root[data-tone="newyear"] .app-splash img { content: url("img/new-year-portrait.webp"); }
+:root[data-tone="newyear"] .app-shell ha-winter-scene { margin-bottom:16px; }
+:root[data-tone="newyear"] .app-shell .hero { border-color:var(--line); background:var(--ny-glass); }
+:root[data-tone="newyear"] .app-shell .hero::before, :root[data-tone="newyear"] .hero-tag { display:none; }
+:root[data-tone="newyear"] .hero-content { min-height:0; padding:16px; }
+:root[data-tone="newyear"] .hero-copy { padding-top:0; }
+:root[data-tone="newyear"] .hero-copy h1 { font-size:clamp(23px,6vw,32px); }
+:root[data-tone="newyear"] .strip { padding-block: 9px; align-items:center; }
+:root[data-tone="newyear"] .strip .lang { margin-left:auto; }
+:root[data-tone="newyear"] .mast { padding-top:14px; }
+:root[data-tone="newyear"] .ha-collection-grid li:has(a[href="winter-midnight.html"]) { order:-1; }
+:root[data-tone="newyear"] .ha-collection-feature:has(img[src$="winter-midnight.webp"]) > img { opacity:1; object-position:65% top; }
+:root[data-tone="newyear"] .ha-collection-feature:has(img[src$="winter-midnight.webp"])::before {
+  background:linear-gradient(90deg,#05111cf5 0%,#05111cb5 37%,#05111c20 75%);
+}
+@media (max-width:760px) {
+  :root[data-tone="newyear"] .wrap .strip { padding:5px 0; }
+  :root[data-tone="newyear"] .strip > span:first-child {
+    display:grid;
+    width:100%;
+    grid-template-columns:auto minmax(0,1fr) auto;
+    font-size:9px;
+    letter-spacing:.02em;
+    gap:6px;
+  }
+  :root[data-tone="newyear"] .strip b { margin:0; }
+  :root[data-tone="newyear"] .strip > :is(.l-en,.l-ru) { display:none; }
+  :root[data-tone="newyear"] .strip .lang { margin:0; width:auto; }
+  :root[data-tone="newyear"] .strip .lang button { min-width:42px; padding:6px; }
+  :root[data-tone="newyear"] .mast { padding-top:8px; }
+  :root[data-tone="newyear"] ha-winter-scene {
+    background: linear-gradient(180deg,transparent 40%,#04101e33 54%,#040e1cdd 75%,#060f1c 100%),
+                url("img/new-year-portrait.webp") 50% 30% / cover no-repeat #05111c;
+    justify-content:center;
+    align-items:flex-end;
+    text-align:center;
+    padding:0 12px 24px;
+    aspect-ratio:auto;
+    height:clamp(406px,119vw,585px);
+  }
+  ha-winter-scene .ny-copy { align-items:center; }
+  ha-winter-scene .ny-logo { font-size:clamp(34px,10.6cqw,49px); margin:9px 0 10px; }
+  ha-winter-scene .ny-motion { top:10px; right:10px; bottom:auto; }
+  ha-winter-scene .ny-edition { font-size:11px; }
+  html ha-winter-scene a.ny-watch { margin-top:14px; }
+  :root[data-tone="newyear"] .ha-collection-feature:has(img[src$="winter-midnight.webp"])::before {
+    background:linear-gradient(0deg,#05111cfa 0%,#05111c63 82%);
+  }
+}
+@media (min-width:500px) and (max-width:760px) {
+  :root[data-tone="newyear"] ha-winter-scene { background-position: center,50% 15%; }
+}
+@media (max-width:360px) {
+  :root[data-tone="newyear"] .ha-route-row { padding-inline:4px; }
+  :root[data-tone="newyear"] .ha-route-brand { gap:4px; font-size:10px; }
+  :root[data-tone="newyear"] .ha-route-shell .ha-route-open { padding-inline:7px; }
+  :root[data-tone="newyear"] .ny-count { font-size:12px; }
+}

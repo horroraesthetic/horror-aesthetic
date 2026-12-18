@@ -24,7 +24,7 @@ var UI={sec_wiki:a("Энциклопедия","Encyclopedia"),h_wiki:a("Энци
  p_h_h:a("Виселица","Hangman"),p_h_c:a("угадайте название фильма по буквам","guess the film title letter by letter"),p_h_win:a("Угадали!","Got it!"),p_h_lose:a("Не вышло. Вот ответ.","No luck. Here is the answer."),
  p_hl_h:a("Больше или меньше","Higher or lower"),p_hl_c:a("у какого фильма жести больше","which film has more gore"),p_hl_q:a("Жести у следующего фильма…","The next film's gore is…"),p_hl_hi:a("Больше","Higher"),p_hl_lo:a("Меньше","Lower"),p_ok:a("Верно","Correct"),p_no:a("Мимо","Wrong"),p_hl_s:a("Серия","Streak"),p_hl_b:a("Рекорд","Best"),
  p_yr_h:a("Угадай год","Guess the year"),p_yr_c:a("по описанию определите год выхода","guess the release year from the description"),p_yr_go:a("Ответить","Answer"),p_yr_t:a("Год выхода","Release year"),
- tn_kaidan:a("🎞 Тон: Кайдан","🎞 Tone: Kaidan"),tn_psy:a("🎞 Тон: Психологический","🎞 Tone: Psychological"),tn_blue:a("🎞 Тон: Синий","🎞 Tone: Blue"),tn_green:a("🎞 Тон: Зелёный","🎞 Tone: Green"),tn_ringu:a("🎞 Тон: Звонок","🎞 Tone: Ringu"),tn_tomie:a("🎞 Тон: Томие","🎞 Tone: Tomie"),tn_juon:a("🎞 Тон: Проклятие","🎞 Tone: Ju-On"),tn_blood:a("🎞 Тон: Кровь","🎞 Tone: Blood"),tn_clean:a("🎞 Тон: Ясный","🎞 Tone: Clear"),tn_techno:a("🎞 Тон: Техно","🎞 Tone: Techno"),tp_btn:a("📼 Кассета","📼 The tape"),tp_warn:a("Внимание: мигающие кадры. Если вам это вредно, не запускайте.","Warning: flashing images. If that can harm you, do not start."),tp_go:a("Включить","Play"),tp_close:a("Закрыть","Close"),tp_end:a("Семь дней.","Seven days."),sec_badges:a("Значки","Badges"),h_badges:a("Значки и серия","Badges and streak"),s_badges:a("заходи каждый день и открывай награды","come back daily and unlock rewards"),fl_on:a("🔦 Свет: выкл","🔦 Lights: off"),fl_off:a("🔦 Фонарик","🔦 Flashlight"),band1:a("Больше ужаса","More horror"),band2:a("Больше кошмаров","More nightmares"),band3:a("Больше атмосферы","More atmosphere"),band4:a("Сотни фильмов в одном месте","Hundreds of films in one place"),
+ tp_btn:a("📼 Кассета","📼 The tape"),tp_warn:a("Внимание: мигающие кадры. Если вам это вредно, не запускайте.","Warning: flashing images. If that can harm you, do not start."),tp_go:a("Включить","Play"),tp_close:a("Закрыть","Close"),tp_end:a("Семь дней.","Seven days."),sec_badges:a("Значки","Badges"),h_badges:a("Значки и серия","Badges and streak"),s_badges:a("заходи каждый день и открывай награды","come back daily and unlock rewards"),fl_on:a("🔦 Свет: выкл","🔦 Lights: off"),fl_off:a("🔦 Фонарик","🔦 Flashlight"),band1:a("Больше ужаса","More horror"),band2:a("Больше кошмаров","More nightmares"),band3:a("Больше атмосферы","More atmosphere"),band4:a("Сотни фильмов в одном месте","Hundreds of films in one place"),
  g_all:a("Всё","All"),g_poster:a("Постеры","Posters"),g_logo:a("Логотипы","Logos"),g_banner:a("Баннеры","Banners"),g_art:a("Арт","Art"),
  h_dirs:a("Режиссёры","Directors"),s_dirs:a("мастера жанра и их главные фильмы","genre masters and their key films"),sec_dirs:a("Режиссёры","Directors"),
  h_play:a("Игровая","Playground"),s_play:a("случайные кошмары и мини-игры","random nightmares and mini-games"),sec_play:a("Игры","Play"),
@@ -2188,14 +2188,6 @@ document.getElementById("quiz-host").addEventListener("click",function(e){
 document.getElementById("dA").addEventListener("change",renderDuel);document.getElementById("dB").addEventListener("change",renderDuel);
 document.getElementById("snd").addEventListener("click",toggleSound);
 (function(){
- var TONES=["kaidan","ringu","blue","green","juon","tomie","blood","psy","clean","techno"],tn="kaidan",nb=document.getElementById("tnb");
- try{var sv=localStorage.getItem("ha-tone");if(TONES.indexOf(sv)>-1)tn=sv}catch(e){}
- function apply(){document.documentElement.dataset.tone=tn;nb.textContent=T(UI["tn_"+tn]);var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()||"#0b1213"}
- window.renderTone=apply;
- nb.addEventListener("click",function(){tn=TONES[(TONES.indexOf(tn)+1)%TONES.length];try{localStorage.setItem("ha-tone",tn)}catch(e){}apply()});
- apply();
-})();
-(function(){
  var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
  var hero=document.querySelector(".hero"),cv=document.getElementById("stat"),cx=cv.getContext("2d");
  function noise(c,w,h,a){var im=c.createImageData(w,h),d=im.data;for(var i=0;i<d.length;i+=4){var v=Math.random()*255*a|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}c.putImageData(im,0,0)}
@@ -4271,6 +4263,10 @@ try {
   sec.querySelector("small").textContent=TM("собирается автоматически","built automatically")}
  /* ---------- collections by tone ---------- */
  var COL={
+  newyear:{n:TM("Новый год","New Year"),d:TM("Зимний сеанс от первого подарка до последнего звонка.","A winter screening from the first gift to the last call."),i:[
+   ["1984",TM("«Гремлины», Джо Данте","Gremlins, Joe Dante"),TM("Три правила ухода за рождественским подарком.","Three rules for looking after a Christmas gift.")],
+   ["1974",TM("«Чёрное Рождество», Боб Кларк","Black Christmas, Bob Clark"),TM("Каникулы начались. Кто-то всё ещё звонит в общежитие.","The holidays have begun. Someone keeps calling the sorority house.")],
+   ["1964",TM("«Кайдан», Масаки Кобаяси","Kwaidan, Masaki Kobayashi"),TM("Во второй новелле Снежная женщина берёт с дровосека обещание.","In the second tale, the Woman of the Snow asks a woodcutter for a promise.")]]},
   ringu:{n:TM("Ringu","Ringu"),d:TM("Проклятие на плёнке, телефоне и экране.","The curse on tape, on the phone and on the screen."),i:[
    ["1998",TM("«Звонок» (Ringu), Хидэо Накаты","Ringu, Hideo Nakata"),TM("Видеокассета и семь дней. С него начался бум J-хоррора.","A videotape and seven days. The film that started the J-horror boom.")],
    ["2002",TM("«Тёмные воды», Хидэо Накаты","Dark Water, Hideo Nakata"),TM("Мокрое пятно на потолке и пустая квартира.","A wet stain on the ceiling and an empty flat.")],
@@ -4323,7 +4319,7 @@ try {
    ["1978",TM("«Хэллоуин», Джон Карпентер","Halloween, John Carpenter"),TM("Маска, тишина и музыка Карпентера.","A mask, silence and Carpenter's score.")],
    ["1973",TM("«Изгоняющий дьявола», Уильям Фридкин","The Exorcist, William Friedkin"),TM("Классика одержимости.","The classic of possession.")],
    ["1998",TM("«Звонок», Хидэо Наката","Ringu, Hideo Nakata"),TM("То, с чего начался J-хоррор.","Where J-horror began.")]]}};
- var ORDER=["ringu","tomie","juon","kaidan","blue","blood","green","psy","clean"],selTone=null;
+ var ORDER=["newyear","ringu","tomie","juon","kaidan","blue","blood","green","psy","clean"],selTone=null;
  function buildTone(){
   var cur=root.dataset.tone||"kaidan";if(!selTone)selTone=COL[cur]?cur:"ringu";
   var tabs=document.getElementById("bt-tabs"),box=document.getElementById("bt-box"),c=COL[selTone];
@@ -4356,8 +4352,8 @@ try {
   var a=mkSec("pod","","<div class=\"pod\"></div>"),b=mkSec("bytone","",'<div class="bt-tabs" id="bt-tabs" role="group" aria-label="Tones"></div><div class="bt-box" id="bt-box"></div>'),c=mkSec("whatsnew","",'<ul class="wn"></ul>');
   news.parentNode.insertBefore(a,news);news.parentNode.insertBefore(b,news);news.parentNode.insertBefore(c,news);
   document.getElementById("bt-tabs").addEventListener("click",function(e){var x=e.target.closest("button");if(!x)return;selTone=x.dataset.k;buildTone()});
-  document.getElementById("bt-box").addEventListener("click",function(e){var x=e.target.closest(".bt-go");if(!x)return;var t=x.dataset.go,tb=document.getElementById("tnb");
-   for(var i=0;i<9&&root.dataset.tone!==t;i++)tb.click();buildTone()});
+  document.getElementById("bt-box").addEventListener("click",function(e){var x=e.target.closest(".bt-go");if(!x)return;var t=x.dataset.go;
+   window.setHomeTone(t);buildTone()});
   a.addEventListener("click",function(e){var x=e.target.closest("button");if(!x)return;var h=a.querySelector(".pod");
    if(x.dataset.a==="find"){var q=document.getElementById("sq");if(q){q.value=h.dataset.q;q.dispatchEvent(new Event("input",{bubbles:true}))}try{var sb=document.getElementById("sbtn");if(sb)sb.click()}catch(_){}}
    else if(x.dataset.a==="copy"){try{navigator.clipboard.writeText(h.dataset.txt);x.textContent=TM("Скопировано","Copied")}catch(_){x.textContent=TM("Не вышло","Could not copy")}}});
@@ -4412,6 +4408,7 @@ try {
    im.decoding="async";im.dataset.slideSrc="img/"+k+".webp";box.appendChild(im)})}
  var idx=0,generation=0,pending=false;
  function cur(){
+  if(root.dataset.tone==="newyear")return [];
   return [...box.querySelectorAll(SET[root.dataset.tone]?"img.nt.t-"+root.dataset.tone:"img:not(.nt)")];
  }
  function load(im){

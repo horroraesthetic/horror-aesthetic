@@ -1,11 +1,42 @@
 const { test, expect } = require('@playwright/test');
 
+test('New Year opens first, respects a new choice and links to the winter films in both editions', async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2026, 11, 26, 18));
+  await page.addInitScript(() => {
+    localStorage.setItem('ha-lang', 'ru');
+    if (!localStorage.getItem('ha-tone')) localStorage.setItem('ha-tone', 'ringu');
+  });
+  await page.goto('./', { waitUntil: 'domcontentloaded' });
+  const scene = page.locator('ha-winter-scene');
+  await expect(scene).toBeVisible();
+  await expect(scene.locator('.ny-edition')).toHaveText('Новый год · 2027');
+  await expect(scene.locator('.ny-count')).toContainText('До Нового года');
+  await expect(scene.locator('a')).toHaveAttribute('href', /collections\/winter-midnight\.html$/);
+  await page.locator('.ha-route-effects summary').click();
+  await page.locator('#tnb').click();
+  await expect(scene).toBeHidden();
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.locator('html')).toHaveAttribute('data-tone', 'kaidan');
+
+  await page.clock.setFixedTime(new Date(2027, 0, 1, 12));
+  await page.goto('./app/#home');
+  await expect(scene.locator('.ny-count')).toHaveText('С Новым годом!');
+  await page.locator('#ab-l').click();
+  await expect(scene.locator('.ny-count')).toHaveText('Happy New Year!');
+  await scene.locator('a').click();
+  await expect(page.locator('#cg .pc img')).toHaveCount(12);
+  await page.goto('./app/#me');
+  await page.locator('#app-season').click();
+  await page.goto('./app/#home');
+  await expect(scene).toBeHidden();
+});
+
 test('the app lists curated and original collections with working film links', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('ha-lang', 'ru'));
   await page.goto('./app/#lists');
 
   const tiles = page.locator('.collections .cv');
-  await expect(tiles).toHaveCount(23);
+  await expect(tiles).toHaveCount(24);
   const techno = tiles.getByText('Техно-хоррор', { exact: true });
   const cover = await techno.evaluate(async (label) => {
     const tile = label.closest('.cv');

@@ -1,5 +1,30 @@
 [
   {
+    "id": "winter-midnight",
+    "glyph": "雪",
+    "ru": "Полночь в снегу",
+    "en": "Midnight in the Snow",
+    "cover": "img/winter-midnight.webp",
+    "description": [
+      "Начни с подарка, который нельзя кормить после полуночи. Дальше — звонок в пустом доме, занесённый снегом отель и японская легенда о Снежной женщине.",
+      "Start with a gift you must never feed after midnight. Then follow a ringing phone, a snowbound hotel and a Japanese ghost story about the Woman of the Snow."
+    ],
+    "films": [
+      "gremlins",
+      "blackxmas",
+      "n2krampus15",
+      "silent-night-deadly-night-1984",
+      "shining",
+      "thelodge",
+      "misery",
+      "wd19427405",
+      "kwaidan",
+      "letmein",
+      "dead-snow-2009",
+      "ravenous-1999"
+    ]
+  },
+  {
     "id": "world-horror",
     "glyph": "地",
     "ru": "Хоррор со всего мира",

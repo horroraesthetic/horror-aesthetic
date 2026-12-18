@@ -4,6 +4,12 @@
   const path = location.pathname.slice(base.length).replace(/index\.html$/, '');
   if (!location.pathname.startsWith(base) || path === 'app/' || document.querySelector('.ha-route-shell')) return;
 
+  if (!window.HASeason) {
+    const season = document.createElement('script');
+    season.src = base + 'new-year.js?v=1';
+    document.head.append(season);
+  }
+
   const nativeApp = navigator.userAgent.includes('HorrorAestheticApp');
   const searchParams = new URLSearchParams(location.search);
   const fromApp = nativeApp || searchParams.get('from') === 'app';
@@ -30,6 +36,7 @@
     ['Что посмотреть', 'What to watch', [
       ['similar/?mode=tonight', 'Подбери на вечер', 'Pick for tonight'],
       ['collections/', 'Подборки', 'Collections'],
+      ['collections/winter-midnight.html', 'Полночь в снегу', 'Midnight in the Snow'],
       ['similar/?mode=ai', 'ИИ-подбор', 'AI picks'],
       ['blind/', 'Слепой сеанс', 'Blind screening'],
       ['double-feature/', 'Двойной сеанс', 'Double feature'],
@@ -56,7 +63,7 @@
       ['team/', 'Команда', 'The team'],
     ]],
   ];
-  const appLinks = {'catalogue/':'catalogue', 'collections/':'lists', 'my-lists/':'my-lists', 'screening-room/':'diary',
+  const appLinks = {'collections/winter-midnight.html':'collection/winter-midnight', 'catalogue/':'catalogue', 'collections/':'lists', 'my-lists/':'my-lists', 'screening-room/':'diary',
     'screening-room/?view=watchlist':'lists/watchlist', 'screening-room/?view=liked':'lists/liked',
     'similar/?mode=tonight':'tonight'};
   const icon = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
