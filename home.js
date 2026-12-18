@@ -2360,6 +2360,13 @@ function badgeArt(tile){
 function toast(h,t,badgeTile){
   var el=document.getElementById("toast"),copy="<b>"+esc(h)+"</b>"+esc(t);
   el.innerHTML=badgeTile===undefined?copy:'<div class="badge-toast">'+badgeArt(badgeTile)+'<div>'+copy+'</div></div>';
+  // Keep the Guide visible when a welcome badge would land on top of it.
+  el.classList.remove("clear-guide");
+  var guide=document.querySelector("ha-guide-card")?.getBoundingClientRect();
+  if(guide && guide.height){
+    var notice=el.getBoundingClientRect();
+    if(guide.bottom>notice.top-8 && guide.top<notice.bottom+8)el.classList.add("clear-guide");
+  }
   el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove("on")},3800);
 }
 function ach(id){

@@ -1,22 +1,71 @@
-/* HORROR AESTHETIC — Guide helper */
-#ga-fab{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 188px);z-index:10010;display:flex;flex-direction:column;align-items:center;width:56px;padding:0;border:0;background:none;color:#9fd6c8;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 0;animation:gasway 7s ease-in-out infinite alternate}
-#ga-fab::before{content:"";position:absolute;left:-6px;right:-6px;top:6px;bottom:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(159,214,200,.38),rgba(159,214,200,.1) 55%,transparent 72%);animation:gaglow 4.5s ease-in-out infinite alternate;pointer-events:none}
-#ga-fab svg{position:relative;width:46px;height:auto;display:block;overflow:visible}
-#ga-fab span{position:relative;margin-top:3px;font:700 9px/1 var(--f-mono,ui-monospace,monospace);letter-spacing:.06em;text-transform:uppercase;color:#9fd6c8;text-shadow:0 1px 3px #000}
-#ga-fab .ga-eye{transform-box:fill-box;transform-origin:50% 50%;animation:gablink 6s infinite}
-#ga-fab:active svg{transform:scale(.94)}
-html.ga-open #ga-fab{display:none}
-@keyframes gasway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-@keyframes gaglow{from{opacity:.55}to{opacity:1}}
-@keyframes gablink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
-@media(min-width:641px){#ga-fab{bottom:24px;right:22px}}
-@media(prefers-reduced-motion:reduce){#ga-fab,#ga-fab::before,#ga-fab .ga-eye{animation:none}}
-html.ha-calm #ga-fab,html.ha-calm #ga-fab::before,html.ha-calm #ga-fab .ga-eye{animation:none}
-#ga-box[hidden]{display:none}
-#ga-box{padding:0!important;margin:0!important;max-width:none;position:fixed;z-index:10030;right:0;bottom:0;left:0;height:min(74vh,620px);display:flex;flex-direction:column;background:#070c0c;color:#f1f6f2;border:1px solid #35514f;border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.7);font:15px/1.5 var(--f-body,Georgia,serif)}
+/* The lantern lives in the page flow, clear of the mobile navigation. */
+ha-guide-card {
+  display:block;
+  margin:14px 0;
+  container-type:inline-size;
+}
+ha-guide-card:not(:defined){display:none}
+body.ha-route-ready #toast.clear-guide {top:24vh;bottom:auto!important}
+ha-guide-card .ga-invite {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  grid-template-columns:clamp(90px,28cqw,146px) 1fr auto;
+  align-items:center;
+  gap:clamp(0px,1.3cqw,20px);
+  width:100%;
+  min-height:94px;
+  padding:0 clamp(12px,4cqw,36px) 0 0;
+  margin:0;
+  overflow:hidden;
+  cursor:pointer;
+  background:linear-gradient(100deg,#05141c22,#061620f5 42%,#0b252cbf),url('app/cov/forests-wilderness.webp') left 45% / cover #08151c;
+  box-shadow:inset 0 0 20px #0005,0 6px 16px -12px #020709;
+  border:1px solid #477873;
+  border-radius:9px;
+  text-align:left;
+  color:#fff1d2;
+  text-transform:none;
+  letter-spacing:normal;
+}
+.ga-invite::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:radial-gradient(ellipse 99px 82px at 13% 48%,#ff6c295e,transparent),
+    radial-gradient(ellipse 120px 94px at 97% 60%,#22858247,transparent);
+}
+.ga-invite ha-yokai {display:block;width:100%;margin-left:3px}
+.ga-invite .ga-copy {display:grid;gap:5px;padding-block:12px}
+.ga-copy strong {font:900 clamp(19px,5.75cqw,30px)/1.15 "Playfair Display",Georgia,serif;color:#fff0d6}
+.ga-copy span {font:500 clamp(12px,3.55cqw,16px)/1.35 system-ui,sans-serif;color:#c4e3df}
+.ga-invite .ga-chat {width:clamp(21px,6.6cqw,30px);color:#94f3db;filter:drop-shadow(0 0 7px #62ffdd77)}
+.ga-invite:hover,.ga-invite:focus-visible {border-color:#9ff4e3}
+.ga-invite:focus-visible,#ga-fab:focus-visible {outline:2px solid #ffd391;outline-offset:3px}
+.ga-invite:active {box-shadow:inset 0 0 28px #64e7cd44}
+@container (max-width:305px){
+  ha-guide-card .ga-invite{grid-template-columns:82px 1fr auto;gap:5px;padding-right:10px}
+  .ga-copy strong{font-size:17px}
+}
+@container (min-width:640px){
+  ha-guide-card .ga-invite{padding-left:clamp(12px,4cqw,44px)}
+  .ga-invite .ga-chat{padding:10px;box-sizing:content-box;border:1px solid #63948c;border-radius:50%}
+}
+#ga-fab{position:fixed;right:22px;bottom:24px;z-index:10010;display:flex;flex-direction:column;align-items:center;width:78px;padding:0;border:0;background:none;color:#9fd6c8;cursor:pointer}
+#ga-fab ha-yokai{width:100%}
+#ga-fab span{font:700 10px/1.2 var(--f-mono,monospace);text-transform:uppercase;text-shadow:0 1px 3px #000}
+html.ga-open #ga-fab,#ga-fab.ga-rest{display:none}
+html.ha-calm,html[data-ny-paused],ha-guide-card.ga-rest,html.ga-open ha-guide-card{--guide-motion:paused}
+html.ga-open{overflow:hidden}
+#ga-box:not([open]){display:none}
+#ga-box::backdrop{background:#010810a8}
+#ga-box{padding:0!important;margin:0!important;max-width:none;position:fixed;z-index:10030;top:auto;right:0;bottom:0;left:0;width:100%;height:min(74vh,620px);max-height:92dvh;color-scheme:dark;display:flex;flex-direction:column;background:#070c0c;color:#f1f6f2;border:1px solid #35514f;border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.7);font:15px/1.5 var(--f-body,Georgia,serif)}
 @media(min-width:641px){#ga-box{left:auto;right:22px;bottom:22px;width:400px;height:min(70vh,600px);border-bottom:1px solid #35514f;border-radius:12px}}
-#ga-box .ga-h{background:linear-gradient(rgba(6,12,12,.82),rgba(6,12,12,.94)),url(img/mag/radio-stairs.webp) center/cover;margin:0;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #35514f;font:700 13px/1 var(--f-mono,ui-monospace,monospace);letter-spacing:.16em;text-transform:uppercase;color:#9fd6c8}
-#ga-box .ga-x{background:none;border:0;color:#f1f6f2;font-size:26px;line-height:1;padding:2px 8px;cursor:pointer}
+#ga-box .ga-h{background:linear-gradient(rgba(6,12,12,.82),rgba(6,12,12,.94)),url(app/cov/forests-wilderness.webp) center/cover;margin:0;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #35514f;font:700 13px/1 var(--f-mono,ui-monospace,monospace);letter-spacing:.16em;text-transform:uppercase;color:#9fd6c8}
+#ga-box .ga-h ha-yokai{width:50px;margin-right:8px}
+#ga-box .ga-h b{flex:1}
+#ga-box .ga-x{min-width:44px;min-height:44px;background:none;border:0;color:#f1f6f2;font-size:26px;line-height:1;padding:2px 8px;cursor:pointer}
 .ga-list{flex:1;overflow-y:auto;padding:12px 12px 4px;display:flex;flex-direction:column;gap:9px;-webkit-overflow-scrolling:touch}
 .ga-m{max-width:92%;padding:9px 12px;border-radius:10px;word-wrap:break-word;overflow-wrap:anywhere}
 .ga-m p{margin:0 0 8px}.ga-m p:last-child{margin:0}
