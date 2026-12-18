@@ -152,7 +152,7 @@
   all:load,
   film:id=>catalogue.get(id),
   identify:existingId,
-  get:id=>load()[key(id)]||{},
+  get:(id,entries=load())=>entries[key(id)]||{},
   set(id,patch){
    if(!safeId(id))return false;
    const data=load(),canonical=key(id);
@@ -219,7 +219,20 @@
  window.addEventListener("storage",event=>{if(event.key===storageKey(KEY)||event.key===ACCOUNT_OWNER||event.key===null)notify()});
  window.addEventListener("pageshow",event=>{if(event.persisted)notify()});
  document.addEventListener("ha-account-data",event=>{if(event.detail?.diary)notify()});
- prepare();
+ // Only the two home screens can start with the smaller review index.
+ // Never skip the catalogue for an outstanding legacy import.
+ const home=document.currentScript?.hasAttribute("data-home-diary");
+ function needsCatalogue(){
+  if(!home)return true;
+  try{
+   const migrated=localStorage.getItem(MIGRATION);
+   if(migrated&&document.body.classList.contains("app-shell"))return false;
+   if(Object.keys(load()).length)return true;
+   return !migrated&&
+    (Object.keys(read("ha-my",{})).length>0||read("ha-screening-room-v1",[]).length>0);
+  }catch(_){return true}
+ }
+ D.initial=needsCatalogue()?prepare():Promise.resolve(false);
  if(storageKey(KEY)!==KEY)import(BASE+"account/sync.js?v=1").then(module=>module.startAccount()).catch(()=>{});
  function css(){if(document.getElementById("ha-app-css"))return;var s=document.createElement("style");s.id="ha-app-css";
   s.textContent=".ha-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 6px}.ha-act button{display:inline-flex;align-items:center;gap:7px;padding:10px 12px;font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:inherit;background:rgba(20,10,14,.6);border:1px solid #5a3a44;border-radius:2px;cursor:pointer}.ha-act button[aria-pressed=true]{border-color:#c4161f;background:#a50f1b;color:#fff}.ha-act svg{width:15px;height:15px}"+

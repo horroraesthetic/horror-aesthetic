@@ -19,9 +19,13 @@ let catalogue;
 export function loadCatalogue() {
   if (!catalogue) {
     const read = async file => {
-      const response = await fetch(base + 'data/' + file);
-      if (!response.ok) throw new Error('Film catalogue unavailable');
-      return response.json();
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), file === 'updates.json' ? 5000 : 15000);
+      try {
+        const response = await fetch(base + 'data/' + file, {signal: controller.signal});
+        if (!response.ok) throw new Error('Film catalogue unavailable');
+        return await response.json();
+      } finally { clearTimeout(timer); }
     };
     catalogue = Promise.all([read('catalogue.json'), read('updates.json').catch(() => ({}))])
       .then(([rows, updates]) => {

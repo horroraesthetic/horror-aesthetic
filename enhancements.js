@@ -736,7 +736,7 @@ if (!document.querySelector('script[src*="site-navigation.js"]')) {
       if (!response.ok) throw new Error('Search index unavailable');
       return response.json();
     });
-    const films = import('/horror-aesthetic/film-library.js?v=1').then(module => {
+    const films = import('/horror-aesthetic/film-library.js?v=4').then(module => {
       library = module;
       return module.loadCatalogue();
     });
