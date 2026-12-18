@@ -1,0 +1,1558 @@
+[
+ {
+  "id": "x3027",
+  "ru": "Новогоднее зло",
+  "en": "New Year's Evil",
+  "year": 1980,
+  "dir_ru": "Эммет Олстон",
+  "dir_en": "Emmett Alston",
+  "poster": "x3027-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 167,
+  "r": 3,
+  "g": 2,
+  "gn": [
+   "slasher",
+   "thriller"
+  ],
+  "tags_ru": "Слэшер, Радио, Новый год",
+  "tags_en": "Slasher, Radio, New Year",
+  "related": [
+   "terror-train-1980",
+   "blackxmas",
+   "x3009"
+  ],
+  "dek_ru": "Ведущей рок-шоу звонит слушатель. У него на эту ночь четыре полуночи, по одной на каждый часовой пояс континентальной части США.",
+  "dek_en": "A caller has four midnights lined up for the host of a Los Angeles rock show, one for each continental US time zone.",
+  "ru_p": [
+   "Убийца вежливо представляется Злом. К каждому бою часов он обещает записать ещё одну смерть и дать ведущей послушать плёнку. В студии танцуют под гитары, и попробуй объясни публике, что звонок в эфир был всерьёз.",
+   "Олстон быстро показывает нам лицо звонившего. Можно разглядеть, как он выбирает интонацию, подбирает одежду и всякий раз заново прикидывается безобидным. В этом бытовом актёрстве больше тревоги, чем в его жутковатом голосе на плёнке.",
+   "Часовые пояса дают фильму отличный ритм, который сбивается к финалу, когда приходится объяснять мотивы. Зато заглавная песня к третьему повтору уже работает как заклинание. Хороший выбор для тех, кому в слэшерах дороги ещё и случайно сохранившиеся кусочки эпохи."
+  ],
+  "en_p": [
+   "The caller politely introduces himself as Evil. He promises to tape a killing at each stroke of twelve and play it back over the phone. Try telling a roomful of people dancing to loud guitars that the call was real.",
+   "Alston shows us the caller’s face early. We get to watch him choose a tone of voice, put together an outfit and invent a fresh version of an innocuous man for each encounter. That little performance is creepier than the distorted voice on tape.",
+   "The time zones give the film a terrific beat. The rhythm falters once the script starts explaining motives, but by its third appearance the theme song has the force of a spell. A treat for slasher fans who also love the accidental bits of social history."
+  ]
+ },
+ {
+  "id": "x3009",
+  "ru": "Кровавый Новый год",
+  "en": "Bloody New Year",
+  "year": 1987,
+  "dir_ru": "Норман Дж. Уоррен",
+  "dir_en": "Norman J. Warren",
+  "poster": "x3009-archive.webp",
+  "country": {
+   "ru": "Великобритания",
+   "en": "United Kingdom"
+  },
+  "tone": "teal",
+  "h": 197,
+  "r": 3.5,
+  "g": 2,
+  "gn": [
+   "supernatural",
+   "slasher"
+  ],
+  "tags_ru": "Призраки, Отель, Петля времени",
+  "tags_en": "Ghosts, Haunted hotel, Time loop",
+  "related": [
+   "the-phantom-carriage-1921",
+   "shining",
+   "terror-train-1980"
+  ],
+  "dek_ru": "На дворе июль, а в отеле на острове всё ещё встречают 1959 год.",
+  "dek_en": "It’s July outside. Inside an island hotel, the guests are still ringing in 1959.",
+  "ru_p": [
+   "Компания удирает с ярмарки на лодке и терпит крушение у небольшого острова. В гостинице их ждут праздничные украшения и удивительно мало следов того, что здесь кто-то живёт. Сперва хочется просто найти сухую одежду.",
+   "Уоррен наделяет гостиницу дурными привычками. Она обманывает глаз при помощи зеркал, оживляет киноэкран, вдруг заставляет мебель вести себя как хищник. У каждой комнаты свой дешёвый, изобретательный фокус. Получается прогулка по аттракциону, на котором действительно можно пропасть.",
+   "Причину здешних чудес фильм проговаривает с обезоруживающей серьёзностью. Гораздо дольше в памяти держится пустой зал с мишурой в летнем свете. Весь праздник давно кончился, а войти всё ещё можно."
+  ],
+  "en_p": [
+   "A group of friends fleeing a funfair take a boat out and run aground on a little island. The hotel is dressed for a party with remarkably few signs of habitation. At first a change of clothes would do nicely.",
+   "Warren gives the building bad habits. It plays tricks with mirrors, brings a cinema screen to life and suddenly lets the furniture behave like a predator. Each room has a cheap, ingenious gag of its own. This is a fairground ride you could genuinely get lost in.",
+   "The film delivers its explanation with disarming gravity. What lingers is an empty hall hung with tinsel in the summer light. The party ended decades ago and somehow the doors are still open."
+  ]
+ },
+ {
+  "id": "y2k",
+  "ru": "Y2K. Ошибка тысячелетия",
+  "en": "Y2K",
+  "year": 2024,
+  "dir_ru": "Кайл Муни",
+  "dir_en": "Kyle Mooney",
+  "poster": "y2k-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 225,
+  "r": 3,
+  "g": 3,
+  "gn": [
+   "comedy",
+   "scifi",
+   "gore"
+  ],
+  "tags_ru": "Техно-хоррор, Комедия, Миллениум",
+  "tags_en": "Tech horror, Comedy, Millennium",
+  "related": [
+   "gremlins",
+   "wd1391425",
+   "wd17478856"
+  ],
+  "dek_ru": "В полночь 1 января 2000 года у бытовой техники появляются планы на хозяев.",
+  "dek_en": "At midnight on January 1, 2000, the household electronics make plans for their owners.",
+  "ru_p": [
+   "Для Илая и Дэнни конец света поначалу выглядит как вечеринка, куда их никто толком не звал. Кайл Муни прекрасно помнит ужас школьной иерархии. Войти в чужую гостиную с правильной походкой здесь почти так же трудно, как потом выбраться из неё живым.",
+   "Главное удовольствие начинается, когда техника собирает себе тела из того, что под рукой. Узнаёшь форму старого монитора или игрушки и на долю секунды раньше героя догадываешься, как больно этой штукой можно ударить. Хорошая физическая комедия с очень липкими последствиями.",
+   "Дальше фильм слишком охотно уступает микрофон знаменитостям эпохи. Ностальгия на время вытесняет чудесную неловкость первых сцен. В компании смотреть веселее, особенно если кто-то ещё помнит, как звучал модем на всю квартиру."
+  ],
+  "en_p": [
+   "For Eli and Danny the apocalypse initially takes the form of a party they haven’t exactly been invited to. Kyle Mooney remembers the terror of high school rank. Getting the walk into somebody else’s living room right is almost as hard as getting out alive.",
+   "The fun starts when the appliances build bodies out of whatever is handy. You recognise the outline of an old monitor or a toy and realise a split second before the victim how much damage it can do. It’s fine physical comedy with very sticky consequences.",
+   "Later the film gives the period celebrities too much time on the mic. Nostalgia briefly crowds out the lovely awkwardness of the opening. See it with friends, preferably someone who remembers hearing a modem dial from across the house."
+  ]
+ },
+ {
+  "id": "wd599861",
+  "ru": "Стальная ловушка",
+  "en": "Steel Trap",
+  "year": 2007,
+  "dir_ru": "Луис Камара",
+  "dir_en": "Luis Cámara",
+  "poster": "wd599861-archive.webp",
+  "country": {
+   "ru": "Германия",
+   "en": "Germany"
+  },
+  "tone": "teal",
+  "h": 12,
+  "r": 2.5,
+  "g": 3,
+  "gn": [
+   "thriller",
+   "slasher"
+  ],
+  "tags_ru": "Ловушки, Небоскрёб, Новый год",
+  "tags_en": "Traps, High-rise, New Year",
+  "related": [
+   "terror-train-1980",
+   "x3027",
+   "wd1190492"
+  ],
+  "dek_ru": "Приглашение на закрытую вечеринку приводит семерых гостей на пустующий этаж высотки.",
+  "dek_en": "An invitation to an exclusive party brings seven guests to a vacant floor of a high-rise.",
+  "ru_p": [
+   "Внизу гремит новогодний праздник. Наверху для избранных накрыт стол, есть карточки с обидными прозвищами и подготовлена игра. Забавно, как быстро желание попасть в узкий круг сменяется мечтой вернуться к скучным людям на танцполе.",
+   "Луис Камара хорошо использует служебную часть высотки. Лестничные пролёты выглядят одинаково, за тяжёлой дверью всякий раз может обнаружиться ещё один коридор. Даже когда герои расходятся по одному, чувствуешь, как близко они физически друг к другу.",
+   "Сценарию хватает язвительности для званого ужина, а вот для длинной игры в загадки маловато. Персонажи скоро начинают соответствовать своим карточкам с пугающей точностью. Самый удачный злодей здесь сама архитектура."
+  ],
+  "en_p": [
+   "The New Year’s party downstairs is in full swing. Upstairs a table has been laid for the privileged few, complete with insulting place cards and a game. It’s funny how quickly the desire to belong to an exclusive club turns into a longing for the dull people on the dance floor.",
+   "Luis Cámara makes good use of the service areas. The stairwells look identical and every heavy door threatens to reveal another corridor. Even when the guests split up you can feel how little actual distance separates them.",
+   "The script has enough acid for a dinner party and too few surprises for a long puzzle hunt. The guests soon live up to their place cards with alarming precision. The architecture makes the best villain here."
+  ]
+ },
+ {
+  "id": "wd1391425",
+  "ru": "Сигнал",
+  "en": "The Signal",
+  "year": 2007,
+  "dir_ru": "Дэн Буш, Дэвид Брукнер, Джейкоб Гентри",
+  "dir_en": "Dan Bush, David Bruckner, Jacob Gentry",
+  "poster": "wd1391425-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 345,
+  "r": 4,
+  "g": 4,
+  "gn": [
+   "scifi",
+   "gore",
+   "thriller"
+  ],
+  "tags_ru": "Эфир, Паранойя, Чёрная комедия",
+  "tags_en": "Broadcast, Paranoia, Black comedy",
+  "related": [
+   "kairo",
+   "pontypool",
+   "wd17478856"
+  ],
+  "dek_ru": "Во всех приёмниках города одна и та же помеха. У каждого есть прекрасное объяснение, почему он взялся за оружие.",
+  "dek_en": "Every receiver in the city carries the same interference. Everyone has a perfectly reasonable explanation for picking up a weapon.",
+  "ru_p": [
+   "Майя собирается уйти от мужа к любовнику, но по дороге домой попадает в город, где люди стали убивать друг друга. Телефон, радио и телевизор передают один сигнал. Даже мысль о том, что ты пока в здравом уме, теперь вызывает подозрение.",
+   "Три режиссёра делят историю на три передачи. Первая загоняет нас в многоквартирный дом, где любой сосед может сорваться. Во второй хозяйка квартиры упрямо пытается устроить новогоднюю вечеринку среди трупов. Смена регистра такая резкая, что первый смешок застаёт врасплох.",
+   "Финальная треть немного увязает в правилах заражения. Зато редкий фильм о массовом безумии так точно улавливает внутренний голос ревности. Человек выстраивает безупречную цепочку доводов и совершенно не замечает, что исходную посылку ему только что подсказал телевизор."
+  ],
+  "en_p": [
+   "Mya plans to leave her husband for her lover. On her way home she walks into a city where people have begun killing one another. Phones, radios and televisions carry the same signal. Even the conviction that you’re still sane seems suspect.",
+   "Three directors divide the story into three transmissions. The first traps us in an apartment block where any neighbour might snap. In the second, a hostess stubbornly tries to throw a New Year’s party among the corpses. The change in register is so abrupt the first laugh catches in your throat.",
+   "The last stretch gets a little tangled in the rules of infection. Few films about mass hysteria, though, have such a good ear for the inner voice of jealousy. A man builds a flawless argument without noticing that the television just supplied his premise."
+  ]
+ },
+ {
+  "id": "wd17478856",
+  "ru": "Антисоциальная сеть",
+  "en": "Antisocial",
+  "year": 2013,
+  "dir_ru": "Коуди Кэлахан",
+  "dir_en": "Cody Calahan",
+  "poster": "wd17478856-archive.webp",
+  "country": {
+   "ru": "Канада",
+   "en": "Canada"
+  },
+  "tone": "teal",
+  "h": 355,
+  "r": 3,
+  "g": 3,
+  "gn": [
+   "scifi",
+   "body"
+  ],
+  "tags_ru": "Социальные сети, Заражение, Боди-хоррор",
+  "tags_en": "Social media, Infection, Body horror",
+  "related": [
+   "kairo",
+   "wd1391425",
+   "pontypool"
+  ],
+  "dek_ru": "Пятеро друзей запирают дверь от эпидемии и принимаются обновлять ленту новостей.",
+  "dek_en": "Five friends lock the door against an outbreak and start refreshing their feeds.",
+  "ru_p": [
+   "Сэм встречает Новый год сразу после разрыва. От телефона теперь хочется двух несовместимых вещей. Пусть он замолчит и пусть немедленно покажет, что происходит с остальными. Когда за окнами начинаются нападения, это чувство разделяют все в доме.",
+   "В 2013 году ещё можно было придумать для фильма одну большую социальную сеть, в которой сидит буквально каждый. Сегодня особенно занятно следить за тем, как друзья решают, какой записи доверять. На знакомом лице из видеочата признаки болезни ищешь невольно.",
+   "Объяснение инфекции звучит довольно топорно, зато переход от тревожного скроллинга к телесному ужасу поставлен с выдумкой. Под конец рука, которая всё время тянулась к экрану, понадобится для операции куда неприятнее."
+  ],
+  "en_p": [
+   "Sam heads to a New Year’s party fresh from a breakup. She wants two incompatible things from her phone. It should shut up and it should tell her immediately what everyone else is doing. Once the attacks outside begin, the whole house feels the same way.",
+   "In 2013 you could still invent a single social network that absolutely everyone used. The fascinating detail now is how the friends decide which posts to trust. You catch yourself checking a familiar face in a video call for signs of illness.",
+   "The account of how the infection works is clumsy, but the transition from anxious scrolling to body horror has real invention. By the end, the hand that kept reaching for a screen is needed for a much nastier operation."
+  ]
+ },
+ {
+  "id": "wd849656",
+  "ru": "Конец света",
+  "en": "End of Days",
+  "year": 1999,
+  "dir_ru": "Питер Хайамс",
+  "dir_en": "Peter Hyams",
+  "poster": "wd849656-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 167,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "supernatural",
+   "thriller"
+  ],
+  "tags_ru": "Апокалипсис, Оккультизм, Боевик",
+  "tags_en": "Apocalypse, Occult, Action",
+  "related": [
+   "the-phantom-carriage-1921",
+   "wd1391425",
+   "y2k"
+  ],
+  "dek_ru": "До миллениума остаётся несколько дней. У дьявола назначена встреча в Нью-Йорке, а у бывшего полицейского выдалась скверная смена.",
+  "dek_en": "Days before the millennium, the Devil has an appointment in Manhattan. An ex-cop draws a particularly bad shift.",
+  "ru_p": [
+   "Джерико Кейн работает в охране, пьёт и едва справляется с утренним подъёмом. Однажды ему приходится защищать девушку, которую разыскивают сразу две силы с очень разными представлениями о спасении человечества.",
+   "Встреча Шварценеггера с Гэбриелом Бирном стоит всех погонь. Бирн играет искусителя с учтивостью человека, который заранее знает, сколько вы готовы заплатить за ещё один день с близкими. В такой сцене особенно хорошо видно, как трудно громоздкому Кейну удержать лицо.",
+   "Хайамс снимает декабрьский Нью-Йорк в цветах старой бронзы и мокрого асфальта. К финалу взрывов становится больше, чем нужно, но этот тяжёлый, почти церковный свет придаёт даже самой нелепой перестрелке торжественность конца века."
+  ],
+  "en_p": [
+   "Jericho Cane works security, drinks heavily and can barely manage the business of getting up in the morning. Then he has to protect a young woman pursued by two forces with radically different ideas about saving humanity.",
+   "One encounter between Arnold Schwarzenegger and Gabriel Byrne is worth all the chases. Byrne plays the tempter with the courtesy of a man who knows exactly what you would pay for one more day with your family. Watch how much effort it costs the hulking Cane to keep his face still.",
+   "Hyams photographs New York in December in the colours of old bronze and wet asphalt. The explosions eventually get out of hand, but the heavy, almost ecclesiastical light gives even the silliest shootout a touch of fin-de-siècle grandeur."
+  ]
+ },
+ {
+  "id": "wd779545",
+  "ru": "Детишки",
+  "en": "The Children",
+  "year": 2008,
+  "dir_ru": "Том Шенклэнд",
+  "dir_en": "Tom Shankland",
+  "poster": "wd779545-archive.webp",
+  "country": {
+   "ru": "Великобритания",
+   "en": "United Kingdom"
+  },
+  "tone": "teal",
+  "h": 197,
+  "r": 4,
+  "g": 3,
+  "gn": [
+   "thriller",
+   "gore"
+  ],
+  "tags_ru": "Семья, Заражение, Снежный плен",
+  "tags_en": "Family, Infection, Snowbound",
+  "related": [
+   "orphan",
+   "shining",
+   "thelodge"
+  ],
+  "dek_ru": "В загородном доме встречаются две семьи. Из соседней комнаты давно не слышно детских голосов.",
+  "dek_en": "Two families meet in a country house. It’s been a while since anyone heard the children in the next room.",
+  "ru_p": [
+   "Первые минуты пронзительно шумны. Дети перебивают взрослых, кто-то капризничает, кто-то жалуется на живот. К моменту, когда в этой суматохе возникает первая настоящая угроза, мы уже привыкли пропускать половину звуков мимо ушей.",
+   "Том Шенклэнд прекрасно знает цену родительскому рефлексу. Ребёнок на снегу протягивает руки, и взрослый наклоняется к нему прежде, чем успевает подумать. Режиссёр заставляет бояться именно этой секунды доверия. В кадре особенно страшны вещи, которые только что спокойно валялись под ногами.",
+   "Изредка слишком быстрая нарезка мешает понять, что случилось. Дольше всего тревожат тихие паузы после происшествий, когда каждый из родителей уверен, что уж его ребёнок точно нуждается в защите. За обеденным столом такой спор ещё можно было уладить."
+  ],
+  "en_p": [
+   "The opening minutes are piercingly loud. Children talk over adults, somebody whines, somebody has a stomach ache. By the time the first real threat enters the commotion, we’ve learned to tune out half the soundtrack.",
+   "Tom Shankland understands the power of a parental reflex. A child in the snow holds out both arms and a grown-up bends down before thinking. The film makes that second of trust terrifying. The scariest objects in the frame are things everybody was casually stepping over a moment ago.",
+   "Occasionally the cutting is too quick to follow an accident. What stays with you are the pauses afterwards, when each parent is sure their own child must be protected. Around the dinner table this disagreement might still have been manageable."
+  ]
+ },
+ {
+  "id": "winter-ghostbusters-ii-1989",
+  "ru": "Охотники за привидениями 2",
+  "en": "Ghostbusters II",
+  "year": 1989,
+  "dir_ru": "Айван Райтман",
+  "dir_en": "Ivan Reitman",
+  "poster": "winter-ghostbusters-ii-1989-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 225,
+  "r": 3.5,
+  "g": 1,
+  "gn": [
+   "comedy",
+   "supernatural"
+  ],
+  "tags_ru": "Призраки, Комедия, Нью-Йорк",
+  "tags_en": "Ghosts, Comedy, New York",
+  "related": [
+   "gremlins",
+   "wd849656",
+   "y2k"
+  ],
+  "dek_ru": "Под Манхэттеном течёт река розовой слизи, которая воспринимает оскорбления очень лично.",
+  "dek_en": "A river of pink slime flows beneath Manhattan and takes insults very personally.",
+  "ru_p": [
+   "Пять лет спустя спасителям Нью-Йорка запрещено работать по специальности. Детские праздники не задались, телешоу Питера Венкмана тоже не похоже на вершину карьеры. Удовольствие от встречи со старой компанией начинается с того, как неловко ей самой снова собираться вместе.",
+   "Лучшее изобретение фильма можно проверить на кухне. Включите музыку рядом с тостером, полным розовой слизи. У фантастики Райтмана есть очаровательное свойство давать даже самой большой идее маленькую смешную демонстрацию, прежде чем выпускать её на улицы города.",
+   "Суд и финальная прогулка по Манхэттену так старательно следуют маршруту первой части, что интрига почти пропадает. Зато Виго на портрете до сих пор умеет испортить уютный семейный вечер одним движением глаз. Для праздничного сеанса это отличная пропорция страха и дурачества."
+  ],
+  "en_p": [
+   "Five years on, the men who saved New York are legally barred from practising their trade. Birthday parties haven’t worked out and Peter Venkman’s talk show hardly looks like a career high. Half the pleasure of this reunion is seeing how awkward the team finds it.",
+   "You can test the film’s best invention in a kitchen. Put some music on next to a toaster full of pink slime. Reitman has a lovely habit of giving even the grandest idea a tiny comic demonstration before letting it loose on the streets.",
+   "The courtroom and the final stroll through Manhattan follow the course of the original so faithfully that suspense barely gets a look in. Still, Vigo in his portrait can spoil a cosy evening with a single shift of the eyes. A fine holiday ratio of mischief to fright."
+  ]
+ },
+ {
+  "id": "winter-countdown-2012",
+  "ru": "Обратный отсчёт",
+  "en": "Countdown",
+  "year": 2012,
+  "dir_ru": "Наттавут Пунпирия",
+  "dir_en": "Nattawut Poonpiriya",
+  "poster": "winter-countdown-2012-archive.webp",
+  "country": {
+   "ru": "Таиланд",
+   "en": "Thailand"
+  },
+  "tone": "red",
+  "h": 12,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "thriller",
+   "shock"
+  ],
+  "tags_ru": "Таиланд, Вторжение, Новый год",
+  "tags_en": "Thailand, Home invasion, New Year",
+  "related": [
+   "wd599861",
+   "terror-train-1980",
+   "wd779545"
+  ],
+  "dek_ru": "Трое тайцев в Нью-Йорке заказывают травку к празднику. Доставщик по имени Иисус решает остаться.",
+  "dek_en": "Three Thai friends in New York order weed for New Year’s Eve. A dealer named Jesus decides to stay.",
+  "ru_p": [
+   "Телефонный номер достаётся компании почти случайно. Гость поначалу кажется человеком, которого будет неудобно выставить за дверь. У него есть запас дурных шуток и талант продлевать паузу ровно настолько, чтобы все засмеялись из вежливости.",
+   "Давид Асаванонд превосходно распоряжается пространством квартиры. То развалится на диване как давний приятель, то придвинется вплотную и заставит собеседника отвечать на вопрос. Важнее всего в кадре становятся двое других. Отведут ли глаза, когда приятелю понадобится помощь?",
+   "Пунпирия к концу слишком настойчиво подводит героев к нравственному уроку. А самые неприятные вещи о компании мы и так уже поняли по этим взглядам. Хороший камерный триллер для тех, кого по-настоящему пугают гости, не понимающие намёков."
+  ],
+  "en_p": [
+   "The phone number falls into the friends’ hands almost by accident. At first their visitor seems like somebody it would be awkward to ask to leave. He has a supply of bad jokes and a talent for holding a pause just long enough to make everyone laugh out of politeness.",
+   "David Asavanond takes exquisite control of the apartment. One moment he’s sprawled across the sofa like an old friend. The next he’s pressed right up against someone, demanding an answer. Watch the other two people in the frame. Will they look away when their friend needs help?",
+   "Poonpiriya pushes hard for a moral reckoning in the closing stretch. Those glances have already told us the worst about this little group. A sharp chamber thriller for anyone genuinely frightened of guests who can’t take a hint."
+  ]
+ },
+ {
+  "id": "winter-new-year-new-you-2018",
+  "ru": "Новый год, новая ты",
+  "en": "New Year, New You",
+  "year": 2018,
+  "dir_ru": "София Такал",
+  "dir_en": "Sophia Takal",
+  "poster": "winter-new-year-new-you-2018-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 345,
+  "r": 3.5,
+  "g": 2,
+  "gn": [
+   "thriller"
+  ],
+  "tags_ru": "Дружба, Социальные сети, Психологический триллер",
+  "tags_en": "Friendship, Social media, Psychological thriller",
+  "related": [
+   "wd17478856",
+   "wd779545",
+   "winter-countdown-2012"
+  ],
+  "dek_ru": "Четыре школьные подруги встречаются под Новый год. Одна из них теперь зарабатывает тем, что учит других любить себя.",
+  "dek_en": "Four school friends reunite on New Year’s Eve. One now makes a living teaching strangers to love themselves.",
+  "ru_p": [
+   "У Даниэль есть подписчики, безупречный голос для камеры и готовый совет на любой случай. У Алексис есть дом, где они когда-то проводили время вместе, и совсем другая версия того, как Даниэль обходилась с окружающими.",
+   "София Такал снимает дружеский разговор как состязание за право определять прошлое. Стоит одной женщине вспомнить обидную шутку, другая уже успела дать ей новое название. Особенно хороша Карли Чайкин в те секунды, когда её героиня буквально на глазах превращает чужую претензию в повод поговорить о собственном росте.",
+   "Переход к открытой жестокости предсказуем и даже приносит некоторое облегчение. Настоящая пытка закончилась чуть раньше, за игрой, в которой старые знакомые проверяли, кто ещё помнит неписаные правила их компании."
+  ],
+  "en_p": [
+   "Danielle has followers, a flawless camera voice and advice for every occasion. Alexis has the house where they used to spend time together and a rather different account of how Danielle treated other people.",
+   "Sophia Takal films friendly conversation as a contest for the rights to the past. One woman remembers a cruel joke and another has already found a new name for it. Carly Chaikin is especially good in the seconds it takes Danielle to turn somebody else’s grievance into a story about her own growth.",
+   "The turn towards physical cruelty is predictable and almost a relief. The real ordeal came a little earlier, over a game that tested who still remembered the unwritten rules of the group."
+  ]
+ },
+ {
+  "id": "winter-midnight-kiss-2019",
+  "ru": "Полуночный поцелуй",
+  "en": "Midnight Kiss",
+  "year": 2019,
+  "dir_ru": "Картер Смит",
+  "dir_en": "Carter Smith",
+  "poster": "winter-midnight-kiss-2019-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 355,
+  "r": 3,
+  "g": 3,
+  "gn": [
+   "slasher",
+   "thriller"
+  ],
+  "tags_ru": "Слэшер, Вечеринка, Новый год",
+  "tags_en": "Slasher, Party, New Year",
+  "related": [
+   "terror-train-1980",
+   "x3027",
+   "winter-new-year-new-you-2018"
+  ],
+  "dek_ru": "У компании друзей есть традиция целоваться в полночь с незнакомцем. В этом году кто-то следит за игрой.",
+  "dek_en": "A circle of friends has a tradition of kissing a stranger at midnight. This year somebody is watching the game.",
+  "ru_p": [
+   "Каждый Новый год друзья съезжаются в Палм-Спрингс и дают себе на одну ночь чуть больше свободы, чем обычно. Правила их игры кажутся простыми, пока не выясняется, сколько здесь бывших и кому до сих пор больно видеть другого в чужих объятиях.",
+   "Картер Смит с удовольствием снимает освещённый бассейн, кожу, стеклянные стены и переходы между домом и двором. Вилла предназначена для того, чтобы на людей смотрели. Когда в кадре возникает фигура в чёрной маске, от этой открытости уже хочется спрятаться.",
+   "Узнать убийцу можно довольно рано. Гораздо интереснее наблюдать, как меняется смысл ревнивой реплики, когда перестаёшь считать говорящего безобидным. У этой новогодней серии «Навстречу тьме» хороший слух на обиды, которым давно вышел срок."
+  ],
+  "en_p": [
+   "Every New Year the friends gather in Palm Springs and grant themselves a little more freedom than usual for one night. The game sounds simple until you realise how many exes are present and who still can’t bear to see somebody in another man’s arms.",
+   "Carter Smith relishes the lit pool, bare skin, glass walls and passages between the house and the garden. The villa is designed for being looked at. Once a figure in a black mask enters the frame, that openness becomes something to hide from.",
+   "The killer is easy to spot fairly early. More interesting is the change in meaning of a jealous remark once you stop assuming the speaker is harmless. This New Year’s entry in Into the Dark has a good ear for grievances long past their expiry date."
+  ]
+ },
+ {
+  "id": "winter-terror-train-2-2022",
+  "ru": "Поезд ужасов 2",
+  "en": "Terror Train 2",
+  "year": 2022,
+  "dir_ru": "Филипп Ганьон",
+  "dir_en": "Philippe Gagnon",
+  "poster": "winter-terror-train-2-2022-archive.webp",
+  "country": {
+   "ru": "Канада",
+   "en": "Canada"
+  },
+  "tone": "teal",
+  "h": 167,
+  "r": 2.5,
+  "g": 3,
+  "gn": [
+   "slasher",
+   "thriller"
+  ],
+  "tags_ru": "Слэшер, Поезд, Маскарад",
+  "tags_en": "Slasher, Train, Masquerade",
+  "related": [
+   "terror-train-1980",
+   "horror-express-1972",
+   "x3027"
+  ],
+  "dek_ru": "Спустя год Алана снова садится в праздничный поезд. Об этом решении она пожалеет ещё до конца вечеринки.",
+  "dek_en": "One year later, Alana boards a party train again. She’ll regret the decision long before the party ends.",
+  "ru_p": [
+   "Вторая часть продолжает ремейк 2022 года. Пережившим бойню предлагают проехать по знакомому маршруту и таким способом распрощаться с прошлым. Убедительность этой терапии примерно равна надёжности замков в купе.",
+   "В тесном проходе у Филиппа Ганьона получается отличный фокус. Пока смотришь на приближающуюся маску, забываешь о двери за спиной героя. Стоит заиграть музыке, и последний способ услышать чужие шаги пропадает.",
+   "Детективная игра послабее. Слишком много времени уходит на повторение старых подозрений. Зато Робин Аломар хорошо передаёт досаду человека, которому второй раз приходится доказывать очевидную опасность."
+  ],
+  "en_p": [
+   "This sequel follows the 2022 remake. The survivors are offered another ride along the familiar route to put the past behind them. The therapy sounds about as reliable as the locks on the compartments.",
+   "Philippe Gagnon has a lovely trick in the narrow aisles. While you watch a mask approach, you forget the door behind the character. Once the music starts, you lose the last chance of hearing footsteps.",
+   "The mystery spends too long recycling suspicions. Robyn Alomar gives Alana a welcome flash of irritation at having to convince everyone of the obvious danger all over again."
+  ]
+ },
+ {
+  "id": "winter-all-my-friends-are-dead-2020",
+  "ru": "Все мои друзья мертвы",
+  "en": "All My Friends Are Dead",
+  "year": 2020,
+  "dir_ru": "Ян Бельц",
+  "dir_en": "Jan Belcl",
+  "poster": "winter-all-my-friends-are-dead-2020-archive.webp",
+  "country": {
+   "ru": "Польша",
+   "en": "Poland"
+  },
+  "tone": "teal",
+  "h": 197,
+  "r": 3.5,
+  "g": 4,
+  "gn": [
+   "comedy",
+   "gore"
+  ],
+  "tags_ru": "Польша, Чёрная комедия, Вечеринка",
+  "tags_en": "Poland, Black comedy, Party",
+  "related": [
+   "y2k",
+   "wd1391425",
+   "x3009"
+  ],
+  "dek_ru": "Полиция приезжает на место бойни. До полуночи в этой гостиной оставались считаные часы и десятки способов угробить праздник.",
+  "dek_en": "Police arrive at the scene of a massacre. A few hours earlier this living room held dozens of ways to ruin a party.",
+  "ru_p": [
+   "Развязку польской комедии Ян Бельц вынес в название. Теперь можно спокойно знакомиться с гостями и прикидывать, каким образом визит курьера, неудачный разговор о любви и оружие окажутся частями одной катастрофы.",
+   "Камера перехватывает реплику на ходу, поворачивает за угол и уже следит за другой парой. Приятно видеть, как тщательно рассчитана эта пьяная суета. Иногда одного взгляда на оставленную без присмотра вещь хватает, чтобы начать смеяться заранее.",
+   "Грубые шутки быстро утомляют. Выручает азарт, с которым Бельц сводит персонажей в одной комнате, словно шары на бильярдном столе. Смотреть лучше с компанией, готовой поспорить, откуда прилетит следующий удар."
+  ],
+  "en_p": [
+   "Jan Belcl gives away the ending in the title of his Polish comedy. That leaves us free to work out how a delivery driver, an ill-timed conversation about love and a gun fit into the same catastrophe.",
+   "The camera catches a line in passing, rounds a corner and picks up another couple. There’s real pleasure in the precision behind all this drunken bustle. One glance at an unattended object can get a laugh several minutes early.",
+   "The crude jokes wear thin. What holds up is Belcl’s delight in sending people ricocheting around a room like billiard balls. Bring friends willing to bet on the direction of the next collision."
+  ]
+ },
+ {
+  "id": "wd519594",
+  "ru": "Белый олень",
+  "en": "The White Reindeer",
+  "year": 1952,
+  "dir_ru": "Эрик Бломберг",
+  "dir_en": "Erik Blomberg",
+  "poster": "wd519594-archive.webp",
+  "country": {
+   "ru": "Финляндия",
+   "en": "Finland"
+  },
+  "tone": "teal",
+  "h": 225,
+  "r": 4.5,
+  "g": 1,
+  "gn": [
+   "supernatural",
+   "vampire"
+  ],
+  "tags_ru": "Финляндия, Фолк-хоррор, Оборотничество",
+  "tags_en": "Finland, Folk horror, Shapeshifting",
+  "related": [
+   "kwaidan",
+   "november-2017",
+   "wd627295"
+  ],
+  "dek_ru": "Оставшись одна в Лапландии, Пирита просит у шамана приворот. В тундре появляется белый олень.",
+  "dek_en": "Left alone in Lapland, Pirita asks a shaman for a love charm. A white reindeer appears on the tundra.",
+  "ru_p": [
+   "В начале Пирита и Аслак мчатся наперегонки на оленьих упряжках. Мир широко распахнут, снег летит прямо в лицо. После свадьбы муж надолго уходит со стадом, и та же бесконечная белизна становится мерой её одиночества.",
+   "Мирьями Куосманен, исполнительница главной роли и соавтор сценария, умеет придать взгляду охотничью сосредоточенность. Бломбергу достаточно склейки между лицом женщины и мордой животного. Всю остальную работу делает музыка Эйнара Энглунда, в которой слышны и бег, и предчувствие беды.",
+   "Картина коротка, как песня с роковым припевом. За каждым новым выходом охотников в тундру следишь с двойным чувством. Хочется предупредить мужчин об опасности и так же сильно хочется, чтобы олень ушёл от погони."
+  ],
+  "en_p": [
+   "Pirita and Aslak begin by racing reindeer sledges. The world is wide open, snow flying straight at the camera. After the wedding her husband leaves with the herd for long stretches, and that same expanse of white measures her solitude.",
+   "Mirjami Kuosmanen, star and co-writer, gives her gaze the concentration of a hunter. Blomberg needs only a cut between the woman’s face and the animal’s. Einar Englund’s score supplies the rush of the chase and a premonition of grief.",
+   "The film is as brief as a song with a fatal refrain. Every time the hunters head out, loyalties split. You want to warn the men of the danger and you want the reindeer to get away just as badly."
+  ]
+ },
+ {
+  "id": "x3120",
+  "ru": "Бал вампиров",
+  "en": "The Fearless Vampire Killers",
+  "year": 1967,
+  "dir_ru": "Роман Полански",
+  "dir_en": "Roman Polanski",
+  "poster": "x3120-archive.webp",
+  "country": {
+   "ru": "Великобритания, США",
+   "en": "United Kingdom, United States"
+  },
+  "tone": "red",
+  "h": 12,
+  "r": 4,
+  "g": 1,
+  "gn": [
+   "vampire",
+   "comedy"
+  ],
+  "tags_ru": "Вампиры, Готика, Комедия",
+  "tags_en": "Vampires, Gothic, Comedy",
+  "related": [
+   "letmein",
+   "wd1767142",
+   "crimsonpeak"
+  ],
+  "dek_ru": "Профессор Абронсиус едет в Трансильванию за доказательствами существования вампиров. С доказательствами ему повезёт.",
+  "dek_en": "Professor Abronsius travels to Transylvania in search of evidence that vampires exist. He’ll have evidence to spare.",
+  "ru_p": [
+   "В деревенском трактире чеснок свисает с потолка гроздьями, а на прямой вопрос о вампирах посетители разом теряют дар речи. Профессор сияет от счастья. Его помощник Альфред занят рыжеволосой дочерью трактирщика.",
+   "Полански обожает лишние метры между человеком и целью. Пересечь крышу, выбраться из окна, добраться до гроба с колом в руках оказывается смехотворно трудно. Смешнее всего тут работает совершенно серьёзная роскошь декораций, в которых двое охотников вечно за что-нибудь цепляются.",
+   "Сам бал с его зеркалом заслуживает места в любой истории экранных вампиров. Секунду назад ты любовался танцем, а теперь лихорадочно считаешь отражения. Редкий случай, когда лучшая шутка фильма одновременно оказывается самой страшной."
+  ],
+  "en_p": [
+   "Garlic hangs in bunches from the tavern ceiling. One direct question about vampires strikes the entire room dumb. The professor beams. His assistant Alfred has eyes only for the innkeeper’s red-haired daughter.",
+   "Polanski loves putting a few extra yards between a man and his goal. Crossing a roof, climbing out of a window or reaching a coffin with a stake in hand becomes ludicrously difficult. The lavishly serious sets provide endless things for the hunters to snag themselves on.",
+   "The ballroom mirror deserves a place in any history of screen vampires. One moment you’re admiring the dance, the next you’re frantically counting reflections. The best joke in the film also happens to be its scariest."
+  ]
+ },
+ {
+  "id": "wd101245207",
+  "ru": "Оборотень",
+  "en": "The Wolf of Snow Hollow",
+  "year": 2020,
+  "dir_ru": "Джим Каммингс",
+  "dir_en": "Jim Cummings",
+  "poster": "wd101245207-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 345,
+  "r": 4,
+  "g": 3,
+  "gn": [
+   "creature",
+   "comedy",
+   "thriller"
+  ],
+  "tags_ru": "Оборотень, Детектив, Чёрная комедия",
+  "tags_en": "Werewolf, Mystery, Dark comedy",
+  "related": [
+   "wd627295",
+   "ginger-snaps-back-2004",
+   "wd22350825"
+  ],
+  "dek_ru": "В горном городке по ночам находят растерзанные тела. Днём полицейский Джон Маршалл пытается держать себя в руках.",
+  "dek_en": "Mutilated bodies turn up at night in a mountain town. By day, officer John Marshall struggles to keep his temper.",
+  "ru_p": [
+   "Маршалл знает наверняка две вещи. Оборотней не бывает, и если на коллег как следует наорать, расследование пойдёт быстрее. По мере приближения следующего полнолуния обе теории начинают шататься.",
+   "Джим Каммингс пишет, ставит и играет человека, у которого в середине служебной фразы внезапно кончается терпение. От его вспышек сперва смешно, потом хочется дать остальным сотрудникам выходной. Особенно хорош рядом с ним усталый, экономный в движениях Роберт Форстер.",
+   "Короткие ночные нападения смонтированы с беспощадной быстротой. Утром у каждого найдётся версия случившегося, а следить мы будем за лицом Джона. Вот он сейчас опять превратится."
+  ],
+  "en_p": [
+   "Marshall is certain of two things. Werewolves don’t exist and shouting loudly enough at his colleagues will speed up the investigation. Both theories look shaky as the next full moon approaches.",
+   "Jim Cummings writes, directs and plays a man liable to run out of patience halfway through an official sentence. First you laugh at his outbursts, then you want to give everyone else the day off. Robert Forster’s weary economy of movement is a perfect counterweight.",
+   "The brief night attacks are cut with ruthless speed. By morning everyone has a theory and our eyes are back on John’s face. He’s about to change again."
+  ]
+ },
+ {
+  "id": "wd815608",
+  "ru": "Красная шапочка",
+  "en": "Red Riding Hood",
+  "year": 2011,
+  "dir_ru": "Кэтрин Хардвик",
+  "dir_en": "Catherine Hardwicke",
+  "poster": "wd815608-archive.webp",
+  "country": {
+   "ru": "Канада, США",
+   "en": "Canada, United States"
+  },
+  "tone": "red",
+  "h": 167,
+  "r": 3,
+  "g": 2,
+  "gn": [
+   "creature",
+   "supernatural"
+  ],
+  "tags_ru": "Оборотень, Сказка, Готика",
+  "tags_en": "Werewolf, Fairy tale, Gothic",
+  "related": [
+   "wd101245207",
+   "ginger-snaps-back-2004",
+   "crimsonpeak"
+  ],
+  "dek_ru": "Красная накидка Валери видна издалека. Гораздо труднее разглядеть волка среди соседей.",
+  "dek_en": "Valerie’s scarlet cloak is visible for miles. Picking the wolf out of a crowd of neighbours is harder.",
+  "ru_p": [
+   "Деревня у леса годами откупалась от зверя скотом. После гибели девушки жители зовут охотника на оборотней. Тот сообщает самую неудобную для маленького сообщества новость. Днём волк ходит на двух ногах и со всеми здоровается.",
+   "Кэтрин Хардвик превращает подозрение в игру взглядов. На деревенском празднике, среди танцев и масок, трудно решить, кого именно рассматривает Валери, возможного возлюбленного или хищника. В такие минуты любовный треугольник наконец работает на детектив.",
+   "Сказочная деревня чересчур аккуратно причёсана, но на широком экране этот искусственный мир даёт несколько прекрасных картинок. Особенно длинный шлейф красного плаща, который ветер рисует на снегу за героиней."
+  ],
+  "en_p": [
+   "For years a forest village has bought peace with livestock. After a young woman dies, the villagers summon a werewolf hunter. He brings terrible news for a small community. By daylight the wolf walks on two legs and greets the neighbours.",
+   "Catherine Hardwicke turns suspicion into a game of glances. Amid the dancing and masks at the village celebration it’s hard to tell whether Valerie is sizing up a prospective lover or a predator. Here the love triangle finally earns its keep as a mystery.",
+   "The village looks a little too neatly groomed. Yet the artifice produces some lovely widescreen images, especially the trailing red cloak that the wind draws across the snow behind Valerie."
+  ]
+ },
+ {
+  "id": "x2686",
+  "ru": "Смертельный мороз: Ярость вендиго",
+  "en": "Frostbiter: Wrath of the Wendigo",
+  "year": 1995,
+  "dir_ru": "Том Чейни",
+  "dir_en": "Tom Chaney",
+  "poster": "x2686-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 197,
+  "r": 3,
+  "g": 3,
+  "gn": [
+   "creature",
+   "trash",
+   "comedy"
+  ],
+  "tags_ru": "Вендиго, Монстры, Комедия ужасов",
+  "tags_en": "Wendigo, Monsters, Horror comedy",
+  "related": [
+   "wd627295",
+   "dead-snow-2009",
+   "gremlins"
+  ],
+  "dek_ru": "Компания охотников нарушает покой вендиго. Даже к кастрюле с ужином теперь лучше подходить с оружием.",
+  "dek_en": "Hunters disturb a sleeping wendigo. Even the pot of chilli now warrants an armed approach.",
+  "ru_p": [
+   "На заснеженном острове охотники ухитряются разрушить защиту, которая сдерживала древнее зло. Зло отвечает с удивительной фантазией. За один вечер лесной домик переживает столько нападений, что хозяевам впору продавать билеты.",
+   "Том Чейни любит монстров настолько, что готов оживить даже чили. Резиновые твари, кукольная анимация и актёры существуют в слегка разных физических мирах. Особенно смешно, когда герой ещё только замахивается, а ты уже пытаешься угадать, какой трюк сейчас пустят в ход.",
+   "Между аттракционами действие заметно проседает. Но стоило кому-то в этой съёмочной группе вылепить очередную нелепую морду, как фильм снова оживал. Отличный сосед для «Гремлинов» на ночном показе самодельных чудовищ."
+  ],
+  "en_p": [
+   "On a snowbound island a hunting party manages to break the protection keeping an ancient evil at bay. Evil responds with astonishing imagination. The cabin hosts enough attacks in a single evening to justify selling tickets.",
+   "Tom Chaney loves monsters enough to animate the chilli. Rubber creatures, stop motion and live actors inhabit slightly different physical universes. Half the fun is guessing which trick the crew will try as a hunter winds up a blow.",
+   "The stretches between attractions sag. Yet every time somebody in the workshop sculpts another ridiculous face the whole film perks up. Pair it with Gremlins for a late show of handmade monsters."
+  ]
+ },
+ {
+  "id": "wd21148916",
+  "ru": "Пиковая дама: Черный обряд",
+  "en": "Queen of Spades: The Dark Rite",
+  "year": 2015,
+  "dir_ru": "Святослав Подгаевский",
+  "dir_en": "Svyatoslav Podgayevsky",
+  "poster": "wd21148916-archive.webp",
+  "country": {
+   "ru": "Россия",
+   "en": "Russia"
+  },
+  "tone": "red",
+  "h": 225,
+  "r": 3,
+  "g": 2,
+  "gn": [
+   "supernatural"
+  ],
+  "tags_ru": "Городская легенда, Зеркала, Призраки",
+  "tags_en": "Urban legend, Mirrors, Ghosts",
+  "related": [
+   "ringu",
+   "kwaidan",
+   "winter-the-snow-woman-1968"
+  ],
+  "dek_ru": "Лестница на зеркале, дверь наверху и имя, которое все знают с детства.",
+  "dek_en": "A staircase drawn on a mirror, a door at the top and a name familiar from childhood.",
+  "ru_p": [
+   "Четверо подростков вызывают Пиковую даму. За эту историю страшно ещё до появления призрака. Почти у каждого в школе был знакомый, который знал, как правильно закончить обряд, и непременно забывал что-то важное.",
+   "Подгаевский удачно выбирает место для игры. В тесной квартире отражение добавляет к коридору лишние метры. Всякий раз, когда кто-то проходит за спиной героини, приходится заново прикидывать, где у этой квартиры заканчивается реальное пространство.",
+   "Взрослые приносят с собой объяснения, и с каждым новым правилом становится чуть спокойнее. А вот простая нарисованная дверь работает и после титров. Стереть помаду можно за секунду, отучиться смотреть на это место значительно труднее."
+  ],
+  "en_p": [
+   "Four teenagers summon the Queen of Spades. The premise is unnerving well before the ghost appears. Every school had somebody who knew how to end the ritual properly and was bound to forget one essential detail.",
+   "Podgayevsky chooses his playing field wisely. In a cramped flat a reflection adds precious yards to a corridor. Each time somebody crosses behind the girl you have to recalculate where the physical apartment ends.",
+   "The adults bring explanations, making things a little safer with each new rule. The simple drawing of a door survives the credits. Wiping the lipstick off takes a second. Losing the habit of looking at that spot takes considerably longer."
+  ]
+ },
+ {
+  "id": "winter-the-snow-woman-1968",
+  "ru": "Снежная женщина",
+  "en": "The Snow Woman",
+  "year": 1968,
+  "dir_ru": "Токудзо Танака",
+  "dir_en": "Tokuzō Tanaka",
+  "poster": "winter-the-snow-woman-1968-archive.webp",
+  "country": {
+   "ru": "Япония",
+   "en": "Japan"
+  },
+  "tone": "teal",
+  "h": 12,
+  "r": 4.5,
+  "g": 1,
+  "gn": [
+   "jhorror",
+   "supernatural"
+  ],
+  "tags_ru": "Кайдан, Юки-онна, Японский фольклор",
+  "tags_en": "Kaidan, Yuki-onna, Japanese folklore",
+  "related": [
+   "winter-snow-woman-2016",
+   "kwaidan",
+   "wd519594"
+  ],
+  "dek_ru": "Молодой резчик по дереву выживает в метели, пообещав никогда не рассказывать об увиденном.",
+  "dek_en": "A young woodcarver survives a blizzard on the promise that he will never speak of what he saw.",
+  "ru_p": [
+   "Мастер с учеником ищут дерево для статуи и укрываются от бури в хижине. Ночью туда приходит женщина в белом. Замечательно, сколь мало ей нужно сделать, чтобы тесное человеческое убежище стало продолжением ледяного леса.",
+   "Токудзо Танака даёт этой встрече долгую домашнюю жизнь. Проходят годы, у резчика появляется семья. В лице Фудзико Ямамото можно подолгу разглядывать и нежность, и ту отрешённость, которую запомнил по первой ночи. Особенно тревожно, когда меняется один только свет.",
+   "Ремесло героя оказывается идеальным выбором для истории о запрете. Руки умеют сохранить в дереве то, о чём нельзя сказать вслух. После этой версии стоит поставить фильм Кики Сугино и посмотреть, как изменится легенда, если больше времени отдать самой женщине."
+  ],
+  "en_p": [
+   "A master and his apprentice go looking for wood for a statue and shelter from a storm in a hut. A woman in white arrives at night. It takes remarkably little effort on her part to turn this small human refuge into an extension of the frozen forest.",
+   "Tokuzō Tanaka gives the encounter a long domestic afterlife. Years pass and the carver has a family. Fujiko Yamamoto’s face holds both tenderness and the distant quality remembered from that first night. Sometimes all that changes is the light.",
+   "The hero’s craft is an inspired choice for a tale about a vow of silence. His hands can preserve in wood what he cannot say aloud. Follow this with Kiki Sugino’s film to see how the legend shifts when the woman herself gets more time."
+  ]
+ },
+ {
+  "id": "winter-snow-woman-2016",
+  "ru": "Снежная женщина",
+  "en": "Snow Woman",
+  "year": 2016,
+  "dir_ru": "Кики Сугино",
+  "dir_en": "Kiki Sugino",
+  "poster": "winter-snow-woman-2016-archive.webp",
+  "country": {
+   "ru": "Япония",
+   "en": "Japan"
+  },
+  "tone": "teal",
+  "h": 345,
+  "r": 4,
+  "g": 1,
+  "gn": [
+   "jhorror",
+   "supernatural"
+  ],
+  "tags_ru": "Юки-онна, Семья, Японский фольклор",
+  "tags_en": "Yuki-onna, Family, Japanese folklore",
+  "related": [
+   "winter-the-snow-woman-1968",
+   "kwaidan",
+   "letmein"
+  ],
+  "dek_ru": "Что чувствует снежная женщина, когда у неё подрастает дочь?",
+  "dek_en": "What does a snow woman feel as her daughter grows up?",
+  "ru_p": [
+   "Человек пережил встречу с юки-онна и дал слово хранить молчание. В этой версии легенды нам надолго предстоит остаться с его женой Юки и их дочерью. Даже самое обычное семейное сходство здесь может выдать тайну.",
+   "Кики Сугино сама играет Юки и позволяет камере выждать, пока лицо матери изменится от едва заметного беспокойства. Когда рядом появляется дочь, начинаешь следить за расстоянием между двумя фигурами. Какая часть этой холодности достанется девочке в наследство?",
+   "Ритм у фильма медленный, а переходы между повседневностью и преданием порой почти незаметны. Хорошее продолжение вечера после «Снежной женщины» Танаки. Там с замиранием ждёшь роковой фразы, здесь вслушиваешься в семейное молчание."
+  ],
+  "en_p": [
+   "A man survives an encounter with a yuki-onna and vows to keep silent. This telling spends a long time in the company of his wife Yuki and their daughter. Even an ordinary family resemblance might give the secret away.",
+   "Kiki Sugino plays Yuki herself and lets the camera wait for the faintest anxiety to cross the mother’s face. When her daughter joins her, the distance between the two figures becomes fascinating. How much of that chill will the girl inherit?",
+   "The pace is slow and the passages between everyday life and legend can be almost imperceptible. It makes a rewarding second feature after Tanaka’s version. In that film you wait breathlessly for the fatal words. Here you listen to a family’s silence."
+  ]
+ },
+ {
+  "id": "n2days30_07",
+  "ru": "30 дней ночи",
+  "en": "30 Days of Night",
+  "year": 2007,
+  "dir_ru": "Дэвид Слэйд",
+  "dir_en": "David Slade",
+  "poster": "n2days30_07-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 355,
+  "r": 4,
+  "g": 4,
+  "gn": [
+   "vampire",
+   "gore"
+  ],
+  "tags_ru": "Вампиры, Аляска, Осада",
+  "tags_en": "Vampires, Alaska, Siege",
+  "related": [
+   "letmein",
+   "wd1767142",
+   "thing"
+  ],
+  "dek_ru": "В Барроу на месяц заходит солнце. Кто-то очень внимательно изучил местный календарь.",
+  "dek_en": "The sun sets over Barrow for a month. Somebody has studied the local calendar very carefully.",
+  "ru_p": [
+   "До последнего самолёта ещё можно успеть. Шериф разбирается с кучей сожжённых телефонов, чужаком в закусочной и другими мелкими бедами. Зритель уже складывает их в один страшный план. Так старательно отрезают пути отхода перед охотой.",
+   "У вампиров Дэвида Слэйда чёрные глаза, полные рты острых зубов и собственный язык. Но весь масштаб бедствия становится ясен, когда камера взлетает над улицей. Крошечные люди бегут по белому снегу, и сверху видно, насколько бесполезен каждый их манёвр.",
+   "Скачки на несколько дней вперёд скрадывают тяжесть долгой осады. Хочется ещё немного побыть на чердаке, где даже шорох одежды кажется предательски громким. Для фильма с таким количеством крови это комплимент."
+  ],
+  "en_p": [
+   "There’s still time to catch the last plane out. The sheriff deals with a heap of burnt phones, a stranger at the diner and other small troubles. We’re already assembling them into one appalling plan. This is how thoroughly a hunter closes off escape routes.",
+   "David Slade’s vampires have black eyes, mouths full of pointed teeth and a language of their own. The scale of the disaster only becomes clear once the camera rises above the street. Tiny people run across white snow and from up there we can see the futility of every manoeuvre.",
+   "Jumps of several days lighten the weight of the siege. You want a little longer in that attic where even the rustle of clothing seems treacherously loud. For a film this bloody, that’s quite a compliment."
+  ]
+ },
+ {
+  "id": "wd887961",
+  "ru": "Замёрзшие",
+  "en": "Frozen",
+  "year": 2010,
+  "dir_ru": "Адам Грин",
+  "dir_en": "Adam Green",
+  "poster": "wd887961-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 167,
+  "r": 4,
+  "g": 3,
+  "gn": [
+   "thriller"
+  ],
+  "tags_ru": "Выживание, Горнолыжный курорт, Высота",
+  "tags_en": "Survival, Ski resort, Heights",
+  "related": [
+   "cold-prey-2006",
+   "wd1190492",
+   "x974"
+  ],
+  "dek_ru": "Подъёмник остановился. Через несколько минут на склоне гаснет свет.",
+  "dek_en": "The chairlift stops. A few minutes later the lights on the slope go out.",
+  "ru_p": [
+   "Трое друзей выпросили ещё один спуск перед закрытием трассы. Обычная заминка оборачивается ночёвкой на высоте, когда внизу расходятся последние сотрудники курорта. Следующий рабочий день наступит нескоро.",
+   "Адам Грин даёт вдоволь рассмотреть устройство кресла. Трос съедает ладони, металл вытягивает тепло, а варежка, упавшая на снег, вдруг приобретает чудовищную ценность. Неизбежно начинаешь прикидывать, сколько метров до опоры и выдержит ли собственный вес куртка.",
+   "Волки внизу выглядят лишней страховкой сценариста. Холод и высота справляются сами. Самая пронзительная реплика достаётся девушке, которая вспоминает оставшуюся дома собаку. Тут наконец ощущаешь всю длину предстоящей недели."
+  ],
+  "en_p": [
+   "Three friends talk their way onto one last run before closing. A routine delay turns into a night in the air as the last resort employees head home. The next working day is a long way off.",
+   "Adam Green gives us time to study the chair. The cable eats palms, the metal draws out heat and a glove dropped into the snow suddenly becomes priceless. Inevitably you start measuring the distance to the pylon and wondering if your jacket would take your weight.",
+   "The wolves below feel like extra insurance for the screenwriter. Cold and height have it covered. The most piercing moment comes when Parker remembers the dog she left at home. Suddenly you feel the full length of the week ahead."
+  ]
+ },
+ {
+  "id": "crimsonpeak",
+  "ru": "Багровый пик",
+  "en": "Crimson Peak",
+  "year": 2015,
+  "dir_ru": "Гильермо дель Торо",
+  "dir_en": "Guillermo del Toro",
+  "poster": "crimsonpeak-archive.webp",
+  "country": {
+   "ru": "Канада, США, Мексика",
+   "en": "Canada, United States, Mexico"
+  },
+  "tone": "red",
+  "h": 197,
+  "r": 4.5,
+  "g": 3,
+  "gn": [
+   "supernatural"
+  ],
+  "tags_ru": "Готика, Призраки, Особняк",
+  "tags_en": "Gothic, Ghosts, Haunted house",
+  "related": [
+   "shining",
+   "winter-the-snow-woman-1968",
+   "we-are-still-here-2015"
+  ],
+  "dek_ru": "В доме, куда Эдит приезжает после свадьбы, снег идёт даже в вестибюле.",
+  "dek_en": "Snow falls inside the entrance hall of the house Edith moves into after her wedding.",
+  "ru_p": [
+   "Эдит Кушинг пишет истории с привидениями. Ей приходится объяснять издателю, зачем её повести нужны мертвецы. Вскоре молодая писательница и сама окажется в старой английской усадьбе, где кто-то очень настойчиво пытается до неё достучаться.",
+   "Аллердейл-холл устроен как тело. Красная глина сочится из-под половиц, ветер проходит сквозь дыры в крыше с тяжёлым вздохом. Рядом с этой роскошью особенно страшна неподвижность Джессики Честейн. Стоя у чайного столика, она способна сделать целую комнату непригодной для дыхания.",
+   "Разгадка семейной тайны приходит рано. Дель Торо оставляет достаточно времени для вопроса поинтереснее. Каково жить в доме, который каждый день на глазах погружается в собственное прошлое, и всё ещё надеяться его спасти?"
+  ],
+  "en_p": [
+   "Edith Cushing writes stories with ghosts in them. She has to explain to a publisher what the dead are doing in her manuscript. Soon the young writer will find herself in an English manor where somebody is trying very hard to get her attention.",
+   "Allerdale Hall has the workings of a body. Red clay seeps through the boards and wind sighs through a hole in the roof. Against such extravagance Jessica Chastain’s stillness is frightening. Standing beside a tea table, she can take the air out of an entire room.",
+   "The family secret is easy to guess. Del Toro leaves time for a more interesting question. What does it feel like to live in a house visibly sinking into its own past every day and still hope to save it?"
+  ]
+ },
+ {
+  "id": "orphan",
+  "ru": "Дитя тьмы",
+  "en": "Orphan",
+  "year": 2009,
+  "dir_ru": "Жауме Кольет-Серра",
+  "dir_en": "Jaume Collet-Serra",
+  "poster": "orphan-archive.webp",
+  "country": {
+   "ru": "Франция, Канада, Германия, США",
+   "en": "France, Canada, Germany, United States"
+  },
+  "tone": "teal",
+  "h": 225,
+  "r": 4,
+  "g": 2,
+  "gn": [
+   "thriller",
+   "shock"
+  ],
+  "tags_ru": "Семейный триллер, Паранойя, Тайна",
+  "tags_en": "Family thriller, Paranoia, Mystery",
+  "related": [
+   "wd589713",
+   "wd779545",
+   "thelodge"
+  ],
+  "dek_ru": "Эстер знает, как произвести на взрослых прекрасное впечатление. У каждого из них оно окажется своим.",
+  "dek_en": "Esther knows how to make a wonderful impression on adults. Each gets a slightly different one.",
+  "ru_p": [
+   "После потери ребёнка Кейт и Джон удочеряют девочку из приюта. Эстер рисует, играет на фортепиано и безукоризненно вежлива. Первые сомнения Кейт легко принять за страх снова оказаться плохой матерью.",
+   "Жауме Кольет-Серра устраивает маленькие ловушки для зрителя. Открытая дверца шкафа на секунду скрывает часть комнаты. Ждёшь испуга, а за ней пусто. К тому времени, когда Эстер действительно что-то замыслила, доверять себе становится почти так же трудно, как Кейт.",
+   "Про финал лучше ничего не читать. При повторном просмотре гораздо больше удовольствия доставляет Изабель Фурман. Стоит последнему взрослому выйти из кадра, и в голосе девочки вдруг меняется возраст."
+  ],
+  "en_p": [
+   "After losing a child, Kate and John adopt a girl from an orphanage. Esther paints, plays the piano and has immaculate manners. Kate’s first doubts could easily be a fear of failing as a mother again.",
+   "Jaume Collet-Serra lays little traps for the audience. A cupboard door briefly hides part of a room. You brace for a shock and find empty space. By the time Esther really is up to something, trusting your instincts is almost as difficult for you as it is for Kate.",
+   "Go in knowing as little as possible about the ending. On a return visit the great pleasure is Isabelle Fuhrman. Once the last adult leaves the frame, the voice of the girl suddenly seems to change age."
+  ]
+ },
+ {
+  "id": "winter-the-advent-calendar-2021",
+  "ru": "Календарь дьявола",
+  "en": "The Advent Calendar",
+  "year": 2021,
+  "dir_ru": "Патрик Ридремон",
+  "dir_en": "Patrick Ridremont",
+  "poster": "winter-the-advent-calendar-2021-archive.webp",
+  "country": {
+   "ru": "Франция, Бельгия",
+   "en": "France, Belgium"
+  },
+  "tone": "red",
+  "h": 12,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "supernatural"
+  ],
+  "tags_ru": "Проклятие, Рождество, Желания",
+  "tags_en": "Curse, Christmas, Wishes",
+  "related": [
+   "n2krampus15",
+   "rare-exports-2010",
+   "wd21148916"
+  ],
+  "dek_ru": "В деревянном календаре Евы на каждый день декабря спрятана конфета. Пропускать дни нельзя.",
+  "dek_en": "Eva’s wooden calendar holds a sweet for each day until Christmas. Skipping a day is against the rules.",
+  "ru_p": [
+   "Подруга привозит Еве старинный адвент-календарь. Бывшая танцовщица после аварии передвигается в кресле-коляске, и у подарка вскоре обнаруживается пугающе точное представление о том, чего она хочет.",
+   "Патрик Ридремон умеет заставить ждать щелчка крошечной дверцы. Сперва изучаешь лак, резные фигурки и замочки, затем начинаешь мысленно торговаться с вещью. Сколько чужого несчастья можно принять за обычное совпадение, если собственная жизнь вдруг налаживается?",
+   "Правила местами запутаны, а образ чудовища быстро теряет новизну. Фильм держит Эжени Деруанд. По тому, как Ева тянет руку за очередной конфетой, считываешь каждый раз другую смесь стыда, любопытства и решимости."
+  ],
+  "en_p": [
+   "A friend brings Eva an antique Advent calendar. The former dancer uses a wheelchair after an accident, and the gift soon reveals a frighteningly precise understanding of what she wants.",
+   "Patrick Ridremont makes you wait for the click of a tiny door. First you study the varnish, carved figures and little locks. Then you start bargaining with the thing. How much of someone else’s misery can pass for coincidence when your own life is suddenly looking up?",
+   "The rules get tangled and the creature loses its novelty quickly. Eugénie Derouand holds the film together. Every time Eva reaches for another sweet, the proportions of shame, curiosity and resolve in the gesture have changed."
+  ]
+ },
+ {
+  "id": "n2betterwatch16",
+  "ru": "Смотри по сторонам",
+  "en": "Better Watch Out",
+  "year": 2016,
+  "dir_ru": "Крис Пековер",
+  "dir_en": "Chris Peckover",
+  "poster": "n2betterwatch16-archive.webp",
+  "country": {
+   "ru": "США, Австралия",
+   "en": "United States, Australia"
+  },
+  "tone": "red",
+  "h": 345,
+  "r": 4,
+  "g": 3,
+  "gn": [
+   "thriller",
+   "comedy"
+  ],
+  "tags_ru": "Рождество, Вторжение, Чёрная комедия",
+  "tags_en": "Christmas, Home invasion, Dark comedy",
+  "related": [
+   "blackxmas",
+   "wd589713",
+   "wd1190492"
+  ],
+  "dek_ru": "Няне Эшли предстоит провести тихий вечер с Люком. За окном кто-то наблюдает за домом.",
+  "dek_en": "Ashley is babysitting Luke on a quiet December evening. Someone outside is watching the house.",
+  "ru_p": [
+   "В пригороде так старательно украсили улицу к Рождеству, что поневоле ищешь подвох в каждой светящейся фигурке. Родители уезжают, Люк пробует произвести впечатление на няню, а снаружи доносятся неприятные звуки.",
+   "Крис Пековер рассчитывает на нашу прекрасную память о том, как в кино принято защищать дом от грабителей. Достаточно показать знакомый предмет и оставить пару секунд на воспоминание. С этого момента особенно хорошо понимаешь, насколько хрупок договор между комедией и зрителем.",
+   "Лучшие сцены достаются Оливии Деджонг. Эшли успевает испугаться, обдумать план и разозлиться на чужую глупость иногда в пределах одного крупного плана. Дальше о сюжете лучше помолчать, включая названия фильмов, с которыми его обычно сравнивают."
+  ],
+  "en_p": [
+   "The street has been decorated for Christmas with such care that every illuminated figure looks suspicious. The parents leave, Luke tries to impress his babysitter and unpleasant sounds drift in from outside.",
+   "Chris Peckover counts on our excellent memory for the way movie kids defend their homes against burglars. He only has to show a familiar object and leave a couple of seconds for recollection. Suddenly the bargain between comedy and its audience feels very fragile.",
+   "Olivia DeJonge gets the best scenes. Ashley can be terrified, formulate a plan and get angry at somebody’s stupidity in the space of one close-up. Best leave the plot there, including the names of the films people usually compare it to."
+  ]
+ },
+ {
+  "id": "wd1190492",
+  "ru": "Парковка",
+  "en": "P2",
+  "year": 2007,
+  "dir_ru": "Франк Халфун",
+  "dir_en": "Franck Khalfoun",
+  "poster": "wd1190492-archive.webp",
+  "country": {
+   "ru": "Франция, Канада, США",
+   "en": "France, Canada, United States"
+  },
+  "tone": "red",
+  "h": 355,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "thriller",
+   "slasher"
+  ],
+  "tags_ru": "Парковка, Преследование, Рождество",
+  "tags_en": "Car park, Stalking, Christmas",
+  "related": [
+   "wd887961",
+   "x974",
+   "winter-countdown-2012"
+  ],
+  "dek_ru": "В сочельник Анджела задержалась на работе. Внизу её уже ждёт охранник с праздничным ужином.",
+  "dek_en": "Angela works late on Christmas Eve. Downstairs a security guard has dinner plans for her.",
+  "ru_p": [
+   "На втором подземном уровне не заводится машина. Лифт, решётка на выезде и телефон в кабинке охраны по очереди кажутся выходом из положения. Франк Халфун тратит первые минуты на то, чтобы мы хорошо запомнили дорогу между ними.",
+   "Здесь прекрасная акустика для триллера. Каблук выдаёт направление, автомобильная сигнализация заглушает крик, а по гулу трудно понять, за какой колонной работает двигатель. На длинных прямых пространство открыто сразу в обе стороны. Если видишь преследователя, то и он видит тебя.",
+   "Уэс Бентли временами слишком усердно играет чудака. Куда страшнее его учтивая деловитость, когда охранник объясняет женщине, как много усилий потратил, чтобы устроить ей приятный вечер."
+  ],
+  "en_p": [
+   "The car won’t start on the second underground level. The lift, exit gate and phone in the security office take turns looking like a solution. Franck Khalfoun spends the opening minutes making sure we remember the route between them.",
+   "The acoustics are perfect for a thriller. Heels give away direction, a car alarm swallows a scream and an engine hum is hard to place behind the pillars. The long straight lanes offer a clear view in both directions. If you can see your pursuer, he can see you.",
+   "Wes Bentley sometimes pushes the eccentricity too hard. His brisk courtesy is far more frightening when the guard explains how much trouble he’s taken to give Angela a nice evening."
+  ]
+ },
+ {
+  "id": "wd22350825",
+  "ru": "Снеговик",
+  "en": "The Snowman",
+  "year": 2017,
+  "dir_ru": "Томас Альфредсон",
+  "dir_en": "Tomas Alfredson",
+  "poster": "wd22350825-archive.webp",
+  "country": {
+   "ru": "Великобритания, США",
+   "en": "United Kingdom, United States"
+  },
+  "tone": "teal",
+  "h": 197,
+  "r": 2.5,
+  "g": 3,
+  "gn": [
+   "thriller"
+  ],
+  "tags_ru": "Скандинавский нуар, Серийный убийца, Детектив",
+  "tags_en": "Nordic noir, Serial killer, Mystery",
+  "related": [
+   "wd101245207",
+   "isawdevil",
+   "winter-hold-the-dark-2018"
+  ],
+  "dek_ru": "После первого снега исчезает женщина. На следующее утро слепленный во дворе снеговик смотрит прямо в дом.",
+  "dek_en": "A woman disappears after the first snow. Next morning the snowman in the yard is facing the house.",
+  "ru_p": [
+   "У Харри Холе давно не было дела, которое по-настоящему занимало бы его. У молодой коллеги Катрин Братт есть собственные причины искать связь между исчезновениями женщин. Им предстоит вместе прочитать несколько очень неприятных знаков на снегу.",
+   "Альфредсон умеет сделать обычный норвежский дом уязвимым. Широкое окно вечером становится витриной, и вдруг понимаешь, как подробно можно изучить семейную жизнь с противоположной стороны дороги. В такие минуты фильм вспоминает ледяную наблюдательность «Впусти меня».",
+   "Расследованию тесно в этом монтаже. Между уликой и выводом то и дело недостаёт шага, а важные люди исчезают прежде, чем успеешь оценить их роль. Отдельные пейзажи преследуют куда дольше, чем разгадка."
+  ],
+  "en_p": [
+   "Harry Hole hasn’t had a case that really held his attention for a while. His young colleague Katrine Bratt has reasons of her own to link a series of disappearances. Together they have some ugly marks in the snow to decipher.",
+   "Alfredson can make an ordinary Norwegian house look terribly vulnerable. A wide window becomes a shop display at night. Suddenly it’s clear how much of a family’s life can be studied from across the road. There’s a trace of the icy patience of Let the Right One In here.",
+   "The investigation fights for room in the edit. A step keeps going missing between clue and conclusion, and significant people vanish before we can take their measure. Individual landscapes haunt the memory far longer than the solution."
+  ]
+ },
+ {
+  "id": "wd6163904",
+  "ru": "Зимний гость",
+  "en": "Winter Visitor",
+  "year": 2008,
+  "dir_ru": "Серджио Эскенаси",
+  "dir_en": "Sergio Esquenazi",
+  "poster": "wd6163904-archive.webp",
+  "country": {
+   "ru": "Аргентина",
+   "en": "Argentina"
+  },
+  "tone": "teal",
+  "h": 225,
+  "r": 3,
+  "g": 2,
+  "gn": [
+   "thriller",
+   "supernatural"
+  ],
+  "tags_ru": "Аргентина, Паранойя, Курорт",
+  "tags_en": "Argentina, Paranoia, Seaside",
+  "related": [
+   "x851",
+   "wd589713",
+   "we-are-still-here-2015"
+  ],
+  "dek_ru": "На зимнем курорте почти нет отдыхающих. Тем заметнее становится жизнь в доме напротив.",
+  "dek_en": "There are few holidaymakers at a seaside resort in winter. That makes the activity in the house opposite hard to ignore.",
+  "ru_p": [
+   "После нервного срыва Ариэль приезжает с семьёй на аргентинское побережье. Ему предписан отдых, но очень скоро всё внимание забирает соседний дом. Кажется, там в опасности ребёнок.",
+   "У Серджио Эскенаси прекрасное место для истории о свидетеле, которому трудно поверить. В курортном городе зимой естественно увидеть наглухо закрытые окна и пустые тротуары. Любую странность можно списать на сезон. И почти некого спросить, видел ли он то же самое.",
+   "Дальше фильм слишком настойчиво расшатывает доверие к герою. Сильнее всего действуют простые планы улицы, где ничего не происходит достаточно долго, чтобы зритель сам принялся выглядывать движение в окнах."
+  ],
+  "en_p": [
+   "After a breakdown, Ariel comes to the Argentine coast with his family. He’s supposed to be resting, but a neighbouring house soon absorbs his attention. A child there may be in danger.",
+   "Sergio Esquenazi finds a fine setting for a story about a witness people have trouble believing. Shuttered windows and empty pavements look perfectly natural at a resort in winter. The season explains almost anything away. There’s hardly anybody to ask if they saw it too.",
+   "Later the film works a little too hard to undermine Ariel’s credibility. The strongest shots simply hold on a street where nothing happens for long enough to make you start scanning the windows yourself."
+  ]
+ },
+ {
+  "id": "x1830",
+  "ru": "Ганнибал: Восхождение",
+  "en": "Hannibal Rising",
+  "year": 2007,
+  "dir_ru": "Питер Веббер",
+  "dir_en": "Peter Webber",
+  "poster": "x1830-archive.webp",
+  "country": {
+   "ru": "Франция, Великобритания, Чехия, США, Италия",
+   "en": "France, United Kingdom, Czech Republic, United States, Italy"
+  },
+  "tone": "red",
+  "h": 12,
+  "r": 3,
+  "g": 4,
+  "gn": [
+   "thriller",
+   "gore"
+  ],
+  "tags_ru": "Месть, Приквел, Психологический триллер",
+  "tags_en": "Revenge, Prequel, Psychological thriller",
+  "related": [
+   "isawdevil",
+   "wd22350825",
+   "ravenous-1999"
+  ],
+  "dek_ru": "Юный Лектер пробует вернуть себе память о военной зиме и находит имена людей, которых хотел бы увидеть снова.",
+  "dek_en": "The young Lecter tries to recover the memory of a wartime winter and finds the names of men he’d like to meet again.",
+  "ru_p": [
+   "Фильм Питера Веббера берётся за неблагодарное дело. Взрослый Ганнибал Лектер мог превратить чужую биографию в оружие за несколько реплик. Теперь ему самому предстоит уложиться в историю детской травмы и возмездия.",
+   "Гаспар Ульель хорошо играет удовольствие от собственной выдержки. Он задерживает улыбку на лице на мгновение дольше, чем удобно собеседнику. В парижских сценах этому почти мальчишескому тщеславию очень к лицу строгая красота интерьеров.",
+   "С каждым новым пунктом в списке мести будущий доктор становится понятнее, а потому чуть менее интересен. Лучше всего фильм смотреть как мрачный послевоенный роман о человеке, который научился безукоризненным манерам задолго до того, как справился с яростью."
+  ],
+  "en_p": [
+   "Peter Webber takes on a thankless task. The adult Hannibal Lecter could turn somebody else’s biography into a weapon in a few sentences. Now his own life must fit into a story of childhood trauma and retribution.",
+   "Gaspard Ulliel is good at playing the pleasure of self-control. He keeps a smile in place for one instant longer than his companion finds comfortable. The austere beauty of the Paris interiors suits that almost boyish vanity.",
+   "Each name crossed off the revenge list makes the future doctor easier to understand and a little less interesting. The film works best as a dark postwar romance about a man who masters impeccable manners long before he can manage his rage."
+  ]
+ },
+ {
+  "id": "wd15728071",
+  "ru": "Снежная акула",
+  "en": "Snow Shark",
+  "year": 2011,
+  "dir_ru": "Сэм Куалиана",
+  "dir_en": "Sam Qualiana",
+  "poster": "wd15728071-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 345,
+  "r": 2,
+  "g": 3,
+  "gn": [
+   "creature",
+   "trash"
+  ],
+  "tags_ru": "Акула, Малобюджетное кино, Монстры",
+  "tags_en": "Shark, Microbudget, Monsters",
+  "related": [
+   "blood-glacier-2013",
+   "x2686",
+   "dead-snow-2009"
+  ],
+  "dek_ru": "Стоит выпасть снегу, и у акулы появляется целый город охотничьих угодий.",
+  "dek_en": "One snowfall gives a shark an entire town to hunt in.",
+  "ru_p": [
+   "Древняя акула научилась перемещаться под снегом. Создатели принимают это обстоятельство с деловитостью коммунальных служб и переходят к куда более насущному вопросу. Кого отправить на охоту?",
+   "У удачной шутки здесь есть географическое преимущество. Стоит в кадре появиться белой лужайке, как начинаешь искать на ней плавник. Угрожать прохожему может даже невинный сугроб у крыльца.",
+   "Беда в том, что между выходами чудовища приходится слушать длинные разговоры, а запас обаяния у любительской съёмки невелик. Для вечера странных фильмов о животных пригодится. Ценителям убедительной акульей анатомии придётся нелегко."
+  ],
+  "en_p": [
+   "An ancient shark has learnt to travel under snow. The filmmakers accept this development with the briskness of a municipal works department and move on to a more pressing matter. Who’s going hunting?",
+   "The joke has geography on its side. As soon as a white lawn comes into view you start looking for a fin. Even an innocent drift against the front steps becomes a threat to pedestrians.",
+   "Between appearances by the creature there’s a great deal of talk, and the charm of the homegrown production only goes so far. A candidate for a night of peculiar animal movies. Admirers of convincing shark anatomy will have a hard time."
+  ]
+ },
+ {
+  "id": "wd589713",
+  "ru": "Хороший сын",
+  "en": "The Good Son",
+  "year": 1993,
+  "dir_ru": "Джозеф Рубин",
+  "dir_en": "Joseph Ruben",
+  "poster": "wd589713-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 355,
+  "r": 3.5,
+  "g": 1,
+  "gn": [
+   "thriller"
+  ],
+  "tags_ru": "Семья, Детство, Психологический триллер",
+  "tags_en": "Family, Childhood, Psychological thriller",
+  "related": [
+   "orphan",
+   "wd779545",
+   "x851"
+  ],
+  "dek_ru": "Марк гостит у двоюродного брата. У Генри полно игр, в которые взрослым лучше не вникать.",
+  "dek_en": "Mark is staying with his cousin. Henry knows plenty of games best kept from the adults.",
+  "ru_p": [
+   "После смерти матери Марка отправляют к родственникам в приморский городок. У кузена есть домик на дереве, самодельные игрушки и драгоценная способность отвлечь от горя. Дружба успевает стать важной раньше, чем Марк понимает её цену.",
+   "Джозеф Рубин очень точно выбирает момент, когда шалость перестаёт быть смешной. Особенно неприятен эпизод с манекеном над дорогой. Сначала мы видим предмет глазами мальчишек и успеваем оценить изобретательность работы. Потом внизу появляется машина.",
+   "Маколей Калкин почти не меняет знакомой зрителям улыбки. Элайдже Вуду выпадает задача труднее. Чем отчаяннее Марк пытается объяснить случившееся, тем больше у взрослых оснований принять всё за следствие недавней утраты."
+  ],
+  "en_p": [
+   "After his mother dies, Mark goes to stay with relatives on the coast. His cousin has a tree house, homemade toys and the precious ability to distract him from grief. The friendship matters before Mark understands its price.",
+   "Joseph Ruben has a precise sense of when a prank stops being funny. The dummy above the road is especially nasty. First we see the object through the boys’ eyes and have time to admire the ingenuity of its construction. Then a car comes into view below.",
+   "Macaulay Culkin barely alters that familiar smile. Elijah Wood gets the harder job. The more desperately Mark tries to explain what happened, the more reason adults have to put his story down to a recent bereavement."
+  ]
+ },
+ {
+  "id": "x851",
+  "ru": "Зимние каникулы",
+  "en": "La classe de neige",
+  "year": 1998,
+  "dir_ru": "Клод Миллер",
+  "dir_en": "Claude Miller",
+  "poster": "x851-archive.webp",
+  "country": {
+   "ru": "Франция",
+   "en": "France"
+  },
+  "tone": "teal",
+  "h": 167,
+  "r": 4,
+  "g": 1,
+  "gn": [
+   "thriller"
+  ],
+  "tags_ru": "Франция, Детские страхи, Горный лагерь",
+  "tags_en": "France, Childhood fears, Ski camp",
+  "related": [
+   "wd589713",
+   "wd6163904",
+   "thelodge"
+  ],
+  "dek_ru": "Николя приехал в горный лагерь без сумки. Зато все отцовские страшилки он привёз с собой.",
+  "dek_en": "Nicolas arrives at ski camp without his bag. He has brought every one of his father’s frightening stories.",
+  "ru_p": [
+   "Отец сам везёт Николя в горы, потому что школьный автобус кажется ему опасным. Оставшаяся в машине сумка для застенчивого мальчика уже катастрофа. Впереди первая ночь в общей спальне, и придётся просить чужую пижаму.",
+   "Клод Миллер экранизирует роман Эмманюэля Каррера с редким уважением к детскому масштабу бедствия. Стыд перед одноклассниками и ужас перед похитителями занимают в голове Николя одинаково много места. Переход в фантазию иногда замечаешь, только когда она уже успела ранить.",
+   "Исчезновение ребёнка неподалёку даёт страхам точный адрес. Но труднее всего отделаться от первых сцен с отцом. После фильма совсем иначе слышишь обыкновенное родительское предупреждение об опасности."
+  ],
+  "en_p": [
+   "Nicolas’s father drives him to the mountains because the school bus seems unsafe. A bag left in the car is already a catastrophe for a shy boy. His first night in a shared dormitory lies ahead and he’ll have to borrow pyjamas.",
+   "Claude Miller adapts Emmanuel Carrère with unusual respect for a child’s scale of disaster. Embarrassment in front of classmates takes up as much room in Nicolas’s head as terror of kidnappers. Sometimes you only notice the slide into fantasy after it’s already hurt you.",
+   "A child’s disappearance nearby gives these fears a precise address. Yet the early scenes with the father are the hardest to shake. An ordinary parental warning about danger sounds different afterwards."
+  ]
+ },
+ {
+  "id": "winter-hold-the-dark-2018",
+  "ru": "Придержи тьму",
+  "en": "Hold the Dark",
+  "year": 2018,
+  "dir_ru": "Джереми Солнье",
+  "dir_en": "Jeremy Saulnier",
+  "poster": "winter-hold-the-dark-2018-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 197,
+  "r": 4,
+  "g": 4,
+  "gn": [
+   "thriller"
+  ],
+  "tags_ru": "Аляска, Волки, Неонуар",
+  "tags_en": "Alaska, Wolves, Neo-noir",
+  "related": [
+   "wd101245207",
+   "wd22350825",
+   "ravenous-1999"
+  ],
+  "dek_ru": "Писатель приезжает на Аляску по просьбе матери пропавшего мальчика. Она просит найти волков.",
+  "dek_en": "A writer travels to Alaska at the request of a missing boy’s mother. She wants him to find the wolves.",
+  "ru_p": [
+   "Рассел Кор знает повадки хищников и достаточно осторожен, чтобы не обещать Медоре Слоун желаемого. В коротких разговорах Джеффри Райта и Райли Кио возникает тревожное ощущение, что каждый отвечает совсем на другой вопрос.",
+   "Джереми Солнье любит давать зрителю время выучить местность. Сначала приходится разбирать на снегу следы стаи, позже от точного знания расположения домов, машин и окон зависит исход долгой перестрелки. Почти физически чувствуешь, как мало защиты даёт тонкий металл.",
+   "У фильма суровая привычка оставлять важные догадки без подтверждения. Одних эта недосказанность вымотает. Другим запомнится, как быстро человек, умеющий читать целую историю по следам на снегу, теряет уверенность перед человеческим лицом."
+  ],
+  "en_p": [
+   "Russell Core knows predators and is cautious enough to make Medora Sloane very few promises. In the brief exchanges between Jeffrey Wright and Riley Keough there’s an uneasy sense that each is answering a different question.",
+   "Jeremy Saulnier gives us time to learn the terrain. At first we’re reading the tracks of a pack in snow. Later the precise positions of houses, vehicles and windows determine the course of a protracted gunfight. You can almost feel how little protection a thin sheet of metal offers.",
+   "The film has a stern habit of leaving important suspicions unconfirmed. Some viewers will find that exhausting. Others will remember how quickly a man who can read a whole history in snow loses his confidence in front of a human face."
+  ]
+ },
+ {
+  "id": "x1996",
+  "ru": "Нечто",
+  "en": "The Thing",
+  "year": 2011,
+  "dir_ru": "Маттис ван Хейниген мл.",
+  "dir_en": "Matthijs van Heijningen Jr.",
+  "poster": "x1996-archive.webp",
+  "country": {
+   "ru": "Канада, США",
+   "en": "Canada, United States"
+  },
+  "tone": "teal",
+  "h": 225,
+  "r": 3,
+  "g": 4,
+  "gn": [
+   "scifi",
+   "body",
+   "creature"
+  ],
+  "tags_ru": "Антарктида, Паразит, Приквел",
+  "tags_en": "Antarctica, Parasite, Prequel",
+  "related": [
+   "thing",
+   "blood-glacier-2013",
+   "the-thing-from-another-world-1951"
+  ],
+  "dek_ru": "На норвежской станции в Антарктиде оттаивает находка. Поклонники Карпентера уже знают, что увидят здесь спасатели.",
+  "dek_en": "Something is thawing at a Norwegian station in Antarctica. Carpenter fans already know what the rescue party will find here.",
+  "ru_p": [
+   "Палеонтолог Кейт Ллойд приезжает исследовать организм, вмёрзший в лёд. Мы попали на ту самую базу, по развалинам которой в начале фильма 1982 года ходили американцы. Любой целый предмет в знакомом помещении выглядит уликой из будущего.",
+   "Самая удачная идея приквела связана со стоматологией. Способность пришельца воспроизводить живую ткань даёт Кейт повод заглянуть коллегам в рот. Привычная медицинская процедура на несколько минут возвращает истории мучительное недоверие оригинала.",
+   "Стоит существу пуститься в погоню, как цифровые превращения выдают возраст фильма. Зато удовольствие от сопоставления двух станций времени почти не подвластно. Хороший повод сразу после титров пересмотреть первые десять минут у Карпентера."
+  ],
+  "en_p": [
+   "Palaeontologist Kate Lloyd arrives to study an organism frozen in ice. This is the very base the Americans explored in ruins early in the 1982 film. Every intact object in a familiar room looks like evidence from the future.",
+   "The prequel’s cleverest idea involves dentistry. The alien’s ability to copy living tissue gives Kate a reason to look inside her colleagues’ mouths. For a few minutes a routine medical procedure brings back the original’s agonising distrust.",
+   "Once the creature gives chase the digital transformations show their age. The pleasure of matching the station across the two films has barely faded. A good excuse to replay Carpenter’s first ten minutes as soon as the credits roll."
+  ]
+ },
+ {
+  "id": "x974",
+  "ru": "Пронизывающий ветер",
+  "en": "Wind Chill",
+  "year": 2007,
+  "dir_ru": "Грегори Джейкобс",
+  "dir_en": "Gregory Jacobs",
+  "poster": "x974-archive.webp",
+  "country": {
+   "ru": "Великобритания, США",
+   "en": "United Kingdom, United States"
+  },
+  "tone": "teal",
+  "h": 12,
+  "r": 3.5,
+  "g": 2,
+  "gn": [
+   "supernatural",
+   "thriller"
+  ],
+  "tags_ru": "Дорога, Призраки, Мороз",
+  "tags_en": "Road trip, Ghosts, Winter",
+  "related": [
+   "wd887961",
+   "thelodge",
+   "we-are-still-here-2015"
+  ],
+  "dek_ru": "На рождественских каникулах двое студентов делят поездку домой. На пустой дороге им то и дело встречаются пешеходы.",
+  "dek_en": "Two students share a ride home for Christmas. On an empty stretch of road they keep seeing pedestrians.",
+  "ru_p": [
+   "Она нашла объявление о поездке, он слишком много о ней знает. Эмили Блант и Эштон Холмс проводят начало фильма в тесном салоне, где каждый новый вежливый вопрос водителя прибавляет пассажирке причин пожалеть об экономии.",
+   "После аварии за окном начинают проходить люди. Самое неприятное в их походке то, что никто не собирается остановиться у застрявшей машины. Сидя внутри вместе с героями, ловишь себя на желании всё-таки выйти и окликнуть кого-нибудь.",
+   "Разговоры о прошлом дороги постепенно раскладывают странности по полочкам. Зато отношения между попутчиками успевают по-настоящему измениться. Поломку машины предвидишь задолго до аварии, а вот момента, когда эти двое начнут согревать друг друга, ждёшь с нетерпением."
+  ],
+  "en_p": [
+   "She found a ride on a noticeboard. He knows too much about her. Emily Blunt and Ashton Holmes spend the opening stretch in a cramped car where every polite question gives the passenger another reason to regret saving the fare.",
+   "After a crash people start walking past the windows. The unnerving thing about their gait is that nobody intends to stop at the stranded car. Trapped inside with the pair, you catch yourself wanting to get out and call after someone.",
+   "The history of the road eventually explains a little too much. By then the relationship between the travellers has genuinely shifted. You can see the breakdown coming for miles and still find yourself waiting for the moment these two start keeping each other warm."
+  ]
+ },
+ {
+  "id": "winter-anna-and-the-apocalypse-2017",
+  "ru": "Анна и апокалипсис",
+  "en": "Anna and the Apocalypse",
+  "year": 2017,
+  "dir_ru": "Джон Макфейл",
+  "dir_en": "John McPhail",
+  "poster": "winter-anna-and-the-apocalypse-2017-archive.webp",
+  "country": {
+   "ru": "Великобритания",
+   "en": "United Kingdom"
+  },
+  "tone": "red",
+  "h": 345,
+  "r": 4,
+  "g": 3,
+  "gn": [
+   "comedy",
+   "gore"
+  ],
+  "tags_ru": "Зомби, Мюзикл, Рождество",
+  "tags_en": "Zombies, Musical, Christmas",
+  "related": [
+   "gremlins",
+   "dead-snow-2009",
+   "y2k"
+  ],
+  "dek_ru": "Анна идёт в школу в наушниках и поёт о новом дне. За её спиной уже вовсю идёт зомби-апокалипсис.",
+  "dek_en": "Anna walks to school in headphones, singing about a brand new day. Behind her the zombie apocalypse is well under way.",
+  "ru_p": [
+   "Анна хочет уехать из шотландского городка, её отец рассчитывает на университет, а лучший друг надеется, что она наконец заметит его чувства. В канун школьного рождественского представления у всех троих появляется общая цель. Добраться друг до друга живыми.",
+   "Джон Макфейл отлично понимает, как устроена музыкальная комедия. В утреннем номере герои поют в центре кадра, а на заднем плане рушится привычный мир. Хочется немедленно отмотать сцену и посмотреть на тех, кто оказался у края экрана.",
+   "К последнему акту мелодий, которые уносишь с собой, становится меньше. Зато песни успели сделать своё дело. У каждого из этих ребят были подробные планы на будущее, и теперь по-настоящему обидно, что праздничная ночь может стать последней."
+  ],
+  "en_p": [
+   "Anna wants to leave her Scottish town, her father has university in mind and her best friend hopes she’ll notice how he feels. On the eve of the school Christmas show all three acquire a common goal. They have to reach one another alive.",
+   "John McPhail understands the mechanics of musical comedy. During the morning number the leads sing in the centre of the frame while ordinary life collapses in the background. You want to rewind immediately and watch the people at the edges.",
+   "The tunes get less memorable in the last act. By then the songs have done their work. Each of these kids had elaborate plans for the future, and it genuinely hurts to think this holiday night could be their last."
+  ]
+ }
+]

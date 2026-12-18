@@ -1,6 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const winter = require('../../../data/curated-collections.json').find(c => c.id === 'winter-midnight');
 const posters = require('../../../data/posters.json');
+const reviewed = new Set(require('../../../data/daily.json').map(([id]) => id));
 
 test('New Year opens first, respects a new choice and links to the winter films in both editions', async ({ page }) => {
   await page.route('https://fonts.googleapis.com/**', route => route.abort());
@@ -60,7 +61,18 @@ for (const app of [false, true]) {
     await page.locator('.winter-more').click();
     await expect(visible).toHaveCount(48);
     await tools.locator('.winter-reviewed').click();
-    await expect(tools.locator('[role=status]')).toHaveText('Найдено 44 из ' + winter.films.length);
+    const reviewCount = winter.films.filter(id => reviewed.has(id)).length;
+    expect(reviewCount).toBeGreaterThanOrEqual(83);
+    await expect(tools.locator('[role=status]')).toHaveText('Найдено ' + reviewCount + ' из ' + winter.films.length);
+    for (const id of ['midnight', 'myth', 'hunt']) {
+      const start = winter.chapters.findIndex(chapter => chapter.id === id);
+      const next = winter.chapters[start + 1];
+      const batch = winter.films.slice(winter.films.indexOf(winter.chapters[start].first),
+        next ? winter.films.indexOf(next.first) : winter.films.length);
+      await tools.locator('select[name=chapter]').selectOption(id);
+      await expect(visible.locator('img')).toHaveCount(batch.length);
+      expect(await visible.evaluateAll(nodes => nodes.map(n => n.dataset.worldFilm).sort())).toEqual(batch.sort());
+    }
     await tools.locator('button[type=reset]').click();
     const search = tools.locator('input');
     await search.fill('The Snow Woman 1968');
@@ -76,7 +88,16 @@ for (const app of [false, true]) {
     await country.selectOption('Thailand');
     await expect(visible).toHaveAttribute('data-world-film','winter-countdown-2012');
     await pick.click();
-    await expect(page.locator(app ? '.ft h1' : '.wc-detail h1')).toContainText('Обратный отсчёт');
+    await expect(page.locator(app ? '.ft h1' : 'article h1')).toContainText('Обратный отсчёт');
+    if (app) {
+      await page.locator('#fd [href="#review/winter-countdown-2012"]').click();
+      await expect(page.locator('#review-text p')).toHaveCount(3);
+      await page.goBack({waitUntil:'domcontentloaded'});
+      await expect(page.locator('.ft h1')).toBeVisible();
+    } else {
+      await expect(page.locator('article .body.l-ru p')).toHaveCount(3);
+      await expect(page.locator('article .body.l-en p')).toHaveCount(3);
+    }
     await page.goBack({waitUntil:'domcontentloaded'});
     await expect(country).toHaveValue('Thailand');
     await expect(visible).toHaveCount(1);
