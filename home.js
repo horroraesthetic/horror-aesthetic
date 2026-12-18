@@ -2505,8 +2505,8 @@ document.body.classList.add("js");
 var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{rootMargin:"0px 0px -6% 0px"}):null;
 function watchRv(){document.querySelectorAll(".rv:not(.in)").forEach(function(el){if(io)io.observe(el);else el.classList.add("in")})}
 var _rs=renderStatic;renderStatic=function(){_rs();watchRv()};
-var start="en";
-try{if(localStorage.getItem("ha-lang")==="ru")start="ru"}catch(e){}
+var start=/^ru/i.test(navigator.language||"")?"ru":"en";
+try{var savedLanguage=localStorage.getItem("ha-lang");if(savedLanguage==="en"||savedLanguage==="ru")start=savedLanguage}catch(e){}
 try{var hh=(location.hash||"").slice(1);if(hh==="first-watch")secFilter="start";else if(hh&&document.querySelector('section[data-cat="'+hh+'"]'))secFilter=hh}catch(e){}
 setLang(start);
 addEventListener("hashchange",function(){

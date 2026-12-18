@@ -1,6 +1,8 @@
 const { test, expect } = require('@playwright/test');
 
 test('New Year opens first, respects a new choice and links to the winter films in both editions', async ({ page }) => {
+  await page.route('https://fonts.googleapis.com/**', route => route.abort());
+  await page.route('https://fonts.gstatic.com/**', route => route.abort());
   await page.clock.setFixedTime(new Date(2026, 11, 26, 18));
   await page.addInitScript(() => {
     localStorage.setItem('ha-lang', 'ru');
