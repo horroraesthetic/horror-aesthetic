@@ -56,6 +56,13 @@ for (const theme of JSON.parse(read('data/home-themes.json'))) {
     if (themeTitles.has(title)) continue;
     const id = 'x' + themeTitles.size;
     themeTitles.add(title);
+    // Theme films can acquire an editorial review under their original diary ID.
+    if (films.get(id)?.[4] === id) {
+      if (normalize(en) !== normalize(films.get(id)[1]) || (Number(year) && Number(year) !== films.get(id)[3])) {
+        throw new Error('Theme review mismatch ' + id);
+      }
+      continue;
+    }
     films.set(id, [id, en, ru || en, Number(year) || 0, '', '']);
   }
 }
@@ -127,8 +134,10 @@ function originLabels(codes) {
   return codes.map(code => [code, ...world.countries[code]]);
 }
 for (const [id, en, ru, year, director, codes] of winter.add) {
-  if (films.has(id) || !id.startsWith('winter-')) throw new Error('Invalid winter film ID ' + id);
-  films.set(id, [id, en, ru, year, '', director, ['', originLabels(codes), []]]);
+  const existing = films.get(id);
+  if (!id.startsWith('winter-') || (existing && (existing[4] !== id || existing[1] !== en ||
+      existing[3] !== year || existing[6]))) throw new Error('Invalid winter film ID ' + id);
+  films.set(id, [id, en, ru, year, existing?.[4] || '', director, ['', originLabels(codes), []]]);
 }
 for (const [id, details] of Object.entries(winter.complete)) {
   const row = films.get(id);

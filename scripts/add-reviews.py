@@ -29,7 +29,7 @@ def page(r, st, lang, existing):
     body_ru = ''.join('<p>%s</p>' % E(p) for p in r['ru_p'])
     poster = ''
     if filename := r.get('poster'):
-        if not re.fullmatch(r'[a-z0-9-]+\.webp', filename):
+        if not re.fullmatch(r'[a-z0-9_-]+\.webp', filename):
             raise ValueError(f'Invalid poster filename for {slug}')
         og = SITE + 'img/posters/' + filename
         og_width, og_height = 400, 600
@@ -73,14 +73,14 @@ def page(r, st, lang, existing):
       '<link rel="stylesheet" href="../enhancements.css"><script defer src="../enhancements.js"></script><script defer src="../review-tools.js"></script></head><body><div class="w"><div class="top"><a href="/horror-aesthetic/"><b>&#9733;</b> Horror Aesthetic</a><span class="lg"><button type="button" data-l="en" aria-pressed="true">EN</button> <button type="button" data-l="ru" aria-pressed="false">RU</button></span></div><article><div class="k"><span class="l-ru">Рецензия</span><span class="l-en">Review</span></div>\n'
       '%s<h1><span class="l-ru">%s</span><span class="l-en">%s</span> <small>(%d)</small></h1>\n'
       '<p class="m"><span class="l-ru">Режиссёр: %s · %s</span><span class="l-en">Director: %s · %s</span></p>\n'
-      '<div class="sc"><span>&#9733;<b>%s / 5</b></span><span>Gore<b>%d / 5</b></span></div>%s%s\n'
+      '<div class="sc" data-gore="%d"><span>&#9733;<b>%s / 5</b></span><span>Gore<b>%d / 5</b></span></div>%s%s\n'
       '<p class="dek"><span class="l-ru">%s</span><span class="l-en">%s</span></p>\n'
       '<div class="body l-ru" lang="ru">%s</div><div class="body l-en" lang="en">%s</div></article>\n'
       '<div class="rel"><b><span class="l-ru">Ещё рецензии</span><span class="l-en">More reviews</span></b><ul>%s</ul>%s<p><a href="/horror-aesthetic/#reviews"><span class="l-ru">Все рецензии на сайте</span><span class="l-en">All reviews on the site</span></a> · <a href="/horror-aesthetic/reviews/"><span class="l-ru">Указатель</span><span class="l-en">Index</span></a> · <a href="/horror-aesthetic/feed.xml">RSS</a></p></div></div></body></html>\n') % (
       E(title), A(E(desc)), url, theme, E(title), A(E(desc)), url, og, og_width, og_height, og, css,
       json.dumps(ld, ensure_ascii=False), json.dumps(bc, ensure_ascii=False), lang,
       poster, E(ru), E(en), y, E(r['dir_ru']), E(r['tags_ru']), E(r['dir_en']), E(r['tags_en']),
-      ('%g' % r['r']), r['g'], origin, warn, E(r['dek_ru']), E(r['dek_en']), body_ru, body_en, rel, sources)
+      r['g'], ('%g' % r['r']), r['g'], origin, warn, E(r['dek_ru']), E(r['dek_en']), body_ru, body_en, rel, sources)
 
 def review_titles():
     with open(ROOT + '/data/daily.json', encoding='utf-8') as catalogue:
@@ -95,6 +95,7 @@ def main():
     batch = json.load(open(sys.argv[1], encoding='utf-8'))
     st, lang = styles()
     existing = review_titles()
+    existing.update({r['id']: (r['ru'], r['en'], str(r['year'])) for r in batch})
     mp = ROOT + '/reviews-more.js'
     ms = open(mp, encoding='utf-8').read()
     head = ms[:ms.index('window.HA_MORE=') + len('window.HA_MORE=')]

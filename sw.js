@@ -1,5 +1,5 @@
 /* HORROR AESTHETIC — offline-first shell, network-first pages */
-const CACHE_VERSION = 'ha-v373';
+const CACHE_VERSION = 'ha-v374';
 const MAX_RUNTIME_ENTRIES = 180;
 const BASE = '/horror-aesthetic/';
 const OFFLINE_URL = BASE + 'offline.html';
@@ -8,7 +8,7 @@ const SHELL = [
   BASE + 'manifest.webmanifest', BASE + 'favicon-48.png',
   BASE + 'home.css?v=210', BASE + 'enhancements.css?v=196', BASE + 'visual-refresh.css?v=3', BASE + 'enhancements.js?v=205',
   BASE + 'site-navigation.css?v=1', BASE + 'site-navigation.js?v=1', BASE + 'site-navigation.js?v=2',
-  BASE + 'main-site-upgrade.css?v=4', BASE + 'creator-profile.css?v=1', BASE + 'verified-badge.css?v=1', BASE + 'reviews-more.js?v=27', BASE + 'home.js?v=223',
+  BASE + 'main-site-upgrade.css?v=4', BASE + 'creator-profile.css?v=1', BASE + 'verified-badge.css?v=1', BASE + 'reviews-more.js?v=28', BASE + 'home.js?v=223',
   BASE + 'lollipop.js?v=4', BASE + 'footer-scene.js?v=1', BASE + 'ambient.js?v=2', BASE + 'psy-banner.js?v=1', BASE + 'yokai.js?v=10', BASE + 'yokai-hd.js?v=10', BASE + 'yokai.css?v=4', BASE + 'daily.js?v=3', BASE + 'diary.js?v=7', BASE + 'data/updates.json', BASE + 'data/daily.json', BASE + 'data/films.json', BASE + 'data/posters.json', BASE + 'data/gore.json', BASE + 'data/collections.json', BASE + 'listen.js?v=1', BASE + 'story-sound.js?v=1', BASE + 'daily.css?v=3', BASE + 'psy-banner.css?v=1', BASE + 'ambient.css?v=2', BASE + 'footer-scene.css?v=1', BASE + 'guide-yokai.js?v=1', BASE + 'assistant.js?v=7', BASE + 'assistant.css?v=7', BASE + 'tone-fixes.css?v=3', BASE + 'mag-gallery.css?v=1', BASE + 'lollipop.css?v=1', BASE + 'flashlight.css?v=1', BASE + 'flashlight.js?v=2', BASE + 'ha-effects.css?v=5', BASE + 'ha-effects.js?v=4', BASE + 'mobile-dock-fix.css?v=5',
   BASE + 'new-year.js?v=4', BASE + 'new-year.css?v=3', BASE + 'winter-lights.js?v=2', BASE + 'img/new-year.webp',
   BASE + 'img/new-year-portrait.webp', BASE + 'img/winter-midnight.webp', BASE + 'collections/winter-midnight.html',
@@ -93,25 +93,35 @@ const SHELL = [
   ].map(path => BASE + path),
   // Save winter artwork and editorial pages at low priority after the core shell.
   ...[
-    'gremlins', 'hansel-and-gretel-2007-archive', 'n2krampus15',
-    'the-day-of-the-beast-1995-archive', 'inside', 'calvaire-2004-archive',
-    'dead-of-night-1945-archive', 'the-curse-of-the-cat-people-1944-archive', 'blackxmas',
-    'silent-night-deadly-night-1984-archive', 'the-phantom-carriage-1921-archive', 'thing-archive',
-    'the-thing-from-another-world-1951-archive', 'wd124426106-archive', 'dead-snow-2009-archive',
-    'shining-archive', 'thelodge', 'misery', 'wd19427405-archive', 'climax-2018-archive',
-    'pontypool', 'brood', 'kwaidan-archive', 'letmein', 'wd1767142-archive', 'wd627295-archive',
-    'n3letmein10', 'trollhunter-2010-archive', 'wd98925323-archive', 'november-2017-archive',
-    'ravenous-1999-archive', 'isawdevil', 'wd1199722-archive', 'deadzone',
-    'the-invisible-man-1933-archive'
+    'gremlins', 'hansel-and-gretel-2007-archive', 'n2krampus15', 'rare-exports-2010-archive',
+    'the-day-of-the-beast-1995-archive', 'inside', 'n2betterwatch16-archive',
+    'calvaire-2004-archive', 'wd1190492-archive', 'tales-from-the-crypt-1972-archive',
+    'dead-of-night-1945-archive', 'the-curse-of-the-cat-people-1944-archive',
+    'winter-anna-and-the-apocalypse-2017-archive', 'winter-the-advent-calendar-2021-archive',
+    'blackxmas', 'silent-night-deadly-night-1984-archive', 'the-phantom-carriage-1921-archive',
+    'terror-train-1980-archive', 'x3027-archive', 'x3009-archive', 'y2k-archive',
+    'wd599861-archive', 'wd1391425-archive', 'wd17478856-archive', 'wd849656-archive',
+    'wd779545-archive', 'winter-ghostbusters-ii-1989-archive', 'winter-countdown-2012-archive',
+    'winter-new-year-new-you-2018-archive', 'winter-midnight-kiss-2019-archive',
+    'winter-terror-train-2-2022-archive', 'winter-all-my-friends-are-dead-2020-archive',
+    'thing-archive', 'the-thing-from-another-world-1951-archive', 'x1996-archive',
+    'n2days30_07-archive', 'wd124426106-archive', 'dead-snow-2009-archive',
+    'cold-prey-2006-archive', 'wd887961-archive', 'blood-glacier-2013-archive',
+    'horror-express-1972-archive', 'shining-archive', 'thelodge', 'misery', 'wd19427405-archive',
+    'x974-archive', 'crimsonpeak-archive', 'we-are-still-here-2015-archive',
+    'climax-2018-archive', 'pontypool', 'orphan-archive', 'brood', 'ginger-snaps-2-2004-archive',
+    'kwaidan-archive', 'letmein', 'wd1767142-archive', 'wd519594-archive', 'wd627295-archive',
+    'x3120-archive', 'n3letmein10', 'trollhunter-2010-archive', 'wd101245207-archive',
+    'ginger-snaps-back-2004-archive', 'wd815608-archive', 'x2686-archive', 'wd98925323-archive',
+    'wd21148916-archive', 'winter-the-snow-woman-1968-archive', 'winter-snow-woman-2016-archive',
+    'november-2017-archive', 'ravenous-1999-archive', 'isawdevil', 'wd1199722-archive',
+    'wd22350825-archive', 'deadzone', 'wd6163904-archive', 'x1830-archive',
+    'the-invisible-man-1933-archive', 'wd15728071-archive', 'wd589713-archive', 'x851-archive',
+    'winter-hold-the-dark-2018-archive'
   ].flatMap(poster => [
     BASE + 'img/posters/' + poster + '.webp',
     BASE + 'reviews/' + poster.replace(/-archive$/, '') + '.html'
-  ]),
-  ...[
-    'rare-exports-2010', 'tales-from-the-crypt-1972', 'terror-train-1980', 'cold-prey-2006',
-    'blood-glacier-2013', 'horror-express-1972', 'we-are-still-here-2015', 'ginger-snaps-2-2004',
-    'ginger-snaps-back-2004'
-  ].map(id => BASE + 'reviews/' + id + '.html')
+  ])
 ];
 
 // Compare full request URLs so query-versioned shell assets are never evicted as runtime entries.
