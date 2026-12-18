@@ -9,6 +9,29 @@ test.beforeEach(async ({ page, baseURL, isMobile }) => {
       : route.abort('blockedbyclient'));
 });
 
+test('returning visitors see clear genre cards and can still use the tone switch and Guide', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('ha-lang', 'ru');
+    localStorage.setItem('ha-first', String(Date.now() - 10 * 86400000));
+    localStorage.setItem('ha-dlv', '7');
+  });
+  await page.goto('./', { waitUntil: 'domcontentloaded' });
+  const ring = page.locator('#spot-host .sp.ring');
+  await ring.scrollIntoViewIfNeeded();
+  await expect(ring).toBeVisible();
+  await expect(page.locator('#spot-host .sp.slash')).toBeVisible();
+  await expect(page.locator('#dec')).toHaveCount(0);
+
+  await page.locator('.ha-route-effects summary').click();
+  const tone = await page.locator('html').getAttribute('data-tone');
+  await page.locator('#tnb').click();
+  await expect(page.locator('html')).not.toHaveAttribute('data-tone', tone);
+  await page.locator('.ha-route-open').click();
+  await page.getByRole('button', { name: 'Проводник', exact: true }).click();
+  await expect(page.locator('#ga-box input')).toBeFocused();
+  await expect(page.locator('#dec')).toHaveCount(0);
+});
+
 test('the welcome badge clears bottom navigation and tools remain in the section menu', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./', { waitUntil: 'domcontentloaded' });

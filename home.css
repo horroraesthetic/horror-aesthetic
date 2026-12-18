@@ -615,7 +615,6 @@ html.dk-lock{overflow:hidden}
 #pw.rm{transition:none}
 @media (prefers-reduced-motion:no-preference){#pw.on{animation:pwg 4.8s steps(1,end) 1}@keyframes pwg{0%,40%,44%,100%{text-shadow:0 0 14px #000,0 0 3px #000}42%{text-shadow:2px 0 #c4161f,-2px 0 #1ba7c4}}}
 .pk{color:var(--bt,var(--blood))!important;letter-spacing:.04em}
-#dec{position:fixed;inset:0;width:100%;height:100%;z-index:31;pointer-events:none}
 #herr{position:fixed;inset:0;z-index:495;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.35)}
 #herr.on{display:flex}
 #herr .eb{width:min(420px,90vw);background:#f0f0f0;color:#1a1a1a;border:1px solid #888;box-shadow:0 10px 40px rgba(0,0,0,.6);padding:18px 20px;font:14px/1.45 system-ui,sans-serif;text-transform:none;letter-spacing:0}
@@ -628,7 +627,7 @@ html.dk-lock{overflow:hidden}
 .card.gone .gbox{padding:22px;display:flex;flex-direction:column;gap:8px;min-height:240px;justify-content:center;font-family:var(--f-mono);color:#4a4a4a}
 .card.gone h3{color:#1c1c1c;letter-spacing:.05em}
 .card.gone .gy{margin:0;color:#2a2a2a}.card.gone .gs{margin:0;color:#6b0c13}
-html.ha-calm #pw,html.ha-calm #dec,html.ha-calm #herr{display:none!important}
+html.ha-calm #pw,html.ha-calm #herr{display:none!important}
 /* --- v79 --- */
 .cv-box{display:flex;flex-direction:column;gap:12px;align-items:center}
 .cv{width:min(560px,100%);aspect-ratio:8/5;background:#000;border:1px solid var(--line);image-rendering:pixelated;transition:opacity 1.2s}
