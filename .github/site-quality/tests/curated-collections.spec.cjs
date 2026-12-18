@@ -10,13 +10,16 @@ test('New Year opens first, respects a new choice and links to the winter films 
   });
   await page.goto('./', { waitUntil: 'domcontentloaded' });
   const scene = page.locator('ha-winter-scene');
+  const sky = page.locator('body > canvas.ny-snowfall');
   await expect(scene).toBeVisible();
+  await expect(sky).toBeVisible();
   await expect(scene.locator('.ny-edition')).toHaveText('Новый год · 2027');
   await expect(scene.locator('.ny-count')).toContainText('До Нового года');
   await expect(scene.locator('a')).toHaveAttribute('href', /collections\/winter-midnight\.html$/);
   await page.locator('.ha-route-effects summary').click();
   await page.locator('#tnb').click();
   await expect(scene).toBeHidden();
+  await expect(sky).toHaveCount(0);
   await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(page.locator('html')).toHaveAttribute('data-tone', 'kaidan');
 
@@ -27,8 +30,10 @@ test('New Year opens first, respects a new choice and links to the winter films 
   await expect(scene.locator('.ny-count')).toHaveText('Happy New Year!');
   await scene.locator('a').click();
   await expect(page.locator('#cg .pc img')).toHaveCount(12);
+  await expect(sky).toBeVisible();
   await page.goto('./app/#me');
   await page.locator('#app-season').click();
+  await expect(sky).toHaveCount(0);
   await page.goto('./app/#home');
   await expect(scene).toBeHidden();
 });
@@ -38,22 +43,74 @@ test('winter lights pause across visits and respect reduced motion', async ({ pa
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('./app/#home');
   const snow = page.locator('ha-winter-scene canvas');
+  const sky = page.locator('body > canvas.ny-snowfall');
   const pause = page.locator('.ny-motion');
   const lights = () => page.locator('.ab').evaluate(el => getComputedStyle(el, '::before').animationName);
   await expect(snow).toHaveAttribute('width', /^\d+$/);
   expect(await lights()).toBe('ny-lights');
   await pause.click();
   await expect(snow).toBeHidden();
+  await expect(sky).toHaveCount(0);
   expect(await lights()).toBe('none');
   await page.reload();
   await expect(pause).toBeVisible();
   await expect(snow).toBeHidden();
+  await expect(sky).toHaveCount(0);
   await pause.click();
   await expect(snow).toBeVisible();
+  await expect(sky).toBeVisible();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(pause).toBeHidden();
   await expect(snow).toBeHidden();
+  await expect(sky).toHaveCount(0);
   expect(await lights()).toBe('none');
+});
+
+test('snow falls below the hero, on standalone pages and across app tabs', async ({page, baseURL}) => {
+  const origin = new URL(baseURL).origin;
+  await page.route('**/*', route =>
+    new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+  await page.clock.setFixedTime(new Date(2026, 11, 28, 12));
+  await page.emulateMedia({ reducedMotion:'no-preference' });
+  const sky = page.locator('body > canvas.ny-snowfall');
+  async function checkWeather() {
+    await expect(sky).toBeVisible();
+    await expect(sky).toHaveCSS('pointer-events','none');
+    await expect(sky).toHaveAttribute('aria-hidden','true');
+    await expect.poll(() => sky.boundingBox()).toEqual({ x:0, y:0, ...page.viewportSize() });
+    // Sample the lower half. A transparent canvas or a frozen frame must fail.
+    const sample = () => sky.evaluate(canvas => {
+      const {width, height} = canvas;
+      const pixels = canvas.getContext('2d').getImageData(0, height >> 1, width, height >> 1).data;
+      let sum = 0;
+      for (let i=3; i<pixels.length; i+=4) sum += pixels[i];
+      return sum;
+    });
+    await expect.poll(sample).toBeGreaterThan(0);
+    const initial = await sample();
+    await expect.poll(sample).not.toEqual(initial);
+  }
+  await page.goto('./', {waitUntil:'domcontentloaded'});
+  await expect(page.locator('.ga-invite')).toBeVisible();
+  await page.evaluate(() => window.scrollTo({top:innerHeight*2,behavior:'instant'}));
+  await expect(page.locator('ha-winter-scene')).not.toBeInViewport();
+  await checkWeather();
+  await page.evaluate(() => document.documentElement.classList.add('ha-calm'));
+  await expect(sky).toHaveCount(0);
+  await page.evaluate(() => document.documentElement.classList.remove('ha-calm'));
+  await expect(sky).toHaveCount(1);
+  for (const path of ['reviews/ringu.html','directors/alfred-hitchcock.html','app/#lists']) {
+    await page.goto('./' + path, {waitUntil:'domcontentloaded'});
+    await checkWeather();
+  }
+  const original = await sky.elementHandle();
+  await page.locator('.ha-tabs [data-v=home]').click();
+  await expect(page.locator('ha-winter-scene canvas')).toHaveAttribute('width', /^\d+$/);
+  await page.locator('.ha-tabs [data-v=films]').click();
+  await page.locator('#q').fill('Ringu');
+  await expect(page.locator('#q')).toHaveValue('Ringu');
+  expect(await original.evaluate(node => node.isConnected)).toBe(true);
+  await expect(sky).toHaveCount(1);
 });
 
 test('the app lists curated and original collections with working film links', async ({ page }) => {

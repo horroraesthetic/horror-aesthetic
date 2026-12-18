@@ -1,5 +1,6 @@
 /* Shared winter theme for the homepage, Android WebView and site navigation. */
 (() => {
+  if (window.HASeason) return;
   const root = document.documentElement;
   const app = location.pathname.endsWith('/app/') || location.pathname.endsWith('/app/index.html');
   const base = '/horror-aesthetic/';
@@ -40,16 +41,52 @@
   }
 
   window.HASeason = {choose, initialTone};
+  function ensureStyles() {
+    if (document.querySelector('link[href$="new-year.css?v=3"]')) return;
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = base + 'new-year.css?v=3';
+    document.head.append(css);
+  }
   if (initialTone() === 'newyear') {
     root.dataset.tone = 'newyear';
     if (themeColor) themeColor.content = '#060f1c';
-    if (!document.querySelector('link[href$="new-year.css?v=2"]')) {
-      const css = document.createElement('link');
-      css.rel = 'stylesheet';
-      css.href = base + 'new-year.css?v=2';
-      document.head.append(css);
+    ensureStyles();
+  }
+
+  // The weather belongs to the document. Only the shrine comes and goes
+  // when the app replaces its main view or the homepage changes tabs.
+  let effects, scene;
+  const active = () => root.dataset.tone === 'newyear' && !reduced.matches &&
+    !root.hasAttribute('data-ny-paused') && !root.classList.contains('ha-calm');
+  async function syncEffects() {
+    if (!active()) {
+      effects?.stop();
+      effects = null;
+      return;
+    }
+    if (effects || !document.body) return;
+    ensureStyles();
+    try {
+      const {startWinter} = await import('./winter-lights.js?v=2');
+      if (active() && !effects) {
+        effects = startWinter();
+        effects?.setScene(scene);
+      }
+    } catch {
+      // Artwork and navigation still work when the optional animation is unavailable.
     }
   }
+  new MutationObserver(syncEffects).observe(root, {
+    attributes:true, attributeFilter:['data-tone', 'data-ny-paused', 'class']
+  });
+  reduced.addEventListener('change', syncEffects);
+  window.addEventListener('storage', event => {
+    if (event.key === 'ha-snow') root.toggleAttribute('data-ny-paused', event.newValue === 'off');
+    if (event.key === 'ha-calm') root.classList.toggle('ha-calm', event.newValue === 'true');
+  });
+  if (document.body) syncEffects();
+  else document.addEventListener('DOMContentLoaded', syncEffects, {once:true});
 
   class WinterScene extends HTMLElement {
     connectedCallback() {
@@ -68,42 +105,24 @@
       motion.onclick = () => {
         const paused = root.toggleAttribute('data-ny-paused');
         try { localStorage.setItem('ha-snow', paused ? 'off' : 'on'); } catch {}
-        this.refresh();
       };
+      scene = this.querySelector('.ny-flakes');
+      effects?.setScene(scene);
       this.observer = new MutationObserver(() => this.refresh());
-      this.observer.observe(root, {attributes:true, attributeFilter:['lang', 'data-tone', 'class']});
-      this.motionChanged = () => this.refresh();
-      reduced.addEventListener('change', this.motionChanged);
+      this.observer.observe(root, {attributes:true, attributeFilter:['lang', 'data-tone', 'data-ny-paused']});
       this.refresh();
     }
 
     disconnectedCallback() {
       this.observer.disconnect();
-      reduced.removeEventListener('change', this.motionChanged);
-      this.stopEffects?.();
-      this.stopEffects = null;
+      if (this.contains(scene)) {
+        scene = null;
+        effects?.setScene(null);
+      }
       clearTimeout(this.timer);
     }
 
-    async syncEffects() {
-      const active = () => this.isConnected && root.dataset.tone === 'newyear' &&
-        !root.hasAttribute('data-ny-paused') && !root.classList.contains('ha-calm') && !reduced.matches;
-      if (!active()) {
-        this.stopEffects?.();
-        this.stopEffects = null;
-        return;
-      }
-      if (this.stopEffects) return;
-      try {
-        const {startWinter} = await import('./winter-lights.js?v=1');
-        if (active() && !this.stopEffects) this.stopEffects = startWinter(this.querySelector('.ny-flakes'));
-      } catch {
-        // The illustration and collection still work if the optional effect is unavailable.
-      }
-    }
-
     refresh() {
-      this.syncEffects();
       clearTimeout(this.timer);
       if (root.dataset.tone !== 'newyear' || !this.isConnected) return;
       const ru = root.lang.startsWith('ru');
