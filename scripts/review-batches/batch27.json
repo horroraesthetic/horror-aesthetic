@@ -1,0 +1,3864 @@
+[
+ {
+  "id": "wd122623143",
+  "ru": "Гномы. Новогодний беспредел",
+  "en": "There’s Something in the Barn",
+  "year": 2023,
+  "dir_ru": "Магнус Мартенс",
+  "dir_en": "Magnus Martens",
+  "poster": "wd122623143-archive.webp",
+  "country": {
+   "ru": "Норвегия",
+   "en": "Norway"
+  },
+  "tone": "red",
+  "h": 172,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "comedy",
+   "creature"
+  ],
+  "tags_ru": "Комедия, Монстры, Рождество",
+  "tags_en": "Comedy, Creature, Christmas",
+  "related": [
+   "wd577360",
+   "x2018",
+   "winter-a-christmas-horror-story-2015"
+  ],
+  "dek_ru": "Вместе с фермой американцы унаследовали норвежского гнома.",
+  "dek_en": "An American family inherits a Norwegian barn elf along with the farm.",
+  "ru_p": [
+   "Новому соседу нужны тишина, темнота и миска каши. Семья тем временем планирует шумную вечеринку в амбаре.",
+   "Мартенс ловко ставит нас на сторону гнома. После первой же гирлянды начинаешь понимать, чем его обидели.",
+   "В большой драке теряется тонкость первых сцен. Зато карликовая утварь ещё никогда не казалась такой грозной."
+  ],
+  "en_p": [
+   "The neighbour wants quiet, darkness and a bowl of porridge. The family has plans for a barn party.",
+   "Martens deftly recruits us to the elf’s side. One string of flashing lights and his grievances sound perfectly reasonable.",
+   "The big brawl loses some of that early wit. Still, miniature farm implements have rarely looked so formidable."
+  ]
+ },
+ {
+  "id": "wd577360",
+  "ru": "Санта-Киллер",
+  "en": "Santa's Slay",
+  "year": 2005,
+  "dir_ru": "Дэвид Стейман",
+  "dir_en": "David Steiman",
+  "poster": "wd577360-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 192,
+  "r": 3,
+  "g": 3,
+  "gn": [
+   "comedy",
+   "slasher"
+  ],
+  "tags_ru": "Комедия, Слэшер, Рождество",
+  "tags_en": "Comedy, Slasher, Christmas",
+  "related": [
+   "wd122623143",
+   "wd115762254",
+   "wd3072245"
+  ],
+  "dek_ru": "У Санты истёк срок обязательного доброго поведения.",
+  "dek_en": "Santa’s good behaviour clause just expired.",
+  "ru_p": [
+   "За проигранное пари демон целую тысячу лет развозил подарки. Теперь у него есть длинный список обид.",
+   "Рестлер Билл Голдберг с такой непринуждённостью разносит праздничный стол, что дорогой фарфор жалко больше, чем гостей.",
+   "Удержать темп пролога трудно. Передышка приходит весьма кстати в виде кукольной истории того самого пари."
+  ],
+  "en_p": [
+   "A lost bet sentenced a demon to a thousand years of delivering presents. He’s had time to nurse a few grudges.",
+   "Wrestler Bill Goldberg demolishes a holiday dinner with such ease that you fear for the fine china more than the guests.",
+   "The opening sets an impossible pace. A stop-motion account of that fateful wager provides a welcome breather."
+  ]
+ },
+ {
+  "id": "wd121464794",
+  "ru": "Игра в жертву",
+  "en": "The Sacrifice Game",
+  "year": 2023,
+  "dir_ru": "Дженн Уэкслер",
+  "dir_en": "Jenn Wexler",
+  "poster": "wd121464794-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 218,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "supernatural",
+   "thriller"
+  ],
+  "tags_ru": "Мистика, Триллер, Рождество",
+  "tags_en": "Supernatural, Thriller, Christmas",
+  "related": [
+   "wd64760036",
+   "x2971",
+   "winter-i-trapped-the-devil-2019"
+  ],
+  "dek_ru": "В пустом интернате на каникулы остаются две ученицы и воспитательница.",
+  "dek_en": "Two girls and a teacher stay behind at boarding school for the holidays.",
+  "ru_p": [
+   "У незваных гостей план сложнее обычного ограбления. Для рождественского обряда им понадобилось именно это здание.",
+   "Дженн Уэкслер даёт девочкам время присмотреться друг к другу. Благодаря этой неловкой паузе дальнейшие перемены в их дружбе особенно интересны.",
+   "Костюмы семидесятых хороши, но лучшая деталь эпохи здесь телефон, до которого ещё нужно добраться."
+  ],
+  "en_p": [
+   "The intruders have something more elaborate than burglary in mind. Their Christmas ritual requires this particular building.",
+   "Jenn Wexler lets the girls quietly size each other up. That awkward interval pays off beautifully when the balance of their friendship shifts.",
+   "The seventies clothes are lovely. The most effective period detail is a telephone somebody has to reach."
+  ]
+ },
+ {
+  "id": "x2018",
+  "ru": "Кровавый Санта",
+  "en": "Sint",
+  "year": 2010,
+  "dir_ru": "Дик Маас",
+  "dir_en": "Dick Maas",
+  "poster": "x2018-archive.webp",
+  "country": {
+   "ru": "Нидерланды",
+   "en": "Netherlands"
+  },
+  "tone": "teal",
+  "h": 341,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "supernatural",
+   "comedy"
+  ],
+  "tags_ru": "Мистика, Комедия, Рождество",
+  "tags_en": "Supernatural, Comedy, Christmas",
+  "related": [
+   "wd577360",
+   "winter-mother-krampus-2017",
+   "wd122623143"
+  ],
+  "dek_ru": "Над Амстердамом полная луна. Синтерклаас выходит на охоту.",
+  "dek_en": "A full moon over Amsterdam brings Sinterklaas out hunting.",
+  "ru_p": [
+   "Дик Маас возвращает зимнему празднику изрядную долю средневековой жестокости. У здешнего епископа на город очень давний зуб.",
+   "Особенно удалась погоня по крышам. Конь скачет поверх уютных фасадов, а полиция пытается поспеть за ним по узким улицам.",
+   "К финалу шутки грубеют, но открытки с каналами после такой прогулки выглядят куда интереснее."
+  ],
+  "en_p": [
+   "Dick Maas restores a generous measure of medieval cruelty to a Dutch holiday. His bishop has a centuries-old score to settle with the city.",
+   "The rooftop chase is a delight. A horse gallops over those pretty façades while the police struggle to keep up through narrow streets.",
+   "The jokes get broader towards the end. Postcards of the canals acquire a sinister new charm."
+  ]
+ },
+ {
+  "id": "wd1180803",
+  "ru": "Тупик",
+  "en": "Dead End",
+  "year": 2003,
+  "dir_ru": "Фабрис Канепа, Жан-Баптист Андреа",
+  "dir_en": "Fabrice Canepa, Jean-Baptiste Andrea",
+  "poster": "wd1180803-archive.webp",
+  "country": {
+   "ru": "Франция, США",
+   "en": "France, United States"
+  },
+  "tone": "red",
+  "h": 356,
+  "r": 4,
+  "g": 2,
+  "gn": [
+   "supernatural",
+   "thriller"
+  ],
+  "tags_ru": "Мистика, Триллер, Рождество",
+  "tags_en": "Supernatural, Thriller, Christmas",
+  "related": [
+   "winter-all-the-creatures-were-stirring-2018",
+   "winter-cold-meat-2023",
+   "x974"
+  ],
+  "dek_ru": "На пути к родне отец впервые решает срезать дорогу.",
+  "dek_en": "For once Dad decides to take a shortcut on the way to visit the family.",
+  "ru_p": [
+   "За окном мелькают одинаковые деревья. Салон машины постепенно превращается в исповедальню, из которой никого толком не выпускают.",
+   "Рэй Уайз и Лин Шэй играют супругов, у которых на каждое несчастье припасён старый семейный упрёк. Смеяться всё неловче.",
+   "Разгадка видна издалека. Зато короткий выход на обочину пугает сильнее, чем во многих фильмах целый дом с привидениями."
+  ],
+  "en_p": [
+   "Identical trees flick past the windows. The car becomes a confessional with a particularly unforgiving seating plan.",
+   "Ray Wise and Lin Shaye play spouses who have an old grievance ready for every new disaster. Laughing starts to feel uncomfortable.",
+   "The answer is visible a mile off. A brief stop on the shoulder delivers more dread than many a haunted mansion."
+  ]
+ },
+ {
+  "id": "x3168",
+  "ru": "Одно адское Рождество",
+  "en": "One Hell of a Christmas",
+  "year": 2002,
+  "dir_ru": "Шаки Гонсалес",
+  "dir_en": "Shaky González",
+  "poster": "x3168-archive.webp",
+  "country": {
+   "ru": "Дания",
+   "en": "Denmark"
+  },
+  "tone": "teal",
+  "h": 24,
+  "r": 2.5,
+  "g": 3,
+  "gn": [
+   "comedy",
+   "supernatural"
+  ],
+  "tags_ru": "Комедия, Мистика, Рождество",
+  "tags_en": "Comedy, Supernatural, Christmas",
+  "related": [
+   "winter-blood-beat-1983",
+   "winter-adult-swim-yule-log-2022",
+   "winter-red-snow-2021"
+  ],
+  "dek_ru": "Выйдя из тюрьмы, Карлитос собирался наладить отношения с сыном.",
+  "dek_en": "Fresh out of prison, Carlitos wants to reconnect with his son.",
+  "ru_p": [
+   "Старый приятель приносит в квартиру странный коготь. У Карлитоса находятся подозрительно смелые идеи насчёт порошка, который с него можно соскрести.",
+   "Шаки Гонсалес снимает копенгагенский криминальный фарс с задором автора самодельного демонического аттракциона.",
+   "Долгая возня в квартире испытывает терпение. Больше всего радует, с какой будничностью герой принимает очередную сверхъестественную неприятность."
+  ],
+  "en_p": [
+   "An old pal arrives with a mysterious claw. Carlitos has alarmingly adventurous ideas about the powder he can scrape off it.",
+   "Shaky González shoots a Copenhagen crime farce with the enthusiasm of a man building a homemade demonic funhouse.",
+   "The apartment antics drag on. The real pleasure is how quickly each fresh supernatural indignity becomes business as usual for Carlitos."
+  ]
+ },
+ {
+  "id": "wd5368033",
+  "ru": "Эльфы",
+  "en": "Elves",
+  "year": 1989,
+  "dir_ru": "Джеффри Х. Мэндел",
+  "dir_en": "Jeffrey H Mandel",
+  "poster": "wd5368033-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 172,
+  "r": 2.5,
+  "g": 2,
+  "gn": [
+   "creature",
+   "trash"
+  ],
+  "tags_ru": "Монстры, Трэш, Рождество",
+  "tags_en": "Creature, Trash, Christmas",
+  "related": [
+   "wd107191803",
+   "wd129039",
+   "wd60761713"
+  ],
+  "dek_ru": "Универмаг нанимает бывшего полицейского играть Санту. Опыт расследований пригодится.",
+  "dek_en": "A department store hires an ex-cop to play Santa. His detective skills will come in handy.",
+  "ru_p": [
+   "Здесь уживаются оккультный заговор нацистов, подростковая вечеринка и маленькое чудовище с крайне ограниченной подвижностью.",
+   "Дэн Хаггерти выслушивает объяснения с такой серьёзностью, словно речь идёт о рядовой краже в отделе игрушек.",
+   "Фильм хорош для любителей странных видеонаходок. Только учтите, что множественное число в названии несколько преувеличивает масштаб нашествия."
+  ],
+  "en_p": [
+   "A Nazi occult conspiracy shares space with a teenage party and a little monster of severely limited mobility.",
+   "Dan Haggerty takes the explanations as seriously as a report of routine shoplifting in the toy department.",
+   "A treat for collectors of peculiar video finds. Be warned that the plural in the title somewhat exaggerates the size of the invasion."
+  ]
+ },
+ {
+  "id": "wd7514615",
+  "ru": "Ночь тишины, ночь зомби",
+  "en": "Silent Night, Zombie Night",
+  "year": 2009,
+  "dir_ru": "Шон Кейн",
+  "dir_en": "Sean Cain",
+  "poster": "wd7514615-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 192,
+  "r": 2.5,
+  "g": 3,
+  "gn": [
+   "gore",
+   "thriller"
+  ],
+  "tags_ru": "Кровавый хоррор, Триллер, Рождество",
+  "tags_en": "Gore, Thriller, Christmas",
+  "related": [
+   "winter-a-cadaver-christmas-2011",
+   "wd15733825",
+   "28days"
+  ],
+  "dek_ru": "Лос-Анджелес захлестнула эпидемия как раз к праздникам.",
+  "dek_en": "An outbreak hits Los Angeles just in time for the holidays.",
+  "ru_p": [
+   "За дверью квартиры бродят мертвецы. Внутри полицейскому приходится делить убежище с женой и напарником, которым он всё меньше доверяет.",
+   "Шон Кейн удачно выбрал масштаб бедствия. Для любовного треугольника даже просторная комната оказывается мала.",
+   "Семейные разборки затягиваются. Каждый осторожный выход на улицу возвращает этому скромному зомби-фильму необходимую резвость."
+  ],
+  "en_p": [
+   "The dead roam outside. A cop shares shelter with his wife and his partner, two people he trusts a little less by the hour.",
+   "Sean Cain picks a clever scale for the disaster. Even a generous apartment is cramped quarters for a love triangle.",
+   "The domestic disputes drag. Every cautious venture into the street puts a welcome spring back into this modest zombie picture."
+  ]
+ },
+ {
+  "id": "wd107191803",
+  "ru": "Игрушки ужаса",
+  "en": "Toys of Terror",
+  "year": 2020,
+  "dir_ru": "Николас Версо",
+  "dir_en": "Nicholas Verso",
+  "poster": "wd107191803-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 218,
+  "r": 2.5,
+  "g": 2,
+  "gn": [
+   "supernatural",
+   "creature"
+  ],
+  "tags_ru": "Мистика, Монстры, Рождество",
+  "tags_en": "Supernatural, Creature, Christmas",
+  "related": [
+   "wd60761713",
+   "wd129039",
+   "x3097"
+  ],
+  "dek_ru": "В старом приюте обнаружилась коробка с подарками.",
+  "dek_en": "A box of presents turns up in a former orphanage.",
+  "ru_p": [
+   "Родители заняты ремонтом будущего дома на продажу. Дети уже нашли себе компанию в пыльной детской.",
+   "Самое жуткое здесь в манере игрушек двигаться. Кукольная анимация оставляет маленькую паузу перед каждым рывком.",
+   "Взрослые чересчур долго выясняют очевидное. Зато любители старых механических игрушек получат целый зловещий парад."
+  ],
+  "en_p": [
+   "The parents are busy flipping the building. Their children have found company in the dusty nursery.",
+   "Watch the way the toys move. Stop motion puts a little catch in the action just before each lunge.",
+   "The grown-ups take ages to grasp the obvious. Collectors of mechanical toys get a wonderfully sinister parade."
+  ]
+ },
+ {
+  "id": "wd115678089",
+  "ru": "Зловредный",
+  "en": "The Mean One",
+  "year": 2022,
+  "dir_ru": "Стивен Ламорт",
+  "dir_en": "Steven LaMorte",
+  "poster": "wd115678089-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 341,
+  "r": 2.5,
+  "g": 3,
+  "gn": [
+   "comedy",
+   "creature"
+  ],
+  "tags_ru": "Комедия, Монстры, Рождество",
+  "tags_en": "Comedy, Creature, Christmas",
+  "related": [
+   "wd577360",
+   "winter-the-killing-tree-2022",
+   "terrifier3"
+  ],
+  "dek_ru": "В этом городке украшать дом к Рождеству опасно.",
+  "dek_en": "Decorating for Christmas is a dangerous business in this town.",
+  "ru_p": [
+   "Синди возвращается туда, где погибла её мать. В горах по-прежнему живёт зелёный противник праздничной иллюминации.",
+   "Дэвид Ховард Торнтон умудряется даже под толстым гримом выразительно скривиться при виде очередной ёлки.",
+   "Шутка про злого похитителя Рождества иссякает рано. В стычке с компанией Сант фильм ненадолго обретает нужное безумие."
+  ],
+  "en_p": [
+   "Cindy returns to the scene of her mother’s death. A green foe of festive lighting still lives in the hills.",
+   "Even under heavy makeup David Howard Thornton can register exquisite disgust at the sight of another Christmas tree.",
+   "The Christmas thief gag wears thin early. A run-in with a crowd of Santas briefly restores the necessary lunacy."
+  ]
+ },
+ {
+  "id": "wd122974345",
+  "ru": "Крик. Ночь перед Рождеством",
+  "en": "It's a Wonderful Knife",
+  "year": 2023,
+  "dir_ru": "Тайлер Макинтайр",
+  "dir_en": "Tyler MacIntyre",
+  "poster": "wd122974345-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 356,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "slasher",
+   "supernatural"
+  ],
+  "tags_ru": "Слэшер, Мистика, Рождество",
+  "tags_en": "Slasher, Supernatural, Christmas",
+  "related": [
+   "winter-silent-night-2021",
+   "wd64760036",
+   "wd125473287"
+  ],
+  "dek_ru": "Уинни спасла город от убийцы и пожалела, что родилась на свет.",
+  "dek_en": "Winnie saved her town from a killer. Now she wishes she’d never been born.",
+  "ru_p": [
+   "Желание сбывается. В этой версии родного городка маньяк в костюме ангела получил лишний год на свои дела.",
+   "Забавно наблюдать, как знакомая по рождественской классике экскурсия по чужим судьбам превращается в подсчёт жертв.",
+   "Но по-настоящему дорогой эта реальность становится благодаря Берни. В их с Уинни сценах есть нежность, которой слэшерам часто недостаёт."
+  ],
+  "en_p": [
+   "Wish granted. In this version of her hometown the killer in the angel outfit has enjoyed an extra year of freedom.",
+   "There’s a wicked pleasure in seeing the traditional Christmas tour of altered lives turn into a body count.",
+   "Bernie gives this reality a reason to matter. Her scenes with Winnie bring a tenderness that slashers rarely find time for."
+  ]
+ },
+ {
+  "id": "wd60761713",
+  "ru": "Пука!",
+  "en": "Pooka!",
+  "year": 2018,
+  "dir_ru": "Начо Вигалондо",
+  "dir_en": "Nacho Vigalondo",
+  "poster": "wd60761713-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 24,
+  "r": 3.5,
+  "g": 2,
+  "gn": [
+   "supernatural",
+   "thriller"
+  ],
+  "tags_ru": "Мистика, Триллер, Рождество",
+  "tags_en": "Supernatural, Thriller, Christmas",
+  "related": [
+   "wd107191803",
+   "x3097",
+   "winter-await-further-instructions-2018"
+  ],
+  "dek_ru": "Актёр получает роль самой желанной игрушки сезона.",
+  "dek_en": "An actor lands the part of the season’s most coveted toy.",
+  "ru_p": [
+   "Задача Уилсона проста. Надеть меховой костюм и продать покупателям зверька, который повторяет за ними слова с разными интонациями.",
+   "Начо Вигалондо знает, как быстро чужой голос может превратить ласковую фразу в угрозу. Даже цвет глаз игрушки начинает диктовать настроение.",
+   "Сюжетные петли утомляют, зато после фильма стоит труда спокойно пройти мимо витрины с одинаковыми плюшевыми мордами."
+  ],
+  "en_p": [
+   "Wilson’s job is simple. Put on a furry suit and sell a creature that repeats what people say in different tones.",
+   "Nacho Vigalondo knows how quickly another voice can turn an endearment into a threat. Even the colour of the toy’s eyes sets the mood.",
+   "The narrative loops grow tiring. Walking past a display of identical plush faces afterwards takes some nerve."
+  ]
+ },
+ {
+  "id": "wd129039",
+  "ru": "Повелитель кукол против Демонических игрушек",
+  "en": "Puppet Master vs Demonic Toys",
+  "year": 2004,
+  "dir_ru": "Тед Николау",
+  "dir_en": "Ted Nicolaou",
+  "poster": "wd129039-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 172,
+  "r": 2.5,
+  "g": 3,
+  "gn": [
+   "comedy",
+   "creature"
+  ],
+  "tags_ru": "Комедия, Монстры, Рождество",
+  "tags_en": "Comedy, Creature, Christmas",
+  "related": [
+   "wd5368033",
+   "wd107191803",
+   "x3097"
+  ],
+  "dek_ru": "Две игрушечные армии выясняют, кому достанется Рождество.",
+  "dek_en": "Two toy armies fight over Christmas.",
+  "ru_p": [
+   "Потомок мастера Тулона возится с ожившими марионетками. Владелице игрушечной компании его секрет нужен для массового производства.",
+   "Кори Фельдман увлечённо изображает учёного много старше своих лет. Куклы терпеливо ждут, пока взрослые закончат объясняться.",
+   "Наконец начинается потасовка. За блеском маленьких лезвий и нелепыми боевыми усовершенствованиями хочется наблюдать гораздо дольше."
+  ],
+  "en_p": [
+   "A descendant of Toulon tinkers with living puppets. A toy executive wants his secret for mass production.",
+   "Corey Feldman enthusiastically plays a scientist well beyond his years. The puppets wait patiently for the adults to finish talking.",
+   "Then the brawl begins. Those tiny flashing blades and ridiculous combat upgrades deserve considerably more screen time."
+  ]
+ },
+ {
+  "id": "wd4344590",
+  "ru": "Папа, умер Дед Мороз",
+  "en": "Daddy, Father Frost Is Dead",
+  "year": 1991,
+  "dir_ru": "Евгений Юфит",
+  "dir_en": "Yevgeny Yufit",
+  "poster": "wd4344590-archive.webp",
+  "country": {
+   "ru": "СССР",
+   "en": "Soviet Union"
+  },
+  "tone": "red",
+  "h": 192,
+  "r": 4,
+  "g": 2,
+  "gn": [
+   "thriller",
+   "trash"
+  ],
+  "tags_ru": "Триллер, Трэш, Рождество",
+  "tags_en": "Thriller, Trash, Christmas",
+  "related": [
+   "winter-blood-beat-1983",
+   "hellhouse",
+   "wd2583583"
+  ],
+  "dek_ru": "Учёный приезжает в деревню работать над книгой о землеройках.",
+  "dek_en": "A scientist goes to the country to write about shrews.",
+  "ru_p": [
+   "Дом родственников живёт по странному расписанию. Человек посреди разговора может замереть так надолго, что начинаешь проверять, дышит ли он.",
+   "Евгений Юфит снимает тела и голые ветви с одинаковым исследовательским интересом. В чёрно-белом кадре они становятся почти неразличимы.",
+   "Умение выдерживать паузу здесь важнее знания символов. Как раз когда становится совсем не по себе, вдруг обнаруживаешь, насколько это смешно."
+  ],
+  "en_p": [
+   "The family home runs on an odd timetable. Someone may pause for so long that you start checking for signs of breathing.",
+   "Yevgeny Yufit studies human bodies and bare branches with equal curiosity. In monochrome the two nearly merge.",
+   "Patience with silence helps more than a dictionary of symbols. Just as the discomfort peaks, the absurd humour comes into focus."
+  ]
+ },
+ {
+  "id": "wd584506",
+  "ru": "Джек Фрост",
+  "en": "Jack Frost",
+  "year": 1997,
+  "dir_ru": "Майкл Куни",
+  "dir_en": "Michael Cooney",
+  "poster": "wd584506-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 218,
+  "r": 3,
+  "g": 4,
+  "gn": [
+   "creature",
+   "comedy"
+  ],
+  "tags_ru": "Монстры, Комедия, Рождество",
+  "tags_en": "Creature, Comedy, Christmas",
+  "related": [
+   "winter-the-killing-tree-2022",
+   "wd115678089",
+   "wd1583455"
+  ],
+  "dek_ru": "Серийный убийца попадает в аварию и получает тело снеговика.",
+  "dek_en": "A highway accident gives a serial killer the body of a snowman.",
+  "ru_p": [
+   "Шерифу предстоит заново поймать старого знакомого. Теперь преступник может подождать у дома, совершенно не вызывая подозрений.",
+   "Майкл Куни остроумно обыгрывает физику своего монстра. Особенно тревожно становится при виде безобидной лужицы на полу.",
+   "Грубые остроты и одна особенно мерзкая сцена в ванной портят удовольствие. Изобретательность, с которой Джек обходит запертые двери, подкупает."
+  ],
+  "en_p": [
+   "The sheriff must catch an old acquaintance all over again. The culprit can now wait outside a house without attracting suspicion.",
+   "Michael Cooney has fun with the physics of his monster. An innocent puddle on the floor becomes a cause for alarm.",
+   "Crude jokes and one especially nasty bathroom scene sour the fun. Jack’s ingenuity with locked doors remains a delight."
+  ]
+ },
+ {
+  "id": "sheitan",
+  "ru": "Шайтан",
+  "en": "Sheitan",
+  "year": 2006,
+  "dir_ru": "Ким Шапирон",
+  "dir_en": "Kim Chapiron",
+  "poster": "sheitan-archive.webp",
+  "country": {
+   "ru": "Франция",
+   "en": "France"
+  },
+  "tone": "teal",
+  "h": 341,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "supernatural",
+   "thriller"
+  ],
+  "tags_ru": "Мистика, Триллер, Рождество",
+  "tags_en": "Supernatural, Thriller, Christmas",
+  "related": [
+   "winter-blood-beat-1983",
+   "winter-red-christmas-2016",
+   "x1739"
+  ],
+  "dek_ru": "После ночного клуба компания оказывается в гостях у очень радушного пастуха.",
+  "dek_en": "A night at the club ends with an invitation to meet an exceptionally friendly shepherd.",
+  "ru_p": [
+   "Городские парни готовы ехать за красивой знакомой хоть на край света. Уже в деревне они начинают замечать, как странно здесь устроены семьи.",
+   "Венсан Кассель играет Жозефа с такой широкой улыбкой, что вежливо отказаться от его гостеприимства кажется физически невозможно.",
+   "Грубость героев поначалу утомляет. Потом понимаешь, как ловко Ким Шапирон заставил их собственное самодовольство работать против них."
+  ],
+  "en_p": [
+   "The city boys would follow their pretty new acquaintance anywhere. Only in the village do they notice how strange the family arrangements are.",
+   "Vincent Cassel gives Joseph a grin so wide that politely declining his hospitality seems physically impossible.",
+   "The boys’ swagger gets tiresome. Then you see how neatly Kim Chapiron has turned their conceit against them."
+  ]
+ },
+ {
+  "id": "hellhouse",
+  "ru": "Легенда адского дома",
+  "en": "The Legend of Hell House",
+  "year": 1973,
+  "dir_ru": "Джон Хаф",
+  "dir_en": "John Hough",
+  "poster": "hellhouse-archive.webp",
+  "country": {
+   "ru": "Великобритания",
+   "en": "United Kingdom"
+  },
+  "tone": "red",
+  "h": 356,
+  "r": 4,
+  "g": 2,
+  "gn": [
+   "supernatural",
+   "thriller"
+  ],
+  "tags_ru": "Мистика, Триллер, Рождество",
+  "tags_en": "Supernatural, Thriller, Christmas",
+  "related": [
+   "winter-the-leech-2022",
+   "winter-i-trapped-the-devil-2019",
+   "wd2583583"
+  ],
+  "dek_ru": "Четверым исследователям предлагают доказать существование жизни после смерти.",
+  "dek_en": "Four investigators are hired to prove that life continues after death.",
+  "ru_p": [
+   "В особняк Беласко везут тонны научного оборудования. Один из медиумов уже бывал здесь и старается вообще ничего не чувствовать.",
+   "Джон Хаф снимает комнаты с низких точек. Даже стол за обедом кажется механизмом, способным в любую минуту прийти в движение.",
+   "Разговоры об энергии временами похожи на лекцию. Достаточно взглянуть на стиснутую челюсть Родди Макдауэлла, чтобы снова поверить в опасность."
+  ],
+  "en_p": [
+   "A small mountain of scientific equipment enters the Belasco mansion. One medium has been here before and tries to feel absolutely nothing.",
+   "John Hough films the rooms from down low. Even the dining table looks like a machine poised to spring into action.",
+   "The talk of energy veers into lecture territory. One look at Roddy McDowall’s clenched jaw restores the danger."
+  ]
+ },
+ {
+  "id": "wd5889042",
+  "ru": "Домой на праздники",
+  "en": "Home for the Holidays",
+  "year": 1972,
+  "dir_ru": "Джон Левеллин Мокси",
+  "dir_en": "John Llewellyn Moxey",
+  "poster": "wd5889042-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 24,
+  "r": 3.5,
+  "g": 2,
+  "gn": [
+   "slasher",
+   "thriller"
+  ],
+  "tags_ru": "Слэшер, Триллер, Рождество",
+  "tags_en": "Slasher, Thriller, Christmas",
+  "related": [
+   "x3092",
+   "winter-red-christmas-2016",
+   "winter-the-apology-2022"
+  ],
+  "dek_ru": "Отец зовёт домой четырёх дочерей и просит убить его жену.",
+  "dek_en": "A father summons his four daughters and asks them to kill his wife.",
+  "ru_p": [
+   "Старик уверен, что его травят. За окнами такой ливень, что семейный совет обещает затянуться.",
+   "Джессика Уолтер и Салли Филд играют сестёр с разными способами пережить возвращение в родной дом. Достаточно послушать, как каждая произносит слово «папа».",
+   "У телефильма завидная экономия красок. Один жёлтый дождевик на фоне мокрой листвы тревожит сильнее любой маски."
+  ],
+  "en_p": [
+   "The old man is convinced he’s being poisoned. A downpour outside threatens to prolong the family council.",
+   "Jessica Walter and Sally Field play sisters with very different ways of surviving a homecoming. Listen to the way each speaks to her father.",
+   "This television thriller uses colour sparingly. A single yellow raincoat against wet foliage proves more alarming than any mask."
+  ]
+ },
+ {
+  "id": "wd125473287",
+  "ru": "Резня на Рождество",
+  "en": "Carnage for Christmas",
+  "year": 2024,
+  "dir_ru": "Элис Майо Маккей",
+  "dir_en": "Alice Maio Mackay",
+  "poster": "wd125473287-archive.webp",
+  "country": {
+   "ru": "Австралия",
+   "en": "Australia"
+  },
+  "tone": "red",
+  "h": 172,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "slasher",
+   "thriller"
+  ],
+  "tags_ru": "Слэшер, Триллер, Рождество",
+  "tags_en": "Slasher, Thriller, Christmas",
+  "related": [
+   "wd122974345",
+   "wd64760036",
+   "winter-christmas-blood-2017"
+  ],
+  "dek_ru": "Ведущая криминального подкаста возвращается туда, где началась её первая история.",
+  "dek_en": "A true crime podcaster returns to the scene of her first story.",
+  "ru_p": [
+   "Для Лолы этот визит особенный. После перехода она впервые приезжает на праздники домой, где слишком многие уверены, что знают о ней всё.",
+   "Элис Майо Маккей заводит старую городскую страшилку о Тоймейкере с бешеной скоростью. Монтаж порой обгоняет даже расследование.",
+   "Ярче всего запоминаются минуты, когда Лола перестаёт вести себя как ведущая и просто разговаривает с сестрой."
+  ],
+  "en_p": [
+   "This is Lola’s first Christmas back since transitioning. Too many people in town are convinced they already know everything about her.",
+   "Alice Maio Mackay revives the local legend of the Toymaker at breakneck speed. The editing sometimes outruns the investigation.",
+   "The moments that linger are the ones where Lola lets her presenter’s voice slip and simply talks to her sister."
+  ]
+ },
+ {
+  "id": "wd35547853",
+  "ru": "Внутри",
+  "en": "Inside",
+  "year": 2016,
+  "dir_ru": "Мигель Анхель Вивас",
+  "dir_en": "Miguel Ángel Vivas",
+  "poster": "wd35547853-archive.webp",
+  "country": {
+   "ru": "Франция, Великобритания, Испания, США",
+   "en": "France, United Kingdom, Spain, United States"
+  },
+  "tone": "red",
+  "h": 192,
+  "r": 3,
+  "g": 3,
+  "gn": [
+   "slasher",
+   "thriller"
+  ],
+  "tags_ru": "Слэшер, Триллер, Рождество",
+  "tags_en": "Slasher, Thriller, Christmas",
+  "related": [
+   "winter-while-she-was-out-2008",
+   "winter-the-apology-2022",
+   "winter-deadly-games-1989"
+  ],
+  "dek_ru": "Беременная Сара отказывает незнакомке в просьбе воспользоваться телефоном.",
+  "dek_en": "A pregnant woman turns away a stranger who asks to use her phone.",
+  "ru_p": [
+   "После аварии Сара плохо слышит. Зритель замечает присутствие гостьи задолго до того, как хозяйка понимает, что в доме кто-то есть.",
+   "Мигель Анхель Вивас удачно пользуется этой разницей. Каждая дверь, оставшаяся в глубине кадра, оттягивает внимание на себя.",
+   "После французского оригинала особенно заметно, как осторожно снята развязка. Зато Рэйчел Николс убедительна в каждой попытке выиграть ещё минуту."
+  ],
+  "en_p": [
+   "Sarah’s hearing was damaged in an accident. We become aware of her visitor long before she realises someone is inside.",
+   "Miguel Ángel Vivas puts that gap to good use. Every doorway left visible in the background demands attention.",
+   "Viewers of the French original will notice how cautiously the ending is handled. Rachel Nichols sells every desperate bid for another minute."
+  ]
+ },
+ {
+  "id": "winter-deadly-games-1989",
+  "ru": "3615 код «Дед Мороз»",
+  "en": "Deadly Games",
+  "year": 1989,
+  "dir_ru": "Рене Манзор",
+  "dir_en": "René Manzor",
+  "poster": "winter-deadly-games-1989-archive.webp",
+  "country": {
+   "ru": "Франция",
+   "en": "France"
+  },
+  "tone": "red",
+  "h": 218,
+  "r": 4,
+  "g": 3,
+  "gn": [
+   "slasher",
+   "thriller"
+  ],
+  "tags_ru": "Слэшер, Триллер, Рождество",
+  "tags_en": "Slasher, Thriller, Christmas",
+  "related": [
+   "wd35547853",
+   "winter-a-christmas-tale-2005",
+   "wd1254001"
+  ],
+  "dek_ru": "Тома хотел поймать Санту на камеру. В дом действительно кто-то пробрался.",
+  "dek_en": "Thomas wanted to catch Santa on camera. Someone really has slipped inside.",
+  "ru_p": [
+   "У мальчика есть система наблюдения, огромный особняк и безграничная вера в боевики. Под его защитой остался дедушка с плохим зрением.",
+   "Рене Манзор сначала позволяет насладиться всеми потайными ходами. Потом показывает, как далеко по ним бежать, когда на кону жизнь близкого.",
+   "Особенно больно наблюдать, как с каждой новой ловушкой из детской игры уходит удовольствие."
+  ],
+  "en_p": [
+   "The boy has surveillance cameras, an enormous mansion and boundless faith in action movies. He also has a grandfather with poor eyesight to protect.",
+   "René Manzor lets us enjoy every secret passage before showing how far a child has to run when a loved one is at risk.",
+   "What hurts is watching each new trap drain a little more pleasure from the boy’s favourite game."
+  ]
+ },
+ {
+  "id": "winter-the-nightmare-before-christmas-1993",
+  "ru": "Кошмар перед Рождеством",
+  "en": "The Nightmare Before Christmas",
+  "year": 1993,
+  "dir_ru": "Генри Селик",
+  "dir_en": "Henry Selick",
+  "poster": "winter-the-nightmare-before-christmas-1993-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 341,
+  "r": 4.5,
+  "g": 1,
+  "gn": [
+   "supernatural",
+   "comedy"
+  ],
+  "tags_ru": "Мистика, Комедия, Рождество",
+  "tags_en": "Supernatural, Comedy, Christmas",
+  "related": [
+   "winter-a-christmas-carol-2009",
+   "winter-a-christmas-carol-1984",
+   "wd107191803"
+  ],
+  "dek_ru": "Король Хэллоуина открывает дверь в другой праздник.",
+  "dek_en": "The king of Halloween opens a door into another holiday.",
+  "ru_p": [
+   "Джек так увлечён Рождеством, что пытается разобрать его на части в лаборатории. Жителям города куда понятнее задача сшить зубастую игрушку.",
+   "Генри Селик наделяет походкой даже самых крошечных обитателей улиц. При повторном просмотре интересно следить за массовкой во время песен Дэнни Эльфмана.",
+   "Среди всех чудес особенно дорога Салли. Пока остальные распевают о планах Джека, она одна замечает, насколько ему одиноко."
+  ],
+  "en_p": [
+   "Jack is so taken with Christmas that he tries to dissect it in his lab. His neighbours find it easier to sew a toy with teeth.",
+   "Henry Selick gives even the tiniest townsfolk a distinctive walk. On a second visit watch the extras during Danny Elfman’s songs.",
+   "Sally stands out among the marvels. While everyone sings about Jack’s plans, she alone seems to notice how lonely he is."
+  ]
+ },
+ {
+  "id": "winter-a-christmas-tale-2005",
+  "ru": "Рождественская история",
+  "en": "A Christmas Tale",
+  "year": 2005,
+  "dir_ru": "Пако Пласа",
+  "dir_en": "Paco Plaza",
+  "poster": "winter-a-christmas-tale-2005-archive.webp",
+  "country": {
+   "ru": "Испания",
+   "en": "Spain"
+  },
+  "tone": "teal",
+  "h": 356,
+  "r": 4,
+  "g": 2,
+  "gn": [
+   "supernatural",
+   "thriller"
+  ],
+  "tags_ru": "Мистика, Триллер, Рождество",
+  "tags_en": "Supernatural, Thriller, Christmas",
+  "related": [
+   "winter-deadly-games-1989",
+   "x535",
+   "wd122974345"
+  ],
+  "dek_ru": "Испания, 1985 год. На дне ямы дети находят женщину в костюме Санты.",
+  "dek_en": "Spain, 1985. Children find a woman in a Santa suit at the bottom of a pit.",
+  "ru_p": [
+   "Достаточно узнать, что незнакомку разыскивают за ограбление, и спасательная операция превращается в деловые переговоры.",
+   "Пако Пласа здорово помнит детскую логику. Участники заговора одинаково серьёзно обсуждают деньги и обряд из любимого фильма про зомби.",
+   "Когда камера наконец меняет точку зрения, особенно неприятно вспоминать, как легко было смеяться вместе с ребятами."
+  ],
+  "en_p": [
+   "News that the stranger is wanted for robbery turns a rescue mission into a business negotiation.",
+   "Paco Plaza remembers the logic of childhood beautifully. The conspirators discuss money and a ritual from a favourite zombie movie with equal gravity.",
+   "Once the camera changes sides it becomes distinctly unpleasant to remember how easy it was to laugh along with the kids."
+  ]
+ },
+ {
+  "id": "winter-a-christmas-horror-story-2015",
+  "ru": "Рождественские страшилки",
+  "en": "A Christmas Horror Story",
+  "year": 2015,
+  "dir_ru": "Грант Харви, Стивен Хобан, Бретт Салливан",
+  "dir_en": "Grant Harvey, Steven Hoban, Brett Sullivan",
+  "poster": "winter-a-christmas-horror-story-2015-archive.webp",
+  "country": {
+   "ru": "Канада",
+   "en": "Canada"
+  },
+  "tone": "teal",
+  "h": 24,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "supernatural",
+   "creature"
+  ],
+  "tags_ru": "Мистика, Монстры, Рождество",
+  "tags_en": "Supernatural, Creature, Christmas",
+  "related": [
+   "x2018",
+   "winter-all-the-creatures-were-stirring-2018",
+   "winter-krampus-the-reckoning-2015"
+  ],
+  "dek_ru": "Пока радиоведущий ставит праздничную музыку, город переживает четыре кошмара.",
+  "dek_en": "A radio host plays festive tunes as four nightmares unfold around town.",
+  "ru_p": [
+   "В одной семье после похода за ёлкой изменился ребёнок. На Северном полюсе тем временем Санта пытается унять взбунтовавшихся эльфов.",
+   "Монтаж перебрасывает нас между сюжетами как раз в минуту опасности. Сначала это раздражает, затем начинаешь ждать, когда рифмы между историями сложатся в ответ.",
+   "Особенно удачно окупается доверие к самому нелепому на вид эпизоду. Лучше обойтись без трейлера."
+  ],
+  "en_p": [
+   "One family comes home from picking a tree with a changed child. At the North Pole Santa has an elf uprising on his hands.",
+   "The editing jumps stories at moments of peril. Early irritation gives way to curiosity about how the echoes between strands will resolve.",
+   "The most absurd-looking segment rewards our patience particularly well. Skip the trailer if you can."
+  ]
+ },
+ {
+  "id": "winter-await-further-instructions-2018",
+  "ru": "Ожидайте дальнейших инструкций",
+  "en": "Await Further Instructions",
+  "year": 2018,
+  "dir_ru": "Джонни Кеворкян",
+  "dir_en": "Johnny Kevorkian",
+  "poster": "winter-await-further-instructions-2018-archive.webp",
+  "country": {
+   "ru": "Великобритания",
+   "en": "United Kingdom"
+  },
+  "tone": "teal",
+  "h": 172,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "body",
+   "thriller"
+  ],
+  "tags_ru": "Боди-хоррор, Триллер, Рождество",
+  "tags_en": "Body, Thriller, Christmas",
+  "related": [
+   "winter-silent-night-2021",
+   "winter-i-trapped-the-devil-2019",
+   "wd60761713"
+  ],
+  "dek_ru": "Окна и двери запечатаны. Телевизор велит ждать.",
+  "dek_en": "The doors and windows are sealed. The television says to wait.",
+  "ru_p": [
+   "За праздничным столом Ник едва успел представить свою девушку семье. Теперь им всем нужно решить, насколько обязательны инструкции с экрана.",
+   "Дэвид Брэдли играет деда, чьё хамство годами принимали за семейную причуду. При чрезвычайном положении эта привычка дорого обойдётся остальным.",
+   "Последний всплеск телесного ужаса впечатляет. Но страшнее та готовность, с которой отец берётся выполнять первый приказ."
+  ],
+  "en_p": [
+   "Nick has barely introduced his girlfriend to the family. Now they must decide how binding the instructions on the screen really are.",
+   "David Bradley plays a grandfather whose cruelty has long passed for a family eccentricity. In an emergency that tolerance proves costly.",
+   "The final eruption of body horror is striking. Dad’s eagerness to obey the first order is even scarier."
+  ]
+ },
+ {
+  "id": "winter-all-the-creatures-were-stirring-2018",
+  "ru": "Все существа с нетерпением ждут Рождества",
+  "en": "All the Creatures Were Stirring",
+  "year": 2018,
+  "dir_ru": "Дэвид Иэн Маккендри, Ребека Маккендри",
+  "dir_en": "David Ian McKendry, Rebekah McKendry",
+  "poster": "winter-all-the-creatures-were-stirring-2018-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 192,
+  "r": 3,
+  "g": 2,
+  "gn": [
+   "supernatural",
+   "comedy"
+  ],
+  "tags_ru": "Мистика, Комедия, Рождество",
+  "tags_en": "Supernatural, Comedy, Christmas",
+  "related": [
+   "winter-a-christmas-horror-story-2015",
+   "winter-the-christmas-tapes-2022",
+   "winter-adult-swim-yule-log-2022"
+  ],
+  "dek_ru": "Свидание в маленьком театре оборачивается чередой рождественских кошмаров.",
+  "dek_en": "A date at a tiny theatre becomes a string of Christmas nightmares.",
+  "ru_p": [
+   "На сцене почти нет декораций. Воображение зрителей достраивает и офисную вечеринку, и пустую парковку перед магазином.",
+   "Супруги Маккендри особенно метко попадают в цель, когда достаётся обязательному обмену подарками между коллегами. Неловкость уже заложена в правилах игры.",
+   "Отдельные номера похожи на затянутые анекдоты. Спасает любопытство к тому, что придумают с реквизитом в следующий раз."
+  ],
+  "en_p": [
+   "There’s almost nothing on stage. Imagination supplies an office party and a deserted store parking lot.",
+   "The McKendrys are particularly sharp on the compulsory office gift exchange. The awkwardness is already built into the rules.",
+   "Some acts stretch a single joke thin. Curiosity about the next use of the meagre stage props keeps the evening alive."
+  ]
+ },
+ {
+  "id": "winter-silent-night-2021",
+  "ru": "Тихая ночь",
+  "en": "Silent Night",
+  "year": 2021,
+  "dir_ru": "Камилла Гриффин",
+  "dir_en": "Camille Griffin",
+  "poster": "winter-silent-night-2021-archive.webp",
+  "country": {
+   "ru": "Великобритания",
+   "en": "United Kingdom"
+  },
+  "tone": "teal",
+  "h": 218,
+  "r": 4,
+  "g": 2,
+  "gn": [
+   "thriller",
+   "comedy"
+  ],
+  "tags_ru": "Триллер, Комедия, Рождество",
+  "tags_en": "Thriller, Comedy, Christmas",
+  "related": [
+   "winter-await-further-instructions-2018",
+   "winter-red-christmas-2016",
+   "wd122974345"
+  ],
+  "dek_ru": "Друзья собрались на последнее в их жизни Рождество.",
+  "dek_en": "Friends gather for the last Christmas of their lives.",
+  "ru_p": [
+   "Британское правительство разослало инструкции на случай приближения смертоносного облака. Хозяйку пока больше беспокоит, на всех ли хватит картошки.",
+   "Камилла Гриффин точно улавливает усилие, с которым взрослые поддерживают видимость хороших манер. Один прямой детский вопрос рушит всю конструкцию.",
+   "Именно Роман Гриффин Дэвис придаёт этой чёрной комедии болезненную серьёзность. Его герой хочет проверить, откуда у родителей такая уверенность."
+  ],
+  "en_p": [
+   "The British government has issued instructions for the approaching lethal cloud. The hostess is still worrying about having enough potatoes.",
+   "Camille Griffin catches the effort the adults put into maintaining good manners. One direct question from a child brings the whole thing down.",
+   "Roman Griffin Davis gives the black comedy its painful gravity. His character wants to know what makes the parents so certain."
+  ]
+ },
+ {
+  "id": "winter-the-leech-2022",
+  "ru": "Пиявка",
+  "en": "The Leech",
+  "year": 2022,
+  "dir_ru": "Эрик Пенникофф",
+  "dir_en": "Eric Pennycoff",
+  "poster": "winter-the-leech-2022-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 341,
+  "r": 3.5,
+  "g": 2,
+  "gn": [
+   "comedy",
+   "thriller"
+  ],
+  "tags_ru": "Комедия, Триллер, Рождество",
+  "tags_en": "Comedy, Thriller, Christmas",
+  "related": [
+   "sheitan",
+   "winter-the-apology-2022",
+   "winter-i-trapped-the-devil-2019"
+  ],
+  "dek_ru": "Священник предлагает бездомному переночевать у него на Рождество.",
+  "dek_en": "A priest offers a homeless man a bed for Christmas.",
+  "ru_p": [
+   "Вслед за Терри в дом приходит его подруга. Отцу Дэвиду всё труднее понять, в какой момент гостеприимство даёт право выставить обоих за дверь.",
+   "Грэм Скиппер уморительно играет человека, который отчаянно хочет получить хорошую оценку за собственную доброту.",
+   "Когда застолье выходит из-под контроля, сатира становится довольно грубой. Зато каждое раннее «чувствуйте себя как дома» звучит как маленькая катастрофа."
+  ],
+  "en_p": [
+   "Terry’s girlfriend soon joins him. Father David struggles to decide at what point hospitality permits him to throw them both out.",
+   "Graham Skipper is very funny as a man desperate to earn a good grade for his own kindness.",
+   "The satire gets blunt once the drinks flow freely. Earlier on, every invitation to make oneself at home sounds like a tiny catastrophe."
+  ]
+ },
+ {
+  "id": "winter-the-apology-2022",
+  "ru": "Извинение",
+  "en": "The Apology",
+  "year": 2022,
+  "dir_ru": "Элисон Локк",
+  "dir_en": "Alison Locke",
+  "poster": "winter-the-apology-2022-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 356,
+  "r": 3.5,
+  "g": 2,
+  "gn": [
+   "thriller"
+  ],
+  "tags_ru": "Триллер, Рождество",
+  "tags_en": "Thriller, Christmas",
+  "related": [
+   "wd5889042",
+   "winter-i-trapped-the-devil-2019",
+   "wd35547853"
+  ],
+  "dek_ru": "Через двадцать лет после исчезновения дочери Дарлин получает неожиданный визит.",
+  "dek_en": "Twenty years after her daughter disappeared, Darlene gets a visitor.",
+  "ru_p": [
+   "Бывший родственник пришёл в канун Рождества с подарками и признанием. До утра из занесённого снегом дома вряд ли кто-то выберется.",
+   "Анна Ганн долго занимается мелкими домашними делами. По тому, как вдруг замирают её руки, понимаешь, какая из реплик гостя попала в цель.",
+   "Погоня по комнатам упрощает конфликт. Гораздо острее сцены за столом, когда Дарлин приходится выбирать между ответом и желанием оборвать разговор."
+  ],
+  "en_p": [
+   "A former in-law arrives on Christmas Eve with gifts and a confession. Snow will likely keep them in the house until morning.",
+   "Anna Gunn keeps busy with little domestic chores. The sudden stillness of her hands tells us which remark has found its mark.",
+   "A chase through the house simplifies the conflict. The table scenes cut deeper as Darlene weighs getting an answer against ending the conversation."
+  ]
+ },
+ {
+  "id": "winter-the-christmas-tapes-2022",
+  "ru": "Рождественские плёнки",
+  "en": "The Christmas Tapes",
+  "year": 2022,
+  "dir_ru": "Роберт Ливингс, Рэнди Нандлал-младший",
+  "dir_en": "Robert Livings, Randy Nundlall Jr.",
+  "poster": "winter-the-christmas-tapes-2022-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 24,
+  "r": 2.5,
+  "g": 2,
+  "gn": [
+   "foundfootage",
+   "comedy"
+  ],
+  "tags_ru": "Найденная плёнка, Комедия, Рождество",
+  "tags_en": "Foundfootage, Comedy, Christmas",
+  "related": [
+   "winter-all-the-creatures-were-stirring-2018",
+   "winter-cold-ground-2017",
+   "winter-adult-swim-yule-log-2022"
+  ],
+  "dek_ru": "Гость с видеокассетами берёт в заложники семейный киновечер.",
+  "dek_en": "A visitor with videotapes hijacks family movie night.",
+  "ru_p": [
+   "В каждой записи кто-то сталкивается с изнанкой праздника. Видеокамеру упорно держат включённой даже там, где руки пригодились бы для побега.",
+   "Лучше других работает эпизод с охотником за привидениями. Дэйв Шеридан с великолепной уверенностью превращает чужой дом в площадку для собственного шоу.",
+   "Формат домашнего видео прощает шероховатости, хотя пару кассет так и тянет перемотать поближе к развязке."
+  ],
+  "en_p": [
+   "Every tape catches someone on the ugly side of the holidays. The camera keeps rolling even when two free hands might make escape easier.",
+   "The ghost hunter segment fares best. Dave Sheridan takes over somebody else’s home with the supreme confidence of a man hosting his own show.",
+   "Home video forgives rough edges, though a couple of tapes invite liberal use of the fast-forward button."
+  ]
+ },
+ {
+  "id": "winter-a-creature-was-stirring-2023",
+  "ru": "Рождественский кошмар",
+  "en": "A Creature Was Stirring",
+  "year": 2023,
+  "dir_ru": "Дэмиен Левек",
+  "dir_en": "Damien LeVeck",
+  "poster": "winter-a-creature-was-stirring-2023-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 172,
+  "r": 3,
+  "g": 3,
+  "gn": [
+   "creature",
+   "body"
+  ],
+  "tags_ru": "Монстры, Боди-хоррор, Рождество",
+  "tags_en": "Creature, Body, Christmas",
+  "related": [
+   "winter-blood-beat-1983",
+   "winter-i-trapped-the-devil-2019",
+   "wd2583583"
+  ],
+  "dek_ru": "Медсестра любой ценой старается удержать температуру дочери в узких пределах.",
+  "dek_en": "A nurse struggles to keep her daughter’s temperature within a narrow range.",
+  "ru_p": [
+   "Снежная буря загоняет в дом брата с сестрой. Они застают Фейт за лечением, которое трудно объяснить обычной лихорадкой.",
+   "Красный и синий свет делят комнаты на зоны жара и холода. В какой-то момент уже сама смена цвета обещает приступ.",
+   "У колючего существа запоминающийся силуэт. Финальные объяснения так усердно распутывают историю семьи, что для самого чудовища остаётся обидно мало места."
+  ],
+  "en_p": [
+   "A blizzard drives a brother and sister indoors. They find Faith administering a treatment hard to explain by an ordinary fever.",
+   "Red and blue light divide the rooms into zones of heat and cold. Eventually a change of colour alone threatens another attack.",
+   "The spiny creature has a memorable silhouette. The finale works so hard to unravel the family history that the monster gets squeezed out."
+  ]
+ },
+ {
+  "id": "winter-blood-beat-1983",
+  "ru": "Кровавый ритм",
+  "en": "Blood Beat",
+  "year": 1983,
+  "dir_ru": "Фабрис-Анж Зафиратос",
+  "dir_en": "Fabrice-Ange Zaphiratos",
+  "poster": "winter-blood-beat-1983-archive.webp",
+  "country": {
+   "ru": "США, Франция",
+   "en": "United States, France"
+  },
+  "tone": "red",
+  "h": 192,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "supernatural",
+   "trash"
+  ],
+  "tags_ru": "Мистика, Трэш, Рождество",
+  "tags_en": "Supernatural, Trash, Christmas",
+  "related": [
+   "wd4344590",
+   "winter-a-creature-was-stirring-2023",
+   "sheitan"
+  ],
+  "dek_ru": "В Висконсине открывается сезон охоты. Где-то рядом проснулся самурай.",
+  "dek_en": "Hunting season opens in Wisconsin. Somewhere nearby a samurai has awakened.",
+  "ru_p": [
+   "Сара приезжает на праздники к семье возлюбленного. Мать парня, художница с необычной чувствительностью, сразу видит в гостье угрозу.",
+   "Загородная драма обрастает японскими доспехами, вспышками синего света и музыкой, которой впору сопровождать конец света.",
+   "У этой независимой диковины своя логика сна. Сильнее всего действует внезапная ярость, с которой на людей ополчается домашняя утварь."
+  ],
+  "en_p": [
+   "Sarah spends the holidays with her boyfriend’s family. His mother, an artist with unusual sensitivities, immediately senses a threat.",
+   "The domestic drama acquires Japanese armour, flashes of blue light and music grand enough to accompany the apocalypse.",
+   "This independent oddity follows a vivid dream logic. The most startling thing is the sudden fury with which household objects turn on their owners."
+  ]
+ },
+ {
+  "id": "winter-adult-swim-yule-log-2022",
+  "ru": "Рождественское полено",
+  "en": "Adult Swim Yule Log",
+  "year": 2022,
+  "dir_ru": "Каспер Келли",
+  "dir_en": "Casper Kelly",
+  "poster": "winter-adult-swim-yule-log-2022-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 218,
+  "r": 4,
+  "g": 3,
+  "gn": [
+   "supernatural",
+   "comedy"
+  ],
+  "tags_ru": "Мистика, Комедия, Рождество",
+  "tags_en": "Supernatural, Comedy, Christmas",
+  "related": [
+   "winter-adult-swim-yule-log-2-branchin-out-2024",
+   "winter-await-further-instructions-2018",
+   "winter-blood-beat-1983"
+  ],
+  "dek_ru": "На экране потрескивает уютный рождественский камин. Прислушайтесь к комнате.",
+  "dek_en": "A cosy Christmas fire crackles on screen. Listen to the room.",
+  "ru_p": [
+   "В первые минуты Каспер Келли пользуется тем, что праздничное видео принято включать фоном. За границей кадра уже начинается совсем другое кино.",
+   "Когда камера наконец получает свободу, её тянет заглянуть во все самые неподходящие места. Самый отчаянный трюк связан с перспективой внутри камина.",
+   "Фантазии здесь на несколько короткометражек. Для полного эффекта включите фильм с первой секунды и дайте глазам привыкнуть к огню."
+  ],
+  "en_p": [
+   "Casper Kelly exploits our habit of leaving festive videos on in the background. A very different movie is starting just out of frame.",
+   "Once the camera breaks free it insists on peering into all the wrong places. Its wildest change of perspective takes us inside the fireplace.",
+   "There are enough ideas here for several shorts. Start at the very beginning and let your eyes adjust to the flames."
+  ]
+ },
+ {
+  "id": "winter-adult-swim-yule-log-2-branchin-out-2024",
+  "ru": "Рождественское полено 2",
+  "en": "Adult Swim Yule Log 2: Branchin’ Out",
+  "year": 2024,
+  "dir_ru": "Каспер Келли",
+  "dir_en": "Casper Kelly",
+  "poster": "winter-adult-swim-yule-log-2-branchin-out-2024-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 341,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "supernatural",
+   "comedy"
+  ],
+  "tags_ru": "Мистика, Комедия, Рождество",
+  "tags_en": "Supernatural, Comedy, Christmas",
+  "related": [
+   "winter-adult-swim-yule-log-2022",
+   "wd122974345",
+   "winter-the-killing-tree-2022"
+  ],
+  "dek_ru": "Зои попадает в городок, словно созданный для праздничной мелодрамы.",
+  "dek_en": "Zoe lands in a town practically built for a holiday romance.",
+  "ru_p": [
+   "После событий первой части героине хочется простого счастья. Здесь ей готовы предложить и красавца, и идеально украшенную улицу, и заранее написанную судьбу.",
+   "Келли так старательно воспроизводит мягкий свет телевизионных романов, что любая настоящая эмоция кажется нарушением местных законов.",
+   "Первая встреча с поленом была неожиданнее. Зато теперь особенно смешно, сколько сил уходит у города на поддержание безупречного уюта."
+  ],
+  "en_p": [
+   "After the first film Zoe could use some uncomplicated happiness. The town offers a handsome man, a perfect main street and a destiny written in advance.",
+   "Kelly recreates the soft lighting of television romance so carefully that a genuine emotion feels like a local offence.",
+   "The first encounter with the log had more surprise. This time the joke is the extraordinary labour required to keep everything so cosy."
+  ]
+ },
+ {
+  "id": "winter-a-christmas-carol-1984",
+  "ru": "Рождественская песнь",
+  "en": "A Christmas Carol",
+  "year": 1984,
+  "dir_ru": "Клайв Доннер",
+  "dir_en": "Clive Donner",
+  "poster": "winter-a-christmas-carol-1984-archive.webp",
+  "country": {
+   "ru": "Великобритания, США",
+   "en": "United Kingdom, United States"
+  },
+  "tone": "teal",
+  "h": 356,
+  "r": 4.5,
+  "g": 1,
+  "gn": [
+   "supernatural"
+  ],
+  "tags_ru": "Мистика, Рождество",
+  "tags_en": "Supernatural, Christmas",
+  "related": [
+   "winter-a-christmas-carol-2009",
+   "winter-the-nightmare-before-christmas-1993",
+   "hellhouse"
+  ],
+  "dek_ru": "Скруджу назначены три ночные встречи. Первым о них сообщает покойный компаньон.",
+  "dek_en": "Scrooge has three nocturnal appointments. His late business partner brings the news.",
+  "ru_p": [
+   "Джордж К. Скотт играет человека, который любит точные расчёты и даже привидению готов предъявить разумные возражения.",
+   "Самое интересное происходит в паузах. Скрудж уже узнал близкого человека в сцене из прошлого, но ещё не успел снова сделать суровое лицо.",
+   "Клайв Доннер позволяет мрачным улицам и цепям Марли пугать всерьёз. Тем теплее кажется свет в доме Крэтчитов."
+  ],
+  "en_p": [
+   "George C. Scott plays a man who likes precise accounts and has rational objections ready even for a ghost.",
+   "Watch the pauses. Scrooge recognises someone dear in a scene from his past and takes a second to put his stern face back on.",
+   "Clive Donner lets the dark streets and Marley’s chains be genuinely frightening. The light in the Cratchit home feels warmer for it."
+  ]
+ },
+ {
+  "id": "winter-a-christmas-carol-2009",
+  "ru": "Рождественская история",
+  "en": "A Christmas Carol",
+  "year": 2009,
+  "dir_ru": "Роберт Земекис",
+  "dir_en": "Robert Zemeckis",
+  "poster": "winter-a-christmas-carol-2009-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 24,
+  "r": 3.5,
+  "g": 1,
+  "gn": [
+   "supernatural"
+  ],
+  "tags_ru": "Мистика, Рождество",
+  "tags_en": "Supernatural, Christmas",
+  "related": [
+   "winter-a-christmas-carol-1984",
+   "winter-the-nightmare-before-christmas-1993",
+   "winter-a-christmas-horror-story-2015"
+  ],
+  "dek_ru": "В версии Земекиса духи устраивают Скруджу головокружительную экскурсию над Лондоном.",
+  "dek_en": "Robert Zemeckis sends Scrooge on a dizzying spectral flight above London.",
+  "ru_p": [
+   "Камера проносится над черепицей и ныряет в переулки с азартом ребёнка, которому разрешили потрогать макет целого города.",
+   "Джим Керри отдаёт свою пластику и старику, и духам. Особенно хорош момент, когда привычная гримаса скупца начинает расползаться от страха.",
+   "Погони порой затмевают Диккенса. Зато тень последнего гостя возвращает сказке всё кладбищенское великолепие."
+  ],
+  "en_p": [
+   "The camera races over roof tiles and dives into alleys like a child given free rein over a model city.",
+   "Jim Carrey lends his physicality to the miser and his visitors alike. It’s a pleasure to see fear pull that habitual scowl apart.",
+   "The chases sometimes eclipse Dickens. The shadow of the last visitor restores the tale to its full graveyard splendour."
+  ]
+ },
+ {
+  "id": "winter-a-cadaver-christmas-2011",
+  "ru": "Мертвецкое Рождество",
+  "en": "A Cadaver Christmas",
+  "year": 2011,
+  "dir_ru": "Джо Зерулл",
+  "dir_en": "Joe Zerull",
+  "poster": "winter-a-cadaver-christmas-2011-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 172,
+  "r": 3,
+  "g": 4,
+  "gn": [
+   "comedy",
+   "gore"
+  ],
+  "tags_ru": "Комедия, Кровавый хоррор, Рождество",
+  "tags_en": "Comedy, Gore, Christmas",
+  "related": [
+   "wd7514615",
+   "wd15733825",
+   "wd584506"
+  ],
+  "dek_ru": "В бар заходит окровавленный уборщик. В университете снова встали на ноги покойники.",
+  "dek_en": "A bloodied janitor walks into a bar. The university cadavers are back on their feet.",
+  "ru_p": [
+   "Скоро на помощь придёт компания, которую в трезвом виде вряд ли пустили бы на кафедру анатомии.",
+   "Джо Зерулл щедро царапает картинку под старую прокатную копию. Забавнее всего, как серьёзно уборщик относится к защите вверенного ему здания.",
+   "Шутки с внутренностями быстро повторяются. Но в герое, для которого зомби прежде всего чудовищный источник грязи, есть редкая профессиональная гордость."
+  ],
+  "en_p": [
+   "Reinforcements arrive from a group unlikely to be admitted to the anatomy department even sober.",
+   "Joe Zerull scratches up the picture to resemble a battered theatrical print. The best joke is the janitor’s absolute dedication to his building.",
+   "The entrail gags repeat quickly. Still, there’s real professional pride in a hero for whom zombies are above all an appalling source of mess."
+  ]
+ },
+ {
+  "id": "winter-krampus-the-reckoning-2015",
+  "ru": "Крампус. Расплата",
+  "en": "Krampus: The Reckoning",
+  "year": 2015,
+  "dir_ru": "Роберт Конуэй",
+  "dir_en": "Robert Conway",
+  "poster": "winter-krampus-the-reckoning-2015-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 192,
+  "r": 2,
+  "g": 3,
+  "gn": [
+   "supernatural",
+   "creature"
+  ],
+  "tags_ru": "Мистика, Монстры, Рождество",
+  "tags_en": "Supernatural, Creature, Christmas",
+  "related": [
+   "winter-krampus-unleashed-2016",
+   "winter-mother-krampus-2017",
+   "winter-a-christmas-horror-story-2015"
+  ],
+  "dek_ru": "У маленькой Зои есть друг, которого взрослым лучше не сердить.",
+  "dek_en": "Little Zoe has a friend the grown-ups would do well to leave alone.",
+  "ru_p": [
+   "Пока полиция разбирается с чередой странных смертей, девочка возится с куклами. В её представлении Крампус очень хорошо умеет наказывать обидчиков.",
+   "Роберт Конуэй удачно связывает детское чувство справедливости с жестокостью старой легенды. Молчание Зои внушает больше тревоги, чем допросы.",
+   "Цифрового демона слишком часто выводят на свет. Вихрь подозрений вокруг девочки куда убедительнее."
+  ],
+  "en_p": [
+   "As police investigate strange deaths the girl plays with dolls. In her experience Krampus is very good at punishing people who hurt her.",
+   "Robert Conway draws an interesting line between a child’s sense of fairness and the brutality of an old legend. Zoe’s silence beats the interrogations for unease.",
+   "The digital demon gets far too much exposure. Suspicion swirling around the girl is much more persuasive."
+  ]
+ },
+ {
+  "id": "winter-krampus-unleashed-2016",
+  "ru": "Крампус на свободе",
+  "en": "Krampus Unleashed",
+  "year": 2016,
+  "dir_ru": "Роберт Конуэй",
+  "dir_en": "Robert Conway",
+  "poster": "winter-krampus-unleashed-2016-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 218,
+  "r": 2.5,
+  "g": 3,
+  "gn": [
+   "creature",
+   "gore"
+  ],
+  "tags_ru": "Монстры, Кровавый хоррор, Рождество",
+  "tags_en": "Creature, Gore, Christmas",
+  "related": [
+   "winter-krampus-the-reckoning-2015",
+   "winter-mother-krampus-2017",
+   "wd17651417"
+  ],
+  "dek_ru": "Вместе с кладом на Диком Западе откопали кое-что из европейских сказок.",
+  "dek_en": "Treasure hunters in the American West dig up a piece of European folklore.",
+  "ru_p": [
+   "История о старом тайнике позволяет выпустить Крампуса на просторы Аризоны. Местная семейная встреча быстро обеспечивает его работой.",
+   "Роберт Конуэй во второй раз берётся за легенду. Теперь рогатый зверь выглядит достаточно тяжёлым, чтобы проломить дверь без помощи магии.",
+   "В ожидании каждой новой атаки приходится долго слушать родственников. Пустынные пейзажи в этом рождественском кино куда выразительнее разговоров."
+  ],
+  "en_p": [
+   "An old cache provides a way to let Krampus loose in Arizona. A family gathering soon keeps him busy.",
+   "Robert Conway returns to the legend with a horned beast that looks heavy enough to break down a door without resorting to magic.",
+   "The relatives have a great deal to say between attacks. The desert landscapes make a more eloquent case for this unlikely setting."
+  ]
+ },
+ {
+  "id": "winter-mother-krampus-2017",
+  "ru": "Мать Крампус",
+  "en": "Mother Krampus",
+  "year": 2017,
+  "dir_ru": "Джеймс Класс",
+  "dir_en": "James Klass",
+  "poster": "winter-mother-krampus-2017-archive.webp",
+  "country": {
+   "ru": "Великобритания",
+   "en": "United Kingdom"
+  },
+  "tone": "teal",
+  "h": 341,
+  "r": 2.5,
+  "g": 3,
+  "gn": [
+   "supernatural"
+  ],
+  "tags_ru": "Мистика, Рождество",
+  "tags_en": "Supernatural, Christmas",
+  "related": [
+   "winter-krampus-the-reckoning-2015",
+   "x2018",
+   "wd2583583"
+  ],
+  "dek_ru": "В деревне снова исчезают дети. Взрослые помнят, чем закончились прошлые поиски.",
+  "dek_en": "Children are disappearing again. The adults remember how the last search ended.",
+  "ru_p": [
+   "За названием прячется фрау Перхта, зимняя гостья с собственным списком провинившихся. Ей предстоит взыскать очень старый долг.",
+   "Сильнее всего работает деревенское молчание. По тому, как соседи обходят неудобную тему, сразу чувствуешь масштаб общей вины.",
+   "Сценарий слишком охотно объясняет происхождение проклятия. Фигура с корзиной среди сугробов обходится без пояснений."
+  ],
+  "en_p": [
+   "Behind the title lurks Frau Perchta, a winter visitor with a list of offenders all her own. An old debt has come due.",
+   "The village silence works best. The neighbours’ elaborate evasions give a good measure of their shared guilt.",
+   "The script is too eager to explain the curse. A figure with a basket among the snowdrifts needs little introduction."
+  ]
+ },
+ {
+  "id": "winter-i-trapped-the-devil-2019",
+  "ru": "Я поймал дьявола",
+  "en": "I Trapped the Devil",
+  "year": 2019,
+  "dir_ru": "Джош Лобо",
+  "dir_en": "Josh Lobo",
+  "poster": "winter-i-trapped-the-devil-2019-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 356,
+  "r": 4,
+  "g": 2,
+  "gn": [
+   "supernatural",
+   "thriller"
+  ],
+  "tags_ru": "Мистика, Триллер, Рождество",
+  "tags_en": "Supernatural, Thriller, Christmas",
+  "related": [
+   "winter-the-apology-2022",
+   "winter-await-further-instructions-2018",
+   "hellhouse"
+  ],
+  "dek_ru": "Стив утверждает, что запер в подвале дьявола. Оттуда просят о помощи.",
+  "dek_en": "Steve says he locked the devil in the basement. Someone down there is asking for help.",
+  "ru_p": [
+   "Брат с женой приезжают без предупреждения. Теперь им нужно решить, стоит ли открыть дверь, если Стив хоть немного прав.",
+   "Джош Лобо бережёт голос пленника для нужных минут. Каждое слово заставляет по-новому оценить и замок, и человека с ключом.",
+   "Долгие блуждания по дому требуют терпения. Зато редкая экранная дверь внушала столько недоверия с обеих сторон."
+  ],
+  "en_p": [
+   "An unannounced visit leaves Steve’s brother and sister-in-law wondering whether to open the door if there’s even a chance he’s right.",
+   "Josh Lobo saves the prisoner’s voice for just the right moments. Each word changes our opinion of the lock and the man holding the key.",
+   "The house tour takes patience. Few screen doors have inspired such distrust on both sides."
+  ]
+ },
+ {
+  "id": "winter-red-snow-2021",
+  "ru": "Красный снег",
+  "en": "Red Snow",
+  "year": 2021,
+  "dir_ru": "Шон Николс Линч",
+  "dir_en": "Sean Nichols Lynch",
+  "poster": "winter-red-snow-2021-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 24,
+  "r": 3.5,
+  "g": 2,
+  "gn": [
+   "vampire",
+   "comedy"
+  ],
+  "tags_ru": "Вампиры, Комедия, Рождество",
+  "tags_en": "Vampire, Comedy, Christmas",
+  "related": [
+   "x3168",
+   "winter-the-leech-2022",
+   "winter-adult-swim-yule-log-2-branchin-out-2024"
+  ],
+  "dek_ru": "Писательница подбирает раненую летучую мышь. Утром та сможет оценить её роман.",
+  "dek_en": "A writer nurses an injured bat. By morning it can offer feedback on her novel.",
+  "ru_p": [
+   "Оливия пишет о вампирах, и теперь в её гараже поселился специалист по теме. Кормить взыскательного читателя приходится кровью.",
+   "Деннис Сиснерос и Нико Беллами удачно разыгрывают флирт, в котором комплимент рукописи действует лучше гипноза.",
+   "С появлением других кровососов комедия теряет камерное обаяние. Гораздо интереснее, честен ли постоялец хотя бы в литературных вопросах."
+  ],
+  "en_p": [
+   "Olivia writes vampire fiction. Now she has a subject expert in the garage and a demanding reader to feed with blood.",
+   "Dennice Cisneros and Nico Bellamy make a lovely flirtation out of a situation where praise for a manuscript works better than hypnosis.",
+   "More vampires dilute the intimate comedy. The real question is whether the lodger can be trusted at least on literary matters."
+  ]
+ },
+ {
+  "id": "terrifier3",
+  "ru": "Ужасающий 3",
+  "en": "Terrifier 3",
+  "year": 2024,
+  "dir_ru": "Дэмиен Леоне",
+  "dir_en": "Damien Leone",
+  "poster": "terrifier3-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 172,
+  "r": 3.5,
+  "g": 5,
+  "gn": [
+   "slasher",
+   "gore"
+  ],
+  "tags_ru": "Слэшер, Кровавый хоррор, Рождество",
+  "tags_en": "Slasher, Gore, Christmas",
+  "related": [
+   "wd115762254",
+   "wd3072245",
+   "wd115678089"
+  ],
+  "dek_ru": "Сиенна хочет провести праздники с семьёй. Арт уже примеряет красный колпак.",
+  "dek_en": "Sienna wants Christmas with her family. Art is trying on a red hat.",
+  "ru_p": [
+   "В праздничном костюме клоуну особенно легко затеряться среди взрослых, которым разрешено вести себя по-детски.",
+   "Дэвид Ховард Торнтон устраивает в баре мастер-класс по пантомиме. Даже когда ясно, чем кончится знакомство, хочется увидеть следующий жест.",
+   "Дэмиен Леоне изобретательно работает с гримом и испытывает терпение длительностью расправ. Лорен Лавера возвращает происходящему цену человеческой боли."
+  ],
+  "en_p": [
+   "The costume gives Art perfect cover among adults with seasonal permission to behave like children.",
+   "David Howard Thornton delivers a masterclass in mime at the bar. Even when the outcome is obvious you want to see his next gesture.",
+   "Damien Leone’s effects are inventive and his set pieces punishingly long. Lauren LaVera brings the human cost of the spectacle back into focus."
+  ]
+ },
+ {
+  "id": "x3110",
+  "ru": "Чёрное Рождество",
+  "en": "Black Christmas",
+  "year": 2006,
+  "dir_ru": "Глен Морган",
+  "dir_en": "Glen Morgan",
+  "poster": "x3110-archive.webp",
+  "country": {
+   "ru": "Канада, США",
+   "en": "Canada, United States"
+  },
+  "tone": "red",
+  "h": 192,
+  "r": 3,
+  "g": 4,
+  "gn": [
+   "slasher",
+   "gore"
+  ],
+  "tags_ru": "Слэшер, Кровавый хоррор, Рождество",
+  "tags_en": "Slasher, Gore, Christmas",
+  "related": [
+   "blackxmas",
+   "wd64760036",
+   "wd125548682"
+  ],
+  "dek_ru": "Сёстры из студенческого общества получают звонок из собственного дома.",
+  "dek_en": "The sorority sisters get a call from inside their own house.",
+  "ru_p": [
+   "Глен Морган открывает двери в прошлое Билли, оставленные запертыми в фильме 1974 года. За ними обнаруживается на редкость скверная семейная история.",
+   "Иллюминация превращает каждую комнату в яркую ловушку. Отражения в игрушках приходится разглядывать с особым вниманием.",
+   "Чем подробнее становится биография убийцы, тем слабее действует голос в трубке. У цветного кошмара Моргана свои достоинства, прежде всего зрительные."
+  ],
+  "en_p": [
+   "Glen Morgan opens doors into Billy’s past that the 1974 film left locked. A spectacularly awful family history waits behind them.",
+   "Christmas lights turn every room into a bright trap. Reflections in ornaments demand particularly close inspection.",
+   "Every new biographical detail takes something away from the voice on the line. The pleasures of Morgan’s candy-coloured nightmare are mostly visual."
+  ]
+ },
+ {
+  "id": "wd64760036",
+  "ru": "Чёрное Рождество",
+  "en": "Black Christmas",
+  "year": 2019,
+  "dir_ru": "София Такал",
+  "dir_en": "Sophia Takal",
+  "poster": "wd64760036-archive.webp",
+  "country": {
+   "ru": "США, Новая Зеландия",
+   "en": "United States, New Zealand"
+  },
+  "tone": "red",
+  "h": 218,
+  "r": 3,
+  "g": 2,
+  "gn": [
+   "slasher",
+   "supernatural"
+  ],
+  "tags_ru": "Слэшер, Мистика, Рождество",
+  "tags_en": "Slasher, Supernatural, Christmas",
+  "related": [
+   "blackxmas",
+   "x3110",
+   "wd121464794"
+  ],
+  "dek_ru": "Перед каникулами студентки ставят номер, который очень не понравится местному братству.",
+  "dek_en": "A holiday performance gives a campus fraternity something to be angry about.",
+  "ru_p": [
+   "София Такал сохраняет заснеженный кампус и меняет правила угрозы. Зловещие сообщения теперь могут прийти сразу нескольким девушкам.",
+   "Лучшие сцены происходят между подругами. У Имоджен Путс особенно точно получается сыграть усталость от необходимости всякий раз заново объяснять свой страх.",
+   "Финальный поворот в сторону оккультизма слишком просто разрешает спор, который в начале фильма казался таким жизненным."
+  ],
+  "en_p": [
+   "Sophia Takal keeps the snowy campus and changes the threat. Ominous messages can reach several women at once.",
+   "The friends are the heart of this version. Imogen Poots captures the exhaustion of having to explain her fear from scratch every single time.",
+   "A late turn towards the occult supplies an overly tidy answer to a painfully recognisable conflict."
+  ]
+ },
+ {
+  "id": "wd115762254",
+  "ru": "Кровавое Рождество",
+  "en": "Christmas Bloody Christmas",
+  "year": 2022,
+  "dir_ru": "Джо Бегос",
+  "dir_en": "Joe Begos",
+  "poster": "wd115762254-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 341,
+  "r": 4,
+  "g": 4,
+  "gn": [
+   "slasher",
+   "scifi"
+  ],
+  "tags_ru": "Слэшер, Фантастика, Рождество",
+  "tags_en": "Slasher, Scifi, Christmas",
+  "related": [
+   "terrifier3",
+   "wd3072245",
+   "wd129039"
+  ],
+  "dek_ru": "Робот из витрины магазина игрушек возвращается к заводским настройкам.",
+  "dek_en": "A toy store Santa robot reverts to its factory settings.",
+  "ru_p": [
+   "Владелица музыкального магазина и её коллега спорят о пластинках и хоррорах. Через дорогу тем временем просыпается военная начинка Санты.",
+   "Джо Бегос снимает на шестнадцатимиллиметровую плёнку. Розовый свет в зерне кадра буквально кипит, а топор с первого удара задаёт музыке ритм.",
+   "К финалу железяка утомляет своей живучестью. Зато разговоры героев хочется было бы послушать ещё с час."
+  ],
+  "en_p": [
+   "A record shop owner and her colleague argue about music and horror movies. Across the street Santa’s military hardware is coming back online.",
+   "Joe Begos shoots on 16mm. Pink light boils in the grain and the first swing of the axe sets the beat.",
+   "The machine wears out its welcome with one comeback too many. The pair in the record store could have talked for another hour."
+  ]
+ },
+ {
+  "id": "wd1254001",
+  "ru": "Рождественское зло",
+  "en": "Christmas Evil",
+  "year": 1980,
+  "dir_ru": "Льюис Джексон",
+  "dir_en": "Lewis Jackson",
+  "poster": "wd1254001-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 356,
+  "r": 4,
+  "g": 2,
+  "gn": [
+   "thriller",
+   "slasher"
+  ],
+  "tags_ru": "Триллер, Слэшер, Рождество",
+  "tags_en": "Thriller, Slasher, Christmas",
+  "related": [
+   "winter-deadly-games-1989",
+   "x3023",
+   "wd134386480"
+  ],
+  "dek_ru": "Гарри работает на фабрике игрушек и ведёт учёт хороших и плохих детей.",
+  "dek_en": "Harry works in a toy factory and keeps a ledger of good and bad children.",
+  "ru_p": [
+   "У Гарри есть борода, костюм и представление о том, каким должен быть добрый волшебник. Труднее всего простить взрослым их равнодушие.",
+   "Брэндон Мэггарт играет подготовку к празднику с робкой сосредоточенностью человека, которому наконец доверили важное дело.",
+   "Оттого момент, когда окружающие начинают смеяться, почти невыносим. А последнее путешествие фургона вполне могло привидеться самому Гарри."
+  ],
+  "en_p": [
+   "Harry has a beard, a suit and a precise idea of what a benevolent Santa ought to do. Adult indifference is the one sin he struggles to forgive.",
+   "Brandon Maggart prepares for Christmas with the shy concentration of someone finally entrusted with an important job.",
+   "That makes the laughter of strangers almost unbearable. The van’s final journey could have come straight out of Harry’s dreams."
+  ]
+ },
+ {
+  "id": "x3023",
+  "ru": "Не открывай до Рождества",
+  "en": "Don’t Open ‘Til Christmas",
+  "year": 1984,
+  "dir_ru": "Эдмунд Пурдом",
+  "dir_en": "Edmund Purdom",
+  "poster": "x3023-archive.webp",
+  "country": {
+   "ru": "Великобритания",
+   "en": "United Kingdom"
+  },
+  "tone": "red",
+  "h": 24,
+  "r": 2.5,
+  "g": 4,
+  "gn": [
+   "slasher",
+   "trash"
+  ],
+  "tags_ru": "Слэшер, Трэш, Рождество",
+  "tags_en": "Slasher, Trash, Christmas",
+  "related": [
+   "wd1254001",
+   "wd137321660",
+   "winter-christmas-blood-2017"
+  ],
+  "dek_ru": "В Лондоне убивают всех, кто нарядился Сантой.",
+  "dek_en": "Someone is picking off Londoners dressed as Santa.",
+  "ru_p": [
+   "Редкий слэшер, в котором красную шубу с одинаковой вероятностью может надеть любой прохожий. У полиции впереди тяжёлый декабрь.",
+   "Камера увлечённо бродит по ночным увеселительным заведениям. Особенно выразительно смотрятся восковые фигуры в компании живых подозреваемых.",
+   "Расследование петляет до полной потери нити. Зато в качестве прогулки по непарадному Лондону восьмидесятых фильм на удивление ценен."
+  ],
+  "en_p": [
+   "In this unusual slasher almost any passer-by could step into the red suit. The police face a long December.",
+   "The camera takes a keen interest in London nightlife. Wax figures make particularly expressive companions for the living suspects.",
+   "The investigation twists itself into knots. As a tour of the seedier corners of eighties London the film is surprisingly valuable."
+  ]
+ },
+ {
+  "id": "x3092",
+  "ru": "Тихая ночь, кровавая ночь",
+  "en": "Silent Night, Bloody Night",
+  "year": 1972,
+  "dir_ru": "Теодор Гершуни",
+  "dir_en": "Theodore Gershuny",
+  "poster": "x3092-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 172,
+  "r": 3.5,
+  "g": 2,
+  "gn": [
+   "slasher",
+   "thriller"
+  ],
+  "tags_ru": "Слэшер, Триллер, Рождество",
+  "tags_en": "Slasher, Thriller, Christmas",
+  "related": [
+   "wd20649221",
+   "wd5889042",
+   "x2757"
+  ],
+  "dek_ru": "В канун Рождества наследник решает продать дурно прославившийся дом.",
+  "dek_en": "On Christmas Eve an heir decides to sell a house with a terrible reputation.",
+  "ru_p": [
+   "Горожане слишком охотно готовы выкупить особняк. С возвращением человека из прошлого у них появляется новый повод держаться вместе.",
+   "Теодор Гершуни даёт телефонному голосу и старым дневникам вести рассказ по очереди. Иногда кажется, что плёнка сама заражена чужими воспоминаниями.",
+   "Особенно тревожен уход в сепию. Несколько минут семейной хроники портят праздник надёжнее дежурного топора."
+  ],
+  "en_p": [
+   "The townspeople seem awfully eager to buy the mansion. A visitor from the past gives them another reason to close ranks.",
+   "Theodore Gershuny lets a voice on the phone and old diaries take turns telling the story. The film itself seems infected with memories.",
+   "The shift to sepia is especially unsettling. A few minutes of family history ruin Christmas more effectively than any axe."
+  ]
+ },
+ {
+  "id": "wd2532172",
+  "ru": "Тихая ночь, смертельная ночь 2",
+  "en": "Silent Night, Deadly Night Part 2",
+  "year": 1987,
+  "dir_ru": "Ли Хэрри",
+  "dir_en": "Lee Harry",
+  "poster": "wd2532172-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 192,
+  "r": 2.5,
+  "g": 3,
+  "gn": [
+   "slasher",
+   "comedy"
+  ],
+  "tags_ru": "Слэшер, Комедия, Рождество",
+  "tags_en": "Slasher, Comedy, Christmas",
+  "related": [
+   "x3095",
+   "wd134386480",
+   "wd1254001"
+  ],
+  "dek_ru": "Рики рассказывает психиатру о старшем брате и собственных преступлениях.",
+  "dek_en": "Ricky tells a psychiatrist about his older brother and his own crimes.",
+  "ru_p": [
+   "Тому, кто только что посмотрел первую часть, придётся пережить значительную её долю ещё раз. Память у рассказчика поразительно кинематографическая.",
+   "Когда Эрик Фриман наконец получает улицу в полное распоряжение, начинается другой фильм. Даже брови актёра живут по законам немой комедии.",
+   "Сцена с мусорным баком знаменита заслуженно. Ради неё стоит хотя бы заглянуть во вторую половину."
+  ],
+  "en_p": [
+   "Anyone fresh from the first film will sit through much of it again. The narrator has an extraordinarily cinematic memory.",
+   "Once Eric Freeman gets a suburban street to himself a different movie begins. Even his eyebrows obey the rules of silent comedy.",
+   "The garbage day scene deserves its fame. It’s worth at least dropping in for the second half."
+  ]
+ },
+ {
+  "id": "x3095",
+  "ru": "Тихая ночь, смертоносная ночь-3. Смотри в оба!",
+  "en": "Silent Night, Deadly Night-3. Better Watch Out!",
+  "year": 1989,
+  "dir_ru": "Монте Хеллман",
+  "dir_en": "Monte Hellman",
+  "poster": "x3095-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 218,
+  "r": 3,
+  "g": 2,
+  "gn": [
+   "slasher",
+   "supernatural"
+  ],
+  "tags_ru": "Слэшер, Мистика, Рождество",
+  "tags_en": "Slasher, Supernatural, Christmas",
+  "related": [
+   "wd2532172",
+   "x3096",
+   "wd134386480"
+  ],
+  "dek_ru": "Слепая девушка видит во сне то, что происходит в голове Рики.",
+  "dek_en": "A blind woman dreams her way into Ricky’s mind.",
+  "ru_p": [
+   "После больничного эксперимента Лора едет к бабушке. У её неожиданного попутчика на голове красуется прозрачный колпак.",
+   "Монте Хеллман с невозмутимым видом растягивает нелепую погоню до размеров задумчивого дорожного кино. Билл Мозли пугает почти полным отсутствием реакции.",
+   "Ждать привычного слэшерного ритма бесполезно. Здесь даже рождественское приветствие звучит как обращение с того света."
+  ],
+  "en_p": [
+   "After a hospital experiment Laura goes to visit her grandmother. An unexpected fellow traveller sports a transparent dome on his head.",
+   "Monte Hellman stretches a ridiculous pursuit into a curiously reflective road movie. Bill Moseley’s near absence of reaction is unnerving.",
+   "Forget the usual slasher tempo. Even a Christmas greeting sounds like a message from beyond the grave."
+  ]
+ },
+ {
+  "id": "x3096",
+  "ru": "Тихая ночь, смертоносная ночь-4. Посвящение",
+  "en": "Silent Night, Deadly Night-4. Initiation",
+  "year": 1990,
+  "dir_ru": "Брайан Юзна",
+  "dir_en": "Brian Yuzna",
+  "poster": "x3096-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 341,
+  "r": 3.5,
+  "g": 4,
+  "gn": [
+   "body",
+   "supernatural"
+  ],
+  "tags_ru": "Боди-хоррор, Мистика, Рождество",
+  "tags_en": "Body, Supernatural, Christmas",
+  "related": [
+   "x3095",
+   "x3097",
+   "winter-a-creature-was-stirring-2023"
+  ],
+  "dek_ru": "Журналистка расследует случай самовозгорания в Лос-Анджелесе.",
+  "dek_en": "A reporter investigates an apparent case of spontaneous combustion in Los Angeles.",
+  "ru_p": [
+   "След приводит Ким в книжный магазин. Его хозяйка окружает девушку заботой, которой та тщетно добивается от коллег.",
+   "Брайан Юзна находит самый неприятный способ показать, каково это, когда кто-то решает переделать твоё тело. У эффектов Скриминга Мэда Джорджа своя влажная жизнь.",
+   "Связь с предыдущими частями почти испарилась. Для зрителя с крепким желудком это одна из самых любопытных вольностей серии."
+  ],
+  "en_p": [
+   "The trail leads Kim to a bookshop. Its owner gives her the attention she has tried in vain to get from her colleagues.",
+   "Brian Yuzna finds a particularly unpleasant way of showing what it means to have someone redesign your body. Screaming Mad George’s effects have a damp life of their own.",
+   "Continuity has all but evaporated. For strong stomachs this is one of the series’ most rewarding detours."
+  ]
+ },
+ {
+  "id": "x3097",
+  "ru": "Тихая ночь, смертоносная ночь-5. Кукольный мастер",
+  "en": "Silent Night, Deadly Night-5. The Toy Maker",
+  "year": 1992,
+  "dir_ru": "Мартин Китроссер",
+  "dir_en": "Martin Kitrosser",
+  "poster": "x3097-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 356,
+  "r": 3,
+  "g": 3,
+  "gn": [
+   "slasher",
+   "creature"
+  ],
+  "tags_ru": "Слэшер, Монстры, Рождество",
+  "tags_en": "Slasher, Creature, Christmas",
+  "related": [
+   "x3096",
+   "wd129039",
+   "wd107191803"
+  ],
+  "dek_ru": "Подарок у двери оставляет мальчика единственным свидетелем странной гибели.",
+  "dek_en": "A present left at the door makes a boy the only witness to a bizarre death.",
+  "ru_p": [
+   "С тех пор Дерек отказывается говорить. В местной лавке игрушек тем временем хватает вещей, которым хочется двигаться самостоятельно.",
+   "Микки Руни играет мастера с такой вспыльчивостью, что на его сына Пино поначалу почти не обращаешь внимания.",
+   "Финальный парад игрушек изобретателен. Ещё интереснее смотреть, как из заурядной праздничной расправы проступает очень кривая версия сказки о Пиноккио."
+  ],
+  "en_p": [
+   "Derek has stopped speaking. Meanwhile the local toy shop has plenty of stock eager to move under its own power.",
+   "Mickey Rooney gives the toymaker such a temper that it takes a while to pay attention to his son Pino.",
+   "The final toy parade is inventive. Even better is the gradual emergence of a deeply crooked Pinocchio story from a holiday killing spree."
+  ]
+ },
+ {
+  "id": "wd3072245",
+  "ru": "Безмолвная ночь",
+  "en": "Silent Night",
+  "year": 2012,
+  "dir_ru": "Стивен С. Миллер",
+  "dir_en": "Steven C. Miller",
+  "poster": "wd3072245-archive.webp",
+  "country": {
+   "ru": "Канада, США",
+   "en": "Canada, United States"
+  },
+  "tone": "red",
+  "h": 24,
+  "r": 3,
+  "g": 4,
+  "gn": [
+   "slasher",
+   "gore"
+  ],
+  "tags_ru": "Слэшер, Кровавый хоррор, Рождество",
+  "tags_en": "Slasher, Gore, Christmas",
+  "related": [
+   "wd115762254",
+   "x3023",
+   "wd134386480"
+  ],
+  "dek_ru": "Среди участников парада затерялся Санта с настоящим оружием.",
+  "dek_en": "One Santa at the parade has brought real weapons.",
+  "ru_p": [
+   "Помощнице шерифа поручено отличить убийцу от целой толпы бородачей. Для местных жителей переодевание перестало быть безобидной традицией.",
+   "Стивен Миллер собирает особенно злобный набор праздничных расправ. Белая маска при свете огнемёта выглядит почти фарфоровой.",
+   "Малкольм Макдауэлл охотно перетягивает внимание на себя. Зато спокойная деловитость Джейми Кинг помогает поверить, что кто-то здесь действительно расследует дело."
+  ],
+  "en_p": [
+   "A deputy has to pick a killer out of a crowd of bearded men. Dressing up has ceased to be an innocent local tradition.",
+   "Steven Miller assembles a particularly mean selection of holiday kills. In the light of a flamethrower the white mask looks almost porcelain.",
+   "Malcolm McDowell steals every scene he can. Jaime King’s quiet competence suggests somebody is actually investigating the case."
+  ]
+ },
+ {
+  "id": "wd134386480",
+  "ru": "Тихая ночь, смертельная ночь",
+  "en": "Silent Night, Deadly Night",
+  "year": 2025,
+  "dir_ru": "Майк П. Нельсон",
+  "dir_en": "Mike P. Nelson",
+  "poster": "wd134386480-archive.webp",
+  "country": {
+   "ru": "Канада, США",
+   "en": "Canada, United States"
+  },
+  "tone": "red",
+  "h": 172,
+  "r": 3.5,
+  "g": 4,
+  "gn": [
+   "slasher",
+   "supernatural"
+  ],
+  "tags_ru": "Слэшер, Мистика, Рождество",
+  "tags_en": "Slasher, Supernatural, Christmas",
+  "related": [
+   "wd2532172",
+   "wd1254001",
+   "wd3072245"
+  ],
+  "dek_ru": "В новой версии истории Билли у его праздничной миссии появился голос.",
+  "dek_en": "In this retelling of Billy’s story his Christmas mission has a voice.",
+  "ru_p": [
+   "Убийство родителей оставило Билли с очень личным пониманием того, кто заслуживает наказания. Знакомство с Пэм ставит под вопрос привычный распорядок декабря.",
+   "Майк П. Нельсон охотно задерживается на неловких попытках героя устроить личную жизнь. Роэн Кэмпбелл играет застенчивость без тени пародии.",
+   "У новых правил слишком много пояснений. Куда интереснее следить за тем, сколько правды Билли рискнёт сказать на свидании."
+  ],
+  "en_p": [
+   "His parents’ murder left Billy with a very personal idea of who deserves punishment. Meeting Pam disrupts his December routine.",
+   "Mike P. Nelson lingers over Billy’s awkward attempts at romance. Rohan Campbell plays the shyness without a trace of parody.",
+   "The new rules come with too much explanation. The better suspense lies in how much truth Billy will risk telling on a date."
+  ]
+ },
+ {
+  "id": "x2971",
+  "ru": "Всем спокойной ночи",
+  "en": "To All A Good Night",
+  "year": 1980,
+  "dir_ru": "Дэвид Хесс",
+  "dir_en": "David Hess",
+  "poster": "x2971-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 192,
+  "r": 2.5,
+  "g": 3,
+  "gn": [
+   "slasher"
+  ],
+  "tags_ru": "Слэшер, Рождество",
+  "tags_en": "Slasher, Christmas",
+  "related": [
+   "wd121464794",
+   "x2757",
+   "wd125548682"
+  ],
+  "dek_ru": "На каникулы в пансионе осталась горстка девушек. Их гости добираются на самолёте.",
+  "dek_en": "A handful of girls stay at boarding school over the break. Their guests arrive by plane.",
+  "ru_p": [
+   "Давняя гибель ученицы вспоминается как раз тогда, когда праздник выходит из-под контроля. В красном костюме по территории уже ходит незнакомец.",
+   "Дэвид Хесс в режиссёрском кресле больше увлечён тем, откуда появится очередной Санта, чем географией самого пансиона.",
+   "В темноте легко потерять нить. Зато поклонникам ранних слэшеров любопытно увидеть, как жанр ещё нащупывает будущие правила."
+  ],
+  "en_p": [
+   "A pupil’s death comes back to haunt the party just as a stranger in red starts roaming the grounds.",
+   "Director David Hess is much more interested in where Santa might pop up than in establishing the layout of the school.",
+   "It’s easy to lose the thread in the dark. Early slasher enthusiasts can watch the genre feeling its way towards a future rulebook."
+  ]
+ },
+ {
+  "id": "x2757",
+  "ru": "Дом, где падает кровь",
+  "en": "The Dorm That Dripped Blood",
+  "year": 1982,
+  "dir_ru": "Джеффри Оброу, Стивен Карпентер",
+  "dir_en": "Jeffrey Obrow, Stephen Carpenter",
+  "poster": "x2757-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 218,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "slasher"
+  ],
+  "tags_ru": "Слэшер, Рождество",
+  "tags_en": "Slasher, Christmas",
+  "related": [
+   "x2971",
+   "x3092",
+   "wd1107829"
+  ],
+  "dek_ru": "Старое общежитие готовят к сносу. Студентам поручили вынести всё ценное.",
+  "dek_en": "An old dorm is due for demolition. Students stay behind to salvage anything useful.",
+  "ru_p": [
+   "Работы столько, что компания разбредается по этажам. Каждый брошенный на стройке инструмент теперь выглядит как обещание неприятностей.",
+   "Авторы хорошо знают акустику пустого здания. Стоит замолчать голосам в соседней комнате, и сразу хочется проверить, куда делись товарищи.",
+   "У скромного фильма хватает неловких реплик, но его мрачная последняя шутка заслуживает места в любой подборке слэшерных финалов."
+  ],
+  "en_p": [
+   "There’s enough work to scatter the group across several floors. Every discarded tool starts to look like a promise of trouble.",
+   "The directors understand the acoustics of an empty building. When the voices next door stop you immediately want to check on the others.",
+   "The dialogue has its awkward moments. The bleak parting joke deserves a place in any collection of slasher endings."
+  ]
+ },
+ {
+  "id": "wd26720471",
+  "ru": "По всему дому",
+  "en": "All Through the House",
+  "year": 2015,
+  "dir_ru": "Тодд Нуньес",
+  "dir_en": "Todd Nunes",
+  "poster": "wd26720471-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 341,
+  "r": 3,
+  "g": 4,
+  "gn": [
+   "slasher",
+   "gore"
+  ],
+  "tags_ru": "Слэшер, Кровавый хоррор, Рождество",
+  "tags_en": "Slasher, Gore, Christmas",
+  "related": [
+   "x3110",
+   "wd3072245",
+   "wd5245639"
+  ],
+  "dek_ru": "Пятнадцать лет назад из этого района пропала девочка. Теперь здесь появился Санта с садовыми ножницами.",
+  "dek_en": "A girl vanished from the neighbourhood fifteen years ago. Now Santa is here with garden shears.",
+  "ru_p": [
+   "Рейчел возвращается домой и всё чаще заглядывает в сторону соседского участка. О старой беде здесь напоминает каждая праздничная декорация.",
+   "Тодд Нуньес любит момент перед ударом. В блеске гирлянд на секунду теряешь лезвия из виду, хотя точно знаешь, что они рядом.",
+   "Разгадка запутана сильнее необходимого. У поклонников практического грима всё равно будет немало поводов нажать на паузу."
+  ],
+  "en_p": [
+   "Rachel comes home and keeps glancing at the neighbouring property. Every decoration seems to commemorate the old tragedy.",
+   "Todd Nunes relishes the moment before a strike. Glittering lights briefly hide the blades even when you know they’re close.",
+   "The solution is needlessly tangled. Fans of practical makeup will still find plenty of reasons to hit pause."
+  ]
+ },
+ {
+  "id": "wd125548682",
+  "ru": "Миссис Клаус",
+  "en": "Mrs. Claus",
+  "year": 2018,
+  "dir_ru": "Трой Эскамилья",
+  "dir_en": "Troy Escamilla",
+  "poster": "wd125548682-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 356,
+  "r": 2.5,
+  "g": 3,
+  "gn": [
+   "slasher"
+  ],
+  "tags_ru": "Слэшер, Рождество",
+  "tags_en": "Slasher, Christmas",
+  "related": [
+   "wd64760036",
+   "x2971",
+   "winter-secret-santa-2015"
+  ],
+  "dek_ru": "Студенческое общество отмечает Рождество в годовщину трагедии.",
+  "dek_en": "A sorority celebrates Christmas on the anniversary of a tragedy.",
+  "ru_p": [
+   "Для Даниэль история сестры делает посвящение особенно тревожным. Кто-то в костюме миссис Клаус явно тоже помнит прошлое дома.",
+   "Трой Эскамилья пользуется тем, как легко ласковая улыбка старушки на маске превращается в оскал. Особенно из другого конца коридора.",
+   "Болтовня на вечеринке отнимает слишком много времени. Знатокам жанра стоит дождаться встреч с Бринке Стивенс и Хелен Уди."
+  ],
+  "en_p": [
+   "Her sister’s history makes joining especially fraught for Danielle. Someone dressed as Mrs Claus remembers the house’s past too.",
+   "Troy Escamilla knows how easily a sweet elderly smile on a mask can become a snarl, especially from across a hallway.",
+   "Party chatter eats up too much time. Genre regulars can look forward to appearances by Brinke Stevens and Helene Udy."
+  ]
+ },
+ {
+  "id": "wd137321660",
+  "ru": "Сатана-Клаус",
+  "en": "Satan Claus",
+  "year": 1996,
+  "dir_ru": "Массимилиано Черки",
+  "dir_en": "Massimiliano Cerchi",
+  "poster": "wd137321660-archive.webp",
+  "country": {
+   "ru": "США, Италия",
+   "en": "United States, Italy"
+  },
+  "tone": "red",
+  "h": 24,
+  "r": 2,
+  "g": 4,
+  "gn": [
+   "slasher",
+   "trash"
+  ],
+  "tags_ru": "Слэшер, Трэш, Рождество",
+  "tags_en": "Slasher, Trash, Christmas",
+  "related": [
+   "x3023",
+   "x1699",
+   "wd7722760"
+  ],
+  "dek_ru": "Праздничному Нью-Йорку грозит Санта с весьма своеобразным вкусом в украшениях.",
+  "dek_en": "A Santa with a singular taste in decorations prowls festive New York.",
+  "ru_p": [
+   "Маньяк запасается частями тел для своей ёлки. Преследователи мечутся по городу, словно пытаются угадать следующий пункт списка покупок.",
+   "Грязноватая видеокартинка придаёт ночным улицам убедительную неприветливость. Случайный прохожий легко сойдёт за подозреваемого.",
+   "В помещениях эта магия исчезает и особенно слышно, как тяжело даются диалоги. Вещь для археологов дешёвого видеохоррора."
+  ],
+  "en_p": [
+   "The killer collects body parts for his tree. Pursuers crisscross the city trying to anticipate the next item on his shopping list.",
+   "Grimy video gives the night streets a convincing hostility. A passing stranger could easily be a suspect.",
+   "Indoors the spell breaks and the strained dialogue becomes painfully audible. One for archaeologists of bargain-bin video horror."
+  ]
+ },
+ {
+  "id": "wd5245639",
+  "ru": "Смертельное Рождество",
+  "en": "Deadly Little Christmas",
+  "year": 2009,
+  "dir_ru": "Новин Шакиба",
+  "dir_en": "Novin Shakiba",
+  "poster": "wd5245639-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 172,
+  "r": 2,
+  "g": 3,
+  "gn": [
+   "slasher",
+   "thriller"
+  ],
+  "tags_ru": "Слэшер, Триллер, Рождество",
+  "tags_en": "Slasher, Thriller, Christmas",
+  "related": [
+   "wd26720471",
+   "wd5889042",
+   "wd2532172"
+  ],
+  "dek_ru": "Семья снова собирается вместе спустя пятнадцать лет после кровавого праздника.",
+  "dek_en": "A family reunites fifteen years after a bloody holiday.",
+  "ru_p": [
+   "Возвращение прошлого начинается с известия о побеге. Домочадцы успели привыкнуть к удобной версии того, кто виноват в старых убийствах.",
+   "Новин Шакиба интереснее всего распоряжается теснотой дома. Здесь невозможно поделиться подозрением, чтобы за дверью не возник кто-нибудь из родных.",
+   "Развязке приходится объяснять слишком многое разом. Короткие сцены семейной неприязни запоминаются лучше самой охоты."
+  ],
+  "en_p": [
+   "News of an escape revives the past. The household has grown comfortable with its version of who committed the old murders.",
+   "Novin Shakiba makes good use of cramped quarters. Try voicing a suspicion without a relative materialising on the other side of a door.",
+   "The ending has far too much explaining to do. Brief flashes of family resentment leave a stronger impression than the hunt."
+  ]
+ },
+ {
+  "id": "wd7722760",
+  "ru": "Рождественская резня",
+  "en": "The Christmas Season Massacre",
+  "year": 2001,
+  "dir_ru": "Джереми Уоллес",
+  "dir_en": "Jeremy Wallace",
+  "poster": "wd7722760-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 192,
+  "r": 2,
+  "g": 4,
+  "gn": [
+   "comedy",
+   "trash"
+  ],
+  "tags_ru": "Комедия, Трэш, Рождество",
+  "tags_en": "Comedy, Trash, Christmas",
+  "related": [
+   "wd584506",
+   "wd137321660",
+   "winter-the-killing-tree-2022"
+  ],
+  "dek_ru": "Вместо привычного Санты на праздник заявляется одноглазый пират.",
+  "dek_en": "An eyepatched pirate crashes Christmas in place of Santa.",
+  "ru_p": [
+   "Старая детская обида разрослась до размеров местной легенды. Взрослые герои ведут себя так, будто школьная перемена всё ещё продолжается.",
+   "Джереми Уоллес превращает каждый выход убийцы в отдельную грубую шутку. Особенно занятно, до чего упорно фильм держится за пиратскую тему.",
+   "Любовь к самодельным эффектам видна сразу. А вот разделять чувство юмора этой компании придётся практически без передышки."
+  ],
+  "en_p": [
+   "A childhood grievance has grown into local legend. The adults still act as though school recess never ended.",
+   "Jeremy Wallace treats each appearance of the killer as a separate dirty joke. The sheer commitment to the pirate theme is impressive.",
+   "The fondness for homemade effects is obvious. You’ll need an equally tireless appetite for this crew’s sense of humour."
+  ]
+ },
+ {
+  "id": "x1699",
+  "ru": "Когти Санты",
+  "en": "Santa Claws",
+  "year": 1996,
+  "dir_ru": "Джон А. Руссо",
+  "dir_en": "John A. Russo",
+  "poster": "x1699-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 218,
+  "r": 2.5,
+  "g": 3,
+  "gn": [
+   "slasher",
+   "trash"
+  ],
+  "tags_ru": "Слэшер, Трэш, Рождество",
+  "tags_en": "Slasher, Trash, Christmas",
+  "related": [
+   "wd137321660",
+   "wd1254001",
+   "x3023"
+  ],
+  "dek_ru": "Звезда фильмов ужасов живёт по соседству с главным поклонником своего таланта.",
+  "dek_en": "A horror actress lives next door to her most devoted admirer.",
+  "ru_p": [
+   "Пока Рейвен разбирается с семейными неприятностями, сосед всё охотнее помогает ей с детьми. Услуги фаната обходятся дороже, чем она думает.",
+   "Джон Руссо хорошо знает мир дешёвых съёмок. Особенно едко выглядит переход от торговли экранными фантазиями к домашнему быту актрисы.",
+   "Затяжные вставки со съёмочной площадки сами эксплуатируют то, что фильм пытается высмеять. У Дебби Рошон достаточно обаяния, чтобы пережить эту иронию."
+  ],
+  "en_p": [
+   "While Raven deals with family trouble her neighbour eagerly helps with the children. His devotion comes at a cost.",
+   "John Russo knows low-budget production well. The cut from selling screen fantasies to the actress’s domestic routine has a sting.",
+   "Extended visits to the set indulge the very appetites the satire targets. Debbie Rochon has enough charm to survive the irony."
+  ]
+ },
+ {
+  "id": "wd20649221",
+  "ru": "Тихая ночь, кровавая ночь. Возвращение домой",
+  "en": "Silent Night, Bloody Night: The Homecoming",
+  "year": 2014,
+  "dir_ru": "Джеймс Пламб",
+  "dir_en": "James Plumb",
+  "poster": "wd20649221-archive.webp",
+  "country": {
+   "ru": "Великобритания",
+   "en": "United Kingdom"
+  },
+  "tone": "red",
+  "h": 341,
+  "r": 2,
+  "g": 3,
+  "gn": [
+   "slasher",
+   "thriller"
+  ],
+  "tags_ru": "Слэшер, Триллер, Рождество",
+  "tags_en": "Slasher, Thriller, Christmas",
+  "related": [
+   "x3092",
+   "x2757",
+   "wd2583583"
+  ],
+  "dek_ru": "Старинный дом снова выставляют на продажу. На этот раз в Уэльсе.",
+  "dek_en": "The old house goes up for sale again, this time in Wales.",
+  "ru_p": [
+   "Джеймс Пламб переносит в валлийскую глушь историю особняка, с которым у слишком многих жителей связаны дурные воспоминания.",
+   "У ремейка есть удачная находка в самом пейзаже. К дому ведут такие пустынные дороги, что визит любого человека выглядит заранее обдуманным.",
+   "В подробностях семейного прошлого легко запутаться. Странного ощущения найденной хроники, которым цепляла картина 1972 года, здесь недостаёт."
+  ],
+  "en_p": [
+   "James Plumb relocates the story of a mansion that features in far too many painful local memories to rural Wales.",
+   "The landscape gives this remake its best asset. The roads are so deserted that every visitor must have made a deliberate decision to come.",
+   "It’s easy to get lost in the family history. The uncanny sense of discovering a buried record that distinguished the 1972 film is missed."
+  ]
+ },
+ {
+  "id": "winter-while-she-was-out-2008",
+  "ru": "Пока её не было",
+  "en": "While She Was Out",
+  "year": 2008,
+  "dir_ru": "Сьюзен Монтфорд",
+  "dir_en": "Susan Montford",
+  "poster": "winter-while-she-was-out-2008-archive.webp",
+  "country": {
+   "ru": "США, Канада, Германия",
+   "en": "United States, Canada, Germany"
+  },
+  "tone": "teal",
+  "h": 356,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "thriller"
+  ],
+  "tags_ru": "Триллер, Рождество",
+  "tags_en": "Thriller, Christmas",
+  "related": [
+   "wd35547853",
+   "winter-cold-meat-2023",
+   "winter-deadly-games-1989"
+  ],
+  "dek_ru": "Делла оставляет записку на чужой машине. Безобидное замечание оборачивается ночной погоней.",
+  "dek_en": "Della leaves a note on a stranger’s car. A complaint about parking turns into a nightlong pursuit.",
+  "ru_p": [
+   "Из торгового центра героиня Ким Бейсингер попадает в лес. С собой у неё ящик инструментов и многолетняя привычка угадывать настроение агрессивного мужчины.",
+   "Сьюзен Монтфорд даёт почувствовать вес каждой вещи, которую Делле приходится тащить на бегу. Особенно дорого обходится короткая остановка.",
+   "Преследователи быстро становятся взаимозаменяемыми. Зато перемена в походке самой Деллы стоит целого монолога."
+  ],
+  "en_p": [
+   "Kim Basinger’s Della flees the mall for the woods with a toolbox and years of practice reading the moods of an angry man.",
+   "Susan Montford makes us feel the weight of everything Della carries at a run. Even a short stop comes at a price.",
+   "The pursuers soon blur together. The change in Della’s walk alone is worth a whole speech."
+  ]
+ },
+ {
+  "id": "winter-secret-santa-2015",
+  "ru": "Тайный Санта",
+  "en": "Secret Santa",
+  "year": 2015,
+  "dir_ru": "Майк Макмарран",
+  "dir_en": "Mike McMurran",
+  "poster": "winter-secret-santa-2015-archive.webp",
+  "country": {
+   "ru": "Канада",
+   "en": "Canada"
+  },
+  "tone": "red",
+  "h": 24,
+  "r": 3,
+  "g": 3,
+  "gn": [
+   "slasher",
+   "comedy"
+  ],
+  "tags_ru": "Слэшер, Комедия, Рождество",
+  "tags_en": "Slasher, Comedy, Christmas",
+  "related": [
+   "wd125548682",
+   "winter-secret-santa-2018",
+   "winter-all-the-creatures-were-stirring-2018"
+  ],
+  "dek_ru": "Студенты получают подарки, подобранные с пугающим знанием их слабостей.",
+  "dek_en": "Students receive presents chosen with an alarming knowledge of their weaknesses.",
+  "ru_p": [
+   "Экзамены позади, и компания устраивает обмен подарками. Довольно быстро становится ясно, для чего именно пригодится содержимое каждой коробки.",
+   "Майк Макмарран любовно имитирует потёртую копию старого слэшера. Угадывать назначение реквизита интереснее, чем личность убийцы.",
+   "Студенческие остроты требуют снисхождения. Зато короткий хронометраж позволяет розыгрышу закончиться вовремя."
+  ],
+  "en_p": [
+   "Exams over, a group of friends arrange a gift exchange. The purpose of each item in those boxes soon becomes horribly clear.",
+   "Mike McMurran lovingly imitates a worn print of an old slasher. Guessing how the props will be used beats guessing the killer.",
+   "The undergraduate jokes require indulgence. A short running time at least lets the prank end on cue."
+  ]
+ },
+ {
+  "id": "winter-good-tidings-2016",
+  "ru": "Добрые вести",
+  "en": "Good Tidings",
+  "year": 2016,
+  "dir_ru": "Стюарт У. Бедфорд",
+  "dir_en": "Stuart W. Bedford",
+  "poster": "winter-good-tidings-2016-archive.webp",
+  "country": {
+   "ru": "Великобритания",
+   "en": "United Kingdom"
+  },
+  "tone": "red",
+  "h": 172,
+  "r": 3,
+  "g": 4,
+  "gn": [
+   "slasher",
+   "thriller"
+  ],
+  "tags_ru": "Слэшер, Триллер, Рождество",
+  "tags_en": "Slasher, Thriller, Christmas",
+  "related": [
+   "winter-the-nights-before-christmas-2020",
+   "winter-christmas-blood-2017",
+   "wd3072245"
+  ],
+  "dek_ru": "Трое в костюмах Санты врываются в заброшенное здание суда.",
+  "dek_en": "Three men dressed as Santa invade a disused courthouse.",
+  "ru_p": [
+   "В здании устроили ночлег бездомные. Среди них оказывается бывший военный, который лучше захватчиков знает все выходы.",
+   "У картины есть редкое для праздничного слэшера чувство социальной злости. Здесь людям просто негде больше переждать холод.",
+   "Погони по похожим коридорам начинают сливаться. Маски троицы на фоне выцветших стен действуют безотказно до самого конца."
+  ],
+  "en_p": [
+   "The building shelters a homeless community. One resident is a veteran who knows the exits better than the intruders do.",
+   "A rare current of social anger runs through this holiday slasher. Its targets literally have nowhere else to wait out the cold.",
+   "Chases through similar passages blur together. Those three masks against the faded walls keep their menace to the end."
+  ]
+ },
+ {
+  "id": "winter-christmas-blood-2017",
+  "ru": "Рождественская кровь",
+  "en": "Christmas Blood",
+  "year": 2017,
+  "dir_ru": "Рейнерт Киль",
+  "dir_en": "Reinert Kiil",
+  "poster": "winter-christmas-blood-2017-archive.webp",
+  "country": {
+   "ru": "Норвегия",
+   "en": "Norway"
+  },
+  "tone": "red",
+  "h": 192,
+  "r": 3,
+  "g": 4,
+  "gn": [
+   "slasher",
+   "thriller"
+  ],
+  "tags_ru": "Слэшер, Триллер, Рождество",
+  "tags_en": "Slasher, Thriller, Christmas",
+  "related": [
+   "winter-good-tidings-2016",
+   "wd26720471",
+   "wd1107829"
+  ],
+  "dek_ru": "На крайнем севере Норвегии старый список убийцы ещё не исчерпан.",
+  "dek_en": "In northern Norway a killer still has names to cross off his list.",
+  "ru_p": [
+   "Девушки собираются в доме подруги. Параллельно двое сыщиков восстанавливают маршрут человека, который годами убивал под Рождество.",
+   "Рейнерт Киль делает полярную ночь союзницей маньяка. В синем сумраке фигура на улице успевает подойти неприятно близко.",
+   "Расследование и вечеринка слишком долго существуют порознь. Зато их сближение ощущается как затягивание петли."
+  ],
+  "en_p": [
+   "Friends gather at a house while two detectives piece together the movements of a man who has killed at Christmas for years.",
+   "Reinert Kiil makes an accomplice of the polar night. In the blue gloom a figure outside can get uncomfortably close.",
+   "The investigation and the party occupy separate films for too long. When they converge it feels like a noose tightening."
+  ]
+ },
+ {
+  "id": "winter-secret-santa-2018",
+  "ru": "Тайный Санта",
+  "en": "Secret Santa",
+  "year": 2018,
+  "dir_ru": "Адам Маркус",
+  "dir_en": "Adam Marcus",
+  "poster": "winter-secret-santa-2018-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 218,
+  "r": 3.5,
+  "g": 4,
+  "gn": [
+   "comedy",
+   "gore"
+  ],
+  "tags_ru": "Комедия, Кровавый хоррор, Рождество",
+  "tags_en": "Comedy, Gore, Christmas",
+  "related": [
+   "winter-secret-santa-2015",
+   "winter-red-christmas-2016",
+   "winter-silent-night-2021"
+  ],
+  "dek_ru": "Семейный пунш оказался прекрасным средством от хороших манер.",
+  "dek_en": "The family punch turns out to be an excellent cure for good manners.",
+  "ru_p": [
+   "Эйприл пытается собрать близких за одним столом. Что-то в напитке заставляет гостей немедленно озвучить все накопленные за годы претензии.",
+   "Адам Маркус начинает с темпа злой гостиной комедии. Удачнее всего короткий промежуток, когда хамство уже запредельно, а правила застолья ещё в силе.",
+   "Дальше актёры переходят на крик. Кому знакомы подобные праздники, тому и первые полчаса покажутся достаточно страшными."
+  ],
+  "en_p": [
+   "April tries to bring the family together. Something in the drinks persuades the guests to air years of grievances immediately.",
+   "Adam Marcus starts at the pace of a vicious drawing-room comedy. The sweetest stretch comes when civility has collapsed but table etiquette still applies.",
+   "Eventually everybody starts shouting. Anyone familiar with reunions like this may find the first half hour frightening enough."
+  ]
+ },
+ {
+  "id": "winter-the-nights-before-christmas-2020",
+  "ru": "Ночи перед Рождеством",
+  "en": "The Nights Before Christmas",
+  "year": 2020,
+  "dir_ru": "Пол Тантер",
+  "dir_en": "Paul Tanter",
+  "poster": "winter-the-nights-before-christmas-2020-archive.webp",
+  "country": {
+   "ru": "Канада",
+   "en": "Canada"
+  },
+  "tone": "red",
+  "h": 341,
+  "r": 2.5,
+  "g": 4,
+  "gn": [
+   "slasher",
+   "gore"
+  ],
+  "tags_ru": "Слэшер, Кровавый хоррор, Рождество",
+  "tags_en": "Slasher, Gore, Christmas",
+  "related": [
+   "winter-good-tidings-2016",
+   "wd125548682",
+   "winter-christmas-blood-2017"
+  ],
+  "dek_ru": "Рождественские убийцы подобрали парные костюмы и составили список адресов.",
+  "dek_en": "A pair of Christmas killers share a dress code and a list of addresses.",
+  "ru_p": [
+   "Беглецы в образах Санты и его супруги оставляют за собой след, который тянется к психиатрической лечебнице.",
+   "У Пола Тантера особенно удались семейные сценки самих преступников. Забота о партнёре у этой парочки соседствует с полным равнодушием к остальным людям.",
+   "Следователям достались куда более сухие реплики. Оттого возвращения к злодеям ждёшь с несколько неловким нетерпением."
+  ],
+  "en_p": [
+   "Fugitives dressed as Santa and his wife leave a trail leading back to a psychiatric hospital.",
+   "Paul Tanter’s best scenes are little domestic interludes between the killers. Their concern for each other sits alongside complete indifference to everyone else.",
+   "The investigators get much drier dialogue. You end up feeling slightly guilty about how keenly you await the villains’ return."
+  ]
+ },
+ {
+  "id": "winter-the-killing-tree-2022",
+  "ru": "Ёлка-убийца",
+  "en": "The Killing Tree",
+  "year": 2022,
+  "dir_ru": "Рис Фрейк-Уотерфилд",
+  "dir_en": "Rhys Frake-Waterfield",
+  "poster": "winter-the-killing-tree-2022-archive.webp",
+  "country": {
+   "ru": "Великобритания",
+   "en": "United Kingdom"
+  },
+  "tone": "teal",
+  "h": 356,
+  "r": 2.5,
+  "g": 3,
+  "gn": [
+   "comedy",
+   "creature"
+  ],
+  "tags_ru": "Комедия, Монстры, Рождество",
+  "tags_en": "Comedy, Creature, Christmas",
+  "related": [
+   "wd584506",
+   "wd115678089",
+   "winter-adult-swim-yule-log-2-branchin-out-2024"
+  ],
+  "dek_ru": "Вдова пытается воскресить мужа. Его душа вселяется в ёлку.",
+  "dek_en": "A widow tries to resurrect her husband. His soul takes up residence in a Christmas tree.",
+  "ru_p": [
+   "При жизни супруг был серийным убийцей. Обретя ветви, он отправляется на поиски девушки, которой когда-то удалось уцелеть.",
+   "Рис Фрейк-Уотерфилд знает, как смешно выглядит наряженное дерево, когда оно очень торопится по своим делам.",
+   "Вблизи мишура и хвоя смешнее любых реплик. Когда погоня переходит в компьютерную графику, часть нелепого очарования осыпается."
+  ],
+  "en_p": [
+   "The husband was a serial killer in life. Newly equipped with branches, he goes looking for the young woman who survived him.",
+   "Rhys Frake-Waterfield gets good mileage from the sight of a fully decorated tree in a terrible hurry.",
+   "Up close the tinsel and needles are funnier than any dialogue. The digital chases shed some of that ridiculous charm."
+  ]
+ },
+ {
+  "id": "winter-santa-isn-t-real-2023",
+  "ru": "Санты не существует",
+  "en": "Santa Isn't Real",
+  "year": 2023,
+  "dir_ru": "Зак Локк",
+  "dir_en": "Zac Locke",
+  "poster": "winter-santa-isn-t-real-2023-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 24,
+  "r": 2.5,
+  "g": 2,
+  "gn": [
+   "slasher",
+   "supernatural"
+  ],
+  "tags_ru": "Слэшер, Мистика, Рождество",
+  "tags_en": "Slasher, Supernatural, Christmas",
+  "related": [
+   "wd122974345",
+   "wd1254001",
+   "wd125548682"
+  ],
+  "dek_ru": "Спустя год после нападения Никки пытается вспомнить, кто прятался под красным колпаком.",
+  "dek_en": "A year after an attack Nikki tries to remember who wore the red hat.",
+  "ru_p": [
+   "После комы у девушки остались обрывки воспоминаний. Друзья предлагают провести праздники в доме за городом, где можно спокойно прийти в себя.",
+   "Зак Локк подолгу держит лицо героини в кадре. По реакции окружающих трудно решить, чего они боятся больше, Санты или её рассказа.",
+   "Не все провалы в истории удаётся оправдать амнезией. Пожалуй, самыми тревожными остаются эти секунды чужого недоверия."
+  ],
+  "en_p": [
+   "Nikki wakes from a coma with fragments of memory. Friends suggest spending the holidays somewhere quiet in the country.",
+   "Zac Locke holds on her face for long stretches. It’s hard to tell whether the others are more afraid of Santa or of her account of him.",
+   "Amnesia can only excuse so many gaps. The seconds in which nobody quite believes her remain the most unsettling."
+  ]
+ },
+ {
+  "id": "winter-red-christmas-2016",
+  "ru": "Красное Рождество",
+  "en": "Red Christmas",
+  "year": 2016,
+  "dir_ru": "Крэйг Андерсон",
+  "dir_en": "Craig Anderson",
+  "poster": "winter-red-christmas-2016-archive.webp",
+  "country": {
+   "ru": "Австралия",
+   "en": "Australia"
+  },
+  "tone": "red",
+  "h": 172,
+  "r": 3,
+  "g": 4,
+  "gn": [
+   "slasher",
+   "gore"
+  ],
+  "tags_ru": "Слэшер, Кровавый хоррор, Рождество",
+  "tags_en": "Slasher, Gore, Christmas",
+  "related": [
+   "winter-secret-santa-2018",
+   "wd5889042",
+   "sheitan"
+  ],
+  "dek_ru": "В разгар австралийского Рождества незнакомец в бинтах приносит письмо матери семейства.",
+  "dek_en": "In the heat of an Australian Christmas a bandaged stranger brings a letter for the matriarch.",
+  "ru_p": [
+   "Диана рассчитывала в последний раз собрать детей под одной крышей перед продажей дома. У пришельца свои представления о том, кого считать роднёй.",
+   "Ди Уоллес с поразительной скоростью переходит от хозяйской суеты к ярости загнанного зверя. Ей сочувствуешь даже в минуты, когда она явно неправа.",
+   "Спорную тему Крэйг Андерсон порой сводит к провокации. Зато солнечный сад и залитые красным комнаты образуют великолепную ловушку."
+  ],
+  "en_p": [
+   "Diane hopes to gather her children one last time before selling the house. The visitor has ideas of his own about who counts as family.",
+   "Dee Wallace goes from fussing hostess to cornered animal in a heartbeat. She keeps our sympathy even when clearly in the wrong.",
+   "Craig Anderson sometimes settles for provocation on a fraught subject. The sunny garden and red-lit rooms make a magnificent trap."
+  ]
+ },
+ {
+  "id": "wd1107829",
+  "ru": "Остаться в живых 2: Воскрешение",
+  "en": "Cold Prey 2",
+  "year": 2008,
+  "dir_ru": "Матс Штенберг",
+  "dir_en": "Mats Stenberg",
+  "poster": "wd1107829-archive.webp",
+  "country": {
+   "ru": "Норвегия",
+   "en": "Norway"
+  },
+  "tone": "red",
+  "h": 192,
+  "r": 4,
+  "g": 3,
+  "gn": [
+   "slasher"
+  ],
+  "tags_ru": "Слэшер, Горы",
+  "tags_en": "Slasher, Mountains",
+  "related": [
+   "cold-prey-2006",
+   "wd1107833",
+   "x2757"
+  ],
+  "dek_ru": "Яннике добралась до больницы. С гор привезли и остальных.",
+  "dek_en": "Jannicke has made it to hospital. The others have come down from the mountain too.",
+  "ru_p": [
+   "После первой части хочется дать героине хотя бы ночь покоя. Но в этом отделении слишком мало персонала и слишком много пустых коек.",
+   "Матс Стенберг отлично пользуется больничными дверями со стеклом. Опасность видна заранее, а добежать до человека по другую сторону не всегда возможно.",
+   "Ингрид Бульсё Бердал играет страх с примесью злости. Очень скоро уже сам ждёшь, когда Яннике перестанет слушаться врачей."
+  ],
+  "en_p": [
+   "After the first film you want to give Jannicke one night of peace. This ward has too few staff and far too many empty beds.",
+   "Mats Stenberg makes excellent use of glass hospital doors. You can see danger coming without necessarily being able to reach the person behind the pane.",
+   "Ingrid Bolsø Berdal mixes fear with anger. Soon you’re hoping Jannicke will stop taking medical advice."
+  ]
+ },
+ {
+  "id": "wd1107833",
+  "ru": "Остаться в живых 3",
+  "en": "Cold Prey 3",
+  "year": 2010,
+  "dir_ru": "Миккель Бренне Сандемозе",
+  "dir_en": "Mikkel Sandemose",
+  "poster": "wd1107833-archive.webp",
+  "country": {
+   "ru": "Норвегия",
+   "en": "Norway"
+  },
+  "tone": "red",
+  "h": 218,
+  "r": 3,
+  "g": 3,
+  "gn": [
+   "slasher"
+  ],
+  "tags_ru": "Слэшер, Горы",
+  "tags_en": "Slasher, Mountains",
+  "related": [
+   "cold-prey-2006",
+   "wd1107829",
+   "x1886"
+  ],
+  "dek_ru": "Приквел возвращает нас в Йотунхеймен задолго до первой встречи с Яннике.",
+  "dek_en": "The prequel takes us back to Jotunheimen long before we meet Jannicke.",
+  "ru_p": [
+   "Друзья решают провести выходные в горах. Заброшенная гостиница вызывает достаточно дурных предчувствий, чтобы поискать ночлег на свежем воздухе.",
+   "В лесу охотничьи приспособления куда опаснее запертых дверей. Камера всё время вынуждает смотреть под ноги.",
+   "Рассказ о прошлом убийцы лишает его доли загадочности. Зато осенние склоны дают серии красивую и неожиданную передышку от снега."
+  ],
+  "en_p": [
+   "Friends plan a mountain weekend. An abandoned hotel gives them enough misgivings to try sleeping in the open.",
+   "In the woods hunting equipment proves considerably more dangerous than locked doors. The camera keeps drawing our eyes down to the ground.",
+   "The killer loses some mystery as his history comes out. The autumn slopes give the series a beautiful, unexpected break from snow."
+  ]
+ },
+ {
+  "id": "wd15733825",
+  "ru": "Операция «Мёртвый снег» 2",
+  "en": "Dead Snow: Red vs. Dead",
+  "year": 2014,
+  "dir_ru": "Томми Виркола",
+  "dir_en": "Tommy Wirkola",
+  "poster": "wd15733825-archive.webp",
+  "country": {
+   "ru": "Исландия, Норвегия",
+   "en": "Iceland, Norway"
+  },
+  "tone": "red",
+  "h": 341,
+  "r": 4,
+  "g": 5,
+  "gn": [
+   "comedy",
+   "gore"
+  ],
+  "tags_ru": "Комедия, Кровавый хоррор, Горы",
+  "tags_en": "Comedy, Gore, Mountains",
+  "related": [
+   "dead-snow-2009",
+   "winter-a-cadaver-christmas-2011",
+   "wd7514615"
+  ],
+  "dek_ru": "Мартин очнулся в больнице с чужой рукой. Прежний хозяин хочет её обратно.",
+  "dek_en": "Martin wakes up in hospital with a borrowed arm. Its original owner wants it back.",
+  "ru_p": [
+   "Герой первой части теперь вынужден отвечать за поступки конечности, принадлежавшей командиру зомби. Уже одного больничного эпизода хватило бы на короткометражку.",
+   "Томми Виркола расширяет поле боя до целого города и выпускает на улицы танк. У каждой катастрофы обязательно находится ещё более нелепое продолжение.",
+   "Грубость шуток зашкаливает. Особенно смешно, когда среди этого месива режиссёр вдруг находит время для сентиментальной песни."
+  ],
+  "en_p": [
+   "The survivor of the first film is held responsible for the actions of a zombie commander’s limb. The hospital episode alone could fill a short.",
+   "Tommy Wirkola expands the battlefield to an entire town and adds a tank. Every disaster sets up a more ludicrous aftershock.",
+   "The jokes are spectacularly crude. The biggest laugh comes when Wirkola somehow finds room in the carnage for a sentimental song."
+  ]
+ },
+ {
+  "id": "x1886",
+  "ru": "Поворот не туда 4. Кровавое начало",
+  "en": "Wrong Turn-4",
+  "year": 2011,
+  "dir_ru": "Деклан О’Брайэн",
+  "dir_en": "Declan O'Brien",
+  "poster": "x1886-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 356,
+  "r": 3,
+  "g": 5,
+  "gn": [
+   "slasher",
+   "gore"
+  ],
+  "tags_ru": "Слэшер, Кровавый хоррор, Горы",
+  "tags_en": "Slasher, Gore, Mountains",
+  "related": [
+   "wrong-turn-2003",
+   "wd1107833",
+   "wd2228994"
+  ],
+  "dek_ru": "Снегоходы сбиваются с пути. Среди сугробов обнаруживается пустующий санаторий.",
+  "dek_en": "Snowmobilers lose their way and find an apparently empty sanatorium.",
+  "ru_p": [
+   "У заброшенного здания тёмное прошлое, о котором зритель узнаёт раньше туристов. Оттого их восторг при виде крыши над головой звучит особенно зловеще.",
+   "Деклан О’Брайэн с удовольствием превращает медицинское оборудование в кухонные принадлежности. Сцена с фондю рассчитана на очень крепкий желудок.",
+   "Глупость коллективных решений временами больнее любой пытки. У снежного финала зато есть отличный чёрный юмор."
+  ],
+  "en_p": [
+   "We learn the building’s history before the visitors arrive. Their delight at finding a roof over their heads sounds particularly ominous.",
+   "Declan O’Brien takes pleasure in converting medical equipment into kitchen utensils. The fondue scene demands a formidable stomach.",
+   "The group’s decision-making can hurt more than the torture. The snowy finish has a fine streak of black humour."
+  ]
+ },
+ {
+  "id": "wd12127555",
+  "ru": "Снежное чудище",
+  "en": "Snowbeast",
+  "year": 1977,
+  "dir_ru": "Хёрб Уоллерстайн",
+  "dir_en": "Herb Wallerstein",
+  "poster": "wd12127555-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 24,
+  "r": 3,
+  "g": 2,
+  "gn": [
+   "creature"
+  ],
+  "tags_ru": "Монстры, Горы",
+  "tags_en": "Creature, Mountains",
+  "related": [
+   "wd537475",
+   "wd1583455",
+   "winter-let-it-snow-2020"
+  ],
+  "dek_ru": "Лыжному курорту предстоит зимний карнавал. Со склонов начали пропадать люди.",
+  "dek_en": "A ski resort prepares for its winter carnival as people disappear from the slopes.",
+  "ru_p": [
+   "Предупреждения об опасном звере плохо сочетаются с продажей билетов. Поклонники «Челюстей» быстро узнают знакомый спор.",
+   "Телевизионный бюджет диктует любопытную тактику. Большую часть охоты мы проводим за глазами чудовища, наблюдая за беззаботными лыжниками.",
+   "Соревнования порой напоминают длинный рекламный ролик. Зато тревога перед каждым выездом из леса вполне настоящая."
+  ],
+  "en_p": [
+   "Warnings about a dangerous animal are bad for ticket sales. Fans of Jaws will recognise the argument.",
+   "A television budget dictates an interesting tactic. We spend much of the hunt looking through the creature’s eyes at carefree skiers.",
+   "The competitions occasionally resemble an extended commercial. The anxiety each time a skier clears the trees feels real."
+  ]
+ },
+ {
+  "id": "wd537475",
+  "ru": "Снежный человек",
+  "en": "The Abominable Snowman",
+  "year": 1957,
+  "dir_ru": "Вэл Гест",
+  "dir_en": "Val Guest",
+  "poster": "wd537475-archive.webp",
+  "country": {
+   "ru": "Великобритания",
+   "en": "United Kingdom"
+  },
+  "tone": "teal",
+  "h": 172,
+  "r": 4,
+  "g": 1,
+  "gn": [
+   "creature"
+  ],
+  "tags_ru": "Монстры, Горы",
+  "tags_en": "Creature, Mountains",
+  "related": [
+   "wd2483735",
+   "wd7765018",
+   "winter-the-retreat-2020"
+  ],
+  "dek_ru": "Ботаник и охотник ищут в Гималаях одно существо с совершенно разными намерениями.",
+  "dek_en": "A botanist and a hunter seek the same Himalayan creature for very different reasons.",
+  "ru_p": [
+   "Питер Кушинг играет учёного, который по мере приближения к цели всё больше сомневается в праве экспедиции её достичь.",
+   "По сценарию Найджела Нила за склоном может скрываться разум, способный понять человека куда лучше, чем человек понимает себя. От этого иначе звучат голоса снаружи палатки.",
+   "Вэл Гест бережёт крупные планы до последнего. Один спокойный взгляд оказывается весомее целого нападения."
+  ],
+  "en_p": [
+   "Peter Cushing plays a scientist increasingly doubtful of the expedition’s right to reach its goal as it draws closer.",
+   "Nigel Kneale imagines an intelligence beyond the ridge that may understand us better than we understand ourselves. It changes the sound of the voices outside the tent.",
+   "Val Guest saves his close-ups. A single calm look carries more weight than an entire attack."
+  ]
+ },
+ {
+  "id": "wd2483735",
+  "ru": "Чудовищный снежный человек",
+  "en": "Half Human",
+  "year": 1955,
+  "dir_ru": "Исиро Хонда",
+  "dir_en": "Ishirō Honda",
+  "poster": "wd2483735-archive.webp",
+  "country": {
+   "ru": "Япония",
+   "en": "Japan"
+  },
+  "tone": "teal",
+  "h": 192,
+  "r": 3.5,
+  "g": 2,
+  "gn": [
+   "creature"
+  ],
+  "tags_ru": "Монстры, Горы",
+  "tags_en": "Creature, Mountains",
+  "related": [
+   "wd537475",
+   "wd7765018",
+   "wd3491557"
+  ],
+  "dek_ru": "Пропажа лыжников приводит поисковую группу в отдалённое горное селение Японии.",
+  "dek_en": "Missing skiers draw a search party to a remote Japanese mountain village.",
+  "ru_p": [
+   "О снежном человеке здесь знают достаточно, чтобы держаться от него подальше. Но охотникам за редкостями нужна живая добыча.",
+   "Исиро Хонда наделяет великана почти родительской тревогой. Стоит рядом появиться маленькому существу, и симпатии в этой охоте окончательно меняются.",
+   "Карикатурное изображение жителей деревни тяжело состарилось. Японскую версию и американский перемонтаж с новыми сценами стоит различать."
+  ],
+  "en_p": [
+   "The villagers know enough to keep their distance from the mountain creature. The collectors want a live specimen.",
+   "Ishirō Honda gives the giant a protective anxiety. The appearance of a smaller creature decisively shifts our loyalties in the hunt.",
+   "The caricature of village life has aged badly. The Japanese version and the American recut with added scenes are worth distinguishing."
+  ]
+ },
+ {
+  "id": "wd7765018",
+  "ru": "Снежное существо",
+  "en": "The Snow Creature",
+  "year": 1954,
+  "dir_ru": "В. Ли Уайлдер",
+  "dir_en": "W. Lee Wilder",
+  "poster": "wd7765018-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 218,
+  "r": 2.5,
+  "g": 1,
+  "gn": [
+   "creature",
+   "scifi"
+  ],
+  "tags_ru": "Монстры, Фантастика, Горы",
+  "tags_en": "Creature, Scifi, Mountains",
+  "related": [
+   "wd537475",
+   "wd2483735",
+   "wd12127555"
+  ],
+  "dek_ru": "Пойманного в Гималаях йети отправляют в Лос-Анджелес в холодильной камере.",
+  "dek_en": "A captive Himalayan yeti travels to Los Angeles in cold storage.",
+  "ru_p": [
+   "Уилдер задаёт занятный вопрос. Как провести через таможню существо, если чиновники ещё не решили, человек это или животное?",
+   "После долгой экспедиции фильм неожиданно оживает среди городских складов и тоннелей. Беглецу нужно место, где достаточно прохладно.",
+   "Одни и те же планы чудовища повторяются до смешного часто. Зато встречу снежного человека с американской бюрократией трудно забыть."
+  ],
+  "en_p": [
+   "Wilder raises a delightful question. How do you get a creature through customs when the officials can’t decide if it counts as human?",
+   "After a long expedition the film perks up in city warehouses and tunnels. The fugitive needs somewhere cool to hide.",
+   "The creature shots recur with almost comic frequency. The meeting between a yeti and American bureaucracy is hard to forget."
+  ]
+ },
+ {
+  "id": "wd3491557",
+  "ru": "Йети. Проклятие снежного демона",
+  "en": "Yeti: Curse of the Snow Demon",
+  "year": 2008,
+  "dir_ru": "Пол Зиллер",
+  "dir_en": "Paul Ziller",
+  "poster": "wd3491557-archive.webp",
+  "country": {
+   "ru": "Канада, США",
+   "en": "Canada, United States"
+  },
+  "tone": "teal",
+  "h": 341,
+  "r": 2.5,
+  "g": 4,
+  "gn": [
+   "creature"
+  ],
+  "tags_ru": "Монстры, Горы",
+  "tags_en": "Creature, Mountains",
+  "related": [
+   "wd7282867",
+   "wd17651417",
+   "wd117714376"
+  ],
+  "dek_ru": "После авиакатастрофы футбольной команде приходится делить склон с очень голодным соседом.",
+  "dek_en": "A plane crash leaves a football team sharing a mountain with a very hungry neighbour.",
+  "ru_p": [
+   "У обломков кончается еда. Пока уцелевшие спорят о том, что допустимо ради спасения, местный житель уже определился с меню.",
+   "Пол Зиллер сталкивает мрачную драму выживания с чудищем, способным совершать невероятные прыжки. Каждая смена тональности вызывает невольную улыбку.",
+   "Зверь в костюме убедительнее своего цифрового дублёра. Для шумного вечера лучше всего подходят как раз самые нелепые прыжки."
+  ],
+  "en_p": [
+   "Food runs out at the wreck. While the survivors debate the limits of acceptable behaviour the local resident has settled on a menu.",
+   "Paul Ziller collides a grim survival drama with a beast capable of extraordinary leaps. Every change of tone invites an involuntary grin.",
+   "The suit has more presence than the digital double. For a rowdy movie night the most ridiculous leaps are the main attraction."
+  ]
+ },
+ {
+  "id": "wd7282867",
+  "ru": "Ярость йети",
+  "en": "Rage of the Yeti",
+  "year": 2011,
+  "dir_ru": "Дэвид Хьюлетт",
+  "dir_en": "David Hewlett",
+  "poster": "wd7282867-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 356,
+  "r": 2,
+  "g": 3,
+  "gn": [
+   "creature"
+  ],
+  "tags_ru": "Монстры, Горы",
+  "tags_en": "Creature, Mountains",
+  "related": [
+   "wd3491557",
+   "wd17651417",
+   "wd1583455"
+  ],
+  "dek_ru": "Охотники за сокровищами обнаруживают в Арктике следы очень крупных животных.",
+  "dek_en": "Treasure hunters find the tracks of very large animals in the Arctic.",
+  "ru_p": [
+   "Следы пропавшей экспедиции ведут к очередному приключению братьев-авантюристов. За полярными редкостями здесь приходится бегать наперегонки с хищниками.",
+   "Дэвид Хьюлетт правильно делает ставку на семейную перебранку. У братьев всегда хватает дыхания на очередную колкость.",
+   "У местных йети много общего с огромными четвероногими зверями. В движении они так плохо ладят со снежной поверхностью, что погоня превращается в комедию."
+  ],
+  "en_p": [
+   "A lost expedition sends two adventuring brothers on another treasure hunt. They have competition from a pack of local predators.",
+   "David Hewlett wisely invests in sibling bickering. The brothers are never too breathless for another dig at each other.",
+   "These yetis have a distinctly four-legged look. Their uneasy digital relationship with the snow turns a chase into comedy."
+  ]
+ },
+ {
+  "id": "wd17651417",
+  "ru": "Смертельный спуск",
+  "en": "Deadly Descent: The Abominable Snowman",
+  "year": 2013,
+  "dir_ru": "Марко Мякилааксо",
+  "dir_en": "Marko Mäkilaakso",
+  "poster": "wd17651417-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 24,
+  "r": 2.5,
+  "g": 3,
+  "gn": [
+   "creature"
+  ],
+  "tags_ru": "Монстры, Горы",
+  "tags_en": "Creature, Mountains",
+  "related": [
+   "wd3491557",
+   "wd7282867",
+   "winter-let-it-snow-2020"
+  ],
+  "dek_ru": "Лыжник уходит по следам пропавшего отца. Вскоре искать приходится уже его самого.",
+  "dek_en": "A skier sets off after his missing father. Soon he needs a search party of his own.",
+  "ru_p": [
+   "Сестра собирает друзей для спасательной операции. У всех достаточно опыта, чтобы понимать, чем грозит лишняя ночь наверху.",
+   "Крутые спуски и панорамы гор хорошо продают опасность маршрута. Первые следы на снегу ещё оставляют простор для воображения.",
+   "Как только показываются цифровые обитатели склонов, страх тает. Любителям лыжного кино здесь достанется больше удовольствия, чем охотникам за йети."
+  ],
+  "en_p": [
+   "His sister recruits friends for a rescue. They know enough about the mountain to dread an extra night at altitude.",
+   "Steep descents and wide mountain views sell the danger of the route. Early tracks in the snow leave room for imagination.",
+   "Fear melts when the digital inhabitants appear. Ski movie enthusiasts stand to enjoy the trip more than dedicated yeti hunters."
+  ]
+ },
+ {
+  "id": "wd1583455",
+  "ru": "Ледяные пауки",
+  "en": "Ice Spiders",
+  "year": 2007,
+  "dir_ru": "Тибор Такач",
+  "dir_en": "Tibor Takács",
+  "poster": "wd1583455-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 172,
+  "r": 3,
+  "g": 3,
+  "gn": [
+   "creature",
+   "comedy"
+  ],
+  "tags_ru": "Монстры, Комедия, Горы",
+  "tags_en": "Creature, Comedy, Mountains",
+  "related": [
+   "wd12127555",
+   "wd7282867",
+   "wd5985339"
+  ],
+  "dek_ru": "Рядом с лыжной базой военные выращивали особо прочную паутину.",
+  "dek_en": "The military has been breeding spiders for stronger silk beside a ski resort.",
+  "ru_p": [
+   "Подопечные секретной лаборатории выбираются наружу в тот самый момент, когда на склоне тренируются спортсмены. Скорость здесь очень пригодится.",
+   "Тибор Такач раскрашивает пауков так, что на белом снегу каждый выглядит как отдельная спортивная команда. Серьёзность тренеров довершает шутку.",
+   "Пока люди спорят о науке, фильм буксует. Стоит выпустить на трассу сразу несколько пар мохнатых лап, и веселье возвращается."
+  ],
+  "en_p": [
+   "The secret lab’s specimens get loose just as athletes take to the slopes for training. Speed will come in handy.",
+   "Tibor Takács colours the spiders so vividly that each looks like a separate sports team against the snow. The coaches’ solemnity completes the joke.",
+   "The science debates bring things to a standstill. A few sets of hairy legs on the course restore the fun."
+  ]
+ },
+ {
+  "id": "wd5985339",
+  "ru": "Ледяная королева",
+  "en": "Ice Queen",
+  "year": 2005,
+  "dir_ru": "Нил Кинселла",
+  "dir_en": "Neil Kinsella",
+  "poster": "wd5985339-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 192,
+  "r": 2,
+  "g": 3,
+  "gn": [
+   "creature"
+  ],
+  "tags_ru": "Монстры, Горы",
+  "tags_en": "Creature, Mountains",
+  "related": [
+   "wd1583455",
+   "wd3491557",
+   "wd2583583"
+  ],
+  "dek_ru": "В замёрзшем теле из глубины веков ещё теплится жизнь. Согревать находку опасно.",
+  "dek_en": "An ancient frozen body still has a spark of life. Warming it up is a dangerous idea.",
+  "ru_p": [
+   "Самолёт с драгоценным грузом терпит крушение у горного курорта. Лавина отрезает от мира работников гостиницы вместе с проснувшейся гостьей.",
+   "Самая удачная часть затеи Нила Кинселлы видна на лице самой королевы. Грим придаёт ей хрупкость потрескавшегося льда.",
+   "Любовным недоразумениям персонала уделено несоразмерно много времени. Хочется почаще видеть ту, чьим именем назван фильм."
+  ],
+  "en_p": [
+   "A plane carrying precious cargo crashes near a mountain resort. An avalanche seals the staff inside with their newly awakened guest.",
+   "Neil Kinsella’s best idea is visible on the queen’s face. The makeup gives her the brittle texture of cracking ice.",
+   "The staff’s romantic misunderstandings occupy a disproportionate amount of time. A few more visits from the title character would help."
+  ]
+ },
+ {
+  "id": "wd117714376",
+  "ru": "Ущелье Доннера",
+  "en": "Donner Pass",
+  "year": 2011,
+  "dir_ru": "Элиз Робертсон",
+  "dir_en": "Elise Robertson",
+  "poster": "wd117714376-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 218,
+  "r": 2.5,
+  "g": 3,
+  "gn": [
+   "slasher",
+   "gore"
+  ],
+  "tags_ru": "Слэшер, Кровавый хоррор, Горы",
+  "tags_en": "Slasher, Gore, Mountains",
+  "related": [
+   "wd2228994",
+   "x1886",
+   "wd3491557"
+  ],
+  "dek_ru": "На перевале Доннера вспоминают переселенцев, которых зима 1846 года довела до каннибализма.",
+  "dek_en": "On Donner Pass the story of settlers driven to cannibalism in the winter of 1846 lives on.",
+  "ru_p": [
+   "К реальной трагедии авторы добавляют легенду о человеке, которому страшный рацион подарил противоестественное долголетие. Школьники приезжают сюда на выходные.",
+   "Сильнее всего работают переклички времён. Глядя из тёплого дома на сугробы, легко осуждать тех, кто оказался там без еды.",
+   "Обычные подростковые счёты постепенно вытесняют историю перевала. А у самой горы был куда более интересный рассказ."
+  ],
+  "en_p": [
+   "The film adds a legend about a man whose terrible diet granted unnatural longevity. A group of teenagers arrives for the weekend.",
+   "The echoes across time work best. It’s easy to judge the starving travellers when you’re looking out at the snow from a warm house.",
+   "Familiar teenage grudges gradually displace the history of the pass. The mountain had a more interesting story to tell."
+  ]
+ },
+ {
+  "id": "wd2583583",
+  "ru": "Хранитель призраков",
+  "en": "Ghostkeeper",
+  "year": 1981,
+  "dir_ru": "Джим Мэкичак",
+  "dir_en": "Jim Makichuk",
+  "poster": "wd2583583-archive.webp",
+  "country": {
+   "ru": "Канада",
+   "en": "Canada"
+  },
+  "tone": "teal",
+  "h": 341,
+  "r": 4,
+  "g": 2,
+  "gn": [
+   "supernatural"
+  ],
+  "tags_ru": "Мистика, Горы",
+  "tags_en": "Supernatural, Mountains",
+  "related": [
+   "hellhouse",
+   "winter-the-retreat-2020",
+   "wd1107833"
+  ],
+  "dek_ru": "В канун Нового года трое на снегоходах находят гостиницу, которая давно не принимает гостей.",
+  "dek_en": "On New Year’s Eve three snowmobilers find a hotel long closed to guests.",
+  "ru_p": [
+   "Пожилая хозяйка явно кого-то кормит. Прежде чем выяснить, кому достаётся еда, придётся привыкнуть к тишине этого огромного дома.",
+   "Джим Макичак даёт комнатам по несколько секунд пустовать после ухода людей. Вслушиваешься в шум за стеной и забываешь следить за временем.",
+   "Легенда о вендиго проступает скупо. Тем, кто любит медленный канадский хоррор, одной беседы со старухой хватит на бессонную ночь."
+  ],
+  "en_p": [
+   "The elderly caretaker is clearly feeding somebody. Before finding out who gets the food we must adjust to the silence of the enormous building.",
+   "Jim Makichuk lets rooms stand empty for several seconds after people leave. You listen to the noise behind the wall and lose track of time.",
+   "The wendigo legend surfaces in fragments. For admirers of slow Canadian horror one conversation with the old woman may cost a night’s sleep."
+  ]
+ },
+ {
+  "id": "x1739",
+  "ru": "Кровавые песни",
+  "en": "Blood Tracks",
+  "year": 1985,
+  "dir_ru": "Матс Хельге Ульссон",
+  "dir_en": "Mats Helge Olsson",
+  "poster": "x1739-archive.webp",
+  "country": {
+   "ru": "Швеция",
+   "en": "Sweden"
+  },
+  "tone": "red",
+  "h": 356,
+  "r": 3,
+  "g": 3,
+  "gn": [
+   "slasher",
+   "gore"
+  ],
+  "tags_ru": "Слэшер, Кровавый хоррор, Горы",
+  "tags_en": "Slasher, Gore, Mountains",
+  "related": [
+   "wd2228994",
+   "x1886",
+   "x2757"
+  ],
+  "dek_ru": "Метал-группа выбирает заброшенную фабрику для съёмок клипа. У здания есть жильцы.",
+  "dek_en": "A metal band chooses a disused factory for a video shoot. The building has tenants.",
+  "ru_p": [
+   "Громкая музыка привлекает внимание семьи, которая годами пряталась от посторонних. Обратную дорогу отрезает лавина.",
+   "Матс Хельге Ульссон нашёл великолепную декорацию. Среди ржавых переходов и снега даже безобидное мелькание концертной кожи кажется тревожным.",
+   "Музыкантам из шведской группы Easy Action куда свободнее на сцене, чем в диалогах. Хорошо, что гитарам здесь регулярно дают слово."
+  ],
+  "en_p": [
+   "Loud music attracts a family that has spent years hiding from outsiders. An avalanche cuts off the route home.",
+   "Mats Helge Olsson found a magnificent location. Against rusting walkways and snow even a passing flash of stage leather looks ominous.",
+   "Swedish rockers Easy Action are more comfortable performing than delivering dialogue. Fortunately the guitars get regular solos."
+  ]
+ },
+ {
+  "id": "x535",
+  "ru": "Дьявол пять раз",
+  "en": "Devil Times Five",
+  "year": 1974,
+  "dir_ru": "Шон Макгрегор",
+  "dir_en": "Sean MacGregor",
+  "poster": "x535-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 24,
+  "r": 3.5,
+  "g": 4,
+  "gn": [
+   "slasher",
+   "thriller"
+  ],
+  "tags_ru": "Слэшер, Триллер, Горы",
+  "tags_en": "Slasher, Thriller, Mountains",
+  "related": [
+   "winter-a-christmas-tale-2005",
+   "wd5889042",
+   "wd1107833"
+  ],
+  "dek_ru": "После аварии фургона пятеро детей добираются до горного дома.",
+  "dek_en": "After a van crashes five children make their way to a mountain lodge.",
+  "ru_p": [
+   "Взрослые так заняты собственными дрязгами, что охотно принимают новых гостей за обычных ребят, которым просто нужна помощь.",
+   "Детские игры здесь пугают отсутствием паузы между фантазией и действием. Назначили кого-то врагом и тут же приступили к осаде.",
+   "Затянутые замедленные съёмки сбивают темп. Куда сильнее короткие сцены, где малыши деловито распределяют обязанности."
+  ],
+  "en_p": [
+   "The adults are so absorbed in their quarrels that they readily accept the visitors as ordinary children in need of help.",
+   "What makes the games frightening is the absence of a pause between fantasy and action. Name somebody the enemy and the siege begins.",
+   "Prolonged slow motion hurts the pace. The brief scenes of children efficiently assigning tasks are much more disturbing."
+  ]
+ },
+ {
+  "id": "wd2228994",
+  "ru": "Поворот не туда: Побег",
+  "en": "Scarce",
+  "year": 2008,
+  "dir_ru": "Джесси Томас Кук, Джон Геддес",
+  "dir_en": "Jesse Thomas Cook, John Geddes",
+  "poster": "wd2228994-archive.webp",
+  "country": {
+   "ru": "Канада",
+   "en": "Canada"
+  },
+  "tone": "red",
+  "h": 172,
+  "r": 2.5,
+  "g": 4,
+  "gn": [
+   "gore",
+   "trash"
+  ],
+  "tags_ru": "Кровавый хоррор, Трэш, Горы",
+  "tags_en": "Gore, Trash, Mountains",
+  "related": [
+   "wd117714376",
+   "x1886",
+   "x1739"
+  ],
+  "dek_ru": "После аварии сноубордисты радуются тёплой хижине. Хозяева рады им ещё больше.",
+  "dek_en": "Stranded snowboarders are happy to find a warm cabin. The hosts are even happier.",
+  "ru_p": [
+   "Сначала восстановить силы кажется отличной идеей. Потом приятели обнаруживают, что на их физическое состояние у хозяев есть собственные планы.",
+   "Канадская зима придаёт знакомой истории о каннибалах убедительную деталь. Вырваться за дверь здесь означает оказаться на морозе без нормальной одежды.",
+   "Авторы облачают простую погоню в довольно тяжёлые подробности разделки. Самое неприятное ощущение всё равно оставляет голая кожа на снегу."
+  ],
+  "en_p": [
+   "Resting up seems sensible until the friends discover that their hosts have plans of their own for the visitors’ physical condition.",
+   "The Canadian winter adds a convincing detail to a familiar cannibal tale. Getting through the door means facing the cold without proper clothing.",
+   "The filmmakers dress a simple chase in lengthy butchery. The image that stings most is still bare skin on snow."
+  ]
+ },
+ {
+  "id": "wd25999859",
+  "ru": "Клинок Сатаны",
+  "en": "Satan's Blade",
+  "year": 1984,
+  "dir_ru": "Л. Скотт Кастильо-младший",
+  "dir_en": "L. Scott Castillo Jr.",
+  "poster": "wd25999859-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 192,
+  "r": 3,
+  "g": 3,
+  "gn": [
+   "slasher",
+   "supernatural"
+  ],
+  "tags_ru": "Слэшер, Мистика, Горы",
+  "tags_en": "Slasher, Supernatural, Mountains",
+  "related": [
+   "x3092",
+   "wd2583583",
+   "x2757"
+  ],
+  "dek_ru": "После ограбления банка окровавленный нож оказывается в домике у горного озера.",
+  "dek_en": "A bank robbery leaves a bloody knife in a lakeside mountain cabin.",
+  "ru_p": [
+   "На курорт приезжают две компании. История о местном проклятии звучит как раз достаточно нелепо, чтобы все спокойно разошлись по комнатам.",
+   "У фильма удивительная способность превращать пустой заснеженный берег в место, откуда ждёшь дурных вестей. Особенно хорош тревожный эпизод со сном.",
+   "Актёрская скованность заметна в каждом длинном разговоре. Зато любителям затерянных слэшеров восьмидесятых достанется настоящий зимний кошмар."
+  ],
+  "en_p": [
+   "Two groups arrive at the resort. A local curse sounds just ridiculous enough for everyone to retire to their rooms in peace.",
+   "The film has a knack for turning an empty snowy shore into a place from which you expect bad news. One unnerving dream sequence stands out.",
+   "Long conversations expose a stiff cast. Collectors of obscure eighties slashers still get a genuine winter nightmare."
+  ]
+ },
+ {
+  "id": "winter-cold-ground-2017",
+  "ru": "Холодная земля",
+  "en": "Cold Ground",
+  "year": 2017,
+  "dir_ru": "Фабьен Делаж",
+  "dir_en": "Fabien Delage",
+  "poster": "winter-cold-ground-2017-archive.webp",
+  "country": {
+   "ru": "Франция",
+   "en": "France"
+  },
+  "tone": "teal",
+  "h": 218,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "foundfootage",
+   "creature"
+  ],
+  "tags_ru": "Найденная плёнка, Монстры, Горы",
+  "tags_en": "Foundfootage, Creature, Mountains",
+  "related": [
+   "winter-the-retreat-2020",
+   "wd2483735",
+   "wd4449955"
+  ],
+  "dek_ru": "В 1976 году журналисты отправляются в Альпы за материалом о гибели скота.",
+  "dek_en": "In 1976 a reporting team heads into the Alps to investigate cattle deaths.",
+  "ru_p": [
+   "На месте французскую пару ждёт новая задача. Люди, которые могли бы объяснить странные находки, сами перестали выходить на связь.",
+   "Фабьен Делаж умело старит изображение. На зернистой плёнке приходится долго отличать тёмное пятно среди деревьев от дефекта эмульсии.",
+   "Дорога к разгадке изрядно выматывает. Зато при первых признаках обморожения любопытство к здешней фауне уступает место очень телесному страху."
+  ],
+  "en_p": [
+   "The French pair arrive to find a second mystery. The people who could explain the strange discoveries have stopped answering calls.",
+   "Fabien Delage ages the footage skilfully. It takes time to distinguish a dark shape among the trees from a flaw in the emulsion.",
+   "The trek is exhausting. Once frostbite sets in, curiosity about the local wildlife gives way to a much more physical fear."
+  ]
+ },
+ {
+  "id": "winter-let-it-snow-2020",
+  "ru": "Смерть на склоне",
+  "en": "Let It Snow",
+  "year": 2020,
+  "dir_ru": "Станислав Капралов",
+  "dir_en": "Stanislav Kapralov",
+  "poster": "winter-let-it-snow-2020-archive.webp",
+  "country": {
+   "ru": "Украина, Грузия",
+   "en": "Ukraine, Georgia"
+  },
+  "tone": "red",
+  "h": 341,
+  "r": 3,
+  "g": 2,
+  "gn": [
+   "slasher",
+   "thriller"
+  ],
+  "tags_ru": "Слэшер, Триллер, Горы",
+  "tags_en": "Slasher, Thriller, Mountains",
+  "related": [
+   "wd1107829",
+   "wd12127555",
+   "winter-break-2019"
+  ],
+  "dek_ru": "На закрытом склоне Миа теряет жениха из виду. Вслед за ней выезжает снегоход.",
+  "dek_en": "Mia loses sight of her fiancé on a closed run. A snowmobile follows her down.",
+  "ru_p": [
+   "Пара приехала за нетронутым снегом. Теперь на этом снегу отлично видна каждая попытка уйти от преследователя.",
+   "Станислав Капралов снимает горы в Грузии с обманчивым спокойствием. Когда в пустом белом пространстве возникает чёрная точка, уже слышишь мотор.",
+   "Объяснения мотивов охоты слишком аккуратно расставляют точки. Гораздо интереснее считать, сколько поворотов осталось до ближайшего укрытия."
+  ],
+  "en_p": [
+   "The couple came for untouched powder. Every attempt to evade a pursuer now leaves a perfect record in it.",
+   "Stanislav Kapralov films the Georgian mountains with deceptive calm. The instant a black speck appears in the white expanse you can almost hear the engine.",
+   "The explanation for the hunt ties things up too neatly. Counting the turns left until the next patch of cover is more absorbing."
+  ]
+ },
+ {
+  "id": "winter-the-retreat-2020",
+  "ru": "Отступление",
+  "en": "The Retreat",
+  "year": 2020,
+  "dir_ru": "Брюс Уэмпл",
+  "dir_en": "Bruce Wemple",
+  "poster": "winter-the-retreat-2020-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 356,
+  "r": 3,
+  "g": 3,
+  "gn": [
+   "supernatural",
+   "creature"
+  ],
+  "tags_ru": "Мистика, Монстры, Горы",
+  "tags_en": "Supernatural, Creature, Mountains",
+  "related": [
+   "wd2583583",
+   "winter-cold-ground-2017",
+   "wd627295"
+  ],
+  "dek_ru": "После похода в Адирондак Нолан не может объяснить, что случилось с его другом.",
+  "dek_en": "After a trek in the Adirondacks Nolan can’t account for his friend’s disappearance.",
+  "ru_p": [
+   "Перед свадьбой товарища мужчины собирались провести время вдвоём. В лес они принесли старые обиды и услышанную накануне легенду о вендиго.",
+   "Брюс Уэмпл прокручивает знакомые ситуации с небольшими изменениями. Приходится каждый раз заново решать, насколько можно доверять рассказчику.",
+   "Повторов к финалу многовато. Хорошо, что за ветвистыми рогами всё ещё различим очень человеческий страх потерять лучшего друга."
+  ],
+  "en_p": [
+   "The men wanted time together before a wedding. They brought old resentments into the woods along with a freshly heard tale of the wendigo.",
+   "Bruce Wemple replays situations with little changes. Each round invites a fresh decision about how far to trust the storyteller.",
+   "The repetitions pile up. Beneath the antlers there’s still a recognisably human fear of losing a best friend."
+  ]
+ },
+ {
+  "id": "winter-cold-meat-2023",
+  "ru": "Ледяная ловушка",
+  "en": "Cold Meat",
+  "year": 2023,
+  "dir_ru": "Себастьен Друэн",
+  "dir_en": "Sébastien Drouin",
+  "poster": "winter-cold-meat-2023-archive.webp",
+  "country": {
+   "ru": "Великобритания, Канада",
+   "en": "United Kingdom, Canada"
+  },
+  "tone": "teal",
+  "h": 24,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "supernatural",
+   "thriller"
+  ],
+  "tags_ru": "Мистика, Триллер, Горы",
+  "tags_en": "Supernatural, Thriller, Mountains",
+  "related": [
+   "winter-while-she-was-out-2008",
+   "winter-the-retreat-2020",
+   "wd1180803"
+  ],
+  "dek_ru": "Дэвид защищает официантку в придорожном кафе. На заснеженной трассе мы узнаём о нём больше.",
+  "dek_en": "David intervenes on a waitress’s behalf. Out on the snowy highway we learn more about him.",
+  "ru_p": [
+   "После встречи с агрессивным мужчиной водитель застревает в снегу. У машины быстро иссякают возможности служить надёжным убежищем.",
+   "Себастьен Друэн ловко пользуется тем, как охотно зритель раздаёт роли при первом знакомстве. Один новый звук из глубины автомобиля меняет отношение к целой сцене.",
+   "У мистической линии слишком явные подсказки. И всё же в тесном салоне, где приходится экономить тепло и слова, фильм держит крепко."
+  ],
+  "en_p": [
+   "After an encounter with an angry man the driver gets stranded in snow. The car’s usefulness as a shelter is rapidly running out.",
+   "Sébastien Drouin exploits our eagerness to assign roles on first acquaintance. One new sound from inside the vehicle changes our reading of an entire scene.",
+   "The supernatural thread is heavily signposted. Inside the cramped car, with warmth and words in short supply, the film has a firm grip."
+  ]
+ },
+ {
+  "id": "winter-dead-in-3-days-2-2008",
+  "ru": "Смерть через три дня 2",
+  "en": "Dead in 3 Days 2",
+  "year": 2008,
+  "dir_ru": "Андреас Прохаска",
+  "dir_en": "Andreas Prochaska",
+  "poster": "winter-dead-in-3-days-2-2008-archive.webp",
+  "country": {
+   "ru": "Австрия",
+   "en": "Austria"
+  },
+  "tone": "red",
+  "h": 172,
+  "r": 3.5,
+  "g": 4,
+  "gn": [
+   "slasher",
+   "thriller"
+  ],
+  "tags_ru": "Слэшер, Триллер, Горы",
+  "tags_en": "Slasher, Thriller, Mountains",
+  "related": [
+   "wd1107829",
+   "wd2228994",
+   "winter-let-it-snow-2020"
+  ],
+  "dek_ru": "Тревожный звонок подруги заставляет Нину отправиться в Тироль.",
+  "dek_en": "A disturbing call from a friend sends Nina to Tyrol.",
+  "ru_p": [
+   "Героиня первого фильма всё ещё просыпается от кошмаров. Теперь ей придётся искать Мону среди незнакомых людей на заснеженных горных дорогах.",
+   "Андреас Прохаска уводит продолжение от привычной игры в угадывание убийцы. На первый план выходит готовность Нины идти туда, откуда остальные давно бы повернули назад.",
+   "Местами жестокость выматывает. Но в исполнении Сабрины Райтер упрямство героини выглядит самой убедительной формой верности подруге."
+  ],
+  "en_p": [
+   "The survivor of the first film still wakes from nightmares. Now she has to look for Mona among strangers on snowy mountain roads.",
+   "Andreas Prochaska steers the sequel away from guessing the killer’s identity. What matters is Nina’s willingness to carry on long after most people would turn back.",
+   "The brutality is exhausting at times. Sabrina Reiter makes her character’s stubbornness a remarkably persuasive expression of loyalty."
+  ]
+ }
+]

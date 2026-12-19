@@ -59,18 +59,20 @@ def write_page(path, en, ru, den, dru, body):
         assets += '<link rel="stylesheet" href="world-horror.css?v=2">'
         assets += '<script type="module" src="world-horror-filter.js?v=1"></script>'
     if path == 'collections/winter-midnight.html':
-        assets += '<link rel="stylesheet" href="winter.css?v=1"><script type="module" src="winter.js?v=1"></script>'
+        assets += '<link rel="stylesheet" href="winter.css?v=1"><script type="module" src="winter.js?v=2"></script>'
     with open(path, 'w', encoding='utf8') as output:
         output.write(page(path, en, ru, den, dru, 'og-creepy.jpg', body, path, covers=True)
                      .replace('</head>', assets + '</head>', 1))
     urls.append(BASE + (path if not path.endswith('index.html') else 'collections/'))
 
-def write_collection(tid, kj, en, ru, den, dru, cover, items, count, chapters=None):
+def write_collection(tid, kj, en, ru, den, dru, cover, items, count, chapters=None, latest=None):
     grid_class = ' ha-world-posters' if tid == 'world-horror' else ''
     attributes = ''
     if chapters:
         grid_class = ' winter-grid'
         attributes = ' data-chapters="' + html.escape(json.dumps(chapters, ensure_ascii=False)) + '"'
+    if latest:
+        attributes += ' data-latest="' + html.escape(json.dumps(latest)) + '"'
     count_attribute = ' data-world-count' if tid == 'world-horror' else ''
     body=f'''<div class="ha-collection-feature"><img src="../{cover}" alt="" decoding="async">
 <div><div class="k">{L("Подборка","Collection")} · {kj}</div><h1>{L(ru,en)}</h1><p>{L(dru,den)}</p></div></div>
@@ -150,7 +152,7 @@ for collection in curated:
         desc_ru, desc_en = collection['description']
         write_collection(collection['id'], collection['glyph'], collection['en'], collection['ru'],
                          desc_en, desc_ru, collection['cover'], '\n'.join(winter_cards(collection)), count,
-                         collection['chapters'])
+                         collection['chapters'], collection.get('latestReviews'))
         # The homepage needs the count without downloading the archive.
         with open('index.html', encoding='utf8') as source:
             home = source.read()

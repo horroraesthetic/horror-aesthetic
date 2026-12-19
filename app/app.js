@@ -194,7 +194,7 @@
    "../img/ha-film-database-hero.webp","../journeys.css?v=1","../share-links.js?v=1",
    "../film-lists.js?v=2","../film-list-store.js?v=2","../film-lists.css?v=1",
    "../data/curated-collections.json","../data/world-horror-filters.json",
-   "../collections/winter.css?v=1","../collections/winter.js?v=1","../collections/world-horror.css?v=2","../collections/world-horror-filter.js?v=1",
+   "../collections/winter.css?v=1","../collections/winter.js?v=2","../collections/world-horror.css?v=2","../collections/world-horror-filter.js?v=1",
    ...COLL.map(function(c){return c.cover}),...(NIGHT?.storyAssets||[])];
   FILMS.forEach(function(f){urls.push("../reviews/"+f[0]+".html")});
   Object.values(PO).forEach(function(path){urls.push("../img/posters/"+encodeURI(path))});
@@ -487,7 +487,7 @@
   var c=COLL.find(function(collection){return collection.id===id});
   if(id==="winter-midnight"&&c?.chapters){
    try{
-    const [module,ready]=await Promise.all([import("../collections/winter.js?v=1"),D.ready()]);
+    const [module,ready]=await Promise.all([import("../collections/winter.js?v=2"),D.ready()]);
     if(!grid.isConnected)return;
     if(!ready)throw new Error("Missing winter catalogue");
     module.renderAppWinter(grid,c,{diary:D,card,posterPath,byId:BY,lang:lang()});
