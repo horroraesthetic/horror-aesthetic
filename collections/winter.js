@@ -37,10 +37,11 @@ export function renderAppWinter(host, collection, {diary, card, posterPath, byId
     grid.append(link);
   }
   host.replaceChildren(grid);
-  mount(grid, collection.chapters, films);
+  mount(grid, collection.chapters, collection.latestReviews, films);
 }
 
-function mount(grid, chapters, films) {
+function mount(grid, chapters, latestReviews, films) {
+  const latest = new Set(latestReviews);
   const app = Boolean(films);
   const storage = 'ha-winter-filters-' + (app ? 'app' : 'web');
   let saved;
@@ -55,7 +56,7 @@ function mount(grid, chapters, films) {
     const film = films?.get(id);
     const origins = film ? film.countries.map(c => c.slice(1)) : JSON.parse(element.dataset.regions);
     for (const [en,ru] of origins) countries.set(en,ru);
-    const reviewed = film ? !!film.review : !!element.querySelector('a[href*="/reviews/"]');
+    const recent = latest.has(id);
     const title = film ? [film.en,film.ru,film.original,film.directorRu].join(' ') :
       [...element.querySelectorAll('b span')].map(n => n.textContent).concat(element.dataset.aliases).join(' ');
     const credits = film ? [film.year,film.director] : [element.querySelector('small').textContent];
@@ -64,7 +65,7 @@ function mount(grid, chapters, films) {
     const key = section + poster;
     const slot = slots.get(key) || 0;
     slots.set(key,slot+1);
-    return {element, section, origins, reviewed, search, poster, slot};
+    return {element, section, origins, recent, search, poster, slot};
   });
   // Mix the eight chapters from the first screen, keeping full posters together.
   rows.sort((a,b) => b.poster - a.poster || a.slot - b.slot);
@@ -80,11 +81,12 @@ function mount(grid, chapters, films) {
   const status = form.querySelector('[role=status]');
   const more = node('button','winter-more');
   more.type = 'button';
+  if (!latest.size) reviewed.hidden = true;
   grid.before(form);
   grid.after(more);
   if (!app) form.previousElementSibling.hidden = true;
   query.value = typeof saved?.q === 'string' ? saved.q.slice(0,90) : '';
-  let onlyReviews = saved?.reviews === true;
+  let onlyLatest = saved?.latest === true;
   let limit = Number.isInteger(saved?.limit) ? Math.min(rows.length, Math.max(batch,saved.limit)) : batch;
   let matches = [];
 
@@ -101,7 +103,7 @@ function mount(grid, chapters, films) {
     country.replaceChildren(new Option(text('Все страны','All countries'),''),
       ...options.sort((a,b) => a.text.localeCompare(b.text,lang)));
     country.value = countries.has(region) ? region : '';
-    reviewed.textContent = text('С рецензией','With review');
+    reviewed.textContent = text('Новые рецензии','New reviews');
     pick.textContent = text('Случайный фильм','Random film');
     reset.textContent = text('Сбросить','Reset');
   }
@@ -110,12 +112,12 @@ function mount(grid, chapters, films) {
     matches = rows.filter(row =>
       (!chapter.value || row.section === chapter.value) &&
       (!country.value || row.origins.some(([en]) => en === country.value)) &&
-      (!onlyReviews || row.reviewed) && words.every(word => row.search.includes(word)));
+      (!onlyLatest || row.recent) && words.every(word => row.search.includes(word)));
     const visible = new Set(matches.slice(0,limit));
     grid.classList.toggle('winter-single', !!matches[0]?.poster && !matches[1]?.poster);
     for (const row of rows) row.element.hidden = !visible.has(row);
-    reviewed.setAttribute('aria-pressed',String(onlyReviews));
-    reset.disabled = !query.value && !chapter.value && !country.value && !onlyReviews;
+    reviewed.setAttribute('aria-pressed',String(onlyLatest));
+    reset.disabled = !query.value && !chapter.value && !country.value && !onlyLatest;
     pick.disabled = !matches.length;
     status.textContent = matches.length
       ? text('Найдено ' + matches.length + ' из ' + rows.length, matches.length + ' of ' + rows.length + ' films')
@@ -124,17 +126,17 @@ function mount(grid, chapters, films) {
     more.textContent = text('Показать ещё','Show more') + ' · ' + visible.size + ' / ' + matches.length;
     try {
       sessionStorage.setItem(storage, JSON.stringify({q:query.value,topic:chapter.value,
-        region:country.value,reviews:onlyReviews,limit}));
+        region:country.value,latest:onlyLatest,limit}));
     } catch {}
   }
   function filter() { limit = batch; apply(); }
   query.oninput = chapter.onchange = country.onchange = filter;
-  reviewed.onclick = () => { onlyReviews = !onlyReviews; filter(); };
+  reviewed.onclick = () => { onlyLatest = !onlyLatest; filter(); };
   form.onsubmit = event => event.preventDefault();
   form.onreset = event => {
     event.preventDefault();
     query.value = chapter.value = country.value = '';
-    onlyReviews = false;
+    onlyLatest = false;
     filter();
   };
   more.onclick = () => {
@@ -156,4 +158,4 @@ function mount(grid, chapters, films) {
 }
 
 const website = document.querySelector('.winter-grid[data-chapters]');
-if (website) mount(website, JSON.parse(website.dataset.chapters));
+if (website) mount(website, JSON.parse(website.dataset.chapters), JSON.parse(website.dataset.latest || '[]'));

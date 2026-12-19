@@ -48,6 +48,7 @@ for (const [slug, en, ru, year, director] of reviews) {
 }
 
 const themeTitles = new Set();
+const themeAliases = new Map();
 for (const theme of JSON.parse(read('data/home-themes.json'))) {
   for (const [ru, en, year, homeId] of theme.f) {
     if (homeId) continue;
@@ -61,6 +62,9 @@ for (const theme of JSON.parse(read('data/home-themes.json'))) {
       if (normalize(en) !== normalize(films.get(id)[1]) || (Number(year) && Number(year) !== films.get(id)[3])) {
         throw new Error('Theme review mismatch ' + id);
       }
+      // The review may display a new translation. Retain the original title
+      // for matching the imported metadata without changing the diary ID.
+      if (ru && ru !== films.get(id)[2]) themeAliases.set(id, ru);
       continue;
     }
     films.set(id, [id, en, ru || en, Number(year) || 0, '', '']);
@@ -85,7 +89,7 @@ for (const row of films.values()) {
   // A review can introduce a local title before the import. Keep these records
   // separate even on exact title/year matches (two different films called Virus, 1980).
   if (localWinterIds.has(row[0])) continue;
-  for (const key of keysFor(row[1], row[2])) {
+  for (const key of keysFor(row[1], row[2], themeAliases.get(row[0]))) {
     if (row[3]) index(dated, row[3] + ':' + key, row);
     else index(undated, key, row);
   }

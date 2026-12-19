@@ -35,7 +35,7 @@ test('New Year opens first, respects a new choice and links to the winter films 
   await expect(scene.locator('.ny-watch span')).toHaveText(winter.films.length + ' winter horror films');
   await scene.locator('a').click();
   await expect(page.locator('#cg .pc img')).toHaveCount(winter.films.filter(id => posters[id]).length);
-  await expect(page.locator('.winter-tools .winter-reviewed')).toHaveText('With review');
+  await expect(page.locator('.winter-tools .winter-reviewed')).toHaveText('New reviews');
   await expect(sky).toBeVisible();
   await page.goto('./app/#me');
   await page.locator('#app-season').click();
@@ -60,16 +60,26 @@ for (const app of [false, true]) {
     await expect(visible).toHaveCount(24);
     await page.locator('.winter-more').click();
     await expect(visible).toHaveCount(48);
-    await tools.locator('.winter-reviewed').click();
+    const latest = require('../../../scripts/review-batches/batch27.json').map(r => r.id);
+    expect(winter.latestReviews).toEqual(latest);
+    const toggle = tools.locator('.winter-reviewed');
+    await expect(toggle).toHaveText('Новые рецензии');
+    await toggle.click();
+    await expect(tools.locator('[role=status]')).toHaveText('Найдено ' + latest.length + ' из ' + winter.films.length);
+    const more = page.locator('.winter-more');
+    for (let count = 24; count < latest.length; count += 24) await more.click();
+    expect(await visible.evaluateAll(nodes => nodes.map(n => n.dataset.worldFilm).sort())).toEqual([...latest].sort());
+    await toggle.click();
     const reviewCount = winter.films.filter(id => reviewed.has(id)).length;
-    expect(reviewCount).toBeGreaterThanOrEqual(83);
+    expect(reviewCount).toBe(winter.films.length);
     await expect(tools.locator('[role=status]')).toHaveText('Найдено ' + reviewCount + ' из ' + winter.films.length);
-    for (const id of ['midnight', 'myth', 'hunt']) {
+    for (const {id} of winter.chapters) {
       const start = winter.chapters.findIndex(chapter => chapter.id === id);
       const next = winter.chapters[start + 1];
       const batch = winter.films.slice(winter.films.indexOf(winter.chapters[start].first),
         next ? winter.films.indexOf(next.first) : winter.films.length);
       await tools.locator('select[name=chapter]').selectOption(id);
+      for (let count = 24; count < batch.length; count += 24) await more.click();
       await expect(visible.locator('img')).toHaveCount(batch.length);
       expect(await visible.evaluateAll(nodes => nodes.map(n => n.dataset.worldFilm).sort())).toEqual(batch.sort());
     }
