@@ -70,16 +70,30 @@ export function mountProfileSearch(host, {translate:t, initialQuery, queryChange
     identityText.append(element('strong', '', row.display_name), element('span', 'pd-handle', '@' + row.handle));
     identity.append(avatar, identityText);
     item.append(identity);
+    if (row.is_creator === true) {
+      const badge = element('span','ha-verified-badge');
+      badge.setAttribute('role','img');
+      badge.setAttribute('aria-label', t('Подтверждённый профиль','Verified profile'));
+      identityText.querySelector('strong').append(badge);
+    }
     if (row.is_creator === true) item.append(element('span', 'pd-creator', t('Создатель сайта', 'Site creator')));
     if (row.bio) item.append(element('p', 'pd-bio', row.bio));
+    const links = element('div','pd-card-links');
+    const posts = element('a','ha-similar-open-review pd-write',t('Записи','Posts'));
+    const feed = new URL('../profiles/?view=feed', import.meta.url);
+    feed.searchParams.set('author',row.handle);
+    if (fromApp) feed.searchParams.set('from','app');
+    posts.href = feed;
+    links.append(posts);
     if (row.allow_messages === true) {
       const write = element('a', 'ha-similar-open-review pd-write', t('Написать', 'Message'));
       const href = urlFor('messages', '1');
       href.searchParams.set('to', row.handle);
       write.href = href;
       write.setAttribute('aria-label', t('Написать · ', 'Message · ') + row.display_name);
-      item.append(write);
+      links.prepend(write);
     }
+    item.append(links);
     return item;
   }
 
@@ -91,7 +105,7 @@ export function mountProfileSearch(host, {translate:t, initialQuery, queryChange
   }
 
   function renderStatus() {
-    heading.textContent = query ? t('Результаты поиска', 'Search results') : t('Новые в каталоге', 'Recently listed');
+    heading.textContent = query ? t('Результаты поиска', 'Search results') : t('Все профили', 'All profiles');
     grid.setAttribute('aria-busy', String(mode === 'loading'));
     more.hidden = mode !== 'error' && !moreAvailable;
     more.disabled = mode === 'loading';
@@ -101,7 +115,8 @@ export function mountProfileSearch(host, {translate:t, initialQuery, queryChange
     else if (!rows.length) status.textContent = query ?
       t('По этому запросу профили не найдены.', 'No profiles match this search.') :
       t('В каталоге пока никого нет. Можно добавить свой профиль через настройки.', 'The directory is empty. You can list your profile in settings.');
-    else status.textContent = '';
+    else status.textContent = (moreAvailable ? t('Показано профилей · ', 'Profiles shown · ') : t('Всего профилей · ', 'Profiles · ')) + rows.length;
+
   }
 
   async function load() {
@@ -128,7 +143,7 @@ export function mountProfileSearch(host, {translate:t, initialQuery, queryChange
       const seen = new Set(rows.map(row => row.handle));
       rows.push(...result.slice(0, profilePageSize).filter(row => !seen.has(row.handle)));
       offset += profilePageSize;
-      moreAvailable = result.length > profilePageSize && offset <= 10000;
+      moreAvailable = result.length > profilePageSize;
       mode = 'loaded';
       renderCards();
     } catch (_) {
@@ -153,6 +168,9 @@ export function mountProfileSearch(host, {translate:t, initialQuery, queryChange
     else load();
   }
 
+  document.addEventListener('ha-account-session', () => {
+    if (accountClient) setQuery(field.value);
+  });
   field.addEventListener('input', () => setQuery(field.value, 240));
   form.addEventListener('submit', event => { event.preventDefault(); setQuery(field.value); });
   more.addEventListener('click', load);
@@ -160,7 +178,7 @@ export function mountProfileSearch(host, {translate:t, initialQuery, queryChange
   function localize() {
     const name = t('Имя или @ник', 'Name or @handle');
     label.textContent = name;
-    field.placeholder = t('Например: Алёна или @night_viewer', 'For example: Alice or @night_viewer');
+    field.placeholder = t('Алёна или @night', 'Alice or @night');
     form.setAttribute('aria-label', t('Поиск профилей', 'Profile search'));
     submit.textContent = t('Найти', 'Search');
     renderCards();

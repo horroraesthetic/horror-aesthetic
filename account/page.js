@@ -3,10 +3,10 @@ import {createFinder} from '../film-finder.js?v=1';
 import {listLink, makeShareToken, readLists} from '../film-list-store.js?v=2';
 import * as account from './sync.js?v=1';
 import {profileArt, showImage, themes} from './profile-art.js?v=1';
-import {createInbox} from './inbox.js?v=3';
+import {createInbox} from './inbox.js?v=4';
 import {initials, profileHandle} from './profile-labels.js?v=1';
 import {createConnections, createSocialProfile} from './profile-connections.js?v=1';
-import {createNotifications} from './notifications.js?v=1';
+import {createNotifications} from './notifications.js?v=2';
 import {confirmedCreator} from './profile-verification.js?v=1';
 
 const root = document.documentElement;
@@ -258,6 +258,18 @@ async function memberView() {
     return;
   }
   if (notificationsRequested) return;
+  if (!editorRequested && params.get('return_feed') === '1') {
+    const feed = new URL('../profiles/?view=feed', here);
+    if (fromApp) feed.searchParams.set('from','app');
+    const post = params.get('post');
+    if (/^[1-9][0-9]{0,17}$/.test(post)) feed.searchParams.set('post',post);
+    const author = profileHandle(params.get('author'));
+    if (author) feed.searchParams.set('author',author);
+    const scope = params.get('scope');
+    if (['mine','following'].includes(scope)) feed.searchParams.set('scope',scope);
+    location.replace(feed);
+    return;
+  }
   if (returnProfile && !editorRequested) {
     location.replace(returnProfile === '@creator' ? accountURL('creator', '1') : profileURL(returnProfile));
     return;
@@ -407,7 +419,7 @@ byId('acc-signup').addEventListener('click', event => {
   authAction(event.currentTarget, async () => {
     const result = await client.auth.signUp({
       email:signin.elements.email.value.trim(), password:signin.elements.password.value,
-      options:{emailRedirectTo:here.href},
+      options:{emailRedirectTo:here.href, data:{community_profile:signin.elements.join_community.checked}},
     });
     if (result.error) throw result.error;
     signin.reset();
@@ -476,7 +488,7 @@ function clearProfileView() {
   title.textContent = pageTitle();
   verifiedBadge.hidden = true;
   for (const id of ['acc-public-cover','acc-avatar-frame','acc-creator-mark','acc-creator-handle','acc-visibility',
-    'acc-bio','acc-write','acc-edit-link','acc-share']) byId(id).hidden = true;
+    'acc-bio','acc-write','acc-posts','acc-edit-link','acc-share']) byId(id).hidden = true;
   showImage(client, byId('acc-cover'), '');
   showImage(client, byId('acc-avatar'), '');
 }
@@ -514,6 +526,13 @@ function renderIdentity(data, own) {
     url.searchParams.set('to', data.handle);
     write.href = url;
   }
+  const posts = byId('acc-posts');
+  posts.hidden = !own && !profileHandle(data.handle);
+  const channel = new URL('../profiles/', here);
+  channel.searchParams.set('view','feed');
+  channel.searchParams.set(own ? 'scope' : 'author',own ? 'mine' : data.handle);
+  if (fromApp) channel.searchParams.set('from','app');
+  posts.href = channel;
   byId('acc-edit-link').hidden = !own;
   shareURL = own && !data.is_public ? '' : data.is_creator ? accountURL('creator', '1').href :
     data.handle ? profileURL(data.handle).href : '';

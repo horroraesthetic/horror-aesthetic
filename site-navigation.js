@@ -48,6 +48,7 @@
       ['my-lists/', 'Мои списки', 'My lists'],
       ['account/', 'Мой профиль', 'My profile'],
       ['profiles/', 'Люди', 'People'],
+      ['profiles/?view=feed', 'Лента зрителей', 'Community feed'],
       ['account/?messages=1', 'Сообщения', 'Messages'],
       ['account/?notifications=1', 'Уведомления', 'Notifications'],
     ]],
@@ -116,6 +117,7 @@
   open.setAttribute('aria-controls', 'ha-section-directory');
   open.innerHTML = icon('M5 6h14M5 12h14M5 18h14') + '<span></span>';
   actions.append(search, open);
+  if (path !== 'account/') import(base + 'account/bell.js?v=1').catch(() => {});
   row.append(brand, navigation, actions);
   shell.append(row);
 

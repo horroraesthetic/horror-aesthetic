@@ -8,6 +8,8 @@ const types = {
   friend_accepted: {icon:'check', label:['Заявка принята', 'Friend request accepted']},
   follow: {icon:'friend', label:['Новый подписчик', 'New follower']},
   like: {icon:'heart', label:['Лайк профиля', 'Profile like']},
+  reply: {icon:'message', label:['Ответ на запись', 'New reply']},
+  post_like: {icon:'heart', label:['Лайк записи', 'Post like']},
   news: {icon:'news'},
 };
 
@@ -22,7 +24,7 @@ function icon(name) {
   return svg;
 }
 
-async function getNews() {
+export async function getNews() {
   const url = new URL('../data/updates.json', import.meta.url);
   const response = await fetch(url, {cache:'no-cache'});
   if (!response.ok) throw new Error('News unavailable');
@@ -76,6 +78,13 @@ export function createNotifications({requested, translate:t, accountURL, ownerID
   function destination(row) {
     const handle = profileHandle(row.handle);
     if (row.kind === 'news') return new URL('../#news', import.meta.url);
+    if (row.kind === 'reply' || row.kind === 'post_like') {
+      const feed = new URL('../profiles/?view=feed', import.meta.url);
+      const post = row.event_key.split(':')[1];
+      if (/^[1-9][0-9]{0,17}$/.test(post)) feed.searchParams.set('post',post);
+      if (accountURL().searchParams.get('from') === 'app') feed.searchParams.set('from','app');
+      return feed;
+    }
     if (row.kind === 'message') {
       const url = accountURL('messages', '1');
       if (row.conversation) url.searchParams.set('peer', row.conversation);

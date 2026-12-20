@@ -402,7 +402,16 @@ export function createInbox({ownerID, translate:t, profileURL, recipient, conver
   const poll = () => { if (session) refresh(session).catch(() => {}); };
   document.addEventListener('visibilitychange', poll);
   window.addEventListener('online', poll);
-  setInterval(poll, 12000);
+  // Keep the open conversation fresh without polling the entire inbox at chat speed.
+  setInterval(() => {
+    const state = session;
+    if (state?.chat?.peer && !document.hidden && navigator.onLine !== false && live(state)) {
+      read(state, state.chat).catch(() => {});
+    }
+  }, 4000);
+  setInterval(() => {
+    if (session && !document.hidden && navigator.onLine !== false) loadThreads(session).catch(() => {});
+  }, 12000);
 
   return {
     async show(client, owner) {

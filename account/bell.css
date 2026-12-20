@@ -1,0 +1,20 @@
+.ha-route-actions a.ha-social-bell,.ab-inner a.ha-social-bell {
+  position:relative; flex:none; display:grid; place-items:center;
+  width:44px; height:44px; color:#ffb5b5; border:1px solid #633342;
+  border-radius:5px; background:#1b1018; text-decoration:none; box-sizing:border-box;
+}
+.ha-social-bell > span:first-of-type:not([hidden]) {
+  position:absolute; top:-4px; right:-4px; min-width:19px; padding:2px 4px;
+  background:#d23049; color:white; border-radius:20px; font:750 11px/15px system-ui; text-align:center;
+}
+.ha-social-flash:not(:empty) {
+  position:fixed; display:block; top:calc(68px + env(safe-area-inset-top,0px)); right:14px; padding:12px 18px;
+  border-radius:10px; border:1px solid #d05670; background:#381421; color:#fff1df; font:600 14px/1.35 system-ui;
+}
+@media(max-width:440px){
+  .ha-route-actions:has(.ha-social-bell),.ab-inner:has(.ha-social-bell) {gap:5px}
+  .ha-route-row:has(.ha-social-bell) .ha-route-open span {display:none}
+}
+@media(max-width:365px){
+  .ab-inner:has(.ha-social-bell):has(#ab-b:not([hidden])) .app-brand span{display:none}
+}
