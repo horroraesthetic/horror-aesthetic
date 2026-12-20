@@ -557,6 +557,10 @@ h1 { line-height: 1.08; overflow-wrap: anywhere; }
 .app-route-card svg { flex: 0 0 17px; width: 17px; height: 17px; color: #ff9aa7; }
 .app-route-card .app-arrow { flex-shrink: 0; margin-left: auto; }
 .app-route-card > span:first-of-type, .app-list-nav a > span { overflow-wrap: anywhere; }
+@media (max-width: 364px) {
+  .app-route-card { gap: 5px; padding-inline: 6px; font-size: 12px; }
+  .app-route-card .app-arrow { display: none; }
+}
 .app-list-nav a { justify-content: space-between; color: var(--dim); }
 .app-list-nav a[aria-current="page"] { border-color: #bd6175; background: #351824; color: var(--bone); box-shadow: inset 0 -2px #e86677; }
 .app-list-nav small { color: #ffabb7; font: 750 11px/1 var(--f-mono); }

@@ -4,7 +4,7 @@ The GitHub Pages site and the Android WebView use the same Supabase project. Dia
 
 ## Connect a project
 
-1. Create a Supabase project owned by HORROR AESTHETIC. Apply [the migration](migrations/20261201000100_shared_accounts.sql) using the project's SQL editor or the linked Supabase CLI.
+1. Create a Supabase project owned by HORROR AESTHETIC. Apply the [migrations](migrations/) in order using the project's SQL editor or the linked Supabase CLI. Review the project-specific creator account migration before applying it to a different project.
 2. Enable email and password sign-in with email confirmation. In Auth URL Configuration, set the Site URL to `https://horroraesthetic.github.io/horror-aesthetic/account/` and add that exact URL to Redirect URLs. Use custom SMTP for mail to the public. Test a new signup, confirmation and password reset with a test address before enabling signups for visitors.
 3. Put the project URL and **publishable** key in [account/config.js](../account/config.js). The legacy `anon` key also works. Project secrets and the `service_role` key belong in Supabase and are never part of the static build.
 4. Publish the GitHub Pages changes together. For a later config edit, bump the config URL version in `account/sync.js` and the service worker cache version. The installed Android app loads the shared account page from the site.
@@ -15,4 +15,12 @@ An unsigned-in browser keeps its existing local records. The owner can copy them
 
 Sync compares revisions before updating cloud data. Changes to different films and lists merge. When two devices edit the same field of the same record, the pending device's edit takes precedence. Concurrent changes to viewing dates and list membership are reconciled.
 
-Profile publication is off by default. Display name, handle and explicitly selected profile content are separate from notes, email and cloud diary data. Public requests cannot read the private tables. Publishing a list makes a snapshot of its title and films. Save the profile again to refresh it.
+Display name, handle and explicitly selected profile content are separate from notes, email and cloud diary data. Public requests cannot read the private tables. Publishing a list makes a snapshot of its title and films. Save the profile again to refresh it.
+
+## Community
+
+On the website and in Android the signup form offers a preselected option to join the directory. After email confirmation, only registrations with this option enabled receive an automatically listed public card with a random handle and direct messages enabled. No email address or registration name is copied into the card. Other accounts stay private. Existing settings are preserved on sign-in.
+
+The owner can edit the card, disable messages, unlist it or make it private. Only signed-in viewers can read the feed. Posting, replying and liking require a listed public card. Unlisting hides the author's contributions from others. The author can still manage their own posts under My posts. Blocks apply to the feed and notifications. The post author can remove replies under their post, and the site creator can moderate discussions.
+
+The website checks notifications while open. Android background checks require permission and depend on the OS job scheduler. Run [community.sql](tests/community.sql) only on an isolated local database with the project migrations applied. Its test accounts and social activity are rolled back.

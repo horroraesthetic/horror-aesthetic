@@ -352,6 +352,8 @@
   '<div class="app-profile-entry"><a id="app-verified-profile" class="profile-link" href="../account/?from=app" hidden><strong></strong><span class="ha-verified-badge" role="img"></span></a>'+
   profileLink('../account/?from=app','Мой профиль','My profile')+'</div>'+
   '<h2 class="sh">'+T("Сообщество","Community")+'</h2><div class="app-route-grid">'+
+    appLink('../profiles/?view=feed&from=app','Лента зрителей','Community feed','list')+
+    appLink('../profiles/?view=feed&scope=mine&from=app','Мои записи','My posts','book')+
     appLink('../account/?messages=1&from=app','Сообщения','Messages','book')+
     appLink('../account/?notifications=1&from=app','Уведомления','Notifications','clock')+
     appLink('../profiles/?from=app','Люди','People','user')+

@@ -216,6 +216,8 @@ final class SocialNotifications {
                     case "friend_accepted" -> ru ? "Заявка принята" : "Friend request accepted";
                     case "follow" -> ru ? "Новый подписчик" : "New follower";
                     case "like" -> ru ? "Лайк профиля" : "Profile like";
+                    case "reply" -> ru ? "Ответ на запись" : "New reply";
+                    case "post_like" -> ru ? "Лайк записи" : "Post like";
                     case "test" -> ru ? "Проверка уведомлений" : "Notification test";
                     default -> ru ? "Новое уведомление" : "New notification";
                 };
@@ -226,6 +228,13 @@ final class SocialNotifications {
                 case "message":
                     if (peer.matches("[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}")) {
                         target = SITE + "account/?messages=1&from=app&peer=" + peer;
+                    }
+                    break;
+                case "post_like":
+                case "reply":
+                    String post = event.optString("post_id");
+                    if (post.matches("[1-9][0-9]{0,17}")) {
+                        target = SITE + "profiles/?view=feed&from=app&post=" + post;
                     }
                     break;
                 case "friend_request": target = SITE + "account/?connections=1&tab=incoming&from=app"; break;
