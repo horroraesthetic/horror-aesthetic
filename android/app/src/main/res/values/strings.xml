@@ -1,1 +1,5 @@
-<resources><string name="yokai_widget">Yōkai of the day</string></resources>
+<resources>
+    <string name="yokai_widget">Yōkai of the day</string>
+    <string name="films_shortcut">Films</string>
+    <string name="films_shortcut_long">World horror catalogue</string>
+</resources>

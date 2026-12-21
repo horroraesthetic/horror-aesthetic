@@ -27,13 +27,18 @@ export function letterboxdLink(film, language, className = 'wc-secondary') {
   return url ? link(language === 'ru' ? 'На Letterboxd' : 'On Letterboxd', url, className) : null;
 }
 
+// Group only after filtering so a diary mark or translated title on another
+// card can still lead to that specific record. Undated homonyms stay separate.
 function catalogueFilms(rows) {
   const films = new Map();
   for (const film of rows) {
-    if (!film.year) continue;
-    const identity = film.source || normalize(film.en.replace(/\s*\(\d{4}\)\s*$/, '').replace(/^the /i, '')) + ':' + film.year;
+    const identity = film.source || (!film.year ? 'unknown:' + film.id :
+      normalize(filmName(film, 'en').replace(/^the /i, '')) + ':' + film.year);
     const existing = films.get(identity);
-    if (!existing || (film.review && !existing.review)) films.set(identity, film);
+    if (!existing || (film.review && !existing.review) ||
+        (!film.review && !existing.review && film.id.startsWith('wd') && /^x\d+$/.test(existing.id))) {
+      films.set(identity, film);
+    }
   }
   return [...films.values()];
 }
@@ -43,7 +48,7 @@ function filmName(film, language) {
 }
 
 function credits(film, language) {
-  return [film.year || '', ...(film.countries || []).map(label => label[language === 'ru' ? 2 : 1]),
+  return [film.year || (language === 'ru' ? 'Год уточняется' : 'Year unknown'), ...(film.countries || []).map(label => label[language === 'ru' ? 2 : 1]),
     language === 'ru' && film.directorRu ? film.directorRu : film.director].filter(Boolean).join(' · ');
 }
 
@@ -92,15 +97,49 @@ async function getPosters() {
 export async function mountCatalogue(host, {language, state = {}, fromApp = false, posters, update = () => {}}) {
   const t = (ru, en) => language === 'ru' ? ru : en;
   const format = new Intl.NumberFormat(language);
+  const anchor = history.state?.wcAnchor || (!fromApp && location.hash.match(/^#record-([a-z0-9_-]+)$/i)?.[1]);
+  if (history.state?.wcAnchor) {
+    const {wcAnchor, ...entry} = history.state;
+    history.replaceState(entry, '');
+  }
   const heading = node('header', 'wc-hero');
   heading.append(
     node('h1', '', t('Мировой каталог хоррора', 'World horror catalogue')),
     node('p', 'wc-totals', t('Загружаем каталог…', 'Loading the catalogue…'))
   );
-  host.replaceChildren(heading);
+  const fields = Object.create(null);
+  const archive = link(t('Архив рецензий', 'Review archive'), fromApp ? '#films/reviews' : base + 'reviews/', 'wc-archive');
+  heading.prepend(archive);
+  const form = node('form', 'wc-controls');
+  const switches = node('div', 'wc-switches');
+  switches.setAttribute('role','group');
+  switches.setAttribute('aria-label', t('Показывать', 'Show'));
+  const help = node('p', 'wc-info', t('В этом списке у одного фильма может быть несколько карточек.',
+    'This list includes alternate records for the same film.'));
+  form.setAttribute('role', 'search');
+  form.setAttribute('aria-label', t('Мировой каталог', 'World catalogue'));
+  const search = node('input');
+  search.type = 'search';
+  search.name = 'q';
+  if (fromApp) search.id = 'q';
+  search.maxLength = 100;
+  search.placeholder = t('Название, год…', 'Title, year…');
+  search.value = (state.q || '').slice(0, search.maxLength);
+  function field(key, label, input, className) {
+    const wrapper = node('label', className);
+    wrapper.append(node('span', '', label), input);
+    (key === 'q' ? form : filters).append(wrapper);
+    fields[key] = input;
+  }
+  field('q', t('Название, год или режиссёр', 'Title, year or director'), search, 'wc-search');
+  help.hidden = true;
+  switches.hidden = true;
+  form.onsubmit = event => event.preventDefault();
+  search.oninput = () => { state.q = search.value; };
+  host.replaceChildren(heading, switches, help, form);
   let films;
   try {
-    films = catalogueFilms(await loadCatalogue());
+    films = await loadCatalogue();
   } catch {
     if (host.isConnected) {
       heading.lastElementChild.textContent = t('Не удалось загрузить каталог.', 'Could not load the catalogue.');
@@ -112,7 +151,12 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
     return;
   }
   if (!host.isConnected) return;
-  const fields = Object.create(null);
+  const diary = window.HA_DIARY;
+  const [diaryReady, posterMap] = await Promise.all([
+    diary ? diary.ready().catch(() => false) : false, posters || getPosters()
+  ]);
+  if (!host.isConnected) return;
+  switches.hidden = false;
   const countries = new Map();
   const genres = new Map();
   const decades = new Set();
@@ -120,37 +164,49 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
   const index = films.map(film => {
     for (const tuple of film.countries) countries.set(tuple[0], tuple[language === 'ru' ? 2 : 1]);
     for (const tuple of film.genres) genres.set(tuple[0], tuple[language === 'ru' ? 2 : 1]);
-    decades.add(Math.floor(film.year / 10) * 10);
-    years.add(film.year);
+    if (film.year) {
+      decades.add(Math.floor(film.year / 10) * 10);
+      years.add(film.year);
+    }
     const title = filmName(film, 'en');
     return [film.id, title, filmName(film, 'ru'), 'film',
       [film.year, film.director, film.directorRu].filter(Boolean).join(' '),
       0, [film.original, ...film.aliases].filter(Boolean)];
   });
   const byId = new Map(films.map(film => [film.id, film]));
-  const countryLabel = {one: 'страна и территория', few: 'страны и территории', many: 'стран и территорий'};
+  const uniqueCount = catalogueFilms(films).length;
+  const plurals = new Intl.PluralRules('ru');
+  const filmLabel = {one:'фильм', few:'фильма', many:'фильмов'};
   heading.lastElementChild.textContent = t(
-    `${format.format(films.length)} фильмов · ${countries.size} ${countryLabel[new Intl.PluralRules('ru').select(countries.size)]}`,
-    `${format.format(films.length)} films · ${countries.size} countries and territories`
+    `${format.format(uniqueCount)} ${filmLabel[plurals.select(uniqueCount)]} · ${countries.size} стран и территорий`,
+    `${format.format(uniqueCount)} films · ${countries.size} countries and territories`
   );
-  const form = node('form', 'wc-controls');
-  form.setAttribute('role', 'search');
-  form.setAttribute('aria-label', t('Мировой каталог', 'World catalogue'));
-  const diary = window.HA_DIARY;
-  const diaryReady = diary ? await diary.ready().catch(() => false) : false;
-  if (!host.isConnected) return;
-  const search = node('input');
-  search.type = 'search';
-  search.name = 'q';
-  search.maxLength = 100;
-  search.placeholder = t('Название, год или режиссёр', 'Title, year or director');
-  search.value = (state.q || '').slice(0, search.maxLength);
-  function field(key, label, input, className) {
-    const wrapper = node('label', className);
-    wrapper.append(node('span', '', label), input);
-    form.append(wrapper);
-    fields[key] = input;
+  let coverage = ['editorial','records'].includes(state.coverage) ? state.coverage : '';
+  for (const [mode, title, size] of [
+    ['', t('Все фильмы','All films'), uniqueCount],
+    ['editorial', t('С рецензией','Reviewed'), films.filter(film => film.review).length],
+    ['records', t('Все записи','All records'), films.length]
+  ]) {
+    const button = node('button', '', title);
+    button.type = 'button';
+    button.dataset.coverage = mode;
+    button.append(node('strong', '', format.format(size)));
+    button.onclick = () => { coverage = mode; refresh(); };
+    switches.append(button);
   }
+  const filters = node('div','wc-filters');
+  filters.id = 'wc-filters';
+  const toggle = node('button', 'wc-secondary wc-toggle');
+  toggle.type = 'button';
+  toggle.setAttribute('aria-controls', filters.id);
+  const extras = filterKeys.filter(key => key !== 'q' && key !== 'coverage');
+  function expand(value) {
+    filters.hidden = !value;
+    state.expanded = value;
+    toggle.setAttribute('aria-expanded', String(value));
+  }
+  expand(state.expanded ?? extras.some(key => state[key]));
+  toggle.onclick = () => expand(filters.hidden);
   function select(key, label, options) {
     const input = node('select');
     input.name = key;
@@ -159,15 +215,13 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
     field(key, label, input);
   }
   const sortLabels = entries => [...entries].sort((a, b) => a[1].localeCompare(b[1], language));
-  field('q', t('Поиск фильма', 'Find a film'), search, 'wc-search');
+  form.append(toggle, filters);
   select('country', t('Страна', 'Country'), [['', t('Все страны', 'All countries')], ...sortLabels(countries)]);
   select('decade', t('Десятилетие', 'Decade'), [['', t('Все десятилетия', 'All decades')],
     ...[...decades].sort((a, b) => b - a).map(year => [String(year), t(year + '-е', year + 's')])]);
-  select('year', t('Год выпуска', 'Release year'), [['', t('Все годы', 'All years')],
+  select('year', t('Год выпуска', 'Release year'), [['', t('Все годы', 'All years')], ['unknown', t('Год уточняется', 'Year unknown')],
     ...[...years].sort((a, b) => b - a).map(year => [String(year), String(year)])]);
   select('genre', t('Поджанр', 'Subgenre'), [['', t('Все поджанры', 'All subgenres')], ...sortLabels(genres)]);
-  select('coverage', t('Рецензии', 'Reviews'), [['', t('Все фильмы', 'All films')],
-    ['editorial', t('С рецензией редакции', 'With an editorial review')]]);
   select('source', t('Кинобаза', 'Film database'), [['', t('Все карточки', 'All films')],
     ['letterboxd', t('Есть на Letterboxd', 'Listed on Letterboxd')]]);
   select('diary', t('Мои отметки', 'My activity'), [['', t('Любые отметки', 'Any activity')],
@@ -183,24 +237,31 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
     ['title', t('По названию', 'Title')], ...(diaryReady ? [['myrating', t('По моей оценке', 'My rating')]] : [])]);
   const reset = node('button', 'wc-secondary wc-reset', t('Сбросить фильтры', 'Reset filters'));
   reset.type = 'button';
-  form.append(reset);
+  filters.append(reset);
   const active = node('div', 'wc-active');
   const ai = node('div');
   const resultsCount = node('p', 'wc-results-count');
   resultsCount.setAttribute('role', 'status');
-  const results = node('ul', 'wc-results');
+  const results = node('div', 'wc-pages');
+  // The result count is announced separately. Don't read out 30 titles each time.
+  results.setAttribute('aria-live', 'off');
   const more = node('button', 'wc-secondary wc-more', t('Показать ещё', 'Show more'));
   more.type = 'button';
-  host.append(form, active, ai, resultsCount, results, more);
+  const progress = node('span','wc-progress');
+  const top = node('button','wc-secondary',t('К фильтрам ↑','Back to filters ↑'));
+  top.type = 'button';
+  top.onclick = () => { search.focus({preventScroll:true}); switches.scrollIntoView({block:'start'}); };
+  const footer = node('div', 'wc-footer');
+  footer.append(progress,top);
+  host.append(active, ai, resultsCount, results, more, footer);
   const source = link('Wikidata · CC0', 'https://www.wikidata.org/wiki/Wikidata:Licensing', 'wc-source');
   const attribution = node('p', 'wc-attribution', t('Источник части сведений о фильмах — ', 'Some film metadata comes from '));
   attribution.append(source);
   host.append(attribution);
 
-  const posterMap = posters || await getPosters();
-  if (!host.isConnected) return;
   let matches = [];
-  const invalidatePicks = mountCatalogueAI(ai, {language, fromApp, getFilms: () => matches});
+  const invalidatePicks = mountCatalogueAI(ai, {language, fromApp,
+    getFilms: () => catalogueFilms(matches.filter(film => film.year))});
   let previousFilters;
   let rendered = 0;
   let queryTimer;
@@ -215,11 +276,17 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
   };
   function appendFilms(limit) {
     const batch = document.createDocumentFragment();
+    let page;
     for (const film of matches.slice(rendered, limit)) {
+      if (!page || page.childElementCount === pageSize) {
+        page = node('ul','wc-results');
+        batch.append(page);
+      }
       const item = node('li');
       const href = fromApp ? '#film/' + encodeURIComponent(film.review || film.id) :
         '?film=' + encodeURIComponent(film.id);
       const card = link('', href, 'wc-film');
+      card.id = 'record-' + film.id;
       const image = poster(film, posterMap);
       if (image) card.append(image);
       const copy = node('span', 'wc-film-copy');
@@ -240,17 +307,24 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
       card.append(copy, node('span', 'wc-arrow', '›'));
       card.lastElementChild.setAttribute('aria-hidden', 'true');
       item.append(card);
-      batch.append(item);
+      page.append(item);
     }
     results.append(batch);
     rendered = limit;
     more.hidden = rendered >= matches.length;
+    progress.textContent = t('Показано ', 'Showing ') + format.format(rendered) + t(' из ', ' of ') + format.format(matches.length);
+    footer.hidden = rendered === 0;
+    observeMore();
   }
   function refresh(restore = false) {
     clearTimeout(queryTimer);
     if (!host.isConnected) return;
-    const criteria = Object.fromEntries(filterKeys.map(key => [key, fields[key].value.trim()]));
-    const {q, country, decade, year, genre, coverage, source, diary: activity, sort} = criteria;
+    const criteria = Object.fromEntries(filterKeys.map(key => [key, key === 'coverage' ? coverage : fields[key].value.trim()]));
+    const {q, country, decade, year, genre, source, diary: activity, sort} = criteria;
+    for (const button of switches.children) button.setAttribute('aria-pressed',String(coverage === button.dataset.coverage));
+    help.hidden = coverage !== 'records';
+    const applied = extras.filter(key => criteria[key]).length;
+    toggle.textContent = t('Фильтры','Filters') + (applied ? ' · ' + applied : '');
     const filterState = JSON.stringify(criteria);
     if (previousFilters !== filterState || activity) invalidatePicks();
     previousFilters = filterState;
@@ -258,27 +332,28 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
     const candidates = films.filter(film =>
       (!country || film.countries.some(label => label[0] === country)) &&
       (!decade || Math.floor(film.year / 10) * 10 === Number(decade)) &&
-      (!year || film.year === Number(year)) &&
+      (!year || (year === 'unknown' ? !film.year : film.year === Number(year))) &&
       (!genre || film.genres.some(label => label[0] === genre)) &&
-      (!coverage || film.review) &&
+      (coverage !== 'editorial' || film.review) &&
       (!source || film.letterboxd) &&
       (!activity || activityPredicates[activity](entryFor(film))));
     if (q) {
       const candidateIds = new Set(candidates.map(film => film.id));
       matches = matchTitles(index.filter(entry => candidateIds.has(entry[0])), q).map(entry => byId.get(entry[0]));
     } else matches = candidates;
+    if (!coverage) matches = catalogueFilms(matches);
     if (sort === 'newest') matches.sort((a, b) => b.year - a.year);
-    else if (sort === 'oldest') matches.sort((a, b) => a.year - b.year);
+    else if (sort === 'oldest') matches.sort((a, b) => (a.year || Infinity) - (b.year || Infinity));
     else if (sort === 'title') matches.sort((a, b) => filmName(a, language).localeCompare(filmName(b, language), language));
     else if (sort === 'myrating') matches.sort((a, b) => (entryFor(b).r || 0) - (entryFor(a).r || 0));
     else if (!q) matches.sort((a, b) => Number(Boolean(b.review)) - Number(Boolean(a.review)) || b.year - a.year);
     const count = format.format(matches.length);
-    resultsCount.textContent = matches.length ? t(`Найдено фильмов: ${count}`, `${count} films found`) :
+    resultsCount.textContent = matches.length ? coverage === 'records' ? t(`Найдено записей: ${count}`, `${count} records found`) : t(`Найдено фильмов: ${count}`, `${count} films found`) :
       t('По этим условиям ничего не найдено.', 'No films match these filters.');
     results.replaceChildren();
     active.replaceChildren();
     for (const key of filterKeys) {
-      if (!criteria[key] || key === 'sort') continue;
+      if (!criteria[key] || key === 'sort' || key === 'coverage') continue;
       const field = fields[key];
       const name = key === 'q' ? criteria[key] : field.selectedOptions[0].textContent;
       const chip = node('button', 'wc-chip', name + ' ×');
@@ -289,15 +364,29 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
     }
     active.hidden = !active.childElementCount;
     rendered = 0;
-    appendFilms(Math.min(restore && state.limit ? state.limit : pageSize, matches.length));
+    const indexToRestore = restore && anchor ? matches.findIndex(f => f.id === anchor) : -1;
+    const target = Math.max(restore && state.limit ? state.limit : pageSize, Math.ceil((indexToRestore + 1) / pageSize) * pageSize);
+    appendFilms(Math.min(target, matches.length));
+    if (indexToRestore >= 0) {
+      // The app first restores a pixel offset. Re-anchor to the film once
+      // deferred pages around that offset have their actual layout heights.
+      const card = document.getElementById('record-' + anchor);
+      requestAnimationFrame(() => {
+        if (!card?.isConnected) return;
+        card.scrollIntoView({block:'center', behavior:'instant'});
+        requestAnimationFrame(() => {
+          if (card.isConnected) card.scrollIntoView({block:'center', behavior:'instant'});
+        });
+      });
+    }
     Object.assign(state, criteria, {limit: Math.max(rendered, pageSize)});
     update(state);
   }
-  search.addEventListener('input', () => {
+  search.oninput = () => {
     state.q = search.value;
     clearTimeout(queryTimer);
     queryTimer = setTimeout(refresh, 120);
-  });
+  };
   form.addEventListener('change', event => {
     if (event.target === search) return;
     const {year, decade} = fields;
@@ -307,24 +396,44 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
     }
     refresh();
   });
-  form.addEventListener('submit', event => { event.preventDefault(); refresh(); });
+  form.onsubmit = event => { event.preventDefault(); refresh(); };
   reset.addEventListener('click', () => {
     for (const field of Object.values(fields)) field.value = '';
+    coverage = '';
     refresh();
     search.focus();
   });
-  more.addEventListener('click', () => {
+  // Keep the manual control for keyboards and WebViews without IntersectionObserver.
+  let timer;
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    clearTimeout(timer);
+    if (!host.isConnected || more.hidden) return observer.disconnect();
+    if (entries[entries.length - 1].isIntersecting) timer = setTimeout(() => {
+      if (host.isConnected && !document.hidden && document.activeElement !== more) advance(false);
+    }, 220);
+  }, {rootMargin:'0px 0px 360px'}) : null;
+  function observeMore() {
+    clearTimeout(timer);
+    observer?.disconnect();
+    if (!more.hidden) observer?.observe(more);
+  }
+  function advance(manual) {
+    if (more.hidden) return;
     const firstNew = rendered;
     appendFilms(Math.min(rendered + pageSize, matches.length));
     state.limit = rendered;
-    results.children[firstNew]?.firstElementChild?.focus({preventScroll: true});
-  });
+    if (manual) document.getElementById('record-' + matches[firstNew].id)?.focus({preventScroll: true});
+  }
+  more.addEventListener('click', () => advance(true));
   results.addEventListener('click', event => {
-    if (!fromApp && event.target.closest('a')) {
-      const url = new URL(event.target.closest('a').href);
+    const card = event.target.closest('.wc-film');
+    if (!card || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    history.replaceState({...history.state, wcAnchor:card.id.slice('record-'.length)}, '');
+    if (!fromApp) {
+      const url = new URL(card.href);
       for (const key of filterKeys) if (state[key]) url.searchParams.set(key, state[key]);
       if (state.limit > pageSize) url.searchParams.set('limit', String(state.limit));
-      event.target.closest('a').href = url.href;
+      card.href = url.href;
     }
   });
   refresh(true);
@@ -419,7 +528,7 @@ if (site) {
   const params = new URLSearchParams(location.search);
   const id = params.get('film');
   const state = catalogueFilters(params);
-  state.limit = Math.min(300, Math.max(pageSize, Number(params.get('limit')) || pageSize));
+  state.limit = Math.min(300, Math.max(pageSize, Math.trunc(Number(params.get('limit'))) || pageSize));
   function start() {
     const language = document.documentElement.lang;
     button.textContent = language === 'ru' ? 'EN' : 'RU';
@@ -429,6 +538,7 @@ if (site) {
     const listUrl = new URL(location.href);
     listUrl.searchParams.delete('film');
     if (id) {
+      if (params.has('limit')) listUrl.hash = 'record-' + id;
       mountFilm(host, id, language, listUrl.href).catch(() => {
         if (host.isConnected) host.lastElementChild.textContent = language === 'ru' ?
           'Не удалось загрузить карточку фильма.' : 'Could not load the film.';
@@ -440,6 +550,8 @@ if (site) {
           if (filters[key]) listUrl.searchParams.set(key, filters[key]);
           else listUrl.searchParams.delete(key);
         }
+        listUrl.hash = '';
+        listUrl.searchParams.delete('limit');
         history.replaceState(null, '', listUrl);
       }});
     }
