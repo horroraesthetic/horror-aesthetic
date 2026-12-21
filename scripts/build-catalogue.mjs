@@ -159,6 +159,35 @@ for (const [id, details] of Object.entries(winter.complete)) {
   }
 }
 
+// Reviewed matches for legacy theme cards. Keep their stable diary IDs. Each
+// tuple starts with [id, expected title, Wikidata QID]. If a QID is outside
+// our regular horror import, its remaining CC0 facts come from Wikidata:
+// P577, P57, P495, P136, P1476, Russian director label and P6127 respectively.
+// Prefer the weekly import when it gains one of these films in the future.
+const bySource = new Map([...films.values()].filter(r => r[6]?.[0]).map(r => [r[6][0],r]));
+const recovered = new Set();
+for (const [id, expected, qid, year, director, countries, genres, original, directorRu, letterboxd]
+  of JSON.parse(read('scripts/catalogue-recovery.json'))) {
+  const film = films.get(id);
+  if (!film || recovered.has(id) || !/^Q[1-9]\d*$/.test(qid) || normalize(film[1]) !== normalize(expected)) {
+    throw new Error('Review the catalogue match for ' + id);
+  }
+  recovered.add(id);
+  const known = bySource.get(qid);
+  if (film[6]?.[0] && film[6][0] !== qid) throw new Error('Conflicting film identity ' + id);
+  const release = known?.[3] || year;
+  if (!Number.isInteger(release) || release < 1880 || (film[3] && film[3] !== release)) {
+    throw new Error('Check release year for ' + id);
+  }
+  film[3] = release;
+  film[5] ||= known?.[5] || director;
+  if (known) film[6] = known[6];
+  else {
+    film[6] = [qid, originLabels(countries), genres.map(code => [code, ...world.genres[code]]), original, directorRu];
+    if (letterboxd) film[6].push(letterboxd);
+  }
+}
+
 const rows = [...films.values()];
 if (!rows.length || rows.some(([id, en, ru, year]) => !/^[a-z0-9_-]+$/i.test(id) || !en || !ru || !Number.isInteger(year))) {
   throw new Error('Invalid film catalogue entry');

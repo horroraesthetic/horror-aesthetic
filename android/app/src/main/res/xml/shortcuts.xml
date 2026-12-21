@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="films"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/films_shortcut"
+        android:shortcutLongLabel="@string/films_shortcut_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="io.github.horroraesthetic"
+            android:targetClass="io.github.horroraesthetic.MainActivity"
+            android:data="https://horroraesthetic.github.io/horror-aesthetic/app/#films" />
+    </shortcut>
+</shortcuts>

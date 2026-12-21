@@ -10,10 +10,11 @@ test.beforeEach(async ({ page, baseURL }) => {
 test('world catalogue filters source records and preserves the diary and filter links', async ({ page, isMobile }) => {
   if (isMobile) await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('./catalogue/');
-  await expect(page.locator('.wc-totals')).toHaveText(/\d{2}\s\d{3} фильмов/);
+  await expect(page.locator('.wc-totals')).toHaveText(/\d{2}\s\d{3} фильм(?:ов|а)?/);
   await expect(page.locator('.wc-film')).toHaveCount(30);
   await page.getByRole('button', { name: 'Показать ещё' }).click();
   await expect(page.locator('.wc-film')).toHaveCount(60);
+  await page.locator('.wc-toggle').click();
   await page.getByRole('combobox', { name: 'Страна', exact: true }).selectOption('Q30');
   await page.getByRole('combobox', { name: 'Десятилетие', exact: true }).selectOption('2000');
   await page.getByRole('combobox', { name: 'Поджанр', exact: true }).selectOption('Q10663882');
@@ -41,8 +42,10 @@ test('world catalogue filters source records and preserves the diary and filter 
 });
 
 test('the app can open an imported film, save it and return to the same catalogue', async ({ page }) => {
-  await page.goto('./app/#films');
-  await page.getByRole('link', { name: 'Весь мировой каталог' }).click();
+  await page.goto('./app/');
+  await page.locator('.ha-tabs [data-v=films]').click();
+  await expect(page).toHaveURL(/#films$/);
+  await page.locator('.wc-toggle').click();
   await expect(page.locator('.ha-tabs [aria-current]')).toHaveText('Фильмы');
   await page.getByRole('combobox', { name: 'Страна', exact: true }).selectOption('Q252');
   await page.getByRole('searchbox').fill('Kuntilanak 2006');
@@ -170,4 +173,61 @@ test('the editorial review fills a poster shelf at the bottom', async ({ page, i
     await panel.getByRole('button', {name:'Следующие фильмы'}).click();
     await expect.poll(() => panel.locator('.ha-shelf-track').evaluate(track => track.scrollLeft)).toBeGreaterThan(0);
   }
+});
+
+for (const app of [false, true]) {
+  test('full records, reviewed films, automatic loading and return position on ' + (app ? 'Android' : 'web'), async ({page}) => {
+    await page.goto(app ? './app/#films' : './catalogue/', {waitUntil:'domcontentloaded'});
+    const cards = page.locator('.wc-results .wc-film');
+    const records = page.locator('[data-coverage=records]');
+    const total = async button => Number((await button.locator('strong').innerText()).replace(/\D/g,''));
+    await expect(cards).toHaveCount(30);
+    expect(await total(records)).toBeGreaterThan(13000);
+    expect(await total(records)).toBeGreaterThan(await total(page.locator('[data-coverage=""]')));
+    await records.click();
+    await expect(records).toHaveAttribute('aria-pressed','true');
+    await expect(page.locator('.wc-info')).toBeVisible();
+    for (const count of [60,90,120,150]) {
+      await page.locator('.wc-more').scrollIntoViewIfNeeded();
+      await expect(cards).toHaveCount(count);
+    }
+    const target = cards.nth(135);
+    await target.evaluate(card => card.scrollIntoView({block:'center'}));
+    const selected = await target.getAttribute('id');
+    await target.click();
+    await page.locator(app ? '.app-parent' : '.wc-back').click();
+    await expect(records).toHaveAttribute('aria-pressed','true');
+    await expect(target).toHaveAttribute('id',selected);
+    await expect(target).toBeInViewport();
+    await page.locator('[data-coverage=editorial]').click();
+    await expect(cards).toHaveCount(30);
+    await expect(page.locator('.wc-results .wc-reviewed')).toHaveCount(30);
+    await page.locator('.wc-archive').click();
+    if (app) {
+      await expect(page).toHaveURL(/#films\/reviews$/);
+      await expect(page.locator('#film-count')).toContainText('Найдено');
+      await page.getByRole('link',{name:'Весь мировой каталог'}).click();
+      await expect(cards.first()).toBeVisible();
+    } else await expect(page).toHaveURL(/\/reviews\/$/);
+  });
+}
+
+test('recovered dates and undated records stay searchable without a year zero', async ({page}) => {
+  await page.goto('./catalogue/?coverage=records&q=An+American+Werewolf+in+Paris+1997');
+  await expect(page.locator('#record-x0 .wc-credits')).toContainText('1997');
+  await page.getByRole('searchbox').clear();
+  await page.locator('.wc-toggle').click();
+  const year = page.locator('select[name=year]');
+  await expect(year.locator('option[value="0"]')).toHaveCount(0);
+  await expect(page.locator('select[name=decade] option[value="0"]')).toHaveCount(0);
+  await year.selectOption('unknown');
+  const first = page.locator('.wc-film').first();
+  await expect(first.locator('.wc-credits')).toContainText('Год уточняется');
+  await first.click();
+  await expect(page.locator('.wc-detail .wc-credits')).toContainText('Год уточняется');
+  await page.locator('.wc-back').click();
+  await expect(year).toHaveValue('unknown');
+  await page.locator('select[name=decade]').selectOption('1990');
+  await expect(year).toHaveValue('');
+  await expect(first.locator('.wc-credits')).toContainText(/199\d/);
 });
