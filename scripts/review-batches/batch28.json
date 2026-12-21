@@ -1,0 +1,1274 @@
+[
+ {
+  "id": "terrifier2",
+  "ru": "Ужасающий 2",
+  "en": "Terrifier 2",
+  "year": 2022,
+  "dir_ru": "Дэмиен Леоне",
+  "dir_en": "Damien Leone",
+  "poster": "terrifier2-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 172,
+  "r": 4,
+  "g": 5,
+  "gn": [
+   "slasher",
+   "gore"
+  ],
+  "tags_ru": "Слэшер, Кровавый хоррор",
+  "tags_en": "Slasher, Gore",
+  "related": [
+   "tcm2",
+   "hatchet",
+   "bridechucky"
+  ],
+  "dek_ru": "Сиенна мастерит крылья к Хэллоуину, а клоун Арт примеряет очки. Оба готовятся к выходу.",
+  "dek_en": "Sienna is making wings for Halloween. Art the Clown is trying on glasses. Both have a big entrance to make.",
+  "ru_p": [
+   "В магазине костюмов Арт находит всё новые способы вывести Сиенну из себя, ни разу не повысив голос. Дэвид Ховард Торнтон выдерживает паузу после каждой гримасы с точностью артиста немого кино. Хочется засмеяться, и очень не хочется, чтобы он это заметил.",
+   "С той же обстоятельностью Дэмиен Леоне показывает работу гримёров. В сцене в спальне время тянется так мучительно долго, что успеваешь пожалеть о своём любопытстве к спецэффектам.",
+   "Два с лишним часа для этого аттракциона многовато. Хорошо, что у Лорен Лаверы есть собственный фильм внутри него. Когда Сиенна наконец надевает доспехи, мы знаем, сколько труда вложено в каждое перо."
+  ],
+  "en_p": [
+   "In the costume shop Art finds fresh ways to get on Sienna’s nerves without raising his voice once. David Howard Thornton holds each expression for precisely the right length of time. You want to laugh and desperately hope he won’t notice.",
+   "Damien Leone gives the makeup department just as much room to perform. The bedroom sequence lets curiosity about how an effect was achieved curdle into genuine regret at having looked.",
+   "Two hours and change is a lot of midway to walk. Luckily Lauren LaVera has a whole movie of her own in here. By the time Sienna puts on her armour we know how many evenings went into those wings."
+  ]
+ },
+ {
+  "id": "evilrise",
+  "ru": "Восстание зловещих мертвецов",
+  "en": "Evil Dead Rise",
+  "year": 2023,
+  "dir_ru": "Ли Кронин",
+  "dir_en": "Lee Cronin",
+  "poster": "evilrise-archive.webp",
+  "country": {
+   "ru": "Ирландия, Новая Зеландия",
+   "en": "Ireland, New Zealand"
+  },
+  "tone": "teal",
+  "h": 192,
+  "r": 4,
+  "g": 5,
+  "gn": [
+   "supernatural",
+   "gore"
+  ],
+  "tags_ru": "Мистика, Кровавый хоррор",
+  "tags_en": "Supernatural, Gore",
+  "related": [
+   "princeofdark",
+   "exorcist3",
+   "splinter"
+  ],
+  "dek_ru": "За дверью квартиры стоит мама. С какой стати дети должны ей открывать?",
+  "dek_en": "Mum is outside the apartment door. What could possibly persuade the kids to let her in?",
+  "ru_p": [
+   "Глазок даёт крошечный круг обзора, и Ли Кронин ставит в этом круге целую сцену с соседями. Самые неприятные звуки доносятся с краёв. Достаточно было бы отодвинуть засов, чтобы всё увидеть.",
+   "Алисса Сазерленд то и дело возвращает в голос Элли знакомые домашние интонации. Дети слышат их даже сквозь дверь. Вот почему очередная ласковая просьба матери пугает сильнее, чем весь кухонный инвентарь.",
+   "В финале фильм с увлечением меняет акустику квартиры на грохот тяжёлой техники. Зрелище отменное, хотя в памяти остаётся тихий разговор с мамой через дерево толщиной в пару сантиметров."
+  ],
+  "en_p": [
+   "A peephole gives Lee Cronin a tiny circle in which to stage an entire sequence involving the neighbours. The worst sounds come from just outside its rim. Sliding a single bolt would clear up the mystery.",
+   "Alyssa Sutherland keeps letting familiar domestic notes creep back into Ellie’s voice. The children can hear them even through the door. One more sweet request from Mum does more damage than the contents of the kitchen drawer.",
+   "The finale gleefully trades the acoustics of the flat for the roar of heavy machinery. It’s a terrific spectacle, though what lingers is that quiet conversation through a couple of inches of wood."
+  ]
+ },
+ {
+  "id": "heretic",
+  "ru": "Еретик",
+  "en": "Heretic",
+  "year": 2024,
+  "dir_ru": "Брайан Вудс, Скотт Бек",
+  "dir_en": "Bryan Woods, Scott Beck",
+  "poster": "heretic-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 218,
+  "r": 4,
+  "g": 2,
+  "gn": [
+   "thriller"
+  ],
+  "tags_ru": "Триллер",
+  "tags_en": "Thriller",
+  "related": [
+   "thevigil",
+   "latenight",
+   "infinitypool"
+  ],
+  "dek_ru": "Две миссионерки, один гостеприимный хозяин и подозрительно убедительный запах пирога.",
+  "dek_en": "Two missionaries, a gracious host and a suspiciously persuasive smell of pie.",
+  "ru_p": [
+   "Хью Грант умеет так уморительно извиниться за длинную речь, что хочется разрешить ему ещё одну. Девушки на диване тоже воспитаны достаточно хорошо, чтобы не перебивать. За эти минуты мистер Рид успевает установить в доме свои правила спора.",
+   "Софи Тэтчер следит за логикой хозяина, Хлоя Ист замечает мелкие бытовые несоответствия. Стоит перевести взгляд с лица Гранта на любую из них, и у блестящей лекции начинают расходиться швы.",
+   "Подвал с его дорогими сюрпризами тесноват для столь интересной дуэли. Лучший трюк фильма можно повторить дома с одной ароматической свечой."
+  ],
+  "en_p": [
+   "Hugh Grant apologises so charmingly for going on at length that you want to grant him another speech. The young women on the sofa are too polite to interrupt. In those few minutes Mr Reed gets to set the terms of the debate.",
+   "Sophie Thatcher tracks the logic of his argument while Chloe East picks up on domestic details that don’t quite fit. Take your eyes off Grant to watch either of them and the brilliant lecture starts coming apart.",
+   "The basement feels cramped for a contest this interesting, expensive surprises and all. The film’s finest trick is one you could pull off at home with a single scented candle."
+  ]
+ },
+ {
+  "id": "latenight",
+  "ru": "Полночь с дьяволом",
+  "en": "Late Night with the Devil",
+  "year": 2023,
+  "dir_ru": "Кэмерон Кэрнс, Колин Кэрнс",
+  "dir_en": "Cameron Cairnes, Colin Cairnes",
+  "poster": "latenight-archive.webp",
+  "country": {
+   "ru": "США, Австралия, Объединённые Арабские Эмираты",
+   "en": "United States, Australia, United Arab Emirates"
+  },
+  "tone": "teal",
+  "h": 341,
+  "r": 4,
+  "g": 3,
+  "gn": [
+   "supernatural",
+   "foundfootage"
+  ],
+  "tags_ru": "Мистика, Найденная плёнка",
+  "tags_en": "Supernatural, Found footage",
+  "related": [
+   "heretic",
+   "exorcist3",
+   "driller"
+  ],
+  "dek_ru": "В хэллоуинском эфире 1977 года даже у демона есть строго отведённое время.",
+  "dek_en": "On Halloween television in 1977 even a demon has to keep to a time slot.",
+  "ru_p": [
+   "Ведущий Джек Делрой умеет на лету превращать чужую неловкость в шутку для зала. Дэвид Дастмалчян добавляет к этой улыбке короткие взгляды в сторону съёмочной группы. Ему всё время нужно знать, как идёт передача.",
+   "Особенно хороши секунды перед рекламой. Оркестр готов вступить, публика ждёт сигнала к аплодисментам, а гостья продолжает сидеть с совершенно неподвижным лицом. За неё становится страшно задолго до первых эффектов.",
+   "Закулисная камера порой оказывается уж слишком удачно расположена для найденной записи. Зато в самой студии братья Кэрнсы добиваются редкой вещи. Вместе с Джеком мы надеемся, что эфир продлят, хотя пора бы его прервать."
+  ],
+  "en_p": [
+   "Host Jack Delroy can turn a guest’s discomfort into a punchline on the fly. David Dastmalchian punctuates the smile with quick glances at the crew. He always needs to know how the show is playing.",
+   "Watch the seconds before a commercial. The band is poised, the audience awaits its cue to clap and a young guest sits perfectly still. You start worrying about her long before the effects kick in.",
+   "The backstage camera sometimes enjoys an awfully convenient vantage point for recovered footage. On the studio floor the Cairnes brothers pull off a rare trick. Like Jack, we want the show to run over when someone ought to pull the plug."
+  ]
+ },
+ {
+  "id": "28years",
+  "ru": "28 лет спустя",
+  "en": "28 Years Later",
+  "year": 2025,
+  "dir_ru": "Дэнни Бойл",
+  "dir_en": "Danny Boyle",
+  "poster": "28years-archive.webp",
+  "country": {
+   "ru": "Великобритания, США",
+   "en": "United Kingdom, United States"
+  },
+  "tone": "red",
+  "h": 356,
+  "r": 4.5,
+  "g": 4,
+  "gn": [
+   "scifi",
+   "creature"
+  ],
+  "tags_ru": "Фантастика, Монстры",
+  "tags_en": "Sci-fi, Creature feature",
+  "related": [
+   "28days",
+   "bodysnatch78",
+   "cuckoo"
+  ],
+  "dek_ru": "К острову ведёт одна дорога. Через несколько часов море заберёт её обратно.",
+  "dek_en": "There’s one road home to the island. In a few hours the sea will take it back.",
+  "ru_p": [
+   "С дамбы на Линдисфарн открывается великолепный вид, и Дэнни Бойл оставляет достаточно времени, чтобы прикинуть расстояние до спасения. На этом плоском берегу даже маленькая точка на горизонте умеет по-настоящему испугать.",
+   "Первый поход Спайка с отцом смонтирован из рывков, чужих воспоминаний о войне и пугающе резких остановок. Взрослые воспитали мальчика на героических историях. Теперь ему приходится сверять их с увиденным.",
+   "Фильм делает самый смелый поворот там, где берёт слово мать Спайка. Джоди Комер может за одну прогулку несколько раз изменить наше представление о том, кто из этих двоих кого ведёт."
+  ],
+  "en_p": [
+   "The causeway to Lindisfarne affords a splendid view. Danny Boyle gives us time to measure the distance to safety. On a shore that flat even a speck on the horizon can be terrifying.",
+   "Spike’s first trip with his father comes in jolts, borrowed memories of war and unnervingly abrupt freezes. The adults have raised him on stories of heroism. Now he gets to check them against the evidence.",
+   "The boldest change of course comes when Spike’s mother gets a say. Over the span of a walk Jodie Comer can change our minds several times about which of the pair is guiding the other."
+  ]
+ },
+ {
+  "id": "fdbloodlines",
+  "ru": "Пункт назначения: Узы крови",
+  "en": "Final Destination Bloodlines",
+  "year": 2025,
+  "dir_ru": "Адам Стейн, Зэк Липовски",
+  "dir_en": "Adam Stein, Zach Lipovsky",
+  "poster": "fdbloodlines-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 24,
+  "r": 4,
+  "g": 4,
+  "gn": [
+   "supernatural",
+   "gore"
+  ],
+  "tags_ru": "Мистика, Кровавый хоррор",
+  "tags_en": "Supernatural, Gore",
+  "related": [
+   "hdd",
+   "urbanlegend",
+   "halloween2"
+  ],
+  "dek_ru": "Опаснее всего в этом ресторане мелочь в чужом кармане.",
+  "dek_en": "The most dangerous thing in this restaurant is the loose change in somebody’s pocket.",
+  "ru_p": [
+   "На открытии высотного ресторана почти каждый гость получает крупный план. Через пару минут знаешь, кто куда сел, из чего сделан пол и как далеко улетит монетка. Можно мысленно запускать катастрофу.",
+   "Семейное расследование удачно меняет правила игры. Родственники Стефани давно друг на друга сердятся, поэтому особенно смешно смотреть, как они пытаются договориться о технике безопасности.",
+   "Кое-где цифровые трюки слишком легко выдают развязку. Зато короткая встреча с Тони Тоддом неожиданно меняет цену минуты, которую кому-то ещё удастся прожить."
+  ],
+  "en_p": [
+   "Almost every guest gets a close-up at the opening of a restaurant in the sky. Within minutes you know the seating plan, the material underfoot and how far a penny might travel. You can start running the disaster in your head.",
+   "A family investigation puts a welcome spin on the rules. Stefani’s relatives have held grudges for years, which makes the attempt to agree on basic safety precautions particularly funny.",
+   "Some digital flourishes give the game away early. Then a brief encounter with Tony Todd quietly changes the value of an extra minute of life."
+  ]
+ },
+ {
+  "id": "maxxxine",
+  "ru": "Максин XXX",
+  "en": "MaXXXine",
+  "year": 2024,
+  "dir_ru": "Тай Уэст",
+  "dir_en": "Ti West",
+  "poster": "maxxxine-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 172,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "slasher",
+   "thriller"
+  ],
+  "tags_ru": "Слэшер, Триллер",
+  "tags_en": "Slasher, Thriller",
+  "related": [
+   "amer",
+   "driller",
+   "urbanlegend"
+  ],
+  "dek_ru": "Максин прошла пробы. Осталось пережить дорогу от гримёрки до съёмочной площадки.",
+  "dek_en": "Maxine has won the part. Now she has to survive the walk from makeup to the set.",
+  "ru_p": [
+   "На пробах Миа Гот переключается с почти детской открытости на деловой тон за долю секунды. Максин давно усвоила, сколько секунд у неё есть, чтобы произвести впечатление на людей за столом.",
+   "Тай Уэст водит её по Лос-Анджелесу восьмидесятых, где за углом от видеопроката может начаться погоня, а у дома из «Психо» тоже есть служебный вход. Приятно разглядывать швы голливудской декорации вместе с человеком, который мечтает здесь работать.",
+   "Детективная развязка чересчур старательно объясняет прошлое героини. Куда интереснее смотреть, как Максин решает, какую часть себя разрешить снять прямо сейчас."
+  ],
+  "en_p": [
+   "During an audition Mia Goth switches from almost childlike openness to brisk business in a fraction of a second. Maxine knows exactly how long she has to impress the people behind the desk.",
+   "Ti West walks her through an eighties Los Angeles where a chase can start around the corner from the video store and even the Psycho house has a staff entrance. It’s a pleasure to inspect the seams in a Hollywood set with someone who wants a job there.",
+   "The mystery works overtime to explain her past. The live question is how much of herself Maxine will allow the camera to see today."
+  ]
+ },
+ {
+  "id": "cuckoo",
+  "ru": "Кукушка",
+  "en": "Cuckoo",
+  "year": 2024,
+  "dir_ru": "Тильман Зингер",
+  "dir_en": "Tilman Singer",
+  "poster": "cuckoo-archive.webp",
+  "country": {
+   "ru": "Германия, США",
+   "en": "Germany, United States"
+  },
+  "tone": "teal",
+  "h": 192,
+  "r": 3.5,
+  "g": 2,
+  "gn": [
+   "creature",
+   "scifi"
+  ],
+  "tags_ru": "Монстры, Фантастика",
+  "tags_en": "Creature feature, Sci-fi",
+  "related": [
+   "splinter",
+   "28years",
+   "amer"
+  ],
+  "dek_ru": "В Альпах за Гретхен по ночам гоняется женщина. Хуже всего, что её почти не слышно.",
+  "dek_en": "A woman gives chase on an Alpine road. Gretchen can barely hear her coming.",
+  "ru_p": [
+   "Велосипедная фара освещает ровно столько асфальта, сколько нужно Гретхен, чтобы ехать вперёд. А нам остаётся следить за тенью сбоку. Задолго до объяснений Тильман Зингер даёт почувствовать, как здесь устроена охота.",
+   "Хантер Шафер играет усталость от чужой семейной идиллии с такой точностью, что дурацкая подработка на стойке регистрации и правда кажется спасением. Там хотя бы можно первой заговорить с незнакомцем.",
+   "Когда отель раскрывает свои секреты, правил становится слишком много. Один жуткий крик и короткий сбой во времени сообщали об этом месте гораздо больше."
+  ],
+  "en_p": [
+   "A bicycle lamp shows Gretchen just enough asphalt to keep pedalling. That leaves us free to watch a shadow at her side. Tilman Singer lets us feel the mechanics of the hunt well before anyone explains them.",
+   "Hunter Schafer gets the exhaustion of living inside somebody else’s happy family just right. Even a lousy reception job looks like deliverance. At the desk she can at least speak first when a stranger arrives.",
+   "Once the resort gives up its secrets there are too many rules to follow. A terrible cry and a tiny hitch in time told us so much about this place."
+  ]
+ },
+ {
+  "id": "thehunger",
+  "ru": "Голод",
+  "en": "The Hunger",
+  "year": 1983,
+  "dir_ru": "Тони Скотт",
+  "dir_en": "Tony Scott",
+  "poster": "thehunger-archive.webp",
+  "country": {
+   "ru": "Великобритания, США",
+   "en": "United Kingdom, United States"
+  },
+  "tone": "red",
+  "h": 218,
+  "r": 4,
+  "g": 2,
+  "gn": [
+   "vampire"
+  ],
+  "tags_ru": "Вампиры",
+  "tags_en": "Vampire",
+  "related": [
+   "infinitypool",
+   "amer",
+   "bodysnatch78"
+  ],
+  "dek_ru": "Для вампира вечная молодость заканчивается в очереди к врачу.",
+  "dek_en": "For a vampire, eternal youth ends in a doctor’s waiting room.",
+  "ru_p": [
+   "В клубе играет Bauhaus, за решёткой извивается Питер Мёрфи, а Мириам и Джон выбирают спутников на ночь. Тони Скотт знакомит нас с парой через её безупречный вкус. Оба выглядят так, словно сами придумали эту музыку.",
+   "Потом Джон садится ждать приёма. Под слоями возрастного грима у Дэвида Боуи остаётся поразительно молодой, обиженный взгляд. Тут впервые понимаешь, чего стоило обещание Катрин Денёв любить его вечно.",
+   "Шторы и голуби в финале получают слишком много экранного времени. Одного взгляда на то, как аккуратно Мириам хранит память о прежних возлюбленных, хватило бы на несколько бессонных ночей."
+  ],
+  "en_p": [
+   "Bauhaus play the club, Peter Murphy writhes behind wire and Miriam and John pick their dates for the evening. Tony Scott introduces the couple by way of their impeccable taste. They look as if they invented the music.",
+   "Then John sits down to wait for a doctor. David Bowie keeps an extraordinarily young, hurt look in his eyes under all that ageing makeup. Suddenly you understand the cost of Catherine Deneuve’s promise to love him forever.",
+   "The curtains and doves get rather a lot of screen time towards the end. One glimpse of the care Miriam takes to preserve her romantic history could keep you awake for nights."
+  ]
+ },
+ {
+  "id": "princeofdark",
+  "ru": "Князь тьмы",
+  "en": "Prince of Darkness",
+  "year": 1987,
+  "dir_ru": "Джон Карпентер",
+  "dir_en": "John Carpenter",
+  "poster": "princeofdark-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 341,
+  "r": 4.5,
+  "g": 3,
+  "gn": [
+   "supernatural",
+   "scifi"
+  ],
+  "tags_ru": "Мистика, Фантастика",
+  "tags_en": "Supernatural, Sci-fi",
+  "related": [
+   "exorcist3",
+   "thevigil",
+   "bodysnatch78"
+  ],
+  "dek_ru": "В подвале церкви идёт опыт, а результаты приходят во сне.",
+  "dek_en": "An experiment runs in a church basement. Its findings arrive in dreams.",
+  "ru_p": [
+   "Джон Карпентер долго собирает в церкви людей и аппаратуру. Пока аспиранты распутывают провода, низкий синтезаторный пульс словно отсчитывает время до начала опыта. В какой-то момент замечаешь, что опыт давно идёт.",
+   "Учёные фотографируют колбу с зелёной жидкостью с разных сторон. Самая страшная картинка достаётся спящим бесплатно. Зернистая запись у входа в церковь обрывается как раз тогда, когда глаза привыкают к помехам.",
+   "Теории о природе зла можно обсуждать до утра. А вот проверять ладонью поверхность зеркала после этого фильма совсем не тянет."
+  ],
+  "en_p": [
+   "John Carpenter spends ages assembling people and equipment inside a church. As the graduate students untangle cables, a low synth pulse seems to count down to the experiment. At some point you realise it’s already running.",
+   "The scientists photograph a cylinder of green liquid from every angle. Sleepers get the most frightening image for free. A grainy transmission from the church entrance cuts out just as your eyes adjust to the interference.",
+   "The theories on the nature of evil could keep a conversation going till dawn. Few films leave you quite so reluctant to test the surface of a mirror with your palm."
+  ]
+ },
+ {
+  "id": "exorcist3",
+  "ru": "Изгоняющий дьявола 3",
+  "en": "The Exorcist III",
+  "year": 1990,
+  "dir_ru": "Уильям Питер Блэтти",
+  "dir_en": "William Peter Blatty",
+  "poster": "exorcist3-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 356,
+  "r": 4.5,
+  "g": 3,
+  "gn": [
+   "supernatural",
+   "thriller"
+  ],
+  "tags_ru": "Мистика, Триллер",
+  "tags_en": "Supernatural, Thriller",
+  "related": [
+   "princeofdark",
+   "heretic",
+   "latenight"
+  ],
+  "dek_ru": "Лейтенант Киндерман расследует убийства с почерком давно казнённого человека.",
+  "dek_en": "Lieutenant Kinderman recognises the signature of a long executed killer.",
+  "ru_p": [
+   "Джордж К. Скотт и Эд Фландерс спорят о кино с удовольствием старых друзей, у которых впереди ещё сотня таких вечеров. Уильям Питер Блэтти даёт нам посидеть рядом. Именно этого времени потом так не хватает Киндерману.",
+   "В палате за закрытой дверью темп задаёт уже Брэд Дуриф. Он смакует слова, делает паузу, вдруг понижает голос. Скотту порой достаточно едва заметно откинуться на спинку стула.",
+   "Знаменитый общий план больничного коридора заслужил свою славу. Но даже если вы знаете, куда смотреть, приготовьтесь к тому, как трудно будет слушать."
+  ],
+  "en_p": [
+   "George C. Scott and Ed Flanders bicker about movies with the pleasure of old friends who have a hundred such evenings ahead. William Peter Blatty lets us pull up a chair. It’s exactly this ordinary time Kinderman comes to miss.",
+   "Behind a locked hospital door Brad Dourif takes charge of the tempo. He savours a word, pauses, suddenly drops his voice. Scott can answer with the smallest shift back in his chair.",
+   "The famous wide shot of the hospital corridor deserves its reputation. Even if you know where to look, be prepared for how hard it gets to listen."
+  ]
+ },
+ {
+  "id": "thevigil",
+  "ru": "Ночное бдение",
+  "en": "The Vigil",
+  "year": 2019,
+  "dir_ru": "Кит Томас",
+  "dir_en": "Keith Thomas",
+  "poster": "thevigil-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 24,
+  "r": 3.5,
+  "g": 2,
+  "gn": [
+   "supernatural"
+  ],
+  "tags_ru": "Мистика",
+  "tags_en": "Supernatural",
+  "related": [
+   "princeofdark",
+   "exorcist3",
+   "heretic"
+  ],
+  "dek_ru": "Якову предлагают деньги за одну ночь у тела покойного в Бруклине.",
+  "dek_en": "Yakov is offered a fee to spend one night watching over the dead in Brooklyn.",
+  "ru_p": [
+   "Сумма невелика, но Яков уже подсчитал, что можно будет на неё купить. Дэйв Дэвис играет эту секундную прикидку так буднично, что вопрос о том, почему герой остаётся в доме, отпадает сразу.",
+   "Обязанность шомера требует присутствия рядом с умершим. В тесной гостиной телефон светится почти вызывающе. Каждое сообщение на несколько секунд возвращает Якова в жизнь, которую он пытается выстроить за пределами общины.",
+   "Кит Томас временами заглушает скрип дома слишком громкими ударами. А лучше всего работает тишина, в которой даже вибрация телефона кажется нарушением чужого покоя."
+  ],
+  "en_p": [
+   "The fee is small, but Yakov has already worked out what it would buy. Dave Davis plays that split second of arithmetic so plainly that the question of why anyone would stay in this house takes care of itself.",
+   "A shomer keeps company with the dead. In the cramped sitting room a phone glows almost indecently bright. Each message takes Yakov back for a few seconds to the life he’s building outside his community.",
+   "Keith Thomas occasionally drowns the creaks of the house in loud jolts. The silences are much harder to shake, especially when a vibrating phone feels like a violation of the peace owed to the dead."
+  ]
+ },
+ {
+  "id": "scream2",
+  "ru": "Крик 2",
+  "en": "Scream 2",
+  "year": 1997,
+  "dir_ru": "Уэс Крэйвен",
+  "dir_en": "Wes Craven",
+  "poster": "scream2-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 172,
+  "r": 4,
+  "g": 3,
+  "gn": [
+   "slasher"
+  ],
+  "tags_ru": "Слэшер",
+  "tags_en": "Slasher",
+  "related": [
+   "urbanlegend",
+   "bodiesx3",
+   "hdd"
+  ],
+  "dek_ru": "В кинотеатре, полном убийц в масках, никто не услышит настоящий крик.",
+  "dek_en": "In a cinema full of masked killers no one can hear a real scream.",
+  "ru_p": [
+   "Уэс Крэйвен начинает с премьеры фильма по мотивам первой бойни. Зрителям раздали маски и пластиковые ножи. Впервые за всю серию хочется, чтобы в зале побыстрее включили свет.",
+   "У сиквела куда больше простора для Сидни. На студенческой сцене Нив Кэмпбелл играет Кассандру, которая видит беду и никого не может убедить. Даже репетиция превращается в довольно злую шутку о том, как публика смотрит на выживших.",
+   "Споры о правилах продолжений слегка затянуты. Впрочем, стоит двум героиням застрять в полицейской машине, и Крэйвен способен сделать целый триллер из задачи перебраться с одного сиденья на другое."
+  ],
+  "en_p": [
+   "Wes Craven opens at the premiere of a movie based on the first massacre. Everyone has been given a mask and a plastic knife. For once you desperately want the house lights up.",
+   "The sequel makes room for Sidney. On a college stage Neve Campbell plays Cassandra, who sees disaster coming and can convince nobody. Even rehearsal becomes a vicious little joke about the way an audience looks at survivors.",
+   "The arguments over sequel rules run long. Then Craven traps two women inside a police car and gets a whole thriller out of moving from one seat to another."
+  ]
+ },
+ {
+  "id": "halloween2",
+  "ru": "Хэллоуин 2",
+  "en": "Halloween II",
+  "year": 1981,
+  "dir_ru": "Рик Розентал",
+  "dir_en": "Rick Rosenthal",
+  "poster": "halloween2-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 192,
+  "r": 3.5,
+  "g": 4,
+  "gn": [
+   "slasher"
+  ],
+  "tags_ru": "Слэшер",
+  "tags_en": "Slasher",
+  "related": [
+   "fri13p2",
+   "scream2",
+   "exorcist3"
+  ],
+  "dek_ru": "В Хэддонфилде всё ещё та же ночь. Лори привезли в самую тихую больницу на свете.",
+  "dek_en": "It’s still the same night in Haddonfield. Laurie has been taken to the quietest hospital on earth.",
+  "ru_p": [
+   "Праздник продолжается за окнами, а в приёмный покой приносят ребёнка с лезвием во рту. Этого короткого эпизода хватает, чтобы поверить в существование целого города за пределами маршрута Майкла Майерса.",
+   "Оператор Дин Канди любит оставлять в глубине широкого кадра освещённый прямоугольник двери. Даже когда санитар проходит его за две секунды, мы ещё долго ждём второго силуэта.",
+   "Лори слишком долго держат под действием лекарств, а объяснение упорства Майкла только обедняет загадку. Зато редкий слэшер так хорошо знает, с какой скоростью ночью закрываются двери лифта."
+  ],
+  "en_p": [
+   "Halloween continues outside as a child arrives in casualty with a razor blade in his mouth. That glimpse is enough to suggest an entire town carrying on beyond Michael Myers’s route.",
+   "Cinematographer Dean Cundey likes to leave a lit rectangle of doorway deep in the widescreen frame. An orderly crosses it in two seconds. We stay there waiting for a second silhouette.",
+   "Laurie spends too long sedated and the explanation for Michael’s persistence diminishes the mystery. Still, few slashers understand quite so well how slowly lift doors close at night."
+  ]
+ },
+ {
+  "id": "fri13p2",
+  "ru": "Пятница, 13-е. Часть 2",
+  "en": "Friday the 13th Part 2",
+  "year": 1981,
+  "dir_ru": "Стив Майнер",
+  "dir_en": "Steve Miner",
+  "poster": "fri13p2-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 218,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "slasher"
+  ],
+  "tags_ru": "Слэшер",
+  "tags_en": "Slasher",
+  "related": [
+   "halloween2",
+   "hatchet",
+   "tcm2"
+  ],
+  "dek_ru": "Новые вожатые ставят лагерь по соседству с дурной легендой.",
+  "dek_en": "A fresh crop of counsellors sets up camp next door to a bad legend.",
+  "ru_p": [
+   "У костра Пол рассказывает, что случилось на Хрустальном озере. Знакомая по первому фильму история уже успела обрасти подробностями. Можно буквально услышать, как у серии рождается собственный фольклор.",
+   "На голове у здешнего Джейсона ещё мешок с прорезью. Он тяжело бегает, иногда оступается, и на узкой тропке такую массу куда легче представить за собственной спиной, чем позднего неуязвимого великана.",
+   "Главная удача второй части — Джинни. Эми Стил с любопытством слушает чужие страшилки, обдумывает их за пивом и в нужный момент вспоминает одну очень полезную деталь."
+  ],
+  "en_p": [
+   "By the fire Paul recounts what happened at Crystal Lake. The story we know from the first film has already picked up embellishments. You can hear a franchise acquiring its own folklore.",
+   "Jason still wears a sack with one eyehole. He runs heavily and occasionally stumbles. On a narrow path that weight is much easier to imagine at your back than the invincible giant of later years.",
+   "The great asset here is Ginny. Amy Steel listens to the stories with interest, turns them over with a beer and remembers one remarkably useful detail just when she needs it."
+  ]
+ },
+ {
+  "id": "elm3",
+  "ru": "Кошмар на улице Вязов 3: Воины сна",
+  "en": "A Nightmare on Elm Street 3: Dream Warriors",
+  "year": 1987,
+  "dir_ru": "Чак Рассел",
+  "dir_en": "Chuck Russell",
+  "poster": "elm3-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 341,
+  "r": 4.5,
+  "g": 4,
+  "gn": [
+   "slasher",
+   "supernatural"
+  ],
+  "tags_ru": "Слэшер, Мистика",
+  "tags_en": "Slasher, Supernatural",
+  "related": [
+   "hdd",
+   "klowns",
+   "princeofdark"
+  ],
+  "dek_ru": "В клинике, где никто не хочет засыпать, появляется специалист по кошмарам Нэнси Томпсон.",
+  "dek_en": "Nancy Thompson brings an unusual qualification to a ward where nobody wants to sleep.",
+  "ru_p": [
+   "Кристен собирает из палочек дом, который боится увидеть снова. Это отличное приглашение в фильм, где у каждого подростка собственный способ описать один и тот же страх. Взрослые врачи на удивление мало интересуются совпадениями.",
+   "Чак Рассел умеет испортить любимую вещь ровно в тот момент, когда герой ищет в ней утешения. Куклы Филлипа, телевизор Дженнифер и даже настольная игра Уилла дают Фредди всё необходимое для работы.",
+   "После нескольких таких выдумок особенно приятно видеть, как пациенты начинают сочинять правила сна сообща. Возвращение Хизер Лэнгенкэмп придаёт этой шумной компании настоящую преемственность."
+  ],
+  "en_p": [
+   "Kristen builds a model of the house she dreads seeing again. It’s a fine invitation into a film where every teenager has a private way of describing the same fear. The doctors take surprisingly little interest in the overlaps.",
+   "Chuck Russell can spoil a favourite thing at the very moment its owner reaches for comfort. Philip’s puppets, Jennifer’s television and even Will’s tabletop game give Freddy all the material he needs.",
+   "After several such inventions it’s a real pleasure to see the patients start writing the rules of sleep together. Heather Langenkamp’s return gives this noisy gang a real sense of history."
+  ]
+ },
+ {
+  "id": "bridechucky",
+  "ru": "Невеста Чаки",
+  "en": "Bride of Chucky",
+  "year": 1998,
+  "dir_ru": "Ронни Ю",
+  "dir_en": "Ronny Yu",
+  "poster": "bridechucky-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 356,
+  "r": 4,
+  "g": 3,
+  "gn": [
+   "slasher",
+   "comedy"
+  ],
+  "tags_ru": "Слэшер, Комедия",
+  "tags_en": "Slasher, Horror comedy",
+  "related": [
+   "freaky",
+   "klowns",
+   "tcm2"
+  ],
+  "dek_ru": "Тиффани зашивает старого приятеля по кусочкам и ждёт предложения руки и сердца.",
+  "dek_en": "Tiffany stitches an old flame back together and waits for him to propose.",
+  "ru_p": [
+   "После нескольких минут с Дженнифер Тилли трудно представить, как Чаки столько лет обходился без Тиффани. В её хрипловатом голосе уживаются мечта об идеальной свадьбе и вполне практический интерес к тому, чем лучше перерезать горло.",
+   "Ронни Ю снимает кукол с почтением к кинозвёздам. У них свой свет, свои эффектные выходы и даже время поругаться из-за того, кому мыть посуду. Живой паре на передних сиденьях фургона достаётся роль массовки.",
+   "Особенно смешно, когда Тиффани ждёт, что Чаки оценит изящество очередного убийства. Кто бы мог подумать, что у этих двоих будет так убедительно получаться семейная жизнь."
+  ],
+  "en_p": [
+   "A few minutes with Jennifer Tilly and it’s hard to imagine how Chucky got by without Tiffany. Her smoky voice accommodates dreams of the perfect wedding and a practical interest in the best tool for slitting a throat.",
+   "Ronny Yu lights the dolls like movie stars. They get grand entrances and time to argue about washing the dishes. The live couple in the front of the van might as well be extras.",
+   "The funniest beat is Tiffany waiting for Chucky to appreciate the elegance of a kill. Who knew these two could make domestic life so convincing?"
+  ]
+ },
+ {
+  "id": "hdd",
+  "ru": "Счастливого дня смерти",
+  "en": "Happy Death Day",
+  "year": 2017,
+  "dir_ru": "Кристофер Лэндон",
+  "dir_en": "Christopher Landon",
+  "poster": "hdd-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 24,
+  "r": 4,
+  "g": 1,
+  "gn": [
+   "slasher",
+   "comedy"
+  ],
+  "tags_ru": "Слэшер, Комедия",
+  "tags_en": "Slasher, Horror comedy",
+  "related": [
+   "freaky",
+   "scream2",
+   "bodiesx3"
+  ],
+  "dek_ru": "Три снова просыпается в чужой комнате в свой день рождения. Теперь она знает, где спрятан убийца. Почти.",
+  "dek_en": "Tree wakes up in a stranger’s room on her birthday again. This time she knows where the killer is hiding. Almost.",
+  "ru_p": [
+   "Джессика Рот каждый раз по-разному проходит один и тот же кусок кампуса. Девушка с петицией, автомобильная сигнализация и падающий студент становятся партнёрами в танце, который помнит только она.",
+   "У петли времени есть приятное побочное свойство. У Три появляется возможность присмотреться к парню, из комнаты которого она поначалу так спешила уйти. Между попытками вычислить убийцу успевает вырасти отличный студенческий роман.",
+   "Распутать интригу можно и раньше героини. А вот предсказать, в какое именно утро знакомая мелодия звонка вдруг покажется печальной, сложнее."
+  ],
+  "en_p": [
+   "Jessica Rothe walks the same stretch of campus differently every time. A girl with a petition, a car alarm and a tumbling student become partners in a dance only she remembers.",
+   "The time loop has a lovely side effect. Tree gets a good look at the boy whose room she was so desperate to leave. Between attempts to identify her killer there’s time for a fine campus romance to grow.",
+   "You may solve the mystery before she does. Good luck predicting the precise morning when that familiar ringtone will suddenly sound sad."
+  ]
+ },
+ {
+  "id": "freaky",
+  "ru": "Дичь",
+  "en": "Freaky",
+  "year": 2020,
+  "dir_ru": "Кристофер Лэндон",
+  "dir_en": "Christopher Landon",
+  "poster": "freaky-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 172,
+  "r": 4,
+  "g": 4,
+  "gn": [
+   "slasher",
+   "comedy"
+  ],
+  "tags_ru": "Слэшер, Комедия",
+  "tags_en": "Slasher, Horror comedy",
+  "related": [
+   "hdd",
+   "bridechucky",
+   "slither"
+  ],
+  "dek_ru": "Милли досталось тело серийного убийцы. Ему досталось её школьное расписание.",
+  "dek_en": "Millie gets a serial killer’s body. He gets her class schedule.",
+  "ru_p": [
+   "Винс Вон пытается занять поменьше места в кадре. Он сводит плечи, подбирает руки и всё равно возвышается над друзьями Милли на целую голову. Редко обмен телами удаётся так ясно показать одной осанкой.",
+   "Кэтрин Ньютон проводит обратный опыт. Достаточно перестать извиняться за каждый шаг, и школьный коридор сам расступается перед ней. Знакомство убийцы с оборудованием в мастерской особенно выразительно.",
+   "Больше всего удивляет, сколько нежности Кристофер Лэндон оставляет для разговора на заднем сиденье машины. Даже самых удачных шуток про рост уже хватило бы, а тут ещё и настоящее свидание."
+  ],
+  "en_p": [
+   "Vince Vaughn tries to take up less room in the frame. He rounds his shoulders, tucks his arms in and still towers over Millie’s friends. Rarely has a body swap been so legible in a piece of posture.",
+   "Kathryn Newton runs the experiment in reverse. Once she stops apologising for every step the school corridor parts before her. The killer’s introduction to the equipment in shop class is especially eloquent.",
+   "The surprise is how much tenderness Christopher Landon reserves for a conversation in the back of a car. The height jokes alone would have earned their keep and here we get an actual date."
+  ]
+ },
+ {
+  "id": "bodiesx3",
+  "ru": "Тела, тела, тела",
+  "en": "Bodies Bodies Bodies",
+  "year": 2022,
+  "dir_ru": "Халина Рейн",
+  "dir_en": "Halina Reijn",
+  "poster": "bodiesx3-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 192,
+  "r": 4,
+  "g": 2,
+  "gn": [
+   "comedy",
+   "thriller"
+  ],
+  "tags_ru": "Комедия, Триллер",
+  "tags_en": "Horror comedy, Thriller",
+  "related": [
+   "scream2",
+   "hdd",
+   "maxxxine"
+  ],
+  "dek_ru": "Ураган оставил компанию друзей без связи. Старые обиды прекрасно работают и в автономном режиме.",
+  "dek_en": "A hurricane knocks out the signal at a house party. Old grudges work perfectly well offline.",
+  "ru_p": [
+   "На шее у Элис столько светящихся браслетов, что её легко узнать в кромешной темноте. Вскоре по цветам и фонарикам телефонов начинаешь различать остальных. Для игры в убийцу компания выбрала ужасную маскировку.",
+   "Рэйчел Сеннотт умеет в самый неподходящий момент потребовать уважения к своему подкасту. Остальные с той же страстью выясняют, кто выпал из общего чата. Настоящие улики в этой компании держат внимание секунд пять.",
+   "Череда взаимных обвинений выматывает чуть раньше времени. Зато для последней шутки достаточно одного короткого видео, и хочется сразу пересмотреть первые десять минут."
+  ],
+  "en_p": [
+   "Alice has enough glow sticks around her neck to be identifiable in pitch darkness. Soon you can pick out everyone else by colour and phone light. For a murder game this crowd has chosen terrible camouflage.",
+   "Rachel Sennott knows precisely the wrong moment to demand respect for her podcast. The others are equally invested in the question of who dropped out of the group chat. Physical evidence holds their attention for about five seconds.",
+   "The accusations wear thin a little early. Then a single short video lands the last joke and suddenly the opening ten minutes demand another look."
+  ]
+ },
+ {
+  "id": "infinitypool",
+  "ru": "Бесконечный бассейн",
+  "en": "Infinity Pool",
+  "year": 2023,
+  "dir_ru": "Брэндон Кроненберг",
+  "dir_en": "Brandon Cronenberg",
+  "poster": "infinitypool-archive.webp",
+  "country": {
+   "ru": "Франция, Канада, Венгрия",
+   "en": "France, Canada, Hungary"
+  },
+  "tone": "teal",
+  "h": 218,
+  "r": 4,
+  "g": 4,
+  "gn": [
+   "body",
+   "scifi"
+  ],
+  "tags_ru": "Боди-хоррор, Фантастика",
+  "tags_en": "Body horror, Sci-fi",
+  "related": [
+   "thehunger",
+   "bodysnatch78",
+   "amer"
+  ],
+  "dek_ru": "На этом курорте за деньги можно даже посмотреть на собственную казнь.",
+  "dek_en": "At this resort money can buy you a front row seat at your own execution.",
+  "ru_p": [
+   "Писатель Джеймс приезжает в отпуск за вдохновением и моментально оживает, встретив читательницу. Прежде чем Брэндон Кроненберг успевает познакомить нас с местными законами, мы уже знаем, на что героя можно поймать.",
+   "Александр Скарсгард с каждой уступкой делается всё меньше, а Миа Гот легко заполняет собой освободившееся пространство. Особенно хороша сцена с окриками с капота машины. Само имя Джеймса начинает звучать как издевательство.",
+   "Стробоскопические видения довольно скоро повторяются. Гораздо злее сняты короткие минуты, когда отдыхающие снова надевают приличную одежду и обсуждают дорогу домой."
+  ],
+  "en_p": [
+   "James, a novelist on holiday in search of inspiration, comes alive the instant he meets a reader. Long before Brandon Cronenberg introduces the local laws we know exactly what bait will work.",
+   "Alexander Skarsgård seems to shrink with each concession. Mia Goth cheerfully fills the space he vacates. By the time she’s calling out from the bonnet of a car she’s made the sound of his first name an exquisite insult.",
+   "The stroboscopic visions start repeating themselves early. There’s far more venom in the brief moments when the holidaymakers put on respectable clothes again and discuss the trip home."
+  ]
+ },
+ {
+  "id": "splinter",
+  "ru": "Заноза",
+  "en": "Splinter",
+  "year": 2008,
+  "dir_ru": "Тоби Уилкинс",
+  "dir_en": "Toby Wilkins",
+  "poster": "splinter-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 341,
+  "r": 4,
+  "g": 4,
+  "gn": [
+   "body",
+   "creature"
+  ],
+  "tags_ru": "Боди-хоррор, Монстры",
+  "tags_en": "Body horror, Creature feature",
+  "related": [
+   "slither",
+   "bodysnatch78",
+   "cuckoo"
+  ],
+  "dek_ru": "Трое заперты на заправке. По ту сторону стекла что-то учится пользоваться человеческими суставами.",
+  "dek_en": "Three people are trapped in a petrol station. Outside, something is learning to operate human joints.",
+  "ru_p": [
+   "Редкая для хоррора роскошь — витрина во всю стену. С прилавка видно и колонки, и машину, и почти весь путь до неё. Достаточно кому-то пригнуться, чтобы этот прекрасный обзор стал бесполезен.",
+   "Зараза собирает себе новые тела с чудовищным равнодушием к тому, в какую сторону должен сгибаться локоть. Тоби Уилкинс слишком охотно трясёт камерой, хотя одного неловкого шага существа вполне хватает для дрожи.",
+   "Лучше всего фильм работает как задача по физике. Пока герои спорят о температуре и расстоянии, ловишь себя на том, что уже оцениваешь запасы льда в магазине."
+  ],
+  "en_p": [
+   "A wall of plate glass is a rare luxury in horror. From the counter you can see the pumps, the car and almost the entire route to it. Somebody ducks and that excellent view becomes useless.",
+   "The infection assembles new bodies with appalling indifference to which way an elbow ought to bend. Toby Wilkins rattles the camera too readily when one awkward step from the creature can supply all the shivers required.",
+   "The film works beautifully as a physics problem. While the survivors argue about temperature and distance you find yourself taking stock of the ice in the shop."
+  ]
+ },
+ {
+  "id": "slither",
+  "ru": "Слизняк",
+  "en": "Slither",
+  "year": 2006,
+  "dir_ru": "Джеймс Ганн",
+  "dir_en": "James Gunn",
+  "poster": "slither-archive.webp",
+  "country": {
+   "ru": "Канада, США",
+   "en": "Canada, United States"
+  },
+  "tone": "teal",
+  "h": 356,
+  "r": 4,
+  "g": 4,
+  "gn": [
+   "body",
+   "comedy"
+  ],
+  "tags_ru": "Боди-хоррор, Комедия",
+  "tags_en": "Body horror, Horror comedy",
+  "related": [
+   "splinter",
+   "klowns",
+   "bodysnatch78"
+  ],
+  "dek_ru": "Грант принёс из леса инопланетного паразита и теперь очень хочет мяса.",
+  "dek_en": "Grant brings home an alien parasite from the woods and develops a tremendous appetite for meat.",
+  "ru_p": [
+   "Майкл Рукер с таким несчастным видом прячет от жены изменения в своём теле, что ему почти сочувствуешь. Даже когда для семейного ужина уже впору заказывать целую корову.",
+   "Джеймс Ганн обожает показывать местным жителям очередную мерзость, а затем задерживать камеру на пару секунд ради их комментария. Нейтан Филлион произносит свои реплики с усталостью человека, которому потом оформлять все эти происшествия.",
+   "За потоком красных слизняков неожиданно хорошо видно историю брака. Сколько бы новых конечностей ни отрастил Грант, больше всего его интересует, с кем сейчас Старла."
+  ],
+  "en_p": [
+   "Michael Rooker looks so miserable hiding the changes in his body from his wife that you almost feel for him. Even when dinner for two starts to require an entire cow.",
+   "James Gunn loves to show the townsfolk something revolting and hold for an extra beat to catch their comments. Nathan Fillion delivers his lines with the weariness of the man who’ll have to file all the incident reports.",
+   "A surprisingly clear portrait of a marriage emerges through the flood of red slugs. However many limbs Grant grows, his most pressing concern remains who Starla is spending time with."
+  ]
+ },
+ {
+  "id": "bodysnatch78",
+  "ru": "Вторжение похитителей тел",
+  "en": "Invasion of the Body Snatchers",
+  "year": 1978,
+  "dir_ru": "Филип Кауфман",
+  "dir_en": "Philip Kaufman",
+  "poster": "bodysnatch78-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 24,
+  "r": 5,
+  "g": 3,
+  "gn": [
+   "scifi",
+   "body"
+  ],
+  "tags_ru": "Фантастика, Боди-хоррор",
+  "tags_en": "Sci-fi, Body horror",
+  "related": [
+   "splinter",
+   "slither",
+   "princeofdark"
+  ],
+  "dek_ru": "Лицо, голос и ключи от квартиры у него прежние. Почему тогда рядом с ним страшно засыпать?",
+  "dek_en": "His face, voice and house keys are the same. Why does it feel so dangerous to fall asleep beside him?",
+  "ru_p": [
+   "В Сан-Франциско Филипа Кауфмана все куда-то спешат с пакетами, свёртками и растениями. В какой момент уличная суета превращается в хорошо организованную доставку, заметить почти невозможно.",
+   "Дональд Сазерленд играет инспектора, которому положено различать мелкие нарушения. В ресторане он сразу распознаёт подозрительную крупинку. Дома у близкого человека его профессиональная наблюдательность вдруг даёт сбой.",
+   "Звуки города постепенно перестают складываться в привычный гул. Выделяется то шаг, то странный вдох. Знаменитый финальный жест так страшен ещё и потому, что к этому моменту слух уже на пределе."
+  ],
+  "en_p": [
+   "Everyone in Philip Kaufman’s San Francisco is in a hurry, carrying parcels, bags and plants. It’s almost impossible to spot the instant ordinary street traffic turns into an organised delivery network.",
+   "Donald Sutherland plays an inspector paid to notice tiny infractions. In a restaurant he spots a suspicious speck at once. In the home of someone he loves his professional eye suddenly proves unreliable.",
+   "The sounds of the city gradually stop blending into a familiar hum. A footstep stands out, then a strange intake of breath. By the time that famous final gesture comes our ears are straining to breaking point."
+  ]
+ },
+ {
+  "id": "tcm2",
+  "ru": "Техасская резня бензопилой 2",
+  "en": "The Texas Chainsaw Massacre 2",
+  "year": 1986,
+  "dir_ru": "Тоуб Хупер",
+  "dir_en": "Tobe Hooper",
+  "poster": "tcm2-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 172,
+  "r": 4,
+  "g": 4,
+  "gn": [
+   "slasher",
+   "comedy"
+  ],
+  "tags_ru": "Слэшер, Комедия",
+  "tags_en": "Slasher, Horror comedy",
+  "related": [
+   "terrifier2",
+   "hatchet",
+   "driller"
+  ],
+  "dek_ru": "В прямой эфир техасской радиостанции попадает звук работающей бензопилы. У записи находятся слушатели.",
+  "dek_en": "A running chainsaw makes it onto a Texas radio show. The recording finds an audience.",
+  "ru_p": [
+   "Сначала Стретч слышит по телефону чужую смерть. Потом ей приходится слушать плёнку заново вместе с бывшим рейнджером. Тоуб Хупер прекрасно знает, как долго можно пугать одним звуком, прежде чем показать его источник.",
+   "Когда в студию заглядывает Чоп-Топ, фильм уходит в совершенно безумную комедию. Билл Моусли выстукивает целый нервный ритм вешалкой по металлической пластине на голове. Кэролайн Уильямс едва успевает за его речью.",
+   "Подземный балаган длится дольше, чем хотелось бы. Впрочем, трудно сердиться на режиссёра, который выделил Деннису Хопперу столько времени на вдумчивую покупку бензопил."
+  ],
+  "en_p": [
+   "First Stretch hears a death over the phone. Then she has to play the tape back with a former Texas Ranger. Tobe Hooper knows just how long a sound can scare us before we see what made it.",
+   "When Chop Top drops by the studio the movie tips into deranged comedy. Bill Moseley taps out a nervous rhythm with a coat hanger against the metal plate in his head. Caroline Williams can barely keep up with his patter.",
+   "The subterranean carnival outstays its welcome. Still, it’s hard to begrudge a director who sets aside so much time for Dennis Hopper to make an informed chainsaw purchase."
+  ]
+ },
+ {
+  "id": "choppingmall",
+  "ru": "Роботы-убийцы",
+  "en": "Chopping Mall",
+  "year": 1986,
+  "dir_ru": "Джим Уайнорски",
+  "dir_en": "Jim Wynorski",
+  "poster": "choppingmall-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 192,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "scifi",
+   "comedy"
+  ],
+  "tags_ru": "Фантастика, Комедия",
+  "tags_en": "Sci-fi, Horror comedy",
+  "related": [
+   "klowns",
+   "freaky",
+   "splinter"
+  ],
+  "dek_ru": "Магазины закрыты, служба охраны приступила к уничтожению покупателей.",
+  "dek_en": "The shops are closed. Security has begun eliminating customers.",
+  "ru_p": [
+   "На презентации новых роботов охраны публика задаёт вполне разумные вопросы о безопасности. Ответом служит уверенная улыбка продавца. Джиму Уайнорски хватает этой короткой сцены, чтобы оправдать всё последующее безобразие.",
+   "Когда в торговом центре запирают компанию молодых сотрудников, каждый отдел превращается в арсенал. Особенно радует, как быстро герои соображают, что в хозяйственном магазине шансов на выживание больше, чем в мебельном.",
+   "Медлительность машин порой приходится компенсировать глупостью беглецов. Зато у железных охранников безупречные манеры. Пожелание приятных покупок ещё долго будет звучать как угроза."
+  ],
+  "en_p": [
+   "The audience at a security robot demonstration asks perfectly sensible safety questions. The salesman supplies a confident smile. Jim Wynorski needs only this little scene to license the mayhem that follows.",
+   "Once a group of young employees is locked inside the mall every department becomes an armoury. It’s a particular joy to see how quickly they work out the survival advantages of hardware over home furnishings.",
+   "The fugitives occasionally have to act very stupidly to compensate for the machines’ low speed. The guards do have impeccable manners. A cheerful wish for a pleasant shopping experience will sound like a threat for days."
+  ]
+ },
+ {
+  "id": "klowns",
+  "ru": "Клоуны-убийцы из космоса",
+  "en": "Killer Klowns from Outer Space",
+  "year": 1988,
+  "dir_ru": "Стивен Чиодо",
+  "dir_en": "Stephen Chiodo",
+  "poster": "klowns-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 218,
+  "r": 4,
+  "g": 2,
+  "gn": [
+   "creature",
+   "comedy"
+  ],
+  "tags_ru": "Монстры, Комедия",
+  "tags_en": "Creature feature, Horror comedy",
+  "related": [
+   "choppingmall",
+   "terrifier2",
+   "slither"
+  ],
+  "dek_ru": "Шапито прилетело с другой планеты, и в сладкую вату здесь заворачивают зрителей.",
+  "dek_en": "The big top has come from another planet and the customers are being spun into candyfloss.",
+  "ru_p": [
+   "Воздушный шарик скручивают в собачку. Что дальше? Конечно же, ей дают понюхать след. Братья Киодо относятся к каждой цирковой мелочи с удивительно строгой логикой.",
+   "За эту последовательность фильм хочется простить даже за самые вялые разговоры в полицейском участке. Стоит клоуну подойти к автобусной остановке и сложить пальцы для театра теней, как мы уже устраиваемся поудобнее вместе с прохожими.",
+   "У резиновых лиц тяжёлые веки и удивительно сосредоточенные взгляды. Такое впечатление, что гастролёры ужасно боятся испортить номер. Может, поэтому так неприятно, когда у них всё получается."
+  ],
+  "en_p": [
+   "A balloon gets twisted into a dog. What next? Give it a scent to follow, obviously. The Chiodo brothers apply remarkably strict logic to every scrap of circus equipment.",
+   "That consistency buys considerable patience with the slower exchanges down at the police station. Once a clown approaches a bus stop and flexes his fingers for a shadow show we’re settling in with the spectators.",
+   "The rubber faces have heavy eyelids and looks of enormous concentration. The visitors seem genuinely worried they might botch the act. Perhaps that’s why it’s so unsettling when they pull it off."
+  ]
+ },
+ {
+  "id": "urbanlegend",
+  "ru": "Городские легенды",
+  "en": "Urban Legend",
+  "year": 1998,
+  "dir_ru": "Джейми Блэнкс",
+  "dir_en": "Jamie Blanks",
+  "poster": "urbanlegend-archive.webp",
+  "country": {
+   "ru": "Канада, США",
+   "en": "Canada, United States"
+  },
+  "tone": "red",
+  "h": 341,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "slasher"
+  ],
+  "tags_ru": "Слэшер",
+  "tags_en": "Slasher",
+  "related": [
+   "scream2",
+   "fri13p2",
+   "hdd"
+  ],
+  "dek_ru": "В университетском городке кто-то старательно воспроизводит самые известные страшилки.",
+  "dek_en": "Someone on campus is painstakingly recreating the best known stories told after dark.",
+  "ru_p": [
+   "Начать с водителя, бензоколонки и дождя было блестящей идеей. Кто знает байку про заднее сиденье, сразу начнёт туда всматриваться. Остальным хватит странного поведения заправщика в исполнении Брэда Дурифа.",
+   "На занятии у профессора Уэкслера студенты перебрасываются историями, которые якобы случились со знакомыми знакомых. Роберт Инглунд с таким удовольствием проверяет их доверчивость, что в аудитории хочется задержаться.",
+   "Разгадка проигрывает этому вводному курсу фольклора. Зато после фильма почти неизбежен спор о том, какую версию каждой истории рассказывали именно в вашей школе."
+  ],
+  "en_p": [
+   "Opening with a driver, a petrol station and pouring rain is a masterstroke. Anyone who knows the back seat story will be staring straight there. For everyone else the behaviour of Brad Dourif’s attendant will suffice.",
+   "In Professor Wexler’s class the students trade stories that supposedly happened to friends of friends. Robert Englund takes such delight in testing their credulity that you want to linger in the lecture hall.",
+   "The solution can’t compete with that introductory folklore course. Afterwards a debate about the version of each story that went around your own school is practically inevitable."
+  ]
+ },
+ {
+  "id": "hatchet",
+  "ru": "Топор",
+  "en": "Hatchet",
+  "year": 2006,
+  "dir_ru": "Адам Грин",
+  "dir_en": "Adam Green",
+  "poster": "hatchet-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 356,
+  "r": 3.5,
+  "g": 5,
+  "gn": [
+   "slasher",
+   "gore"
+  ],
+  "tags_ru": "Слэшер, Кровавый хоррор",
+  "tags_en": "Slasher, Gore",
+  "related": [
+   "fri13p2",
+   "tcm2",
+   "terrifier2"
+  ],
+  "dek_ru": "Худшая экскурсия по болотам Луизианы начинается с довольно обаятельного вранья гида.",
+  "dek_en": "The worst swamp tour in Louisiana begins with some rather charming lies from the guide.",
+  "ru_p": [
+   "До первой встречи с Виктором Кроули есть время оценить деловую хватку экскурсовода. Парри Шен продаёт туристам любую подвернувшуюся корягу с таким энтузиазмом, что поневоле начинаешь болеть за успех предприятия.",
+   "Адам Грин охотно останавливает действие ради очередной шутки. С появлением Кейна Ходдера паузы резко укорачиваются. Кроули расправляется с людьми с деловитостью лесоруба, которому вот-вот сдавать смену.",
+   "Шутки про туристов быстро кончаются, изобретательность гримёров держится гораздо дольше. Особенно хорошо смотреть компанией, готовой одновременно зажмуриться и спросить, как они это сделали."
+  ],
+  "en_p": [
+   "Before Victor Crowley turns up there’s time to admire the guide’s business instincts. Parry Shen sells every passing stump to his customers with such enthusiasm you start rooting for the enterprise.",
+   "Adam Green will happily stop proceedings for another joke. The pauses contract sharply with the arrival of Kane Hodder. Crowley gets through people with the efficiency of a lumberjack coming to the end of his shift.",
+   "The tourist jokes run dry long before the effects crew runs out of ideas. Best seen with friends prepared to squeeze their eyes shut and ask how they did it in the same breath."
+  ]
+ },
+ {
+  "id": "amer",
+  "ru": "Горечь",
+  "en": "Amer",
+  "year": 2009,
+  "dir_ru": "Брюно Форзани, Элен Катте",
+  "dir_en": "Bruno Forzani, Hélène Cattet",
+  "poster": "amer-archive.webp",
+  "country": {
+   "ru": "Франция, Бельгия",
+   "en": "France, Belgium"
+  },
+  "tone": "red",
+  "h": 24,
+  "r": 4,
+  "g": 2,
+  "gn": [
+   "giallo"
+  ],
+  "tags_ru": "Джалло",
+  "tags_en": "Giallo",
+  "related": [
+   "thehunger",
+   "maxxxine",
+   "driller"
+  ],
+  "dek_ru": "Три возраста Аны в звуках чужих шагов, шорохе ткани и скрипе кожи.",
+  "dek_en": "Three ages of Ana told through footsteps, rustling cloth and creaking leather.",
+  "ru_p": [
+   "Девочка идёт по дому, где за одной из дверей лежит покойник. Камера выделяет из темноты один предмет за другим. Чтобы собрать из этих кусочков комнату, приходится двигаться почти на ощупь.",
+   "В средней части солнечный свет заливает улицу, а тревога остаётся прежней. Пока Ана идёт мимо мотоциклистов, скрип куртки звучит оглушительно близко. Элен Катте и Брюно Форзани умеют менять расстояние до человека одним звуком.",
+   "Любителям детективных загадок финальная треть может показаться долгой. Зато здесь легко понять, почему в итальянском джалло перчатке порой доставалось больше крупных планов, чем лицу убийцы."
+  ],
+  "en_p": [
+   "A little girl walks through a house with a dead man behind one of its doors. The camera picks one object at a time out of the dark. Piecing a room together from these fragments feels like finding your way by touch.",
+   "Sun floods the street in the middle section and the unease persists. As Ana passes a group of motorcyclists the creak of a jacket sounds deafeningly close. Hélène Cattet and Bruno Forzani can change the distance between people with a sound.",
+   "Mystery fans may find the final stretch long. It does make clear why an Italian giallo might give a glove more close-ups than the killer’s face."
+  ]
+ },
+ {
+  "id": "maniaccop",
+  "ru": "Маньяк-полицейский",
+  "en": "Maniac Cop",
+  "year": 1988,
+  "dir_ru": "Уильям Лустиг",
+  "dir_en": "William Lustig",
+  "poster": "maniaccop-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 172,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "slasher",
+   "thriller"
+  ],
+  "tags_ru": "Слэшер, Триллер",
+  "tags_en": "Slasher, Thriller",
+  "related": [
+   "driller",
+   "choppingmall",
+   "halloween2"
+  ],
+  "dek_ru": "Ночные прохожие видят форму и спешат навстречу убийце.",
+  "dek_en": "Night pedestrians see a uniform and hurry towards their killer.",
+  "ru_p": [
+   "Уильяму Лустигу достаточно показать фуражку над толпой, чтобы мы начали тревожиться за ближайшего прохожего. Сценарий Ларри Коэна строится на простой и очень злой мысли о том, как быстро можно отучить целый город просить о помощи.",
+   "Брюс Кэмпбелл здесь неожиданно растерянный, а Том Аткинс ведёт расследование с видом человека, который давно подозревал неладное. Вместе они придают даже самым невероятным поворотам вес ночной криминальной хроники.",
+   "История происхождения убийцы кое-что отнимает у первых сцен. Зато силуэт Роберта З’Дара на мокрой улице Нью-Йорка страшен и после всех объяснений."
+  ],
+  "en_p": [
+   "William Lustig only has to show a peaked cap above the crowd to make us worry about the nearest pedestrian. Larry Cohen’s script has a nasty idea about how quickly an entire city can be trained to stop asking for help.",
+   "Bruce Campbell looks unusually lost here. Tom Atkins investigates with the air of a man who suspected trouble years ago. Together they give even the wildest turns the weight of an item on the late local news.",
+   "The killer’s backstory takes something away from those opening scenes. Robert Z’Dar’s silhouette on a wet New York street survives every explanation."
+  ]
+ },
+ {
+  "id": "driller",
+  "ru": "Убийца с электродрелью",
+  "en": "The Driller Killer",
+  "year": 1979,
+  "dir_ru": "Абель Феррара",
+  "dir_en": "Abel Ferrara",
+  "poster": "driller-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 192,
+  "r": 4,
+  "g": 4,
+  "gn": [
+   "slasher",
+   "trash"
+  ],
+  "tags_ru": "Слэшер, Трэш",
+  "tags_en": "Slasher, Trash",
+  "related": [
+   "maniaccop",
+   "amer",
+   "maxxxine"
+  ],
+  "dek_ru": "Художник пытается закончить картину. В соседней квартире группа снова начинает репетицию.",
+  "dek_en": "A painter tries to finish a canvas. Next door a band strikes up again.",
+  "ru_p": [
+   "Самый убедительный спецэффект раннего Абеля Феррары — тонкая стена. За ней панки из группы Roosters без устали повторяют один и тот же материал. В мастерской по соседству Рино разглядывает своего недописанного бизона.",
+   "Феррара сам играет художника и безжалостно показывает, как тому хочется услышать хоть одно доброе слово от галериста. Квартплата, ужин и краска зависят от того, понравится ли кому-нибудь эта огромная голова.",
+   "Вылазки с дрелью грубы и неприятны. Но самая едкая насмешка фильма в том, что после каждой из них Рино всё равно придётся вернуться к холсту и той же самой песне."
+  ],
+  "en_p": [
+   "The most persuasive special effect in early Abel Ferrara is a thin wall. On the other side the Roosters rehearse the same punk material endlessly. In the studio next door Reno studies his unfinished bison.",
+   "Ferrara plays the painter himself and is merciless about his hunger for a kind word from a gallery owner. Rent, dinner and paint all depend on somebody taking a liking to that enormous head.",
+   "The excursions with the drill are ugly affairs. The cruellest joke is that after each one Reno will have to come home to the canvas and the very same song."
+  ]
+ }
+]
