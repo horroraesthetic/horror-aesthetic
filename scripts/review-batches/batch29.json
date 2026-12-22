@@ -1,0 +1,798 @@
+[
+ {
+  "id": "wd100701374",
+  "ru": "Не дыши 2",
+  "en": "Don't Breathe 2",
+  "year": 2021,
+  "dir_ru": "Родо Саягес",
+  "dir_en": "Rodo Sayagues",
+  "poster": "wd100701374-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 172,
+  "r": 3,
+  "g": 4,
+  "gn": [
+   "thriller"
+  ],
+  "tags_ru": "Триллер",
+  "tags_en": "Thriller",
+  "related": [
+   "dontbreathe",
+   "n2crawl19",
+   "quietplace"
+  ],
+  "dek_ru": "В доме Нормана снова чужие. На этот раз нам предлагают прислушиваться к шагам вместе с хозяином.",
+  "dek_en": "There are strangers in Norman’s house again. This time we’re asked to listen for footsteps alongside him.",
+  "ru_p": [
+   "Феникс прячется внизу, один из незваных гостей идёт наверху. Камера свободно перемещается между этажами, и на несколько минут мы знаем о доме больше любого из его обитателей. Самое неприятное в этом преимуществе — видеть, как мало у девочки осталось выходов.",
+   "Стивен Лэнг узнаёт комнату на ощупь. Прежде чем ударить, его Норман делает крошечное движение головой в сторону звука. От этого короткого промедления порой больше толку, чем от всех хитроумных ловушек.",
+   "Сложнее принять то, как старательно сценарий подбирает Норману противников, рядом с которыми он сойдёт за хорошего отца. После первого фильма за его воспитательными методами следишь с особенной тревогой. Жаль, что продолжение так охотно уступает слово кулакам."
+  ],
+  "en_p": [
+   "Phoenix hides downstairs while an intruder moves overhead. The camera travels freely between floors, giving us a better grasp of the house than anyone inside. The awful privilege of that knowledge is seeing just how few exits the girl has left.",
+   "Stephen Lang reads a room by touch. Before he strikes, Norman gives a tiny tilt of the head towards a sound. That hesitation sometimes buys more suspense than all the ingenious traps put together.",
+   "The script goes to extraordinary lengths to find opponents who can make Norman look like a good father. Anyone who saw the first film has good reason to be uneasy about his parenting. It’s a shame the sequel is so willing to let his fists do the talking."
+  ]
+ },
+ {
+  "id": "juon2",
+  "ru": "Проклятие 2",
+  "en": "Ju-On: The Grudge 2",
+  "year": 2003,
+  "dir_ru": "Такаси Симидзу",
+  "dir_en": "Takashi Shimizu",
+  "poster": "juon2-archive.webp",
+  "country": {
+   "ru": "Япония",
+   "en": "Japan"
+  },
+  "tone": "teal",
+  "h": 192,
+  "r": 4,
+  "g": 2,
+  "gn": [
+   "jhorror",
+   "supernatural"
+  ],
+  "tags_ru": "Японский хоррор, Мистика",
+  "tags_en": "J-Horror, Supernatural",
+  "related": [
+   "juon",
+   "juonwhite",
+   "juonblack"
+  ],
+  "dek_ru": "Съёмочная группа приезжает в дом Саэки за страшным сюжетом. Самое ценное для эфира останется за кадром.",
+  "dek_en": "A television crew visits the Saeki house for a ghost story. The best material will be left out of the broadcast.",
+  "ru_p": [
+   "В квартире Томоки каждую ночь в одно и то же время что-то ударяется о стену. Звук такой будничный, что сначала мысленно переставляешь мебель у соседей. Такаси Симидзу даёт вдоволь поупражняться в этой домашней акустике.",
+   "Потом фильм возвращается к знакомому месту с другой стороны. Разрозненные истории съёмочной группы вдруг сцепляются, и первую сцену хочется пересмотреть немедленно. Если, конечно, вы готовы услышать этот стук ещё раз.",
+   "В линии актрисы Кёко режиссёр щедро расходует образы, любого из которых хватило бы на отдельный кошмар. Но по дороге из кино домой преследует именно ритм ударов. Его легко воспроизводят трубы в самом обычном доме."
+  ],
+  "en_p": [
+   "Something knocks against Tomoka’s wall at the same time every night. It sounds so domestic that you start rearranging the neighbours’ furniture in your head. Takashi Shimizu leaves plenty of time for these amateur experiments in acoustics.",
+   "Then the film approaches a familiar space from another angle. The scattered stories of the television crew lock together and you want to replay the first scene immediately. Provided you can bear to hear that knock again.",
+   "The thread following actress Kyoko spends images lavishly, any one of them worth a nightmare of its own. Yet it’s the beat against the wall that follows you home. The pipes in an ordinary building can reproduce it perfectly."
+  ]
+ },
+ {
+  "id": "juonwhite",
+  "ru": "Проклятие. Белая старуха",
+  "en": "Ju-On: White Ghost",
+  "year": 2009,
+  "dir_ru": "Рюта Миякэ",
+  "dir_en": "Ryūta Miyake",
+  "poster": "juonwhite-archive.webp",
+  "country": {
+   "ru": "Япония",
+   "en": "Japan"
+  },
+  "tone": "teal",
+  "h": 218,
+  "r": 4,
+  "g": 3,
+  "gn": [
+   "jhorror",
+   "supernatural"
+  ],
+  "tags_ru": "Японский хоррор, Мистика",
+  "tags_en": "J-Horror, Supernatural",
+  "related": [
+   "juonblack",
+   "juon2",
+   "darkwater"
+  ],
+  "dek_ru": "Курьер привёз рождественский торт. Остаётся дождаться, когда из глубины дома кто-нибудь придёт за заказом.",
+  "dek_en": "A courier has brought a Christmas cake. Now he just needs someone to come to the front door and take it.",
+  "ru_p": [
+   "На пороге принято ждать приглашения. Рюта Миякэ выжимает из этой маленькой вежливости целую сцену ужаса. Курьеру неловко уйти с заказом, неловко заглянуть за угол и совсем уж неловко снова позвать хозяев.",
+   "Фильм длится около часа и прыгает между людьми, которым довелось коснуться одной семейной трагедии. Предметы помогают ориентироваться лучше дат. Особенно жёлтый баскетбольный мяч, слишком яркий и нарядный для этих тёмных комнат.",
+   "В первый раз старуха с мячом выглядит почти нелепо. Миякэ смело оставляет её на виду. Проходит секунда, вторая, и вот уже собственная улыбка мешает спокойно смотреть в экран."
+  ],
+  "en_p": [
+   "It’s polite to wait for an invitation on a doorstep. Ryuta Miyake gets a whole ordeal out of that small courtesy. The courier feels awkward leaving with his delivery, awkward peering round the corner and positively mortified at having to call out again.",
+   "In barely an hour the story jumps between people touched by a family tragedy. Objects make better signposts than dates, particularly a yellow basketball much too bright and festive for these dark rooms.",
+   "At first sight the old woman holding it looks almost absurd. Miyake has the nerve to leave her in plain view. A second passes, then another, and suddenly you’re extremely uncomfortable with the smile still on your face."
+  ]
+ },
+ {
+  "id": "juonblack",
+  "ru": "Проклятие. Чёрная девочка",
+  "en": "Ju-On: Black Ghost",
+  "year": 2009,
+  "dir_ru": "Мари Асато",
+  "dir_en": "Mari Asato",
+  "poster": "juonblack-archive.webp",
+  "country": {
+   "ru": "Япония",
+   "en": "Japan"
+  },
+  "tone": "teal",
+  "h": 341,
+  "r": 3.5,
+  "g": 2,
+  "gn": [
+   "jhorror",
+   "supernatural"
+  ],
+  "tags_ru": "Японский хоррор, Мистика",
+  "tags_en": "J-Horror, Supernatural",
+  "related": [
+   "juonwhite",
+   "n2epitaph07",
+   "juon2"
+  ],
+  "dek_ru": "На обследовании у Фуки находят тень. Вскоре эта тень начинает занимать в доме всё больше места.",
+  "dek_en": "A scan reveals a shadow inside Fukie. Soon it’s taking up more and more room in the house.",
+  "ru_p": [
+   "В больничной палате взрослые наклоняются над девочкой и пытаются понять, где у неё болит. Мари Асато снимает лица с такой близкой дистанции, что доброе участие и пристальный надзор становятся пугающе похожи.",
+   "В паре юбилейных фильмов «Проклятия» эта история особенно тесная. Призраку хватает места между материнской ладонью и лбом дочери. Даже обычное слово «мы» в разговорах о болезни постепенно приобретает второй смысл.",
+   "К развязке родственникам приходится слишком быстро объяснять устройство проклятия. Куда сильнее работает больничная пауза, когда медсестра ещё не решила, можно ли оставить ребёнка одного."
+  ],
+  "en_p": [
+   "In a hospital room adults lean over a little girl and try to work out where it hurts. Mari Asato photographs their faces at such close range that tender concern and constant surveillance start to look alarmingly alike.",
+   "Of the two anniversary films this is the more claustrophobic. The ghost can fit between a mother’s hand and her daughter’s forehead. Even the ordinary word “we” starts to acquire a second meaning in conversations about illness.",
+   "The relatives have to explain the workings of the curse in a rush towards the end. There’s more power in the hospital pause while a nurse decides whether she can leave a child alone."
+  ]
+ },
+ {
+  "id": "sadako3d",
+  "ru": "Садако 3D",
+  "en": "Sadako 3D",
+  "year": 2012,
+  "dir_ru": "Цутому Ханабуса",
+  "dir_en": "Tsutomu Hanabusa",
+  "poster": "sadako3d-archive.webp",
+  "country": {
+   "ru": "Япония",
+   "en": "Japan"
+  },
+  "tone": "red",
+  "h": 356,
+  "r": 3,
+  "g": 2,
+  "gn": [
+   "jhorror",
+   "supernatural"
+  ],
+  "tags_ru": "Японский хоррор, Мистика",
+  "tags_en": "J-Horror, Supernatural",
+  "related": [
+   "ringu",
+   "sadako2019",
+   "sadakodx"
+  ],
+  "dek_ru": "Ученики разыскивают в сети запись прямого эфира. По школе уже ходит слух, что последний зритель не пережил просмотра.",
+  "dek_en": "Students are hunting down a recording of a live stream. Word around school is that the last viewer didn’t survive it.",
+  "ru_p": [
+   "Раньше для встречи с Садако нужно было раздобыть кассету. Теперь достаточно зайти на страницу, где ролик уже удалён. Самое удачное изобретение фильма — знакомое каждому сообщение об ошибке, после которого невозможно понять, состоялся ли просмотр.",
+   "Цутому Ханабуса буквально проверяет на прочность каждую стеклянную поверхность. Особенно смешно и жутко, когда угроза вырастает до размеров уличной рекламы. Сколько экранов между школой и домом, успеваешь прикинуть и без специальных очков.",
+   "В последней трети начинается шумная охота на диковинных существ. У неё есть отчаянное обаяние старого игрового автомата. И всё же страшнее было сидеть перед пустым окошком плеера."
+  ],
+  "en_p": [
+   "Meeting Sadako once took a little effort and a videotape. Now a visit to a page where the clip has already been removed might suffice. The best invention here is a familiar error message that leaves you unsure whether the viewing actually took place.",
+   "Tsutomu Hanabusa stress-tests every available pane of glass. It’s funny and alarming when the threat reaches the size of an outdoor advertisement. You can count the screens between school and home even without the special glasses.",
+   "The last third becomes a noisy hunt for peculiar creatures. It has the frantic charm of an old arcade cabinet. I missed the dread of staring at an empty video player."
+  ]
+ },
+ {
+  "id": "sadako2019",
+  "ru": "Звонок. Последняя глава",
+  "en": "Sadako",
+  "year": 2019,
+  "dir_ru": "Хидэо Наката",
+  "dir_en": "Hideo Nakata",
+  "poster": "sadako2019-archive.webp",
+  "country": {
+   "ru": "Япония",
+   "en": "Japan"
+  },
+  "tone": "teal",
+  "h": 24,
+  "r": 3.5,
+  "g": 1,
+  "gn": [
+   "jhorror",
+   "supernatural"
+  ],
+  "tags_ru": "Японский хоррор, Мистика",
+  "tags_en": "J-Horror, Supernatural",
+  "related": [
+   "ringu",
+   "ringu2",
+   "sadako3d"
+  ],
+  "dek_ru": "Пока Маю пытается разговорить маленькую пациентку, её брат ищет в заброшенной квартире материал для своего канала.",
+  "dek_en": "While Mayu tries to reach a young patient, her brother searches an abandoned flat for material for his channel.",
+  "ru_p": [
+   "Видеоблогер Кадзума старательно разыгрывает испуг для будущих зрителей. Зная, как Хидэо Наката умеет обращаться с пустыми помещениями, следишь за пространством у него за спиной и почти пропускаешь миг, когда парень перестаёт играть.",
+   "Его сестра Маю работает с детьми. В сценах с молчаливой девочкой актриса Элайза Икэда мягко меняет темп фильма. Разговор может закончиться, так и не начавшись, и всё же к следующей встрече между ними появляется доверие.",
+   "Дорога к истокам проклятия проходит через очень красивые и слишком знакомые места. Больше всего радует возвращение к старой привычке Накаты задержаться в комнате ещё ненадолго, когда смотреть там вроде бы уже не на что."
+  ],
+  "en_p": [
+   "Video blogger Kazuma carefully performs fear for his prospective audience. Knowing Hideo Nakata’s way with empty rooms, you watch the space behind him so closely you almost miss the instant he stops acting.",
+   "His sister Mayu works with children. In her scenes with a silent little girl, Elaiza Ikeda gently changes the pace of the film. A conversation can end before it begins and yet some trust has grown by the next visit.",
+   "The journey to the source of the curse passes through beautiful, overfamiliar territory. The real pleasure is the return of Nakata’s habit of staying in a room a little longer once there’s apparently nothing left to see."
+  ]
+ },
+ {
+  "id": "sadakodx",
+  "ru": "Садако DX",
+  "en": "Sadako DX",
+  "year": 2022,
+  "dir_ru": "Хисаси Кимура",
+  "dir_en": "Hisashi Kimura",
+  "poster": "sadakodx-archive.webp",
+  "country": {
+   "ru": "Япония",
+   "en": "Japan"
+  },
+  "tone": "red",
+  "h": 172,
+  "r": 3,
+  "g": 1,
+  "gn": [
+   "jhorror",
+   "comedy"
+  ],
+  "tags_ru": "Японский хоррор, Комедия",
+  "tags_en": "J-Horror, Horror comedy",
+  "related": [
+   "sadako3d",
+   "sadako2019",
+   "wd2067075"
+  ],
+  "dek_ru": "На разгадку проклятия остались сутки. Аяка намерена уложиться в срок с помощью логики и секундомера.",
+  "dek_en": "The curse now comes with a one-day deadline. Ayaka intends to beat it with logic and a stopwatch.",
+  "ru_p": [
+   "Садако сильно сократила время ожидания. Для героини Фуки Косибы это даже удобно. Гипотезы теперь можно проверять гораздо быстрее. Она берётся за дело с азартом отличницы, обнаружившей ошибку в условии экзамена.",
+   "Режиссёр Хисаси Кимура охотно сталкивает в одном кадре несколько несовместимых реакций на беду. Один человек уже готов прощаться с жизнью, второй позирует, Аяка вносит поправки в расчёты. Садако приходится честно делить с ними комическое время.",
+   "Затянувшаяся беготня выдыхается быстрее, чем часы отсчитывают последние минуты. Зато шутка о том, какую ежедневную привычку мы готовы завести ради спокойствия, отлично переживает титры."
+  ],
+  "en_p": [
+   "Sadako has drastically shortened the waiting period. For Fuka Koshiba’s heroine this is quite convenient. Hypotheses can be tested much faster. She tackles the case with the relish of a star pupil who has spotted a mistake on the exam paper.",
+   "Hisashi Kimura enjoys squeezing incompatible responses to danger into one frame. Someone is ready to say goodbye to life, someone else is striking a pose and Ayaka is revising her calculations. Sadako has to share the comic timing with all three.",
+   "The chase runs out of breath before the clock runs out of minutes. A joke about the daily habits we’re willing to adopt for peace of mind survives well past the credits."
+  ]
+ },
+ {
+  "id": "wd2067075",
+  "ru": "Последний пропущенный звонок",
+  "en": "One Missed Call: Final",
+  "year": 2006,
+  "dir_ru": "Манабу Асо",
+  "dir_en": "Manabu Asō",
+  "poster": "wd2067075-archive.webp",
+  "country": {
+   "ru": "Япония",
+   "en": "Japan"
+  },
+  "tone": "teal",
+  "h": 192,
+  "r": 3.5,
+  "g": 2,
+  "gn": [
+   "jhorror",
+   "supernatural"
+  ],
+  "tags_ru": "Японский хоррор, Мистика",
+  "tags_en": "J-Horror, Supernatural",
+  "related": [
+   "one-missed-call",
+   "one-missed-call-2-2005",
+   "sadakodx"
+  ],
+  "dek_ru": "У школьников на экскурсии есть способ спастись. Достаточно переслать смертельное сообщение однокласснику.",
+  "dek_en": "The students on a school trip have a way out. All it takes is forwarding a fatal message to a classmate.",
+  "ru_p": [
+   "На общей фотографии все стоят плечом к плечу. Когда в автобусе впервые раздаётся знакомый рингтон, хочется прикинуть, у кого из этой компании сколько номеров в телефонной книжке. Манабу Асо нашёл болезненно точное применение групповой рассылке.",
+   "Особенно хорошо видно, как быстро меняется смысл дружеского жеста. Ещё минуту назад подруга могла попросить телефон, чтобы сделать снимок. Теперь за её руками следят внимательнее, чем за дорогой.",
+   "Финальный призыв к сплочённости чересчур громок. Тихие разговоры Эмири и Чину на языке жестов говорят о доверии куда больше. В фильме с таким навязчивым звуковым сигналом именно их ждёшь с нетерпением."
+  ],
+  "en_p": [
+   "Everybody stands shoulder to shoulder in the group photograph. When that familiar ringtone sounds on the bus you start wondering how many classmates each student has in their address book. Manabu Aso has found a painfully apt use for a contact list.",
+   "Watch how fast a friendly gesture changes meaning. A minute ago a friend might have borrowed a phone to take a picture. Now everybody watches her hands more closely than the road.",
+   "The final appeal for solidarity gets awfully loud. Emiri and Jin-woo’s quiet conversations in sign language say much more about trust. In a film with such an insistent sound cue those are the exchanges you wait for."
+  ]
+ },
+ {
+  "id": "tomieforbidden",
+  "ru": "Томиэ. Запретный плод",
+  "en": "Tomie: Forbidden Fruit",
+  "year": 2002,
+  "dir_ru": "Сюн Накахара",
+  "dir_en": "Shun Nakahara",
+  "poster": "tomieforbidden-archive.webp",
+  "country": {
+   "ru": "Япония",
+   "en": "Japan"
+  },
+  "tone": "red",
+  "h": 218,
+  "r": 3.5,
+  "g": 2,
+  "gn": [
+   "jhorror",
+   "supernatural"
+  ],
+  "tags_ru": "Японский хоррор, Мистика",
+  "tags_en": "J-Horror, Supernatural",
+  "related": [
+   "tomie",
+   "tomierebirth",
+   "tomieunlimited"
+  ],
+  "dek_ru": "Томиэ знакомится с одинокой школьницей. У отца девочки уже есть своя история с этим именем.",
+  "dek_en": "Tomie befriends a lonely schoolgirl. Her father has a history with that name.",
+  "ru_p": [
+   "Томиэ умеет быть идеальной слушательницей, пока собеседница не замечает, что рассказала о себе всё, а о новой подруге по-прежнему почти ничего не знает. В этой части вечной соблазнительнице достаточно предложить девочке дружбу.",
+   "Сюн Накахара с интересом следит за тем, как меняется расстановка сил в маленькой семье. Отец рядом с гостьей молодеет на глазах и одновременно перестаёт замечать дочь. Взрослые секреты впервые оказываются у неё под рукой.",
+   "Медлительность порой работает против фильма, особенно когда дело доходит до привычных для серии телесных метаморфоз. А вот обыкновенная ревность к чужому прошлому придаёт этой встрече с Томиэ собственный горький вкус."
+  ],
+  "en_p": [
+   "Tomie makes a perfect listener until the girl talking to her realises she’s given away everything about herself and learnt next to nothing in return. Here the immortal seductress only has to offer someone friendship.",
+   "Shun Nakahara takes a keen interest in the shifting balance of a small household. The father looks years younger around their guest and seems to forget his daughter is in the room. For once the secrets of adults are within her reach.",
+   "The leisurely pace sometimes works against the film, particularly when the familiar bodily transformations get underway. Jealousy of a past you could never have shared gives this encounter with Tomie a bitter flavour of its own."
+  ]
+ },
+ {
+  "id": "threeext",
+  "ru": "Три… экстрима",
+  "en": "Three... Extremes",
+  "year": 2004,
+  "dir_ru": "Фрут Чан, Пак Чхан Ук, Такаси Миикэ",
+  "dir_en": "Fruit Chan, Park Chan-wook, Takashi Miike",
+  "poster": "threeext-archive.webp",
+  "country": {
+   "ru": "Китай, Япония, Гонконг, Южная Корея",
+   "en": "China, Japan, Hong Kong, South Korea"
+  },
+  "tone": "teal",
+  "h": 341,
+  "r": 4.5,
+  "g": 4,
+  "gn": [
+   "body",
+   "jhorror",
+   "thriller"
+  ],
+  "tags_ru": "Боди-хоррор, Японский хоррор, Триллер",
+  "tags_en": "Body horror, J-Horror, Thriller",
+  "related": [
+   "dumplings",
+   "audition",
+   "n2epitaph07"
+  ],
+  "dek_ru": "Три режиссёра предлагают заглянуть на кухню, на съёмочную площадку и за кулисы цирка. Аппетит лучше оставить у двери.",
+  "dek_en": "Three directors offer a tour of a kitchen, a film set and the wings of a circus. Leave your appetite at the door.",
+  "ru_p": [
+   "В «Пельменях» Фрут Чана первое испытание проходит слух. Хруст начинки оказывается почти невыносимым, хотя ещё минуту назад хотелось узнать рецепт. Короткая версия истории особенно безжалостна к любопытным.",
+   "Пак Чхан Ук превращает гостиную режиссёра в декорацию для шантажа. Здесь можно заново поставить сцену, передвинуть актёра, поправить свет. Только право крикнуть «Снято!» теперь досталось человеку, которого на площадке едва замечали.",
+   "У Такаси Миикэ после этого буйства почти тихо. Снег глушит шаги, детское воспоминание возвращается с небольшими изменениями. Редкий альманах так точно рассчитывает, сколько шума зритель способен вынести и когда пора оставить его в тишине."
+  ],
+  "en_p": [
+   "In Fruit Chan’s Dumplings the first ordeal is for the ears. The crunch of a filling becomes almost unbearable when a minute ago you wanted the recipe. This shorter telling is especially cruel to the curious.",
+   "Park Chan-wook turns a director’s living room into a set for blackmail. You can restage a scene, move an actor, adjust the light. The right to call cut now belongs to someone the crew barely noticed.",
+   "After all that commotion Takashi Miike goes quiet. Snow muffles footsteps and a childhood memory returns with small variations. Few anthologies judge so precisely how much noise an audience can stand and when to leave it in silence."
+  ]
+ },
+ {
+  "id": "peninsula",
+  "ru": "Поезд в Пусан 2. Полуостров",
+  "en": "Peninsula",
+  "year": 2020,
+  "dir_ru": "Ён Сан Хо",
+  "dir_en": "Yeon Sang-ho",
+  "poster": "peninsula-archive.webp",
+  "country": {
+   "ru": "Южная Корея",
+   "en": "South Korea"
+  },
+  "tone": "teal",
+  "h": 356,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "scifi",
+   "thriller"
+  ],
+  "tags_ru": "Фантастика, Триллер",
+  "tags_en": "Sci-fi, Thriller",
+  "related": [
+   "traintobusan",
+   "n2crawl19",
+   "n2prey22"
+  ],
+  "dek_ru": "Спустя четыре года после эпидемии в портовый город возвращаются люди, которым обещали долю найденных денег.",
+  "dek_en": "Four years after the outbreak a salvage crew returns to a port city for a share of the cash left behind.",
+  "ru_p": [
+   "В пустом Инчхоне по ночам лучше всего ориентируются две сестры. Младшая командует игрушечной машинкой, старшая управляется с настоящей. Стоит им обменяться взглядами, и у целой улицы мертвецов уже есть новое направление движения.",
+   "У Ён Сан Хо всегда занятно наблюдать, как люди обживают катастрофу. Уцелевшие военные успели придумать свой зрительский спорт, а дети знают, какой звук гарантированно уведёт толпу от дома. За этим устройством города хочется следить дольше, чем за поисками грузовика.",
+   "В погонях машины почти теряют вес. Сильнее всего тревожишься за героев в те редкие минуты, когда двигатель приходится выключить и кто-то должен выйти на дорогу пешком."
+  ],
+  "en_p": [
+   "Two sisters know their way around empty Incheon at night. The younger one commands a toy car and the older one drives the real thing. A glance between them is enough to redirect a whole street of the dead.",
+   "Yeon Sang-ho has a fine eye for the ways people settle into a catastrophe. Stranded soldiers have invented a spectator sport. Children know which noise will draw a crowd away from home. I could have spent more time exploring this city than looking for the truck.",
+   "The vehicles turn virtually weightless during the chases. The real anxiety comes in the rare moments when an engine has to be switched off and somebody must step out onto the road."
+  ]
+ },
+ {
+  "id": "n2epitaph07",
+  "ru": "Эпитафия",
+  "en": "Epitaph",
+  "year": 2007,
+  "dir_ru": "Чон Бом-сик, Чон Сик",
+  "dir_en": "Jung Bum-shik, Jung Sik",
+  "poster": "n2epitaph07-archive.webp",
+  "country": {
+   "ru": "Южная Корея",
+   "en": "South Korea"
+  },
+  "tone": "teal",
+  "h": 24,
+  "r": 4,
+  "g": 2,
+  "gn": [
+   "supernatural"
+  ],
+  "tags_ru": "Мистика",
+  "tags_en": "Supernatural",
+  "related": [
+   "juonblack",
+   "darkwater",
+   "whispering-corridors-1998"
+  ],
+  "dek_ru": "Старый фотоальбом возвращает врача в госпиталь, где в 1942 году он проходил практику.",
+  "dek_en": "An old photograph album takes a doctor back to the hospital where he trained in 1942.",
+  "ru_p": [
+   "У братьев Чон в больнице такой красивый свет, что сперва хочется прогуляться по её коридорам. За высокими окнами кружит снег. В морге молодой практикант остаётся наедине с телом девушки, которую ему гораздо проще полюбить, чем живую невесту.",
+   "Три истории по-разному обращаются с этой опасной близостью. Особенно страшно в палате девочки, пережившей аварию. Голос матери она узнаёт сразу, а зрителю ещё предстоит разобрать в этом шёпоте хоть одно слово.",
+   "Переходы между временами и героями потребуют внимания. За усилие фильм вознаграждает вторым взглядом на те же самые комнаты. К концу уже знаешь, кто мог бы стоять по ту сторону матового стекла."
+  ],
+  "en_p": [
+   "The Jung brothers light the hospital so beautifully that at first you want to explore its corridors. Snow drifts past tall windows. In the morgue a young trainee finds it easier to fall in love with a dead stranger than a living bride.",
+   "Three stories find different dangers in that intimacy. The worst wait is in the room of a little girl who survived a crash. She recognises her mother’s voice at once. We’re still straining to make out a single word in that whisper.",
+   "The shifts between periods and patients take concentration. The reward is a second look at the same rooms. By the end you have a fairly good idea who might be standing behind the frosted glass."
+  ]
+ },
+ {
+  "id": "n2possum18",
+  "ru": "Поссум",
+  "en": "Possum",
+  "year": 2018,
+  "dir_ru": "Мэттью Холнесс",
+  "dir_en": "Matthew Holness",
+  "poster": "n2possum18-archive.webp",
+  "country": {
+   "ru": "Великобритания",
+   "en": "United Kingdom"
+  },
+  "tone": "teal",
+  "h": 172,
+  "r": 4,
+  "g": 1,
+  "gn": [
+   "thriller"
+  ],
+  "tags_ru": "Триллер",
+  "tags_en": "Thriller",
+  "related": [
+   "n3deadsilence07",
+   "babadook",
+   "n3cobweb23"
+  ],
+  "dek_ru": "Филипп то и дело уносит из дома тяжёлую сумку. С каждым возвращением дорога кажется короче.",
+  "dek_en": "Philip keeps taking a heavy bag away from the house. The journey seems shorter each time he returns.",
+  "ru_p": [
+   "Сумку можно оставить в поле, утопить, бросить в пустом здании. Филипп перебирает варианты с усердием человека, который старается избавиться от самой мысли о её содержимом. В роли кукольника Шон Харрис почти не разжимает губ. Каждую неудачу выдаёт новая складка у рта.",
+   "Кукла с человеческой головой и паучьими ногами чудовищна, даже когда лежит совершенно неподвижно. В какой-то момент ловишь себя на том, что изучаешь обои и узор сухих веток за окном в поисках того же силуэта.",
+   "Мэттью Холнесс рискует утомить повторами. Но за счёт них особенно остро чувствуешь, как мало изменилось в доме с тех пор, когда взрослый Филипп был ребёнком и не мог уйти даже на эти несколько километров."
+  ],
+  "en_p": [
+   "The bag could be left in a field, sunk in water, abandoned in a derelict building. Philip tries each option with the diligence of a man trying to dispose of the very thought of its contents. Sean Harris barely parts his lips. A new crease at the corner of his mouth registers each defeat.",
+   "The puppet with the human head and spider legs is appalling even at rest. Soon you’re checking the wallpaper and the branches outside the window for an outline you recognise.",
+   "Matthew Holness risks wearing us down with repetition. It also brings home how little the house has changed since Philip was a child and couldn’t get even these few miles away."
+  ]
+ },
+ {
+  "id": "n2emptyman20",
+  "ru": "Пустой человек",
+  "en": "The Empty Man",
+  "year": 2020,
+  "dir_ru": "Дэвид Прайор",
+  "dir_en": "David Prior",
+  "poster": "n2emptyman20-archive.webp",
+  "country": {
+   "ru": "ЮАР, США",
+   "en": "South Africa, United States"
+  },
+  "tone": "teal",
+  "h": 192,
+  "r": 4.5,
+  "g": 2,
+  "gn": [
+   "supernatural",
+   "thriller"
+  ],
+  "tags_ru": "Мистика, Триллер",
+  "tags_en": "Supernatural, Thriller",
+  "related": [
+   "the-ritual-2017",
+   "n2possum18",
+   "sinister"
+  ],
+  "dek_ru": "Если подуть в пустую бутылку на мосту, в первую же ночь услышишь незваного гостя. У этой байки очень долгая предыстория.",
+  "dek_en": "Blow across an empty bottle on a bridge and on the first night you’ll hear a visitor. This particular dare has a very long history.",
+  "ru_p": [
+   "К тому времени, когда на экране появляется название, в горах Бутана уже успел закончиться отличный короткометражный хоррор. Возвращаться оттуда на тихую американскую улицу поначалу даже обидно.",
+   "Джеймс Бэдж Дейл играет бывшего полицейского, который ищет пропавшую девушку и привык перепроверять каждый ответ. В лесу у костра ему удаётся провести простейший эксперимент. Он делает шаг, смотрит, как отреагируют фигуры вдали, и очень здраво оценивает свои шансы.",
+   "Дэвид Прайор щедро раздаёт зрителю улики, а затем предлагает пересмотреть собственное право на роль сыщика. Двух с лишним часов хватает, чтобы успеть привязаться к человеку, под ногами которого так старательно разбирают пол."
+  ],
+  "en_p": [
+   "By the time the title appears an excellent short horror film has already run its course in the mountains of Bhutan. At first it feels like a wrench to leave for a quiet American street.",
+   "James Badge Dale plays a former detective looking for a missing girl, a man accustomed to double-checking answers. By a bonfire in the woods he conducts the simplest experiment. He takes a step, observes how the distant figures respond and makes an eminently sensible assessment of his chances.",
+   "David Prior hands out clues generously before inviting us to reconsider our qualifications as detectives. Two hours and change give us time to grow attached to the man whose floorboards are being methodically removed."
+  ]
+ },
+ {
+  "id": "n2crawl19",
+  "ru": "Капкан",
+  "en": "Crawl",
+  "year": 2019,
+  "dir_ru": "Александр Ажа",
+  "dir_en": "Alexandre Aja",
+  "poster": "n2crawl19-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 218,
+  "r": 4,
+  "g": 3,
+  "gn": [
+   "creature",
+   "thriller"
+  ],
+  "tags_ru": "Монстры, Триллер",
+  "tags_en": "Creature feature, Thriller",
+  "related": [
+   "black-water-2007",
+   "wd100701374",
+   "n2prey22"
+  ],
+  "dek_ru": "Во Флориде идёт эвакуация. Хейли нашла отца под домом, а путь к выходу уже занят.",
+  "dek_en": "Florida is evacuating. Haley has found her father under the house and something else has found the exit.",
+  "ru_p": [
+   "Спортивное плавание в начале фильма кажется слишком очевидной подсказкой. Потом Хейли ложится на живот в тесном подполье, и становится ясно, как мало тут места даже для одного полноценного гребка.",
+   "Александр Ажа быстро обучает нас местной географии. Под этой трубой можно проползти, за той решёткой передохнуть, до телефона всего ничего. С каждым сантиметром прибывающей воды приходится мысленно рисовать новую карту.",
+   "Разговоры отца и дочери о былых соревнованиях временами затягиваются. Зато редкая семейная драма умеет так убедительно показать, зачем спортсмену нужен голос тренера, когда его самого уже почти не видно."
+  ],
+  "en_p": [
+   "The competitive swimming at the start feels like a painfully obvious clue. Then Haley gets down on her stomach in the crawl space and you realise there’s barely room to complete a single stroke.",
+   "Alexandre Aja gives us a quick lesson in local geography. You can squeeze beneath this pipe, rest behind that grille and almost reach the phone. Each inch of rising water forces a fresh mental map.",
+   "The father and daughter spend a little too long reminiscing about past meets. Few family dramas make such a persuasive case for the sound of a coach’s voice when you can barely see him anymore."
+  ]
+ },
+ {
+  "id": "n2prey22",
+  "ru": "Добыча",
+  "en": "Prey",
+  "year": 2022,
+  "dir_ru": "Дэн Трахтенберг",
+  "dir_en": "Dan Trachtenberg",
+  "poster": "n2prey22-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 341,
+  "r": 4.5,
+  "g": 3,
+  "gn": [
+   "scifi",
+   "creature"
+  ],
+  "tags_ru": "Фантастика, Монстры",
+  "tags_en": "Sci-fi, Creature feature",
+  "related": [
+   "n2crawl19",
+   "alien",
+   "wd155163"
+  ],
+  "dek_ru": "Нару первой замечает, что на Великих равнинах появился незнакомый охотник. На него тоже можно поставить ловушку.",
+  "dek_en": "Naru is the first to spot a new hunter on the Great Plains. A trap might work on him too.",
+  "ru_p": [
+   "В начале Нару тренируется бросать томагавк. Дэн Трахтенберг каждый раз оставляет в кадре и то, сколько времени уходит на возвращение оружия. Когда героиня придумывает простое усовершенствование, радуешься знакомой задаче, которую теперь можно решать на бегу.",
+   "Эмбер Мидфандер внимательно смотрит под ноги. Рядом с ней собака Сари тоже ведёт свою разведку, часто оказываясь на шаг впереди. За этой парой с удовольствием следил бы и в совсем другом приключенческом кино.",
+   "Появление Хищника меняет масштаб охоты, но у каждой его игрушки по-прежнему есть понятные ограничения. Особенно приятно, что к решающей встрече зрителю уже показали практически всё, что потребуется Нару для победы."
+  ],
+  "en_p": [
+   "Early on Naru practises throwing her tomahawk. Dan Trachtenberg keeps the camera running long enough to show what it costs her to retrieve the weapon. When she comes up with a simple improvement it’s a pleasure to recognise a familiar problem she can now solve at a run.",
+   "Amber Midthunder pays close attention to the ground. Her dog Sarii conducts a parallel investigation, often staying a step ahead. I’d happily follow these two into an entirely different adventure.",
+   "The Predator changes the scale of the hunt, yet every gadget in his arsenal has intelligible limits. By the time the opponents finally square up we’ve seen virtually everything Naru will need to win."
+  ]
+ },
+ {
+  "id": "n2fvj03",
+  "ru": "Фредди против Джейсона",
+  "en": "Freddy vs. Jason",
+  "year": 2003,
+  "dir_ru": "Ронни Ю",
+  "dir_en": "Ronny Yu",
+  "poster": "n2fvj03-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 356,
+  "r": 3.5,
+  "g": 4,
+  "gn": [
+   "slasher",
+   "supernatural"
+  ],
+  "tags_ru": "Слэшер, Мистика",
+  "tags_en": "Slasher, Supernatural",
+  "related": [
+   "nightmare",
+   "fri13",
+   "elm3"
+  ],
+  "dek_ru": "Спрингвуд забыл о Фредди Крюгере. Чтобы вернуть себе дурную славу, он отправляет Джейсона на улицу Вязов.",
+  "dek_en": "Springwood has forgotten Freddy Krueger. To get his reputation back he sends Jason to Elm Street.",
+  "ru_p": [
+   "У этого поединка на удивление смешная завязка. Фредди затевает рекламную кампанию и с опозданием понимает, что нанятый исполнитель охотно заберёт всех клиентов себе. Роберт Инглунд с удовольствием играет задетое профессиональное самолюбие.",
+   "Ронни Ю раздаёт соперникам разные площадки. В котельной можно играть с размером и расстоянием, у Хрустального озера имеют значение вес и длина рук. Особенно хорош момент, когда Джейсон пытается применить в чужом сне привычную грубую силу.",
+   "Школьникам приходится вслух повторять правила обеих серий, пока мы ждём следующего раунда. Зато в финале у воды есть время даже на то, чтобы оценить, как устают махать руками два практически бессмертных существа."
+  ],
+  "en_p": [
+   "There’s a surprisingly funny premise to this bout. Freddy launches a publicity campaign and belatedly discovers his hired help would happily take all the customers for himself. Robert Englund relishes the injury to his professional pride.",
+   "Ronny Yu gives the opponents distinct arenas. Size and distance are negotiable in the boiler room. Weight and reach count at Crystal Lake. There’s particular pleasure in watching Jason try his customary brute force inside someone else’s dream.",
+   "The students have to recite the rules of both franchises while we wait for another round. Down by the water there’s finally time to appreciate how tired two practically immortal creatures can get from swinging their arms."
+  ]
+ },
+ {
+  "id": "n3deadsilence07",
+  "ru": "Мёртвая тишина",
+  "en": "Dead Silence",
+  "year": 2007,
+  "dir_ru": "Джеймс Ван",
+  "dir_en": "James Wan",
+  "poster": "n3deadsilence07-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 24,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "supernatural"
+  ],
+  "tags_ru": "Мистика",
+  "tags_en": "Supernatural",
+  "related": [
+   "n2possum18",
+   "n2fnaf23",
+   "conjuring"
+  ],
+  "dek_ru": "Джейми получает по почте куклу чревовещательницы. В его родном городе помнят, как опасно отвечать ей криком.",
+  "dek_en": "A ventriloquist’s dummy arrives in the post for Jamie. His home town still remembers the danger of answering it with a scream.",
+  "ru_p": [
+   "Когда в квартире стихает фоновый шум, зритель поневоле начинает проверять собственный слух. Джеймс Ван успевает сделать тишину событием ещё до того, как деревянный Билли хоть чем-нибудь выдаёт своё присутствие.",
+   "В Рейвенс-Фэре режиссёру тесно в обычных комнатах. Ему нужны бархатные кулисы, пыльные витрины и целый заброшенный театр, где можно рассадить публику по своему вкусу. Глаза кукол ловят свет с такой готовностью, что следить за всеми сразу невозможно.",
+   "Полицейский с электробритвой словно забрёл сюда из более весёлого фильма. Впрочем, после нескольких минут в этом театре начинаешь испытывать благодарность к любому, кто принесёт с собой надёжный источник звука."
+  ],
+  "en_p": [
+   "When the background hum drains out of the flat you instinctively check your own hearing. James Wan turns silence into an event well before wooden Billy gives any sign of life.",
+   "In Ravens Fair ordinary rooms feel too small for Wan. He wants velvet curtains, dusty display cases and an abandoned theatre where he can seat an audience to his liking. The dolls’ eyes catch the light so readily you can’t possibly keep track of them all.",
+   "The detective with the electric razor seems to have wandered in from a much jollier movie. A few minutes in that theatre and you feel grateful to anyone carrying a reliable source of noise."
+  ]
+ },
+ {
+  "id": "n2fnaf23",
+  "ru": "Пять ночей с Фредди",
+  "en": "Five Nights at Freddy's",
+  "year": 2023,
+  "dir_ru": "Эмма Тамми",
+  "dir_en": "Emma Tammi",
+  "poster": "n2fnaf23-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "teal",
+  "h": 172,
+  "r": 3,
+  "g": 2,
+  "gn": [
+   "supernatural"
+  ],
+  "tags_ru": "Мистика",
+  "tags_en": "Supernatural",
+  "related": [
+   "n3deadsilence07",
+   "chucky",
+   "n3cobweb23"
+  ],
+  "dek_ru": "Ночной охранник заброшенной пиццерии очень хочет заснуть на работе. У него веская причина.",
+  "dek_en": "The new night guard at a shuttered pizza parlour badly wants to sleep on the job. He has a good reason.",
+  "ru_p": [
+   "Майк устраивается перед мониторами и готовит всё необходимое для возвращения в один и тот же сон. Любопытный ход для экранизации игры, в которой страшно хоть на секунду отвести глаза от камер наблюдения.",
+   "Особое удовольствие доставляет тяжесть механических артистов. Даже дружелюбное движение огромной лапы требует видимого усилия. Когда компания берётся строить крепость из мебели, впервые понимаешь, почему маленькая Эбби так хочет приходить сюда снова.",
+   "Расследование старого исчезновения уводит нас из пиццерии слишком часто. В тусклом зале ещё столько углов, где знакомый силуэт за игровым автоматом можно было бы заметить со второго или третьего взгляда."
+  ],
+  "en_p": [
+   "Mike settles in front of the monitors and prepares everything he needs to revisit a recurring dream. An intriguing choice for an adaptation of a game that makes you afraid to look away from the security feeds for a second.",
+   "The sheer weight of the mechanical performers is a pleasure. Even a friendly gesture with one huge paw takes visible effort. Once the gang starts building a furniture fort you understand why little Abby is so keen to come back.",
+   "The missing person investigation takes us away from the restaurant too often. That dim room still has so many corners where a familiar outline behind an arcade cabinet might only register on a second or third glance."
+  ]
+ },
+ {
+  "id": "n3cobweb23",
+  "ru": "В паутине страха",
+  "en": "Cobweb",
+  "year": 2023,
+  "dir_ru": "Самюэль Боден",
+  "dir_en": "Samuel Bodin",
+  "poster": "n3cobweb23-archive.webp",
+  "country": {
+   "ru": "США",
+   "en": "United States"
+  },
+  "tone": "red",
+  "h": 192,
+  "r": 3.5,
+  "g": 3,
+  "gn": [
+   "supernatural",
+   "thriller"
+  ],
+  "tags_ru": "Мистика, Триллер",
+  "tags_en": "Supernatural, Thriller",
+  "related": [
+   "n3deadsilence07",
+   "juonwhite",
+   "babadook"
+  ],
+  "dek_ru": "В стене детской спальни кто-то стучит. Родители Питера настаивают, что в старых домах так бывает.",
+  "dek_en": "Someone is knocking inside Peter’s bedroom wall. His parents insist old houses do that.",
+  "ru_p": [
+   "Мама Питера улыбается на долю секунды дольше, чем нужно, чтобы успокоить сына. Лиззи Каплан повторяет этот крошечный трюк за завтраком и перед сном, пока сама перспектива родительского утешения не начинает пугать.",
+   "Самюэль Боден выстраивает дом в расчёте на рост ребёнка. Край стола заслоняет лицо взрослого, в дверном проёме помещается слишком много темноты. Даже тыквы за окном выглядят так, словно Хэллоуин без спроса занял весь двор.",
+   "Когда у стука наконец появляется зримый источник, фильм быстро тратит накопленные в тишине страхи. Ещё долго вспоминается более ранний выбор Питера. Кому первому пожелать спокойной ночи, если за стеной тоже ждут ответа?"
+  ],
+  "en_p": [
+   "Peter’s mother smiles a fraction longer than it takes to reassure her son. Lizzy Caplan repeats that little trick at breakfast and bedtime until the prospect of parental comfort becomes frightening in itself.",
+   "Samuel Bodin builds a house around a child’s height. The edge of a table obscures an adult face. A doorway accommodates far too much darkness. Even the pumpkins outside suggest Halloween has occupied the entire yard without permission.",
+   "Once the knocking has a visible source the film spends its carefully hoarded scares in a rush. An earlier dilemma stays with you. Who gets the first goodnight when someone on the other side of the wall is waiting for an answer too?"
+  ]
+ }
+]
