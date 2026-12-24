@@ -10,7 +10,7 @@
  /* film */
  var films=fetch("data/daily.json").then(function(r){return r.json()});
  var reel=document.getElementById("front-reel");
- if(reel)Promise.all([films,import("./front-reel.js?v=1"),fetch("data/posters.json").then(function(r){return r.json()})])
+ if(reel)Promise.all([films,import("./front-reel.js?v=2"),fetch("data/posters.json").then(function(r){return r.json()})])
   .then(function(data){data[1].mountReel(reel,data[0],data[2],day)})
   .catch(function(){reel.classList.add("fr-unavailable")});
  films.then(function(F){
