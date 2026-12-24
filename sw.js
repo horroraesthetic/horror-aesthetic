@@ -1,5 +1,5 @@
 /* HORROR AESTHETIC — offline-first shell, network-first pages */
-const CACHE_VERSION = 'ha-v382';
+const CACHE_VERSION = 'ha-v383';
 const MAX_RUNTIME_ENTRIES = 180;
 const BASE = '/horror-aesthetic/';
 const OFFLINE_URL = BASE + 'offline.html';
@@ -17,8 +17,8 @@ const SHELL = [
   BASE + 'enhancements.js', BASE + 'enhancements.css',
   BASE + 'journeys.css?v=1', BASE + 'share-links.js?v=1',
   BASE + 'apk-card.css?v=2', BASE + 'apk-card.js?v=1', BASE + 'img/brand/android-launcher.webp',
-  BASE + 'app/', BASE + 'app/index.html', BASE + 'app/app.css?v=19', BASE + 'app/app.js?v=51', BASE + 'diary.js?v=14', BASE + 'diary.js?v=15',
-  BASE + 'catalogue/', BASE + 'catalogue/index.html', BASE + 'catalogue/catalogue.js?v=10', BASE + 'catalogue/ai-picks.js?v=3',
+  BASE + 'app/', BASE + 'app/index.html', BASE + 'app/app.css?v=19', BASE + 'app/app.js?v=52', BASE + 'diary.js?v=14', BASE + 'diary.js?v=15',
+  BASE + 'catalogue/', BASE + 'catalogue/index.html', BASE + 'catalogue/catalogue.js?v=11', BASE + 'catalogue/ai-picks.js?v=3',
   BASE + 'catalogue/catalogue.css?v=5', BASE + 'img/mag/tv-ghost.webp', BASE + 'film-library.js?v=4',
   BASE + 'related-films.js?v=1', BASE + 'related-films.css?v=1', BASE + 'diary.js?v=11', BASE + 'data/curated-collections.json',
   BASE + 'collections/', BASE + 'collections/world-horror.html', BASE + 'collections/world-horror.css?v=2',
@@ -49,19 +49,19 @@ const SHELL = [
   BASE + 'editorial-covers.css?v=1', BASE + 'editorial-covers.css?v=2', BASE + 'editorial-covers.css?v=3',
   BASE + 'img/achievements/achievement-icons.webp',
   BASE + 'account/bell.js?v=1', BASE + 'account/bell.css?v=1', BASE + 'profiles/search.js?v=2',
-  BASE + 'profiles/directory.css?v=2', BASE + 'profiles/community.css?v=1', BASE + 'profiles/feed.js?v=1',
+  BASE + 'profiles/directory.css?v=2', BASE + 'profiles/community.css?v=2', BASE + 'profiles/feed.js?v=2', BASE + 'profiles/films.js?v=1',
   BASE + 'img/mag/lantern-lane.webp',
-  BASE + 'profiles/', BASE + 'profiles/index.html', BASE + 'profiles/page.js?v=3',
+  BASE + 'profiles/', BASE + 'profiles/index.html', BASE + 'profiles/page.js?v=4',
   BASE + 'profiles/search.js?v=1', BASE + 'profiles/search-api.js?v=1', BASE + 'profiles/directory.css?v=1',
   BASE + 'film-library.js?v=1', BASE + 'film-library.js?v=2', BASE + 'data/catalogue.json', BASE + 'data/search-index.json',
   BASE + 'screening-room/index.html', BASE + 'screening-room/screening-room.js?v=4', BASE + 'screening-room/screening-room.css?v=3',
   BASE + 'diary.js?v=9', BASE + 'review-layout.css?v=1',
   BASE + 'diary.js?v=10', BASE + 'account/', BASE + 'account/index.html',
-  BASE + 'account/config.js?v=1', BASE + 'account/page.js?v=11', BASE + 'account/account.css?v=4',
+  BASE + 'account/config.js?v=1', BASE + 'account/page.js?v=12', BASE + 'account/account.css?v=4',
   BASE + 'account/profile-verification.js?v=1',
   BASE + 'account/connections.css?v=1', BASE + 'account/profile-connections.js?v=1',
   BASE + 'account/profile-hub.css?v=1', BASE + 'account/notifications.js?v=2',
-  BASE + 'account/social.css?v=3', BASE + 'account/profile-art.js?v=1', BASE + 'account/inbox.js?v=4',
+  BASE + 'account/social.css?v=3', BASE + 'account/profile-art.js?v=1', BASE + 'account/inbox.js?v=5',
   BASE + 'account/profile-labels.js?v=1', BASE + 'img/mag/stairwell-red.webp',
   BASE + 'account/sync.js?v=1', BASE + 'account/sync-state.js?v=1', BASE + 'account/vendor/supabase-2.120.0.js',
   BASE + 'data/poster-rights.json', BASE + 'data/film-strip.json',

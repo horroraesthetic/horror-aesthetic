@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="profile-hub.css?v=1">
   <link rel="stylesheet" href="../verified-badge.css?v=1">
   <script defer src="../diary.js?v=10"></script>
-  <script type="module" src="page.js?v=11"></script>
+  <script type="module" src="page.js?v=12"></script>
 <link rel="stylesheet" href="../site-navigation.css?v=1"><script defer src="../site-navigation.js?v=1"></script>
 </head>
 <body class="ha-similar-page acc-page">
@@ -190,11 +190,19 @@
             <button type="submit" class="ha-similar-action acc-primary"><span lang="ru">Новый диалог</span><span lang="en">New conversation</span></button>
           </form>
           <p class="acc-status" role="status" id="acc-inbox-status"></p>
+          <div id="acc-thread-search" hidden>
+            <label for="acc-thread-query"><span lang="ru">Поиск по диалогам</span><span lang="en">Search conversations</span></label>
+            <input id="acc-thread-query" type="search" maxlength="80" autocomplete="off" spellcheck="false">
+          </div>
           <div class="acc-filters" id="acc-inbox-filters">
             <button type="button" data-thread-filter="all" aria-pressed="true"><span lang="ru">Все</span><span lang="en">All</span></button>
             <button type="button" data-thread-filter="unread" aria-pressed="false"><span lang="ru">Непрочитанные</span><span lang="en">Unread</span></button>
           </div>
           <ul id="acc-thread-list"></ul>
+          <p id="acc-thread-no-match" class="acc-help" role="status" hidden>
+            <span lang="ru">В загруженных диалогах совпадений нет.</span>
+            <span lang="en">No matches in the loaded conversations.</span>
+          </p>
           <p id="acc-thread-empty" class="acc-help" hidden>
             <span lang="ru">Тут появятся твои диалоги. Введи @имя профиля выше, чтобы кому-нибудь написать.</span>
             <span lang="en">Your conversations will appear here. Enter a profile @handle above to start one.</span>

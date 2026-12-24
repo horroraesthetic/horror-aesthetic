@@ -1,11 +1,12 @@
 import {mountProfileSearch} from './search.js?v=2';
-import {mountFeed} from './feed.js?v=1';
+import {mountFeed} from './feed.js?v=2';
 
 const root = document.documentElement;
 const buttons = document.querySelectorAll('[data-language]');
 const params = new URL(location.href).searchParams;
 const fromApp = params.get('from') === 'app' || navigator.userAgent.includes('HorrorAestheticApp');
 const feed = params.get('view') === 'feed';
+document.body.classList.toggle('pd-feed-view',feed);
 let language = 'ru';
 try { if (localStorage.getItem('ha-lang') === 'en') language = 'en'; } catch (_) {}
 const translate = (ru, en) => language === 'ru' ? ru : en;

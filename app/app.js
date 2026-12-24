@@ -188,7 +188,7 @@
    "../yokai.js?v=12","../yokai-hd.js?v=12","../yokai.css?v=4",
    "../related-films.js?v=1","../related-films.css?v=1","../similar-films.js?v=3","../similar/ai-picker.js?v=3",
    "../film-finder.js?v=1","../film-library.js?v=2","../similar-films.js?v=4","../film-finder.css?v=1",
-   "../film-library.js?v=4","../data/catalogue.json","../catalogue/catalogue.js?v=10","../catalogue/catalogue.css?v=5","../img/mag/tv-ghost.webp",
+   "../film-library.js?v=4","../data/catalogue.json","../catalogue/catalogue.js?v=11","../catalogue/catalogue.css?v=5","../img/mag/tv-ghost.webp",
    "../catalogue/ai-picks.js?v=3","../similar/ai-picker.js?v=4","../similar/ai-picker.js?v=5",
    "../viewing-data.js?v=1","../viewing-guide.js?v=2","../viewing-guide.css?v=1","../data/viewing-guides.json","../similar-films.js?v=5",
    "../img/ha-film-database-hero.webp","../journeys.css?v=1","../share-links.js?v=1",
@@ -392,6 +392,7 @@
    (BY[sl]?'<a class="btn" href="#my-lists/add/'+encodeURIComponent(sl)+'">'+T("Добавить в список","Add to a list")+'</a>'+
     '<div id="film-synopsis"></div>':'')+
    '<div id="fd"></div>'+
+   '<a class="btn" id="app-discuss-film" hidden>'+T("Обсудить фильм","Discuss film")+'</a>'+
    '<button class="btn" type="button" id="viewer-reviews-jump">'+T("Рецензии зрителей","Viewer reviews")+'</button>'+
    '<section id="film-viewer-reviews"></section>'+
    (metadata||BY[sl]?'<section id="app-related-films"></section>':"")}
@@ -403,6 +404,9 @@
    var film=await module.canonicalReviewFilm(sl);
    if(!panel.isConnected)return;
    if(!film){jump.hidden=true;return}
+   var discuss=$("#app-discuss-film");
+   discuss.href="../profiles/?view=feed&film="+encodeURIComponent(film.id)+"&from=app";
+   discuss.hidden=false;
    clearViewerReviews=module.mountViewerReviews(panel,film,{fromApp:true}).close;
   }).catch(function(){
    if(panel.isConnected)panel.textContent=T("Не удалось загрузить рецензии.","Could not load reviews.");
@@ -423,7 +427,7 @@
   if(guide&&BY[reviewId])import("../viewing-guide.js?v=2").then(function(module){
    return module.mountViewingGuide(guide,{id:reviewId,language:lang(),fromApp:true,gore:BY[reviewId][8]??GR[reviewId]});
   }).catch(function(){});
-  if(metadata&&facetHost)import("../catalogue/catalogue.js?v=10").then(function(module){
+  if(metadata&&facetHost)import("../catalogue/catalogue.js?v=11").then(function(module){
    if(!facetHost.isConnected)return;
    var facets=module.catalogueFacets(metadata,lang(),function(params){return "#catalogue/"+params});
    if(facets)facetHost.append(facets);
@@ -580,7 +584,7 @@
    A.innerHTML='<div id="app-catalogue" class="world-catalogue"><p role="status">'+
     T("Загружаем каталог…","Loading the catalogue…")+'</p></div>';
    var catalogueHost=$("#app-catalogue");
-   viewLoad=import("../catalogue/catalogue.js?v=10").then(function(module){
+   viewLoad=import("../catalogue/catalogue.js?v=11").then(function(module){
     if(!catalogueHost.isConnected)return;
     if(arg&&!catalogueEntries.has(entry.id)){
      catalogueEntries.set(entry.id,module.catalogueFilters(new URLSearchParams(arg)));

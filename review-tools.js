@@ -235,9 +235,14 @@
         const jump = document.createElement('a');
         jump.href = '#viewer-reviews';
         jump.className = 'vr-jump';
-        heading.after(jump);
+        const discuss = document.createElement('a');
+        discuss.className = 'vr-jump';
+        discuss.href = '/horror-aesthetic/profiles/?view=feed&film=' + encodeURIComponent(film.id) +
+          (navigator.userAgent.includes('HorrorAestheticApp') || new URL(location.href).searchParams.get('from') === 'app' ? '&from=app' : '');
+        heading.after(jump, document.createTextNode(' '), discuss);
         const view = module.mountViewerReviews(panel, film);
         const localize = () => {
+          discuss.textContent = lang() === 'ru' ? 'Обсудить фильм' : 'Discuss film';
           jump.textContent = lang() === 'ru' ? 'Рецензии зрителей' : 'Viewer reviews';
           view.localize();
         };

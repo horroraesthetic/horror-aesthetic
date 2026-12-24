@@ -1,4 +1,5 @@
 import {element as el} from '../similar-films.js?v=4';
+import {filmTools} from './films.js?v=1';
 import * as account from '../account/sync.js?v=1';
 import {initials, profileHandle} from '../account/profile-labels.js?v=1';
 import {showImage} from '../account/profile-art.js?v=1';
@@ -6,8 +7,10 @@ import {showImage} from '../account/profile-art.js?v=1';
 export function mountFeed(host, {translate:t, params, fromApp}) {
   host.classList.add('club');
   const thread = /^[1-9][0-9]{0,17}$/.test(params.get('post')) ? params.get('post') : null;
-  const author = profileHandle(params.get('author'));
-  const scope = thread ? 'all' : author ? 'author' :
+  const filmKey = value => /^[a-z0-9_-]{1,120}$/.test(value || '') ? value : null;
+  const film = !thread && filmKey(params.get('film'));
+  const author = !film && profileHandle(params.get('author'));
+  const scope = thread || film ? 'all' : author ? 'author' :
     ['following','mine'].includes(params.get('scope')) ? params.get('scope') : 'all';
   const url = (fields, path = './') => {
     const link = new URL(path, import.meta.url);
@@ -50,11 +53,17 @@ export function mountFeed(host, {translate:t, params, fromApp}) {
   const footer = el('div','club-tools');
   tag.append(spoiler,label);
   footer.append(tag,count,send);
+  let attached=null;
+  const films=filmTools({t,fromApp,feedLink,onSelect:id=>{ attached=id; nonce=null; }});
+  if (!thread && !film) composer.append(films.panel);
   composer.append(body,footer);
+  const topic=el('div','club-topic');
+  const updates=button('',()=>load(false),'club-updates');
+  updates.hidden=true;
   const primary = el('div','club-origin');
   const actionStatus = el('p','club-feedback');
   actionStatus.setAttribute('role','status');
-  host.replaceChildren(heading,filters,intro,primary,composer,actionStatus,status,list,more);
+  host.replaceChildren(heading,filters,topic,intro,primary,composer,actionStatus,updates,status,list,more);
 
   let client, owner, session=0, nonce, pending=false, loading=false, failed=false;
   let items=[], canPost=false, hasMore=false, missing=false, initialized=false;
@@ -63,7 +72,7 @@ export function mountFeed(host, {translate:t, params, fromApp}) {
   const opened = new Set();
   const updateForm = () => {
     count.textContent = body.value.length + ' / 1200';
-    send.disabled = !body.value.trim() || pending || !canPost;
+    send.disabled = !body.value.trim() || pending || loading || !canPost;
   };
   body.oninput = () => { nonce = null; updateForm(); };
   spoiler.onchange = () => { nonce = null; };
@@ -99,6 +108,7 @@ export function mountFeed(host, {translate:t, params, fromApp}) {
     time.dateTime = row.created_at;
     meta.append(identity,time);
     node.append(meta);
+    if (!film && filmKey(row.film_id)) node.append(films.card(row.film_id));
     const copy = el('p','club-body',row.body);
     if (row.spoiler) {
       const details=el('details','club-spoiler');
@@ -119,6 +129,11 @@ export function mountFeed(host, {translate:t, params, fromApp}) {
     } else if (!thread) {
       tools.append(anchor(t('К обсуждению','View thread'),feedLink({post:row.parent})));
     }
+    if (row.allow_messages && handle && !row.mine) {
+      const message = anchor(t('Написать','Message'),profileLink({messages:'1',to:handle}),'club-message');
+      message.setAttribute('aria-label',t('Написать @','Message @')+handle);
+      tools.append(message);
+    }
     if (row.can_delete) {
       const del = button(t('Удалить','Delete'),()=>{
         const prompt = row.parent ? t('Удалить ответ?','Delete reply?') :
@@ -133,12 +148,12 @@ export function mountFeed(host, {translate:t, params, fromApp}) {
   }
 
   function paint() {
-    heading.textContent = thread ? t('Обсуждение','Discussion') :
+    heading.textContent = film ? t('Обсуждения фильма','Film discussions') : thread ? t('Обсуждение','Discussion') :
       author ? t('Записи @','Posts by @')+author : t('Лента зрителей','Community feed');
     filters.replaceChildren();
     for (const [key,title] of [['all',t('Все','All')],['following',t('Подписки','Following')],['mine',t('Мои записи','My posts')]]) {
       const tab = anchor(title,feedLink({scope:key==='all' ? null : key}));
-      if (!thread && scope===key) tab.setAttribute('aria-current','page');
+      if (!film && !thread && scope===key) tab.setAttribute('aria-current','page');
       filters.append(tab);
     }
     if (owner) {
@@ -146,12 +161,16 @@ export function mountFeed(host, {translate:t, params, fromApp}) {
       reload.disabled = loading || pending;
       filters.append(reload);
     }
+    topic.replaceChildren();
+    if (film) topic.append(films.card(film,true));
+    films.localize();
+    updates.textContent = thread ? t('Показать новые ответы','Show new replies') : t('Показать новые записи','Show new posts');
     intro.replaceChildren();
     const guest = initialized && !owner && !failed;
     if (guest) {
       intro.append(el('p','',t('Войди, чтобы читать ленту, публиковать записи и отвечать другим зрителям.',
         'Sign in to read the feed, post and reply to other viewers.')),
-        anchor(t('Войти или зарегистрироваться','Sign in or register'),profileLink({return_feed:'1',post:thread,author,
+        anchor(t('Войти или зарегистрироваться','Sign in or register'),profileLink({return_feed:'1',post:thread,author,film,
           scope:['mine','following'].includes(scope) ? scope : null}),'club-call'));
     } else if (owner && !canPost && !loading && !failed && !missing) {
       intro.append(el('p','',t('Чтобы писать и ставить лайки, открой свой профиль и включи показ в каталоге.',
@@ -159,6 +178,7 @@ export function mountFeed(host, {translate:t, params, fromApp}) {
     }
     composer.hidden = !canPost || missing || (!thread && !['all','mine'].includes(scope));
     body.placeholder = thread ? t('Написать ответ…','Write a reply…') :
+      film ? t('Начни обсуждение фильма…','Start a discussion about this film…') :
       t('Какой хоррор до сих пор не выходит из головы?','Which horror film is still on your mind?');
     body.setAttribute('aria-label',thread ? t('Ответ','Reply') : t('Новая запись','New post'));
     label.textContent = t('Спойлер','Spoiler');
@@ -173,7 +193,7 @@ export function mountFeed(host, {translate:t, params, fromApp}) {
     else if (!initialized || loading) msg = t('Загружаем…','Loading…');
     else if (missing) msg = t('Обсуждение недоступно.','Discussion unavailable.');
     else if (owner && thread) msg = t('Ответы · сначала новые','Replies · newest first');
-    else if (owner && !items.length) msg = scope === 'following' ?
+    else if (owner && !items.length) msg = film ? t('Обсуждений пока нет.','No discussions yet.') : scope === 'following' ?
       t('Здесь появятся записи тех, на кого ты подпишешься.','Posts from people you follow will appear here.') :
       scope === 'all' ? t('Здесь пока тихо. С какого фильма начнём?','It’s quiet here. What should we watch first?') :
         t('Здесь пока нет записей.','No posts yet.');
@@ -181,6 +201,29 @@ export function mountFeed(host, {translate:t, params, fromApp}) {
     more.hidden = !failed && !hasMore;
     more.disabled = loading || pending;
     more.textContent = failed ? t('Повторить','Retry') : t('Показать ещё','Show more');
+  }
+
+  function request(before=null) {
+    return film ? client.rpc('community_film_feed',{film_key:film,before_id:before}) :
+      client.rpc('community_feed',{scope,thread_id:thread,before_id:before,by_handle:author||null});
+  }
+
+  // Keep the reading position, expanded spoilers and unsent text until the reader opts in.
+  let checking=false;
+  async function checkUpdates() {
+    if (!valid() || document.hidden || !navigator.onLine || checking || pending || loading ||
+        failed || missing || !updates.hidden || Date.now()-lastActive<30000) return;
+    const revision=activeRequest;
+    checking=true;
+    lastActive=Date.now();
+    try {
+      const {data,error}=await request();
+      if (revision!==activeRequest || !valid() || pending || error) return;
+      if (!data || canPost!==!!data.can_post) { load(); return; }
+      const latest=data.items.find(row=>!thread || row.parent);
+      if (latest && !items.some(row=>row.id===latest.id)) updates.hidden=false;
+    } catch { /* Leave the current page readable during a network failure. */ }
+    finally { checking=false; }
   }
 
   async function load(append=false) {
@@ -192,11 +235,15 @@ export function mountFeed(host, {translate:t, params, fromApp}) {
     lastActive = Date.now();
     paint();
     try {
-      const {data,error} = await client.rpc('community_feed',{
-        scope,thread_id:thread,before_id:append ? items.at(-1)?.id : null,by_handle:author||null,
-      });
+      if (film && !await films.has(film)) {
+        if (revision===activeRequest) missing=true;
+        return;
+      }
+      if (revision!==activeRequest || !valid()) return;
+      const {data,error} = await request(append ? items.at(-1)?.id : null);
       if (revision !== activeRequest || !valid()) return;
       if (error || (data && !Array.isArray(data.items))) throw error || new Error();
+      if (!append) updates.hidden=true;
       missing = !data;
       canPost = !!data?.can_post;
       hasMore = !!data?.more;
@@ -216,17 +263,22 @@ export function mountFeed(host, {translate:t, params, fromApp}) {
     pending=true;
     actionStatus.textContent='';
     body.readOnly = spoiler.disabled = true;
+    films.setLocked(true);
     updateForm();
     try {
       const input = {operation,target_id:row?.id || thread};
       if (posting) Object.assign(input,{content:body.value.trim(),has_spoiler:spoiler.checked,
         request_nonce:nonce ||= crypto.randomUUID()});
-      const {error} = await client.rpc('community_action',input);
+      const key = film || attached;
+      const {error} = operation==='post' && key ? await client.rpc('community_film_post',{
+        film_key:key,content:input.content,has_spoiler:input.has_spoiler,request_nonce:input.request_nonce,
+      }) : await client.rpc('community_action',input);
       if (revision!==session || !valid()) return;
       if (error) throw error;
       if (posting) {
         body.value = '';
         spoiler.checked = false;
+        films.clear();
         nonce = null;
       } else if (operation==='delete') {
         items = items.filter(item=>item!==row);
@@ -249,13 +301,14 @@ export function mountFeed(host, {translate:t, params, fromApp}) {
       if (revision===session) {
         pending=false;
         body.readOnly = spoiler.disabled = false;
+        films.setLocked(false);
         paint();
       }
     }
   }
   composer.onsubmit = event=>{
     event.preventDefault();
-    if (body.value.trim()) mutate(thread ? 'reply' : 'post');
+    if (!composer.hidden && !send.disabled && body.value.trim()) mutate(thread ? 'reply' : 'post');
   };
   function reset(){
     session++;
@@ -264,6 +317,9 @@ export function mountFeed(host, {translate:t, params, fromApp}) {
     pending=failed=loading=hasMore=canPost=missing=false;
     items=[];
     opened.clear();
+    updates.hidden=true;
+    films.clear();
+    films.setLocked(false);
     nonce = null;
     body.readOnly = spoiler.checked = spoiler.disabled = false;
     body.value = actionStatus.textContent = '';
@@ -280,8 +336,11 @@ export function mountFeed(host, {translate:t, params, fromApp}) {
     } catch { failed=true; paint(); }
   }
   function resume() {
-    if (!document.hidden && !pending && !loading && Date.now()-lastActive>15000 && valid()) load();
+    if (document.hidden || !valid()) return;
+    if (failed || missing) load();
+    else checkUpdates();
   }
+  setInterval(checkUpdates,45000);
   window.addEventListener('online',resume);
   window.addEventListener('pageshow',resume);
   document.addEventListener('visibilitychange',resume);

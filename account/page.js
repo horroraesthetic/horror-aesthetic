@@ -3,7 +3,7 @@ import {createFinder} from '../film-finder.js?v=1';
 import {listLink, makeShareToken, readLists} from '../film-list-store.js?v=2';
 import * as account from './sync.js?v=1';
 import {profileArt, showImage, themes} from './profile-art.js?v=1';
-import {createInbox} from './inbox.js?v=4';
+import {createInbox} from './inbox.js?v=5';
 import {initials, profileHandle} from './profile-labels.js?v=1';
 import {createConnections, createSocialProfile} from './profile-connections.js?v=1';
 import {createNotifications} from './notifications.js?v=2';
@@ -263,6 +263,8 @@ async function memberView() {
     if (fromApp) feed.searchParams.set('from','app');
     const post = params.get('post');
     if (/^[1-9][0-9]{0,17}$/.test(post)) feed.searchParams.set('post',post);
+    const discussionFilm = params.get('film');
+    if (/^[a-z0-9_-]{1,120}$/.test(discussionFilm || '')) feed.searchParams.set('film',discussionFilm);
     const author = profileHandle(params.get('author'));
     if (author) feed.searchParams.set('author',author);
     const scope = params.get('scope');

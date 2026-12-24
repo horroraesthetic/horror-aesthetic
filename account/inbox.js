@@ -8,6 +8,9 @@ export function createInbox({ownerID, translate:t, profileURL, recipient, conver
   const byId = id => document.getElementById('acc-' + id);
   const host = byId('inbox');
   const list = byId('thread-list');
+  const query = byId('thread-query');
+  const normalize = value => String(value || '').trim().toLowerCase().replace(/ё/g,'е');
+  query.addEventListener('input',()=>{ if (session) renderThreads(session); });
   const pane = byId('conversation');
   const dialogue = byId('dialogue');
   const history = byId('message-list');
@@ -42,7 +45,15 @@ export function createInbox({ownerID, translate:t, profileURL, recipient, conver
     t('Сегодня', 'Today') : formatDate(date, {day:'numeric', month:'long', year:'numeric'});
 
   function renderThreads(state) {
-    const visible = state.filter === 'unread' ? state.threads.filter(thread => thread.unread > 0) : state.threads;
+    byId('thread-search').hidden = !state.threads.length;
+    query.placeholder = t('Имя или @ник','Name or @handle');
+    const term = normalize(query.value);
+    const visible = state.threads.filter(thread => {
+      if (state.filter === 'unread' && !thread.unread) return false;
+      if (term.startsWith('@')) return !!thread.handle && normalize(thread.handle).includes(term.slice(1));
+      return normalize(thread.display_name).includes(term) || normalize(thread.handle).includes(term);
+    });
+    byId('thread-no-match').hidden = !term || visible.length > 0 || !state.threads.length;
     const hasUnread = state.threads.some(thread => thread.unread > 0);
     showUnread(hasUnread);
     for (const button of filterButtons) button.setAttribute('aria-pressed', String(button.dataset.threadFilter === state.filter));
@@ -86,7 +97,7 @@ export function createInbox({ownerID, translate:t, profileURL, recipient, conver
       return row;
     }));
     byId('thread-empty').hidden = state.threads.length > 0 || !state.loaded || state.filter !== 'all';
-    byId('unread-empty').hidden = state.filter !== 'unread' || visible.length > 0;
+    byId('unread-empty').hidden = !!term || state.filter !== 'unread' || visible.length > 0;
     byId('more-threads').hidden = !state.moreThreads;
   }
 
@@ -419,6 +430,7 @@ export function createInbox({ownerID, translate:t, profileURL, recipient, conver
       session = owner ? {client, owner, filter:'all', lookup:0, threads:[], drafts:new Map(), pending:new Map()} : null;
       showUnread(false);
       finder.reset();
+      query.value = '';
       input.placeholder = t('Написать сообщение…', 'Write a message…');
       findButton.disabled = false;
       host.hidden = !session;
