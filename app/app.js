@@ -166,8 +166,8 @@
  function loadYokai(){
   if(!document.getElementById("yk-css")){var l=document.createElement("link");l.id="yk-css";l.rel="stylesheet";l.href="../yokai.css?v=4";document.head.appendChild(l)}
   function add(src,cb){var e=document.createElement("script");e.src=src;e.onload=cb;document.head.appendChild(e)}
-  function run(){add("../yokai.js?v=11")}
-  if(window.YK_HD)run();else add("../yokai-hd.js?v=11",run)}
+  function run(){add("../yokai.js?v=12")}
+  if(window.YK_HD)run();else add("../yokai-hd.js?v=12",run)}
 
  function offStatus(){
   try{
@@ -185,7 +185,7 @@
    "night-data/rituals.json?v=1","night-data/stories.json?v=1","night-data/yokai.webp?v=1","night-data/challenge.webp?v=1",
    "../assistant.css?v=7","../assistant.js?v=7","../guide-yokai.js?v=1",
    "../new-year.css?v=3","../new-year.js?v=4","../winter-lights.js?v=2","../img/new-year-portrait.webp","../img/new-year.webp",
-   "../yokai.js?v=11","../yokai-hd.js?v=11","../yokai.css?v=4",
+   "../yokai.js?v=12","../yokai-hd.js?v=12","../yokai.css?v=4",
    "../related-films.js?v=1","../related-films.css?v=1","../similar-films.js?v=3","../similar/ai-picker.js?v=3",
    "../film-finder.js?v=1","../film-library.js?v=2","../similar-films.js?v=4","../film-finder.css?v=1",
    "../film-library.js?v=4","../data/catalogue.json","../catalogue/catalogue.js?v=10","../catalogue/catalogue.css?v=5","../img/mag/tv-ghost.webp",
