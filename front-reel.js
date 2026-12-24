@@ -1,9 +1,6 @@
-// The daily index uses review slugs. Discussion links use catalogue keys.
-const filmKeys = new Map([
-  ['suicide-club','suicideclub'],['one-cut-of-the-dead','onecut'],
-  ['evil-dead-trap','eviltrap'],['retribution','retribution06'],
-  ['thelodge','n2lodge19'],['themedium','n2medium21'],
-]);
+import {filmKeys,forViewer,shuffled,newestReviews,resolveActivity} from './home-picks.js?v=1';
+import {sessionKey} from './account/sync-state.js?v=1';
+
 const moods = [
   ['daily','Выбор дня','Daily picks',[]],
   ['japan','J-хоррор','J-horror',['j-horror']],
@@ -41,15 +38,142 @@ export function mountReel(host, films, posters, day) {
   try { mood=moods.find(m=>m[0]===sessionStorage.getItem(key)) || mood; } catch {}
   const name=row=>t(row[2]||row[1],row[1]);
   // One stable shuffle for the day. Do not fetch the full catalogue on startup.
-  const pool=films.filter(row=>posters[row[0]] && Array.isArray(row[6]));
+  const pool=shuffled(films.filter(row=>posters[row[0]] && Array.isArray(row[6])),day);
   if (!pool.length) { host.classList.add('fr-unavailable'); return; }
-  let seed=day;
-  for(let i=pool.length-1;i>0;i--) {
-    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
-    const j=seed%(i+1);
-    [pool[i],pool[j]]=[pool[j],pool[i]];
+  const bySlug=new Map(pool.map(row=>[row[0],row]));
+  const byKey=new Map(pool.map(row=>[filmKeys.get(row[0])||row[0],row]));
+  const tabs=make('div','fr-tabs');
+  const context=make('div','fr-context');
+  genres.before(tabs);
+  list.before(context);
+  const modes=[
+    ['personal','Для вас','For you'],['friends','Друзья','Friends'],
+    ['reviews','Рецензии','Reviews'],['weekly','Топ недели','This week'],
+  ];
+  let mode='personal', revision=0, latest, activity, error=false, loading=false;
+  const dateLabel=value=>{
+    const d=new Date(value);
+    return Number.isNaN(+d) ? '' : d.toLocaleDateString(t('ru','en'),{day:'numeric',month:'short'});
+  };
+  function link(label,url,css='') {
+    const node=make('a',css,label);
+    node.href=url;
+    return node;
+  }
+  function friendPost(post) {
+    const node=make('article','fr-post');
+    const review=post.kind==='review';
+    const film=byKey.get(post.film_id);
+    const heading=link(post.display_name||'@'+post.handle,'account/?u='+encodeURIComponent(post.handle),'fr-who');
+    const href=review ? 'film-reviews/?film='+encodeURIComponent(post.film_id) :
+      'profiles/?view=feed&post='+encodeURIComponent(post.id);
+    const body=link('',href,'fr-open');
+    body.append(make('small','',(review?t('Рецензия','Review'):t('Публикация','Post'))+' · '+dateLabel(post.created_at)));
+    if (film) body.append(make('strong','',name(film)));
+    body.append(make('span','fr-quote',post.spoiler?t('Скрыто из-за спойлеров','Spoilers hidden'):post.excerpt));
+    body.append(make('b','',review?t('Читать →','Read →'):t('Обсудить →','Discuss →')));
+    node.append(heading,body);
+    return node;
   }
 
+  async function select(target) {
+    mode=target;
+    const current=++revision;
+    error=false;
+    activity=null;
+    loading=mode!=='personal' && !(mode==='reviews' && latest);
+    draw();
+    if (!loading) return;
+    try {
+      if (target==='reviews') {
+        latest=await newestReviews(bySlug);
+      } else if (localStorage.getItem(sessionKey)) {
+        const account=await import('./account/sync.js?v=1');
+        const client=await account.startAccount();
+        const owner=account.user?.id;
+        if (owner && !account.recovering && current===revision) {
+          const request=client.rpc('home_activity');
+          if (typeof AbortSignal.timeout==='function') request.abortSignal(AbortSignal.timeout(12000));
+          const result=await request;
+          if (result.error) throw result.error;
+          if (current!==revision) return;
+          await resolveActivity(result.data[target],byKey);
+          if (current===revision && owner===account.user?.id && !account.recovering) activity=result.data;
+        }
+      }
+    } catch {
+      if (current===revision) error=true;
+    }
+    if (current!==revision) return;
+    loading=false;
+    draw();
+    feedback.textContent=context.textContent;
+  }
+  for(const [id] of modes) {
+    const button=make('button');
+    button.type='button';
+    button.setAttribute('aria-controls','fr-list');
+    button.dataset.view=id;
+    button.onclick=()=>select(id);
+    tabs.append(button);
+  }
+
+  function contents(entries) {
+    if (loading) {
+      context.textContent=t('Загрузка…','Loading…');
+      return [];
+    }
+    if (error) {
+      context.textContent=t('Не удалось загрузить. ','Could not load. ');
+      const retry=make('button','',t('Повторить','Retry'));
+      retry.type='button';
+      retry.onclick=()=>select(mode);
+      context.append(retry);
+      if (mode!=='weekly') return [];
+    }
+    if (mode==='friends') {
+      if (!activity?.friends.length) {
+        context.classList.add('fr-invite');
+        context.append(make('strong','',t('С кем обсудить хоррор?','Who’s watching with you?')),
+          make('span','',activity?t('У друзей пока нет открытых публикаций.','No public posts from friends yet.'):
+            t('Добавляйте друзей, чтобы читать их публикации и рецензии здесь.',
+              'Add friends to see their posts and reviews here.')));
+        if (!activity) context.append(link(t('Войти','Sign in'),'account/','fr-signin'));
+      } else context.append(t('Публикации и рецензии друзей','Posts and reviews by friends'));
+      context.append(link(t('Найти друзей →','Find friends →'),'profiles/'));
+      return [];
+    }
+    if (mode==='reviews') {
+      context.textContent=t('Новые рецензии редакции','Latest editorial reviews');
+      return latest;
+    }
+    if (mode==='weekly') {
+      const popular=(activity?.weekly||[]).map(item=>({row:byKey.get(item.film_id),viewers:item.viewers,
+        filmId:item.film_id})).filter(item=>item.row);
+      if (popular.length) {
+        context.textContent=t('По числу зрителей, написавших отзыв или участвовавших в обсуждении за 7 дней.',
+          'Ranked by distinct reviewers and discussion participants over the past 7 days.');
+        return popular;
+      }
+      const label=t('Выбор редакции на неделю','Editors’ picks this week');
+      context.append(make('strong','',label));
+      if (activity) context.append(t('Рейтинг появится, когда один фильм обсудят хотя бы два зрителя за 7 дней.',
+        'Rankings start when two viewers discuss the same film in seven days.'));
+      else if (!error) context.append(link(t('Войти для рейтинга зрителей →','Sign in for community rankings →'),'account/'));
+      return shuffled(films.filter(row=>posters[row[0]] && +row[5]>=4),Math.floor((day+3)/7))
+        .slice(0,12).map(row=>({row}));
+    }
+    const chosen=pool.filter(row=>!mood[3].length || row[6].some(tag=>mood[3].includes(tag)));
+    const picks=forViewer(bySlug,chosen,diary,entries);
+    if (picks.some(p=>p.source)) {
+      context.append(t('По вашим оценкам и просмотрам','Based on your ratings and viewing history'),
+        link(t('Дневник →','Diary →'),'screening-room/'));
+    } else {
+      context.append(link(t('Оцените фильмы в дневнике для личного подбора →',
+        'Rate films in your diary for personal picks →'),'screening-room/'));
+    }
+    return picks;
+  }
   function mark(control,entry) {
     const seen=!!entry.w, saved=!!entry.wl;
     control.disabled=seen;
@@ -61,12 +185,12 @@ export function mountReel(host, films, posters, day) {
     control.textContent=seen||saved?'✓':'＋';
   }
 
-  function card(row,entries) {
+  function card({row,date,source,reason,viewers,filmId},entries,index) {
     const [slug,,,year,,score]=row;
     const title=name(row);
     const item=make('div','fr-film');
     const review=make('a','fr-review');
-    review.href='reviews/'+encodeURIComponent(slug)+'.html';
+    review.href=bySlug.has(slug)?'reviews/'+encodeURIComponent(slug)+'.html':'catalogue/?film='+encodeURIComponent(filmId);
     const art=make('span','fr-art');
     const image=make('img');
     image.width=200;
@@ -77,11 +201,12 @@ export function mountReel(host, films, posters, day) {
     image.fetchPriority='low';
     image.onerror=()=>{art.textContent=title};
     const url='img/posters/'+encodeURIComponent(posters[slug]);
-    if (artLoader) {
+    if (artLoader && posters[slug]) {
       image.dataset.src=url;
       artLoader.observe(image);
-    } else image.src=url;
-    art.append(image);
+    } else if (posters[slug]) image.src=url;
+    if (posters[slug]) art.append(image);
+    else art.textContent=title;
     const credits=make('span','fr-meta',year);
     if (+score) {
       const rating=make('span','fr-rating','★ '+score);
@@ -89,8 +214,15 @@ export function mountReel(host, films, posters, day) {
       credits.append(rating);
     }
     review.append(art,credits,make('strong','',title));
+    if (source) {
+      const prefix=reason==='country' ? t('Та же страна, что у фильма «','Same country as “') :
+        reason==='dir' ? t('От режиссёра фильма «','From the director of “') : t('Похоже на «','Like “');
+      review.append(make('span','fr-reason',prefix+name(source)+t('»','”')));
+    }
+    if (date) review.append(make('span','fr-reason',dateLabel(date)));
+    if (viewers) review.append(make('span','fr-reason','#'+(index+1)+t(' · Зрителей: ',' · Viewers: ')+viewers));
     const discuss=make('a','fr-discuss',t('Обсудить','Discuss'));
-    discuss.href='profiles/?view=feed&film='+encodeURIComponent(filmKeys.get(slug)||slug);
+    discuss.href='profiles/?view=feed&film='+encodeURIComponent(filmId||filmKeys.get(slug)||slug);
     discuss.setAttribute('aria-label',discuss.textContent+' · '+title);
     item.append(review,discuss);
     if (diary) {
@@ -117,21 +249,29 @@ export function mountReel(host, films, posters, day) {
   }
   function draw(reset=true) {
     const entries=diary?.all()||{};
-    const chosen=pool.filter(row=>!mood[3].length || row[6].some(tag=>mood[3].includes(tag)));
-    // A returning viewer gets fresh films first. Keep a full shelf for completists.
-    const unseen=[],seen=[];
-    for(const row of chosen) (diary?.get(row[0],entries).w ? seen : unseen).push(row);
     const left=reset ? 0 : list.scrollLeft;
-    const rows=unseen.concat(seen).slice(0,12);
+    for(const [index,button] of Array.from(tabs.children).entries()) {
+      button.textContent=t(modes[index][1],modes[index][2]);
+      button.setAttribute('aria-pressed',String(mode===modes[index][0]));
+    }
+    context.replaceChildren();
+    context.classList.remove('fr-invite');
+    genres.hidden=mode!=='personal';
+    const rows=contents(entries);
+    const posts=mode==='friends' ? activity?.friends||[] : [];
+    list.classList.toggle('fr-friends',mode==='friends');
+    list.hidden=!rows.length && !posts.length;
+    list.setAttribute('aria-busy',String(loading));
+    back.parentElement.hidden=list.hidden;
     artLoader?.disconnect();
-    list.replaceChildren(...rows.map(row=>card(row,entries)));
+    list.replaceChildren(...(posts.length ? posts.map(friendPost) : rows.map((row,i)=>card(row,entries,i))));
     list.scrollLeft=left;
     for(const [index,button] of Array.from(genres.children).entries()) {
       button.textContent=t(moods[index][1],moods[index][2]);
       button.setAttribute('aria-pressed',String(mood===moods[index]));
     }
-    back.setAttribute('aria-label',t('Предыдущие фильмы','Previous films'));
-    next.setAttribute('aria-label',t('Следующие фильмы','Next films'));
+    back.setAttribute('aria-label',mode==='friends'?t('Предыдущие записи','Previous posts'):t('Предыдущие фильмы','Previous films'));
+    next.setAttribute('aria-label',mode==='friends'?t('Следующие записи','Next posts'):t('Следующие фильмы','Next films'));
     pages();
   }
   function updateMarks() {
@@ -161,10 +301,21 @@ export function mountReel(host, films, posters, day) {
   };
   list.addEventListener('scroll',pages,{passive:true});
   window.addEventListener('resize',pages);
-  document.addEventListener('ha-diary',updateMarks);
+  document.addEventListener('ha-diary',e=>{
+    if (mode==='personal' && !e.detail) draw(false);
+    else updateMarks();
+  });
   document.addEventListener('ha-account-data',()=>draw(false));
-  window.addEventListener('pageshow',updateMarks);
-  window.addEventListener('storage',updateMarks);
+  function refresh() {
+    if (mode==='friends' || mode==='weekly') select(mode);
+    else draw(false);
+  }
+  document.addEventListener('ha-account-session',refresh);
+  window.addEventListener('pageshow',e=>{ if(e.persisted) refresh(); });
+  window.addEventListener('storage',e=>{
+    if(e.key===sessionKey || !e.key) refresh();
+    else if(e.key===diary?.storageKey('ha-diary-v1')) draw(false);
+  });
   new MutationObserver(()=>draw(false)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   if (genres.children[moods.indexOf(mood)].disabled) mood=moods[0];
   draw();
