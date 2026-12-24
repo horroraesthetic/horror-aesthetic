@@ -71,3 +71,15 @@ test('failed poster data leaves search and the editorial catalogue accessible',a
   await expect(page.locator('#fr-list a')).toBeVisible();
   await expect(page.locator('#bigs')).toBeVisible();
 });
+
+test('Tomie keeps navigation legible and the last mood survives a reload', async({page})=>{
+  await page.goto('./',{waitUntil:'domcontentloaded'});
+  await page.evaluate(()=>window.HASeason.choose('tomie'));
+  await page.locator('.fr-genres button').last().click();
+  await page.reload({waitUntil:'domcontentloaded'});
+  await expect(page.locator('html')).toHaveAttribute('data-tone','tomie');
+  await expect(page.locator('.ha-start-links a').last()).toHaveCSS('color','rgb(247, 233, 221)');
+  await expect(page.locator('.ha-route-main a').last()).toHaveCSS('color','rgb(247, 233, 221)');
+  await expect(page.locator('.fr-genres button').last()).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('.fr-film')).toHaveCount(12);
+});

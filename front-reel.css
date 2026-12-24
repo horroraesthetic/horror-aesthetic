@@ -150,3 +150,8 @@ body.ha-route-ready:has(#front-reel) #toast:has(.badge-toast) {
 }
 /* These tools are in the Sections menu. Keep the edges free for the reel. */
 body.ha-route-ready:has(#front-reel) :is(.ha-cinema-toggle,.ha-shelf-trigger) { display:none!important }
+/* The Tomie theme sets dark link text, but navigation keeps its dark background. */
+:root[data-tone="tomie"] :is(.ha-route-shell,.ha-route-dialog,.ha-start-links,.apk-card) a { color:#f7e9dd }
+@media(max-width:900px) {
+  html:not(.ha-cinema-mode) body:has(#front-reel) #rec { display:none }
+}
