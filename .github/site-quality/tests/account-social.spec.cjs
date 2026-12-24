@@ -144,6 +144,14 @@ test('public profile opens a conversation and messages render as text with block
   await page.goto('./account/?messages=1', {waitUntil:'domcontentloaded'});
   const thread = page.getByRole('button', {name:/Другой зритель/});
   await expect(thread.locator('.acc-unread')).toHaveText('1');
+  const search = page.locator('#acc-thread-query');
+  await search.fill('никого');
+  await expect(thread).toHaveCount(0);
+  await expect(page.locator('#acc-thread-no-match')).toBeVisible();
+  await search.fill('дРуГоЙ');
+  await expect(thread).toBeVisible();
+  await search.fill('@other_viewer');
+  await expect(thread).toBeVisible();
   await expect(page.locator('#acc-nav-indicator')).toBeVisible();
   await page.getByRole('button', {name:'Непрочитанные', exact:true}).click();
   await expect(thread).toBeVisible();

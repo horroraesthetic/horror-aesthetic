@@ -481,6 +481,8 @@ async function mountFilm(host, id, language, listUrl) {
   }
   actions.append(link(t('Рецензии зрителей', 'Viewer reviews'),
     base + 'film-reviews/?film=' + encodeURIComponent(film.id), 'wc-secondary'));
+  actions.append(link(t('Обсудить фильм','Discuss film'),
+    base + 'profiles/?view=feed&film=' + encodeURIComponent(film.id), 'wc-secondary'));
   const external = letterboxdLink(film, language);
   if (external) actions.append(external);
   body.append(actions);
