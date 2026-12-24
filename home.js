@@ -2167,7 +2167,7 @@ document.getElementById("clear").addEventListener("click",function(){cur=null;fr
   var ru=LANG==="ru";
   search.textContent="⌕ "+(ru?"Поиск":"Search");
   search.setAttribute("aria-label",ru?"Поиск":"Search");
-  document.getElementById("bigs-t").textContent=ru?"Найти фильм, режиссёра, подборку, новинку…":"Search films, directors, lists, new releases…";
+  document.getElementById("bigs-t").textContent=ru?"Фильм, режиссёр или @ник":"Film, director or @handle";
  };
  window.renderSearchBtn();
  document.addEventListener("ha-search-open",()=>ach("search"));

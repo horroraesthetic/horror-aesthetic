@@ -180,7 +180,9 @@
     const summary = element('summary');
     translations.push([summary, 'Атмосфера', 'Atmosphere']);
     effects.append(summary, homeTools);
-    (document.querySelector('.mast > .ha-start-links') || homeHero).after(effects);
+    const extras = document.querySelector('.front-extras');
+    if (extras) extras.prepend(effects);
+    else (document.querySelector('.mast > .ha-start-links') || homeHero).after(effects);
   }
   open.addEventListener('click', () => {
     for (const {selector, button} of tools) button.hidden = !document.querySelector(selector);
