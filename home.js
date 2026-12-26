@@ -1672,7 +1672,12 @@ function saveMy(){
     if(priorMy[id]!==MY[id])changes[id]=MY[id]||"";
   }
   priorMy={...MY};
-  if(Object.keys(changes).length)diary.ready().then(()=>diary.setStatuses(changes));
+  const changed=Object.keys(changes);
+  if(!changed.length)return;
+  // Review slugs are already diary keys. Persist a quick tap before navigation
+  // can cancel the full catalogue request used to resolve other film IDs.
+  if(changed.every(id=>catalogueReviews?.has(id)))diary.setStatuses(changes);
+  else diary.ready().then(()=>diary.setStatuses(changes));
 }
 if(diary){
   document.addEventListener("ha-diary",function(){
