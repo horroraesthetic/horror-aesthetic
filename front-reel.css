@@ -235,3 +235,9 @@ body.ha-route-ready:has(#front-reel) :is(.ha-cinema-toggle,.ha-shelf-trigger) { 
   .night-pass strong { font-size:18px }
   .night-pass small { font-size:12px; text-shadow:0 1px 5px #000 }
 }
+.front-reel .fr-clubs {color:var(--fr-accent);font-weight:700}
+@media(max-width:560px){
+  .fr-foot {display:grid;grid-template-columns:1fr 1fr}
+  .fr-foot a:nth-child(2){grid-column:1/-1;grid-row:2}
+  .fr-foot a:last-child {justify-self:end}
+}
