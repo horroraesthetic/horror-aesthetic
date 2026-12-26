@@ -39,6 +39,7 @@
       ['collections/winter-midnight.html', 'Полночь в снегу', 'Midnight in the Snow'],
       ['similar/?mode=ai', 'ИИ-подбор', 'AI picks'],
       ['blind/', 'Слепой сеанс', 'Blind screening'],
+      ['vote/', 'Голосование с друзьями', 'Vote with friends'],
       ['double-feature/', 'Двойной сеанс', 'Double feature'],
       ['connections/', 'Карта связей', 'Film connections'],
     ]],
@@ -75,7 +76,7 @@
     'screening-room/': 'diary', 'collections/': 'lists', 'my-lists/': 'lists', 'themes/': 'lists',
     'account/': 'me', 'profiles/': 'me',
     'catalogue/': 'films', 'reviews/': 'films', 'film-reviews/': 'films', 'find/': 'films', 'archives/': 'films', 'database/': 'films',
-    'similar/': 'films', 'connections/': 'films', 'blind/': 'films', 'double-feature/': 'films',
+    'similar/': 'films', 'connections/': 'films', 'blind/': 'films', 'double-feature/': 'films', 'vote/': 'films',
     'directors/': 'films', 'timeline/': 'films',
   };
   const activeSection = () => personalList ? 'lists' : sections[exactPath] ||

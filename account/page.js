@@ -258,6 +258,13 @@ async function memberView() {
     return;
   }
   if (notificationsRequested) return;
+  if (!editorRequested && params.get('return_vote') === '1') {
+    const vote = new URL('../vote/', here);
+    if (fromApp) vote.searchParams.set('from','app');
+    if (/^#[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(location.hash)) vote.hash = location.hash;
+    location.replace(vote);
+    return;
+  }
   if (!editorRequested && params.get('return_feed') === '1') {
     const feed = new URL('../profiles/?view=feed', here);
     if (fromApp) feed.searchParams.set('from','app');
