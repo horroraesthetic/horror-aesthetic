@@ -34,3 +34,9 @@ Apply the home_activity migration before enabling the homepage panels. Only auth
 ### Movie night
 
 Apply the movie_vote migration before publishing the voting page. A signed-in host can create up to 20 polls per 24 hours. An invitation contains an unlisted UUID in the URL fragment. Anyone signed in with the link can participate unless blocked by or blocking the host. One ballot per account can be changed until the host finishes. Only the total participation count and the caller's choice are returned before closing. A row lock serializes voting with the final draw. Invitations expire after 24 hours. Later poll creation removes expired rooms and their ballots in batches. The one-phone mode only stores the draft and counts in session storage. Run [movie-vote.sql](tests/movie-vote.sql) in an isolated database.
+
+### Film clubs
+
+Apply the film_clubs migration before deploying the clubs tab. Guests see six starter clubs built into the client. Signed-in viewers can browse club names and topics. Any viewer with a listed public profile can create or join an open club and read the full history once joined. An invitation is a link to the room, with no membership privileges. Leaving keeps existing posts in the room. Unlisting hides messages and founded clubs until the profile is listed again. Blocks apply to messages, reactions and directory visibility.
+
+The authenticated `film_clubs` RPC handles all access. Only the author, club founder or site creator can delete a message. The founder or site creator can archive a viewer-created club. Read positions belong to individual members. Active chats refresh while visible, and unread badges appear in the web and WebView navigation. Club messages are outside the Android notification job. Run [film-clubs.sql](tests/film-clubs.sql) only in an isolated database after all migrations.

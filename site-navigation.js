@@ -49,6 +49,7 @@
       ['my-lists/', 'Мои списки', 'My lists'],
       ['account/', 'Мой профиль', 'My profile'],
       ['profiles/', 'Люди', 'People'],
+      ['profiles/?view=clubs', 'Киноклубы', 'Film clubs'],
       ['profiles/?view=feed', 'Лента зрителей', 'Community feed'],
       ['account/?messages=1', 'Сообщения', 'Messages'],
       ['account/?notifications=1', 'Уведомления', 'Notifications'],

@@ -265,6 +265,14 @@ async function memberView() {
     location.replace(vote);
     return;
   }
+  if (!editorRequested && params.get('return_clubs') === '1') {
+    const url = new URL('../profiles/?view=clubs',here);
+    const club=params.get('club');
+    if (/^[a-z0-9-]{1,36}$/.test(club||'')) url.searchParams.set('club',club);
+    if (fromApp) url.searchParams.set('from','app');
+    location.replace(url);
+    return;
+  }
   if (!editorRequested && params.get('return_feed') === '1') {
     const feed = new URL('../profiles/?view=feed', here);
     if (fromApp) feed.searchParams.set('from','app');
@@ -715,6 +723,7 @@ if (fromApp) {
   const directoryURL = new URL('../profiles/', import.meta.url);
   directoryURL.searchParams.set('from', 'app');
   byId('acc-nav-people').href = directoryURL;
+  byId('acc-nav-clubs').href = '../profiles/?view=clubs&from=app';
   document.querySelector('.acc-find-people').href = directoryURL;
 }
 if (notificationsRequested) {

@@ -13,9 +13,11 @@
   <link rel="stylesheet" href="../similar-films.css?v=3">
   <link rel="stylesheet" href="directory.css?v=2">
   <link rel="stylesheet" href="community.css?v=2">
+  <link rel="stylesheet" href="clubs.css?v=1">
+  <script type="module" src="unread.js?v=1"></script>
   <link rel="stylesheet" href="../verified-badge.css?v=1">
-  <script type="module" src="page.js?v=4"></script>
-<link rel="stylesheet" href="../site-navigation.css?v=1"><script defer src="../site-navigation.js?v=1"></script>
+  <script type="module" src="page.js?v=5"></script>
+<link rel="stylesheet" href="../site-navigation.css?v=1"><script defer src="../site-navigation.js?v=5"></script>
 </head>
 <body class="ha-similar-page pd-page">
   <header class="ha-similar-top pd-top">
@@ -38,10 +40,11 @@
       </div>
     </header>
     <nav class="pd-channels" aria-label="Community">
-      <a id="pd-people" href="./"><span lang="ru">Профили</span><span lang="en">People</span></a>
-      <a id="pd-feed" href="?view=feed"><span lang="ru">Лента</span><span lang="en">Feed</span></a>
-      <a id="pd-messages" href="../account/?messages=1"><span lang="ru">Сообщения</span><span lang="en">Messages</span></a>
-      <a id="pd-notices" href="../account/?notifications=1"><span lang="ru">Уведомления</span><span lang="en">Notifications</span></a>
+      <a id="pd-people" href="./"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2 M12 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0 M16 4q6 3 0 6m1 4q5 1 5 6"/></svg><span lang="ru">Профили</span><span lang="en">People</span></a>
+      <a id="pd-feed" href="?view=feed"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4z M8 7h8v5H8z M8 16h8"/></svg><span lang="ru">Лента</span><span lang="en">Feed</span></a>
+      <a id="pd-clubs" href="?view=clubs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3z M7 5v14m10-14v14M3 10h4m-4 4h4m10-4h4m-4 4h4m-11-4 4 2-4 2z"/></svg><span lang="ru">Клубы</span><span lang="en">Clubs</span></a>
+      <a id="pd-messages" href="../account/?messages=1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-11 8l-6 2 2-5A9 9 0 1 1 20 11 M8 10h8m-8 4h5"/></svg><span lang="ru">Сообщения</span><span lang="en">Messages</span></a>
+      <a id="pd-notices" href="../account/?notifications=1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17q2-4 2-8a6 6 0 1 1 12 0q0 4 2 8z M10 20q2 3 4 0"/></svg><span lang="ru">Уведомления</span><span lang="en">Notifications</span></a>
     </nav>
     <section id="pd-host">
       <p class="pd-status" role="status"><span lang="ru">Загружаем профили…</span><span lang="en">Loading profiles…</span></p>
