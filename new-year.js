@@ -68,7 +68,7 @@
     if (effects || !document.body) return;
     ensureStyles();
     try {
-      const {startWinter} = await import('./winter-lights.js?v=3');
+      const {startWinter} = await import('./winter-lights.js?v=4');
       if (active() && !effects) {
         effects = startWinter();
         effects?.setScene(scene);

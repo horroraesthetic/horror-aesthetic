@@ -994,6 +994,7 @@ if (!document.querySelector('script[src*="site-navigation.js"]')) {
   document.documentElement.dataset.haShards = '1';
   const N = 7;
   document.addEventListener('pointerdown', e => {
+    if (document.documentElement.dataset.tone === 'newyear') return;
     if (e.pointerType === 'mouse' && e.button) return;
     const t = e.target;
     if (t && t.closest && t.closest('input, textarea, select, video, audio, [contenteditable="true"]')) return;

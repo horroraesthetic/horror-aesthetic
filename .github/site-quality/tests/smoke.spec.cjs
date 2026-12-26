@@ -351,6 +351,7 @@ test('the catalogue opens a film and the diary preserves separate viewing dates'
   const want = card.getByRole('button', {name:'Хочу · Звонок'});
   await want.click();
   await expect(want).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => window.HA_DIARY.get('ringu').wl)).toBe(1);
   await card.getByRole('link', {name:/^Звонок/}).click();
   await expect(page).toHaveURL(/\/reviews\/ringu\.html$/);
   await expect(page.locator('.ha-review-lead h1')).toContainText('Звонок');
