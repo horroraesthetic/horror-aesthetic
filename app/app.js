@@ -184,7 +184,8 @@
   var urls=["./","../folklore/","../data/daily.json","../data/films.json","../data/collections.json","../data/posters.json","../data/gore.json",
    "night-data/rituals.json?v=1","night-data/stories.json?v=1","night-data/yokai.webp?v=1","night-data/challenge.webp?v=1",
    "../assistant.css?v=7","../assistant.js?v=7","../guide-yokai.js?v=1",
-   "../new-year.css?v=3","../new-year.js?v=4","../winter-lights.js?v=2","../img/new-year-portrait.webp","../img/new-year.webp",
+   "../new-year.css?v=4","../new-year.js?v=5","../winter-lights.js?v=3","../express/platform.webp","../express/carriage.webp",
+   "../home-picks.js?v=1","../express/","../express/express.js?v=1","../express/program.js?v=1","../express/express.css?v=1","../site-navigation.css?v=1","../site-navigation.js?v=6",
    "../yokai.js?v=12","../yokai-hd.js?v=12","../yokai.css?v=4",
    "../related-films.js?v=1","../related-films.css?v=1","../similar-films.js?v=3","../similar/ai-picker.js?v=3",
    "../film-finder.js?v=1","../film-library.js?v=2","../similar-films.js?v=4","../film-finder.css?v=1",
@@ -355,6 +356,7 @@
     appLink('../profiles/?view=feed&from=app','Лента зрителей','Community feed','list')+
     appLink('../profiles/?view=feed&scope=mine&from=app','Мои записи','My posts','book')+
     appLink('../profiles/?view=clubs&from=app','Киноклубы','Film clubs','film')+
+    appLink('../express/?from=app','Полуночный экспресс','Midnight Express','film')+
     appLink('../vote/?from=app','Что смотрим?','Movie vote','eye')+
     appLink('../account/?messages=1&from=app','Сообщения','Messages','book')+
     appLink('../account/?notifications=1&from=app','Уведомления','Notifications','clock')+

@@ -42,10 +42,10 @@
 
   window.HASeason = {choose, initialTone};
   function ensureStyles() {
-    if (document.querySelector('link[href$="new-year.css?v=3"]')) return;
+    if (document.querySelector('link[href$="new-year.css?v=4"]')) return;
     const css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = base + 'new-year.css?v=3';
+    css.href = base + 'new-year.css?v=4';
     document.head.append(css);
   }
   if (initialTone() === 'newyear') {
@@ -54,7 +54,7 @@
     ensureStyles();
   }
 
-  // The weather belongs to the document. Only the shrine comes and goes
+  // The weather belongs to the document. Only the station comes and goes
   // when the app replaces its main view or the homepage changes tabs.
   let effects, scene;
   const active = () => root.dataset.tone === 'newyear' && !reduced.matches &&
@@ -68,7 +68,7 @@
     if (effects || !document.body) return;
     ensureStyles();
     try {
-      const {startWinter} = await import('./winter-lights.js?v=2');
+      const {startWinter} = await import('./winter-lights.js?v=3');
       if (active() && !effects) {
         effects = startWinter();
         effects?.setScene(scene);
@@ -94,11 +94,19 @@
         <canvas class="ny-flakes" aria-hidden="true"></canvas>
         <div class="ny-copy">
           <div class="ny-edition"></div>
-          <div class="ny-logo" lang="en">Horror<br>Aesthetic</div>
+          <div class="ny-logo"></div>
           <div class="ny-count" aria-live="off"></div>
-          <a class="ny-watch"><span></span><i aria-hidden="true">→</i></a>
+          <div class="ny-actions">
+            <button type="button" class="ny-ride">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4Z M15 5v3m0 2v4m0 2v3"/>
+              </svg><span></span>
+            </button>
+            <a class="ny-watch"><span></span><i aria-hidden="true">→</i></a>
+          </div>
         </div>
         <button type="button" class="ny-motion"><span aria-hidden="true"></span></button>`;
+      this.querySelector('.ny-ride').onclick = () => location.assign(base + 'express/' + (fromApp ? '?from=app' : ''));
       const watch = this.querySelector('.ny-watch');
       watch.href = app ? '#collection/winter-midnight' : base + 'collections/winter-midnight.html';
       const motion = this.querySelector('.ny-motion');
@@ -130,16 +138,23 @@
       const year = season(now);
       const edition = this.querySelector('.ny-edition');
       const count = this.querySelector('.ny-count');
+      this.querySelector('.ny-logo').innerHTML = ru ? 'Полуночный<br>экспресс' : 'Midnight<br>Express';
+      this.querySelector('.ny-ride span').textContent = ru ? 'Взять билет' : 'Get a ticket';
       edition.textContent = (ru ? 'Новый год' : 'New Year') + (year ? ' · ' + year : '');
       count.hidden = !year;
       if (year && now.getMonth() === 11) {
-        const total = Math.ceil((new Date(+year, 0, 1) - now) / 60000);
+        const remaining = new Date(+year, 0, 1) - now;
+        const total = Math.ceil(remaining / 60000);
         const days = Math.floor(total / 1440);
         const hours = Math.floor(total / 60) % 24;
         const minutes = total % 60;
         const time = ru ? [days + ' д', hours + ' ч', minutes + ' мин'] : [days + 'd', hours + 'h', minutes + 'm'];
-        count.textContent = (ru ? 'До Нового года  ' : 'Until New Year  ') + time.slice(days ? 0 : hours ? 1 : 2).join('  ');
-        this.timer = setTimeout(() => this.refresh(), 60000 - now.getTime() % 60000);
+        const lastMinute = remaining <= 60000;
+        const display = lastMinute ? Math.ceil(remaining / 1000) + (ru ? ' с' : 's')
+          : time.slice(days ? 0 : hours ? 1 : 2).join('  ');
+        count.textContent = (ru ? 'До Нового года  ' : 'Until New Year  ') + display;
+        const interval = lastMinute ? 1000 : 60000;
+        this.timer = setTimeout(() => this.refresh(), interval - now.getTime() % interval);
       } else {
         count.textContent = ru ? 'С Новым годом!' : 'Happy New Year!';
       }

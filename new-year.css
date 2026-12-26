@@ -1,4 +1,4 @@
-/* New Year's Eve at the shrine */
+/* New Year's Eve at the station */
 @font-face {
   font-family: "Midnight Display";
   src: url("app/fonts/playfair-latin.woff2") format("woff2");
@@ -6,6 +6,13 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Midnight Display";
+  src: url("app/fonts/playfair-cyrillic.woff2") format("woff2");
+  font-weight: 700 900;
+  font-display: swap;
+  unicode-range: U+0400-052F;
+}
 ha-winter-scene { display: none; }
 :root[data-tone="newyear"] {
   --bg: #060f1c;
@@ -52,14 +59,14 @@ ha-winter-scene { display: none; }
   aspect-ratio: 5 / 2;
   width: 100%;
   margin: 0;
-  padding: clamp(24px, 4vw, 58px) 5.5%;
+  padding: 24px 4.5%;
   box-sizing: border-box;
   overflow: hidden;
   border-radius: 9px;
   color: #fff6e6;
   text-align: left;
-  background: linear-gradient(90deg, #030c17aa 0%, #06111f5c 32%, transparent 58%),
-              url("img/new-year.webp") 70% top / cover no-repeat #06111c;
+  background: linear-gradient(90deg, #030c17d9, #06111f80 33%, transparent 57%),
+              url("express/platform.webp") 70% top / cover no-repeat #06111c;
   box-shadow: inset 0 0 0 1px #e6ba7c55, 0 18px 46px -24px #010811;
   container-type: inline-size;
 }
@@ -88,9 +95,9 @@ ha-winter-scene .ny-edition {
 .ny-edition::after { transform: rotate(180deg); }
 ha-winter-scene .ny-logo {
   margin: 15px 0 17px;
-  font: 900 clamp(36px,6.65cqw,79px)/.98 "Midnight Display",Georgia,serif;
+  font: 800 clamp(38px,5.6cqw,74px)/1.02 "Midnight Display",Georgia,serif;
   letter-spacing: -.025em;
-  text-transform: uppercase;
+  text-transform: none;
   color: #fff6e6;
 }
 .ny-count {
@@ -100,27 +107,41 @@ ha-winter-scene .ny-logo {
   white-space: pre-wrap;
   font-variant-numeric: tabular-nums;
 }
-html ha-winter-scene a.ny-watch {
-  margin: clamp(15px,2.4cqw,28px) 0 0;
-  min-height: 47px;
-  padding: 10px 19px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  background: linear-gradient(#bd2235,#941329);
-  border: 1px solid #ee7866;
-  border-radius: 5px;
-  box-shadow: 0 5px 25px #73070944;
-  color: #fff8eb;
-  text-decoration: none;
-  font: 700 clamp(14px,1.6cqw,17px)/1.25 system-ui,sans-serif;
-  text-shadow: none;
-  letter-spacing: 0;
+ha-winter-scene .ny-actions {
+  display:flex;
+  align-items:center;
+  gap:clamp(14px,2.1cqw,26px);
+  margin-top:clamp(14px,2.1cqw,26px);
 }
-html ha-winter-scene a.ny-watch:hover { background:#c92339; border-color:#ffce90; }
-.ny-watch i { font: 22px/1 system-ui,sans-serif; color: #ffe3b6; }
-html ha-winter-scene :is(.ny-watch,.ny-motion):focus-visible { outline: 2px solid #ffe6bc; outline-offset:3px; }
+html ha-winter-scene :is(.ny-ride,a.ny-watch) {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:46px;
+  box-sizing:border-box;
+  text-shadow:none;
+  text-decoration:none;
+  text-transform:none;
+  letter-spacing:0;
+  white-space:nowrap;
+  font:700 clamp(14px,1.56cqw,17px)/1.25 system-ui,sans-serif;
+  cursor:pointer;
+}
+html ha-winter-scene button.ny-ride {
+  padding:10px 18px;
+  border:1px solid #ffe4ab;
+  border-radius:6px;
+  background:linear-gradient(115deg,#ffe6b4,#e8ae60);
+  color:#251512;
+  box-shadow:inset 0 0 0 3px #ffd89b, inset 0 0 0 4px #86521866,0 4px 24px #d7964522;
+}
+.ny-ride svg {width:23px;height:23px;transform:rotate(-12deg)}
+html ha-winter-scene a.ny-watch {color:#ffebc5;font-size:clamp(13px,1.4cqw,16px);text-shadow:0 1px 5px #000}
+html ha-winter-scene a.ny-watch:hover {text-decoration:underline}
+html ha-winter-scene button.ny-ride:hover {background:#ffeac4}
+.ny-watch i {font:20px/1 system-ui,sans-serif}
+html ha-winter-scene :is(.ny-watch,.ny-motion,.ny-ride):focus-visible {outline:2px solid #ffe6bc;outline-offset:3px}
 ha-winter-scene .ny-motion {
   position:absolute;
   right:12px;
@@ -247,26 +268,31 @@ ha-winter-scene canvas.ny-flakes {
   :root[data-tone="newyear"] .strip .lang button { min-width:42px; padding:6px; }
   :root[data-tone="newyear"] .mast { padding-top:8px; }
   :root[data-tone="newyear"] ha-winter-scene {
-    background: linear-gradient(180deg,transparent 40%,#04101e33 54%,#040e1cdd 75%,#060f1c 100%),
-                url("img/new-year-portrait.webp") 50% 30% / cover no-repeat #05111c;
+    background:#050e19;
     justify-content:center;
     align-items:flex-end;
     text-align:center;
-    padding:0 12px 24px;
+    padding:0 8px 10px;
     aspect-ratio:auto;
-    height:clamp(406px,119vw,585px);
+    height:clamp(405px,109vw,520px);
   }
-  ha-winter-scene .ny-copy { align-items:center; }
-  ha-winter-scene .ny-logo { font-size:clamp(34px,10.6cqw,49px); margin:9px 0 10px; }
-  ha-winter-scene .ny-motion { top:10px; right:10px; bottom:auto; }
-  ha-winter-scene .ny-edition { font-size:11px; }
-  html ha-winter-scene a.ny-watch { margin-top:14px; }
+  :root[data-tone="newyear"] ha-winter-scene::before {
+    content:"";
+    position:absolute;
+    inset:0 0 36%;
+    background:linear-gradient(transparent 62%,#050e19a8 83%,#050e19),
+      url("express/platform.webp") 88% top / cover no-repeat;
+  }
+  ha-winter-scene .ny-copy {align-items:center}
+  ha-winter-scene .ny-logo {font-size:clamp(31px,9cqw,44px);margin:7px 0 10px}
+  ha-winter-scene .ny-motion {top:10px;right:10px;bottom:auto}
+  ha-winter-scene .ny-edition {font-size:11px}
+  ha-winter-scene .ny-actions {flex-direction:column;gap:0;margin-top:12px}
+  html ha-winter-scene button.ny-ride {min-width:212px}
+  html ha-winter-scene a.ny-watch {min-height:40px}
   :root[data-tone="newyear"] .ha-collection-feature:has(img[src$="winter-midnight.webp"])::before {
     background:linear-gradient(0deg,#05111cfa 0%,#05111c63 82%);
   }
-}
-@media (min-width:500px) and (max-width:760px) {
-  :root[data-tone="newyear"] ha-winter-scene { background-position: center,50% 15%; }
 }
 @media (max-width:360px) {
   :root[data-tone="newyear"] .ha-route-row { padding-inline:4px; }

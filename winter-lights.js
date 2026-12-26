@@ -1,20 +1,11 @@
-// Coordinates are in the two original compositions, scaled to 500 and 1000 units wide.
-const portrait = {
-  width: 500, height: 750, star: [383, 91],
-  lights: [[378,126],[398,141],[362,153],[406,174],[355,182],[383,196],[423,209],
-    [346,221],[398,233],[451,249],[324,264],[369,250],[425,269],[455,283],[311,295],
-    [354,303],[391,284],[422,318],[468,334],[302,350],[339,338],[364,355],[416,363],[445,375]],
-  lanterns: [[55,264],[85,278],[107,330],[491,326],[165,330]],
-  bursts: [[269,99,36],[317,70,26],[295,111,24]]
-};
-const wide = {
-  width: 1000, height: 400, star: [824,29],
-  lights: [[821,59],[836,75],[802,85],[847,90],[816,104],[865,110],[793,120],
-    [840,135],[778,142],[883,151],[805,166],[854,172],[895,187],[771,192],[810,203],
-    [918,214],[847,222],[750,234],[796,246],[883,248],[924,264],[766,278],[825,260],
-    [854,292],[905,286],[781,300]],
-  lanterns: [[426,183],[459,198],[502,250],[985,237],[560,253]],
-  bursts: [[715,52,36],[756,31,24],[741,66,23]]
+// Light positions in the station illustration, normalized to 1000 px wide.
+const station = {
+  width: 1000, height: 400, star: [856,24],
+  lights: [[850,62],[862,57],[840,72],[872,73],[844,93],[871,89],[881,112],
+    [873,133],[849,125],[838,115],[869,145],[858,101],[880,138],[859,149],
+    [848,84],[828,112],[852,49],[866,72],[873,111],[419,83],[182,40],[57,70]],
+  lanterns: [[892,203],[918,190],[975,173],[855,211]],
+  bursts: [[648,43,36],[694,22,26],[672,52,22]]
 };
 
 // Reuse soft light sprites rather than constructing gradients for each snowflake.
@@ -34,7 +25,7 @@ function sprite(color, core) {
 
 // The tree and fireworks stay aligned with the illustration. They share the
 // snowfall's clock but need no drawing work when the header is off screen.
-function shrine(canvas, gold, ice) {
+function platform(canvas, gold, ice) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const ruby = sprite('#ff4522', .07);
@@ -50,10 +41,10 @@ function shrine(canvas, gold, ice) {
     canvas.height = Math.round(height * density);
     ctx.setTransform(density,0,0,density,0,0);
     // Match background-size: cover and the focal point in new-year.css.
-    art = phone.matches ? portrait : wide;
-    scale = Math.max(width / art.width, height / art.height);
-    left = (width - art.width * scale) * (phone.matches ? .5 : .7);
-    top = phone.matches ? (height - art.height * scale) * (innerWidth < 500 ? .30 : .15) : 0;
+    art = station;
+    scale = Math.max(width / art.width, height * (phone.matches ? .64 : 1) / art.height);
+    left = (width - art.width * scale) * (phone.matches ? .88 : .7);
+    top = 0;
   }
 
   function glow(tile, x, y, radius, alpha) {
@@ -66,6 +57,10 @@ function shrine(canvas, gold, ice) {
     const pulse = .5 + .5 * Math.sin(time * 1.8);
     glow(gold, x,y, 32 + 11 * pulse, .48 + .38 * pulse);
     glow(ice, x,y, 5, .95);
+    for (const lamp of [726, 817]) {
+      glow(gold, lamp, 231, 30 + pulse * 12, .32 + .3 * pulse);
+      glow(gold, lamp, 353, 16, .08 + .19 * pulse);
+    }
     // Thin diffraction rays at the crown of the tree.
     ctx.save();
     ctx.translate(x,y);
@@ -91,7 +86,7 @@ function shrine(canvas, gold, ice) {
     });
   }
 
-  // Spark trails expand against air resistance, then fall and fade behind the shrine.
+  // Spark trails expand against air resistance, then fall and fade above the station.
   function fireworks() {
     const cycle = (time + .5) % 12;
     art.bursts.forEach(([x,y,radius],index) => {
@@ -283,7 +278,7 @@ export function startWinter() {
   }
   function setScene(canvas) {
     scene?.stop();
-    scene = canvas ? shrine(canvas, gold, ice) : null;
+    scene = canvas ? platform(canvas, gold, ice) : null;
   }
   const sizes = new ResizeObserver(resize);
   sizes.observe(sky);

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <meta name="theme-color" content="#070e18">
+  <title>Полуночный экспресс / Midnight Express · HORROR AESTHETIC</title>
+  <meta name="description" content="Новогодний поезд HORROR AESTHETIC. 14 ночей, 42 зимних хоррора и тайна пассажирки с красным зонтом.">
+  <meta property="og:image" content="https://horroraesthetic.github.io/horror-aesthetic/express/carriage.webp">
+  <link rel="canonical" href="https://horroraesthetic.github.io/horror-aesthetic/express/">
+  <link rel="icon" href="../favicon-48.png">
+  <link rel="stylesheet" href="../site-navigation.css?v=1">
+  <link rel="stylesheet" href="../new-year.css?v=4">
+  <link rel="stylesheet" href="express.css?v=1">
+  <script src="../new-year.js?v=5"></script>
+  <script defer src="../site-navigation.js?v=6"></script>
+  <script defer src="../diary.js?v=15" data-home-diary></script>
+  <script type="module" src="express.js?v=1"></script>
+</head>
+<body>
+  <main class="express">
+    <header class="carriage">
+      <button id="language" type="button">EN</button>
+      <div class="label" id="dates"></div>
+      <h1 id="title">Полуночный экспресс</h1>
+      <p id="lead"></p>
+    </header>
+    <p id="message" role="status"></p>
+    <noscript>Включите JavaScript для выбора сеанса. / Enable JavaScript to choose a screening.</noscript>
+    <div id="route" hidden>
+      <div class="tools">
+        <h2 id="schedule"></h2>
+        <button id="today"></button>
+      </div>
+      <nav class="railway" aria-labelledby="schedule">
+        <button id="prev">‹</button>
+        <div id="stops"></div>
+        <button id="next">›</button>
+      </nav>
+      <section id="program" aria-labelledby="theme">
+        <div class="stub">
+          <div class="label" id="number"></div>
+          <div id="heading" aria-live="polite" aria-atomic="true">
+            <h2 id="theme"></h2>
+            <p id="note"></p>
+          </div>
+          <div class="actions">
+            <button id="open">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 8h20v5H2zm2 5v8h16v-8M12 8v13M12 8C1 8 6 -4 12 8c6-12 11 0 0 0Z"/>
+              </svg>
+              <span></span>
+            </button>
+            <button id="invite" data-ha-share></button>
+          </div>
+        </div>
+        <div id="films"></div>
+      </section>
+      <section class="book" aria-labelledby="storyName">
+        <div class="label" id="progress"></div>
+        <h2 id="storyName"></h2>
+        <p id="hint"></p>
+        <button id="read"></button>
+        <small id="device"></small>
+      </section>
+      <nav class="more">
+        <a id="winter"></a>
+        <a id="club"></a>
+        <a id="vote"></a>
+      </nav>
+    </div>
+    <dialog id="gift" aria-labelledby="ticket">
+      <form method="dialog"><button class="close">×</button></form>
+      <div class="label">HORROR AESTHETIC</div>
+      <h2 id="ticket"></h2>
+      <div id="surprise"></div>
+      <div class="torn"><span id="stamp"></span><p id="line"></p></div>
+      <button id="continue"></button>
+      <div class="barcode"></div>
+      <small role="status" id="issue"></small>
+    </dialog>
+    <dialog id="story" aria-labelledby="bookTitle">
+      <form method="dialog"><button class="close">×</button></form>
+      <div class="label" id="chapter"></div>
+      <h2 id="bookTitle"></h2>
+      <div id="pages"></div>
+      <button id="collect"></button>
+    </dialog>
+  </main>
+</body>
+</html>

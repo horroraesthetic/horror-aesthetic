@@ -118,7 +118,6 @@ html[data-tone="tomie"] .front-reel {
   .fr-head h2 { font-size:24px }
 }
 @media(max-width:560px) {
-  :root[data-tone="newyear"] .mast ha-winter-scene { height:clamp(335px,94vw,432px); padding-bottom:16px; background-position:center,50% 20% }
   #fr-list { grid-auto-columns:43%; gap:10px }
   .front-launch .ha-start-links { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .front-launch .ha-start-links a { display:flex; justify-content:flex-start; text-align:left; padding-inline:9px; min-height:46px }
