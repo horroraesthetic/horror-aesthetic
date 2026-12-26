@@ -217,3 +217,21 @@ body.ha-route-ready:has(#front-reel) :is(.ha-cinema-toggle,.ha-shelf-trigger) { 
   .front-reel .fr-invite strong { font-size:21px }
   .fr-invite span { max-width:76%; margin-right:18%; font-size:14px }
 }
+
+.mast a.night-pass {
+  display:flex; align-items:center; gap:16px; padding:15px 19px; margin-top:14px; text-align:left;
+  background:linear-gradient(90deg,#08101bf7 4%,#0b1824dc 36%,#050e180a 82%,#080f1acf),
+    url(img/winter-midnight.webp) center 40%/cover #08101b;
+  color:#fff2df; border:1px solid #6c5948; text-decoration:none; border-radius:11px;
+}
+.night-pass svg { transform:rotate(-12deg); color:#ffda99; flex:none }
+.night-pass strong { font:800 22px/1.2 "Playfair Display",Georgia,serif; color:#fff2df }
+.night-pass small { display:block; font:550 14px/1.45 system-ui,sans-serif; color:#ffda99; margin-top:3px }
+.night-pass b { font:500 24px/1 system-ui,sans-serif; margin-left:auto; padding:6px; color:#ffda99 }
+.mast a.night-pass:is(:hover,:focus-visible) { border-color:#ffda99 }
+@media(max-width:600px) {
+  .mast a.night-pass { gap:8px; padding:12px 9px; margin-top:10px; background-position:65% 40% }
+  .night-pass svg { width:26px }
+  .night-pass strong { font-size:18px }
+  .night-pass small { font-size:12px; text-shadow:0 1px 5px #000 }
+}

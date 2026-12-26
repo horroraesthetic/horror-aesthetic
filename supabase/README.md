@@ -30,3 +30,7 @@ Film discussions use the catalogue ID across the site and the Android WebView. A
 ### Personal homepage
 
 Apply the home_activity migration before enabling the homepage panels. Only authenticated sessions can call the read-only `home_activity()` RPC. It returns up to six public posts and reviews by accepted friends, omitting spoiler text. The weekly ranking counts distinct visible participants in film discussions and viewer reviews over the last seven days, with two people required per title. Hidden profiles and blocked pairs are excluded. The homepage labels its separate editorial selection when rankings are empty. Recommendation scoring runs in the browser using the existing diary. Run [home-activity.sql](tests/home-activity.sql) only in an isolated test database after applying all migrations.
+
+### Movie night
+
+Apply the movie_vote migration before publishing the voting page. A signed-in host can create up to 20 polls per 24 hours. An invitation contains an unlisted UUID in the URL fragment. Anyone signed in with the link can participate unless blocked by or blocking the host. One ballot per account can be changed until the host finishes. Only the total participation count and the caller's choice are returned before closing. A row lock serializes voting with the final draw. Invitations expire after 24 hours. Later poll creation removes expired rooms and their ballots in batches. The one-phone mode only stores the draft and counts in session storage. Run [movie-vote.sql](tests/movie-vote.sql) in an isolated database.
