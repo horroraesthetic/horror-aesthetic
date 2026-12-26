@@ -115,3 +115,9 @@
   .cc-meta {font-size:12px}
   .cc-row>a {font-size:13px}
 }
+/* The shared site dock already contains Diary and Lists. */
+.ha-route-ready #acc-navigation {grid-template-columns:1.1fr 1.35fr 1fr .85fr}
+@media(max-width:540px) {
+  .ha-route-ready #acc-navigation a {font-size:clamp(11px,3.2vw,13px);padding-inline:1px;min-height:44px}
+  .ha-route-ready #acc-nav-clubs .cc-badge {top:-5px;right:-1px}
+}
