@@ -1,0 +1,77 @@
+/* Community media */
+:is(.club,.hs-modal,.hs-record,.hs-audio) [hidden], .club [hidden] {display:none!important}
+.ha-stories {margin:0 0 16px}
+.hs-head,.hs-actions,.hs-photo,.hs-record {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.hs-head {justify-content:space-between;margin-bottom:8px}
+.hs-head strong,.hs-compose strong {font:750 22px/1.2 var(--similar-display);color:#fff3de}
+.pd-page .club .hs-online {padding:4px 8px;min-height:36px;font-size:12px;background:none;border-color:#74545d;color:#e8cfd7;border-radius:22px}
+.hs-online:before,.hs-here:after {content:"";display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:#86747c}
+.hs-here:after {margin-inline:5px}
+.hs-online[aria-pressed=true]:before,.hs-here:after {background:#80ecc2;box-shadow:0 0 9px #56e8d381}
+.hs-rail {display:flex;gap:10px;overflow-x:auto;scrollbar-width:thin;padding:3px 1px 7px;scroll-snap-type:x proximity}
+.pd-page .club .hs-tile {position:relative;display:flex;isolation:isolate;overflow:hidden;padding:9px;flex:0 0 108px;height:145px;align-items:end;justify-content:start;border:1px solid #ed857c;border-radius:14px;scroll-snap-align:start}
+.hs-tile img,.hs-tile:after {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.hs-tile:after {content:"";background:linear-gradient(transparent 35%,#080510e6 99%)}
+.hs-tile b {font-size:13px;font-weight:650;line-height:1.35;max-width:100%;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pd-page .club .hs-create {background:#1d141c url('../img/mag/lantern-lane.webp') center/cover;border-color:#976973;justify-content:center}
+.hs-create span {position:absolute;top:29%;font-size:27px;border:1px solid #ffd3b4;display:grid;place-items:center;background:#971f37;width:40px;height:40px;border-radius:50%;box-shadow:0 4px 17px #100812}
+.hs-empty,.hs-reason {font:500 14px/1.5 system-ui,sans-serif;color:#d8bfc7}
+.hs-empty {align-self:center;max-width:32ch;margin:0 10px}
+.hs-photo {margin:7px 0}
+.pd-page .club .hs-pick {padding:7px 10px;font-size:14px}
+.hs-photo small {color:#ffd2af}
+.hs-preview img {max-height:88px;max-width:130px;border-radius:8px;display:block}
+.pd-page .club .hs-image {width:100%;padding:0;min-height:100px;margin-top:12px;overflow:hidden;background:#0d0a11;cursor:zoom-in}
+.hs-image img {width:100%;max-height:min(65dvh,600px);object-fit:contain;display:block}
+.hs-modal {box-sizing:border-box;width:min(460px,94vw);max-height:92dvh;background:linear-gradient(150deg,#2c1723,#0d0e17);color:#fff3de;border:1px solid #915868;border-radius:18px;padding:18px;overflow:auto;overscroll-behavior:contain}
+.hs-modal::backdrop {background:#05050bec}
+.hs-modal :is(input,textarea,button),.hs-record button,.hs-audio button,#acc-compose .hs-record button {
+  font:650 14px/1.25 system-ui,sans-serif;color:#fff4ea;background:#311922;border:1px solid #995763;border-radius:9px;min-height:42px;padding:8px 12px;cursor:pointer
+}
+.hs-modal .hs-close {position:absolute;right:9px;top:9px;background:#120d18e3;border-radius:50%;width:42px;font-size:21px;z-index:2}
+.hs-author {display:flex;align-items:center;color:#ffcc9b;min-height:40px;margin:0 36px 8px 0;font-weight:700;overflow-wrap:anywhere}
+.hs-modal p {white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}
+.hs-modal small {color:#e4c2c7;font:500 14px/1.45 system-ui,sans-serif}
+.hs-modal img {display:block;width:100%;max-height:60dvh;object-fit:contain;border-radius:10px;background:#08070b}
+.hs-modal .hs-close+img {max-height:80dvh}
+.hs-actions {margin-top:12px}
+.hs-actions button:last-child {margin-left:auto}
+.hs-compose {display:grid;gap:12px}
+.hs-compose strong {padding:8px 40px 4px 0}
+.hs-slot:empty {display:none}
+.hs-slot img {max-height:36dvh}
+.hs-modal textarea {resize:vertical;font-size:16px;cursor:text;background:#130f19;font-weight:450}
+.hs-modal .hs-publish,#acc-compose .hs-voice-send,#acc-compose .hs-stop {background:#9e1d3b;border-color:#e96e7c}
+.hs-modal button:disabled {opacity:.55}
+.hs-record {grid-column:1/-1;min-width:0}
+.hs-record small {color:#ffcbba;font:550 13px/1.3 system-ui,sans-serif}
+#acc-compose .hs-mic {display:flex;align-items:center;gap:8px}
+.hs-mic:before {content:"";display:block;width:21px;height:18px;background:repeating-linear-gradient(90deg,#ff92a0 0 2px,transparent 2px 4px);clip-path:polygon(0 35%,17% 35%,17% 10%,34% 10%,34% 25%,54% 25%,54% 0,68% 0,68% 25%,85% 25%,85% 39%,100% 39%,100% 61%,85% 61%,85% 75%,68% 75%,68% 100%,54% 100%,54% 75%,34% 75%,34% 90%,17% 90%,17% 65%,0 65%)}
+.hs-record audio,.hs-audio audio {display:block;width:min(100%,310px);max-width:100%;height:42px}
+.hs-audio {width:min(260px,58vw)}
+.hs-audio button {width:100%;font-size:13px}
+@media(max-width:600px){
+  .pd-page .club .club-tabs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:5px}
+  .pd-page .club-tabs a {padding:6px;min-height:40px;font-size:13px}
+  .pd-page .club-tabs button {grid-column:3;grid-row:1/3;min-width:42px;font-size:12px;padding:6px}
+  .hs-head strong {font-size:20px}
+  .pd-page .club .hs-tile {flex-basis:100px;height:128px}
+  .hs-tile b {font-size:12px}
+  .hs-modal {padding:14px}
+}
+.club .club-compose:not([hidden]) {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.club-compose .club-attachment,.club-compose .hs-photo {margin:0;min-width:0}
+.club-compose .club-attachment:has(.club-picker:not([hidden]),.club-selection:not(:empty)),
+.club-compose .hs-photo:has(.hs-preview img),.club-compose .club-tools,.club-compose textarea {flex:1 0 100%;min-width:0}
+.club-compose textarea {box-sizing:border-box;min-height:74px}
+.club-compose .club-tools {margin-top:0}
+.club-compose .hs-photo small:empty,.club-compose .hs-preview:empty {display:none}
+#acc-compose:has(.hs-stop,.hs-voice-send)>:is(textarea,button[type=submit]) {display:none}
+.hs-record {scroll-margin-bottom:80px}
+@media(max-width:540px){
+  .acc-inbox-layout .acc-conversation {min-height:min(56dvh,470px)}
+  .acc-inbox-layout .acc-dialogue {max-height:34dvh}
+  .pd-page .club-compose :is(.club-attach,.hs-pick) {padding:8px;font-size:13px}
+}
+.club .hs-tile b {white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.club .hs-create b {text-align:center}

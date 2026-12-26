@@ -52,6 +52,7 @@ export function mountProfileSearch(host, {translate:t, initialQuery, queryChange
     const item = element('li', 'pd-card');
     item.dataset.theme = Object.hasOwn(themes, row.profile_theme) ? row.profile_theme : 'crimson';
     const identity = element('a', 'pd-identity');
+    identity.dataset.presence=row.handle;
     identity.href = row.is_creator === true ? urlFor('creator', '1') : urlFor('u', row.handle);
     const avatar = element('span', 'pd-avatar', initials(row.display_name));
     avatar.setAttribute('aria-hidden', 'true');
@@ -102,6 +103,7 @@ export function mountProfileSearch(host, {translate:t, initialQuery, queryChange
     for (const photo of grid.querySelectorAll('img')) showImage(accountClient, photo, '');
     const cards = rows.map(card);
     grid.replaceChildren(...cards);
+    document.dispatchEvent(new Event('ha-check-presence'));
   }
 
   function renderStatus() {

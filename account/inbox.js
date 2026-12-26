@@ -1,3 +1,4 @@
+import {audioMessage,voiceRecorder} from './voice.js?v=1';
 import {initials, profileHandle} from './profile-labels.js?v=1';
 import {showImage} from './profile-art.js?v=1';
 
@@ -34,6 +35,22 @@ export function createInbox({ownerID, translate:t, profileURL, recipient, conver
     if (error) throw error;
     return data;
   };
+  const recorder=voiceRecorder({form,t,async send(draft){
+    const state=session,chat=state?.chat;
+    if(!chat||!live(state)||form.hidden)throw Error();
+    const result=await rpc(state,'social_media',{op:'voice',args:{...draft,
+      handle:chat.peer?null:chat.handle,peer:chat.peer||null}});
+    if(!live(state)||state.chat!==chat)return;
+    await loadThreads(state);
+    if(!live(state)||state.chat!==chat)return;
+    if(chat.peer)await read(state,chat,{bottom:true});
+    else{
+      const thread=state.threads.find(row=>row.peer===result.peer);
+      const unsent=input.value;
+      open(state,thread||{...chat,peer:result.peer},false);
+      input.value=unsent;
+    }
+  }});
   const failed = () => t('Не удалось обновить сообщения. Попробуй ещё раз.', 'Could not refresh messages. Try again.');
   const peerName = thread => thread?.display_name || t('Участник', 'Participant');
   const atBottom = () => dialogue.scrollHeight - dialogue.scrollTop - dialogue.clientHeight < 60;
@@ -74,7 +91,8 @@ export function createInbox({ownerID, translate:t, profileURL, recipient, conver
       name.textContent = peerName(thread);
       const preview = document.createElement('span');
       preview.className = 'acc-thread-preview';
-      preview.textContent = thread.last_body;
+      preview.textContent = thread.last_body==='🎙 Voice'?t('🎙 Голосовое сообщение','🎙 Voice message'):thread.last_body;
+      if(thread.handle&&!thread.blocked)name.dataset.presence=thread.handle;
       const meta = document.createElement('span');
       meta.className = 'acc-thread-meta';
       const date = document.createElement('time');
@@ -109,6 +127,9 @@ export function createInbox({ownerID, translate:t, profileURL, recipient, conver
     if (!chat) return;
     const thread = state.threads.find(item => item.peer === chat.peer) || chat;
     const name = byId('peer');
+    name.dataset.presence=thread.blocked?'':thread.handle||'';
+    name.classList.remove('hs-here');
+    document.dispatchEvent(new Event('ha-check-presence'));
     if (thread.handle) {
       const link = document.createElement('a');
       link.href = profileURL(thread.handle);
@@ -124,6 +145,7 @@ export function createInbox({ownerID, translate:t, profileURL, recipient, conver
     byId('compose-hint').hidden = !!chat.peer || state.publicProfile;
     byId('blocked-hint').hidden = !thread.blocked;
     form.hidden = !!thread.blocked || (!chat.peer && !state.publicProfile);
+    if(form.hidden)recorder.clear();
     dialogue.hidden = !chat.peer;
     older.hidden = !chat.more;
     dialogue.setAttribute('aria-label', t('История переписки', 'Message history'));
@@ -151,7 +173,13 @@ export function createInbox({ownerID, translate:t, profileURL, recipient, conver
       time.dateTime = message.sent_at;
       time.textContent = timeLabel(date);
       if (message.mine && message.read) time.textContent += t(' · прочитано', ' · read');
-      row.append(text, time);
+      if(message.body==='🎙 Voice'){
+        const state=session;
+        const existing=history.querySelector('[data-voice="'+Number(message.id)+'"]');
+        const player=existing||audioMessage(message,t,id=>rpc(state,'social_media',{op:'get',args:{kind:'voice',id}}));
+        player.dataset.voice=message.id;
+        row.append(player,time);
+      }else row.append(text,time);
       shown.push(row);
     }
     history.replaceChildren(...shown);
@@ -237,6 +265,7 @@ export function createInbox({ownerID, translate:t, profileURL, recipient, conver
   }
 
   function stash(state) {
+    recorder.clear();
     if (state.chat) state.drafts.set(state.chat.key, input.value);
   }
 
@@ -426,6 +455,7 @@ export function createInbox({ownerID, translate:t, profileURL, recipient, conver
 
   return {
     async show(client, owner) {
+      recorder.clear();
       if (session?.owner === owner) return;
       session = owner ? {client, owner, filter:'all', lookup:0, threads:[], drafts:new Map(), pending:new Map()} : null;
       showUnread(false);
@@ -460,6 +490,7 @@ export function createInbox({ownerID, translate:t, profileURL, recipient, conver
       } catch (_) { handleError(state, status, failed()); }
     },
     localize() {
+      recorder.localize();
       if (!session) return;
       input.placeholder = t('Написать сообщение…', 'Write a message…');
       renderThreads(session);
