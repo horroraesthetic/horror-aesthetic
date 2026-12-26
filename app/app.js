@@ -184,7 +184,7 @@
   var urls=["./","../folklore/","../data/daily.json","../data/films.json","../data/collections.json","../data/posters.json","../data/gore.json",
    "night-data/rituals.json?v=1","night-data/stories.json?v=1","night-data/yokai.webp?v=1","night-data/challenge.webp?v=1",
    "../assistant.css?v=7","../assistant.js?v=7","../guide-yokai.js?v=1",
-   "../new-year.css?v=4","../new-year.js?v=5","../winter-lights.js?v=3","../express/platform.webp","../express/carriage.webp",
+   "../new-year.css?v=4","../new-year.js?v=6","../winter-lights.js?v=4","../express/platform.webp","../express/carriage.webp",
    "../home-picks.js?v=1","../express/","../express/express.js?v=1","../express/program.js?v=1","../express/express.css?v=1","../site-navigation.css?v=1","../site-navigation.js?v=6",
    "../yokai.js?v=12","../yokai-hd.js?v=12","../yokai.css?v=4",
    "../related-films.js?v=1","../related-films.css?v=1","../similar-films.js?v=3","../similar/ai-picker.js?v=3",
