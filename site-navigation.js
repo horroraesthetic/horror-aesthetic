@@ -36,6 +36,7 @@
     ['Что посмотреть', 'What to watch', [
       ['similar/?mode=tonight', 'Подбери на вечер', 'Pick for tonight'],
       ['collections/', 'Подборки', 'Collections'],
+      ['express/', 'Полуночный экспресс', 'Midnight Express'],
       ['collections/winter-midnight.html', 'Полночь в снегу', 'Midnight in the Snow'],
       ['similar/?mode=ai', 'ИИ-подбор', 'AI picks'],
       ['blind/', 'Слепой сеанс', 'Blind screening'],
@@ -74,7 +75,7 @@
   const t = (ru, en) => lang() === 0 ? ru : en;
   const exactPath = path.includes('/') ? path.split('/')[0] + '/' : path;
   const sections = {
-    'screening-room/': 'diary', 'collections/': 'lists', 'my-lists/': 'lists', 'themes/': 'lists',
+    'screening-room/': 'diary', 'collections/': 'lists', 'express/': 'lists', 'my-lists/': 'lists', 'themes/': 'lists',
     'account/': 'me', 'profiles/': 'me',
     'catalogue/': 'films', 'reviews/': 'films', 'film-reviews/': 'films', 'find/': 'films', 'archives/': 'films', 'database/': 'films',
     'similar/': 'films', 'connections/': 'films', 'blind/': 'films', 'double-feature/': 'films', 'vote/': 'films',
@@ -216,6 +217,7 @@
     const previous = new URL(document.referrer);
     if (previous.origin === location.origin && previous.pathname.startsWith(base)) {
       const source = previous.pathname.slice(base.length);
+      if (source === 'express/') back = [previous.href, 'К сеансу', 'Back to screening'];
       if (/^collections\/[a-z0-9-]+\.html$/.test(source)) back = [previous.href, 'К подборке', 'Back to collection'];
       if (source === 'similar/' && previous.searchParams.get('mode') === 'tonight') {
         back = [previous.href, 'К подбору на вечер', 'Back to tonight’s picks'];
