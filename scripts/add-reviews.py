@@ -82,6 +82,10 @@ def page(r, st, lang, existing):
       poster, E(ru), E(en), y, E(r['dir_ru']), E(r['tags_ru']), E(r['dir_en']), E(r['tags_en']),
       r['g'], ('%g' % r['r']), r['g'], origin, warn, E(r['dek_ru']), E(r['dek_en']), body_ru, body_en, rel, sources)
 
+def norm(t):
+    return re.sub(r'^(the|a)\s+|[^a-z0-9]', '', html.unescape(t).lower())
+
+
 def review_titles():
     with open(ROOT + '/data/daily.json', encoding='utf-8') as catalogue:
         existing = {slug: (ru or en, en, year) for slug, en, ru, year, *_ in json.load(catalogue)}
@@ -106,6 +110,9 @@ def main():
     for r in batch:
         if r['id'] in have or os.path.exists(ROOT + '/reviews/%s.html' % r['id']):
             print('skip (exists)', r['id']); continue
+        same = [s for s, v in existing.items() if s != r['id'] and norm(v[1]) == norm(r['en']) and str(v[2]) == str(r['year'])]
+        if same:
+            print('skip (same title and year)', r['id'], same[0]); continue
         for k in ('ru_p', 'en_p'): assert 3 <= len(r[k]) <= 5, (r['id'], k)
         existing[r['id']] = (r['ru'], r['en'], str(r['year']))
         open(ROOT + '/reviews/%s.html' % r['id'], 'w', encoding='utf-8').write(page(r, st, lang, existing))
