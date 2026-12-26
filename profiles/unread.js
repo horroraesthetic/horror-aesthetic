@@ -33,3 +33,39 @@ if (link) {
   setInterval(check,45000);
   schedule();
 }
+
+// Presence is opt-in. Ask only for the public handles on this screen.
+let pulseId=0,pulseTimer;
+async function pulse(){
+  const stamp=++pulseId;
+  if(document.hidden)return;
+  const nodes=[...document.querySelectorAll('[data-presence]')];
+  let online=[];
+  try{
+    if(!localStorage.getItem(sessionKey))return;
+    const client=await account.startAccount();
+    if(!client||!account.user||account.recovering||stamp!==pulseId)return;
+    const handles=[...new Set(nodes.map(n=>n.dataset.presence).filter(Boolean))].slice(0,100);
+    const {data,error}=await client.rpc('social_media',{op:'pulse',args:{handles}});
+    if(stamp!==pulseId||error||!Array.isArray(data?.online))return;
+    online=data.online;
+    document.dispatchEvent(new CustomEvent('ha-presence',{detail:!!data.enabled}));
+  }catch{ /* Presence is optional. */ }
+  finally{
+    if(stamp===pulseId)for(const node of nodes){
+      const on=online.includes(node.dataset.presence);
+      node.classList.toggle('hs-here',on);
+      if(on)node.title=document.documentElement.lang==='ru'?'В сети':'Online';
+      else node.removeAttribute('title');
+    }
+  }
+}
+function queuePulse(){
+  clearTimeout(pulseTimer);
+  pulseTimer=setTimeout(pulse,500);
+}
+document.addEventListener('ha-account-session',()=>{pulseId++;queuePulse();});
+document.addEventListener('ha-check-presence',queuePulse);
+document.addEventListener('visibilitychange',queuePulse);
+setInterval(pulse,45000);
+queuePulse();

@@ -1,5 +1,5 @@
-import {mountProfileSearch} from './search.js?v=2';
-import {mountFeed} from './feed.js?v=2';
+import {mountProfileSearch} from './search.js?v=3';
+import {mountFeed} from './feed.js?v=3';
 
 const root = document.documentElement;
 const buttons = document.querySelectorAll('[data-language]');

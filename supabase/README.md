@@ -40,3 +40,13 @@ Apply the movie_vote migration before publishing the voting page. A signed-in ho
 Apply the film_clubs migration before deploying the clubs tab. Guests see six starter clubs built into the client. Signed-in viewers can browse club names and topics. Any viewer with a listed public profile can create or join an open club and read the full history once joined. An invitation is a link to the room, with no membership privileges. Leaving keeps existing posts in the room. Unlisting hides messages and founded clubs until the profile is listed again. Blocks apply to messages, reactions and directory visibility.
 
 The authenticated `film_clubs` RPC handles all access. Only the author, club founder or site creator can delete a message. The founder or site creator can archive a viewer-created club. Read positions belong to individual members. Active chats refresh while visible, and unread badges appear in the web and WebView navigation. Club messages are outside the Android notification job. Run [film-clubs.sql](tests/film-clubs.sql) only in an isolated database after all migrations.
+
+### Stories, photos, presence and voice
+
+Apply the social_media migration before deploying the client. The private tables have RLS enabled and no client grants. Authenticated requests use the social_media RPC. One active story per listed account is visible to signed-in viewers for 24 hours. An upload replaces that viewer's previous story. Expired stories cannot be retrieved and are pruned on the next media write. A post may include one image, deleted with its parent. Direct audio requires the existing message permissions. Only the two participants can retrieve a recording, subject to blocks.
+
+The client re-encodes photos as JPEG and records up to 30 seconds in WebM or MP4. Attachments are stored transactionally with a 128 KiB per-file ceiling. The database limits uploads to roughly 8 MiB per sender and 160 MiB overall. Monitor usage before expanding these limits. The client fetches the full content on demand. No media bucket or public download URLs are required.
+
+Presence starts disabled. A viewer can opt in from the feed. A visible community or account page refreshes the signal, which lapses after 90 seconds of inactivity. Only listed, unblocked profiles appear online. The optional Picks tab ranks the latest 80 visible posts from other authors using friendships, follows, liked authors and films, and freshness. It returns up to 16 suggestions. The other feeds remain chronological.
+
+Run [social-media.sql](tests/social-media.sql) on an isolated database after all migrations. The Android wrapper requires the updated MediaChrome implementation for local image selection and voice capture.

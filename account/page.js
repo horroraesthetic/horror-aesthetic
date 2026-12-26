@@ -3,7 +3,7 @@ import {createFinder} from '../film-finder.js?v=1';
 import {listLink, makeShareToken, readLists} from '../film-list-store.js?v=2';
 import * as account from './sync.js?v=1';
 import {profileArt, showImage, themes} from './profile-art.js?v=1';
-import {createInbox} from './inbox.js?v=5';
+import {createInbox} from './inbox.js?v=6';
 import {initials, profileHandle} from './profile-labels.js?v=1';
 import {createConnections, createSocialProfile} from './profile-connections.js?v=1';
 import {createNotifications} from './notifications.js?v=2';
@@ -283,7 +283,7 @@ async function memberView() {
     const author = profileHandle(params.get('author'));
     if (author) feed.searchParams.set('author',author);
     const scope = params.get('scope');
-    if (['mine','following'].includes(scope)) feed.searchParams.set('scope',scope);
+    if (['mine','following','picks'].includes(scope)) feed.searchParams.set('scope',scope);
     location.replace(feed);
     return;
   }

@@ -8,7 +8,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
-import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -22,6 +21,7 @@ import java.util.Calendar;
 public class MainActivity extends Activity {
     private static final String HOST = "horroraesthetic.github.io";
     private WebView web;
+    private MediaChrome media;
     private NightBridge nightBridge;
     private SocialBridge socialBridge;
     private final Handler foreground = new Handler(Looper.getMainLooper());
@@ -70,14 +70,15 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(true);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
-        s.setUserAgentString(s.getUserAgentString() + " HorrorAestheticApp/1");
+        s.setUserAgentString(s.getUserAgentString() + " HorrorAestheticApp/2");
 
         nightBridge = new NightBridge(this, web);
         socialBridge = new SocialBridge(this, web);
         if (SocialNotifications.state(this).has("token")) SocialNotifications.schedule(this);
         YokaiWidget.refresh(this);
 
-        web.setWebChromeClient(new WebChromeClient());
+        media = new MediaChrome(this, web);
+        web.setWebChromeClient(media);
         web.setWebViewClient(new WebViewClient() {
             private void dismissStartup() {
                 if (startup != null && startup.getParent() == content) {
@@ -135,7 +136,20 @@ public class MainActivity extends Activity {
         if (request == NightBridge.NOTIFICATION_PERMISSION && nightBridge != null) {
             nightBridge.notificationPermissionResult();
         }
+        if (request == MediaChrome.RECORD && media != null) media.permissionResult();
         if (request == SocialBridge.REQUEST_PERMISSION && socialBridge != null) socialBridge.permissionResult();
+    }
+
+    @Override
+    protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request == MediaChrome.IMAGE && media != null)
+            media.finishPick(result == RESULT_OK && data != null ? data.getData() : null);
+    }
+
+    @Override protected void onDestroy() {
+        if (media != null) media.close();
+        super.onDestroy();
     }
 
     @Override
