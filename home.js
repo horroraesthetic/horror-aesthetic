@@ -1672,7 +1672,12 @@ function saveMy(){
     if(priorMy[id]!==MY[id])changes[id]=MY[id]||"";
   }
   priorMy={...MY};
-  if(Object.keys(changes).length)diary.ready().then(()=>diary.setStatuses(changes));
+  const changed=Object.keys(changes);
+  if(!changed.length)return;
+  // Review slugs are already diary keys. Persist a quick tap before navigation
+  // can cancel the full catalogue request used to resolve other film IDs.
+  if(changed.every(id=>catalogueReviews?.has(id)))diary.setStatuses(changes);
+  else diary.ready().then(()=>diary.setStatuses(changes));
 }
 if(diary){
   document.addEventListener("ha-diary",function(){
@@ -5155,7 +5160,7 @@ try {
   o+='<path class="jx-crow" d="M0 0q2.2-2.4 4.4 0 2.2-2.4 4.4 0-2.2.8-4.4.6-2.2.2-4.4-.6Z" fill="#050103"/>';
   o+='<ellipse cx="90" cy="150" rx="90" ry="7" fill="#ffb4ba" opacity=".08" class="jx-fg"/><ellipse cx="280" cy="156" rx="86" ry="7" fill="#ffb4ba" opacity=".08" class="jx-fg2"/></svg>';
   var f=document.createElement("div");f.className="jx-foot";f.setAttribute("aria-hidden","true");f.innerHTML=o;ft.parentNode.insertBefore(f,ft)}
- if(!red)document.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"&&e.button)return;var N=7,k;for(k=0;k<N;k++){var p=document.createElement("i");p.className="jx-p";p.style.left=e.clientX+"px";p.style.top=e.clientY+"px";p.style.setProperty("--a",(k*360/N+R()*30-15).toFixed(0)+"deg");p.style.setProperty("--d",(26+R()*26).toFixed(0)+"px");document.body.appendChild(p);(function(q){setTimeout(function(){q.remove()},900)})(p)}},{passive:true});
+ if(!red)document.addEventListener("pointerdown",function(e){if(document.documentElement.dataset.tone==="newyear"||(e.pointerType==="mouse"&&e.button))return;var N=7,k;for(k=0;k<N;k++){var p=document.createElement("i");p.className="jx-p";p.style.left=e.clientX+"px";p.style.top=e.clientY+"px";p.style.setProperty("--a",(k*360/N+R()*30-15).toFixed(0)+"deg");p.style.setProperty("--d",(26+R()*26).toFixed(0)+"px");document.body.appendChild(p);(function(q){setTimeout(function(){q.remove()},900)})(p)}},{passive:true});
 })();
 /* ===== v147 ENCYCLOPEDIA OF J-HORROR ===== */
 (function(){
