@@ -160,6 +160,7 @@ def append_candidates(world, catalogue, candidates, movies, credits, today):
     imdb_ids = {record['imdb'] for record in previous_imports.values()}
     excluded = world.get('excludedImports', {})
     imdb_ids.update(excluded.values())
+    imdb_ids.update(imdb for imdb, _ in world.get('arrivals', {}).get('films', {}).values() if imdb)
     letterboxd_ids = set(world.get('letterboxd', {}).values())
     accepted, deferred = [], []
 

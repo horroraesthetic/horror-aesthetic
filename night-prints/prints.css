@@ -53,3 +53,4 @@ html[lang=ru] #prints span[lang=en], html[lang=en] #prints span[lang=ru] { displ
   #prints .programmes a { flex: none }
   #prints article button { font-size: 12px; padding-inline: 3px }
 }
+#prints .issues { display: flex; flex-wrap: wrap; column-gap: 16px; justify-content: space-between }
