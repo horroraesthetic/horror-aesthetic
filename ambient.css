@@ -6,3 +6,6 @@
 @keyframes ambW{0%,100%{opacity:.25}50%{opacity:1}}
 .amb-top{justify-content:center;margin:10px 0}
 .amb-top button{min-height:44px;width:100%;justify-content:center;border-radius:8px}
+.ny-extra{display:flex;gap:8px;margin:0 0 12px}
+.ny-extra a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:8px;border-radius:10px;border:1px solid rgba(255,213,138,.45);background:rgba(10,20,36,.7);color:#f3ead9;text-decoration:none;font:700 13px/1.25 system-ui,sans-serif;text-align:center}
+.ny-extra b{font:700 20px/1 serif;color:#ffd58a}
