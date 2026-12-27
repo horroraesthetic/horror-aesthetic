@@ -1440,3 +1440,9 @@ html.ha-ff .ha-mobile-firefly{display:none!important}
  .ha-cinema-toggle,.ha-shelf-trigger,.ha-command-trigger{transition:transform .28s ease,opacity .28s ease}
  html.ha-reading-down :is(.ha-cinema-toggle,.ha-shelf-trigger,.ha-command-trigger):not(:focus-visible){transform:translateY(160%);opacity:0;pointer-events:none}
 }
+
+.ha-unfold{display:none}
+@media (max-width:760px){
+ body.ha-homeview section.ha-fold{position:relative;max-height:860px;overflow:hidden;overflow:clip;padding-bottom:72px!important}
+ body.ha-homeview section.ha-fold>.ha-unfold{display:block;position:absolute;left:0;right:0;bottom:0;z-index:30;width:100%;min-height:96px;padding:40px 12px 12px;border:0;cursor:pointer;color:#ffe2a8;font:700 14px system-ui,sans-serif;background:linear-gradient(180deg,transparent,#070a10 55%)}
+}

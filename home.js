@@ -2081,6 +2081,7 @@ function renderCards(appendFrom){
 function applySections(){
   var catalog=document.getElementById("catalog"),reviews=document.getElementById("reviews");
   var catWasHidden=catalog.hidden,reviewsWereHidden=reviews.hidden;
+  document.body.classList.toggle("ha-homeview",secFilter==="home");
   document.querySelectorAll("section[data-cat]").forEach(function(s){
     var visible=secFilter==="all"||secFilter===s.dataset.cat||(secFilter==="home"&&s.dataset.home==="1");
     if(visible===s.hidden)s.hidden=!visible;
