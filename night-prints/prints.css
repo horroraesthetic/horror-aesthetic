@@ -24,6 +24,9 @@ html[lang=ru] #prints span[lang=en], html[lang=en] #prints span[lang=ru] { displ
 #prints a { color: inherit; text-decoration: none }
 #prints button,.programmes a { background: #20151b; color: inherit; border: 1px solid #67424a; font: 600 13px/1.2 system-ui,sans-serif; border-radius: 6px; cursor: pointer; min-height: 44px }
 #prints #locale { position: absolute; right: 0; top: -13px; width: 48px }
+#prints a.issue { display: inline-flex; min-height: 44px; align-items: center; color: #f0bf88; font-weight: 600 }
+#prints a.issue:hover { text-decoration: underline }
+#prints header p { margin-bottom: 0 }
 #prints .programmes { display: flex; flex-wrap: wrap; gap: 6px }
 #prints .programmes a { display: flex; align-items: center; padding: 0 12px }
 #prints :is(button:enabled,.programmes a):hover, #prints [aria-pressed=true] { border-color: #fa9b83; color: #ffd1a6; background: #491b27 }
