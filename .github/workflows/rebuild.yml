@@ -10,6 +10,7 @@ on:
       - 'scripts/build-*.mjs'
       - 'data/viewing-guides.json'
       - 'viewing-data.js'
+      - 'reviews-more.js'
       - 'scripts/check-rebuild-diff.py'
       - 'scripts/wikidata_refresh.py'
       - 'scripts/catalogue-coverage.mjs'
@@ -23,6 +24,7 @@ on:
       - 'scripts/build-*.mjs'
       - 'data/viewing-guides.json'
       - 'viewing-data.js'
+      - 'reviews-more.js'
       - 'scripts/check-rebuild-diff.py'
       - 'scripts/test-check-rebuild-diff.py'
       - 'scripts/wikidata_refresh.py'
@@ -77,6 +79,7 @@ jobs:
           python3 scripts/build-search-index.py
           python3 scripts/build-daily.py
           node scripts/build-catalogue.mjs
+          node scripts/build-reviews-lite.mjs
           python3 scripts/build-films.py
           python3 scripts/build-collections.py
           sudo apt-get install -y -q fonts-liberation fonts-dejavu-core >/dev/null
@@ -92,6 +95,7 @@ jobs:
           python3 scripts/check-rebuild-diff.py "${guard[@]}"
           git diff --check HEAD
           node scripts/build-catalogue.mjs --check
+          node scripts/build-reviews-lite.mjs --check
           node scripts/build-daily-programme.mjs --check
           node scripts/site-audit.mjs
       - name: Summarize catalogue coverage

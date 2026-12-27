@@ -12,6 +12,7 @@ EXACT = {
     'data/search-index.json', 'data/daily.json', 'data/catalogue.json',
     'data/collections.json', 'data/films.json', 'data/posters.json',
     'data/world-horror-filters.json', 'data/daily-programme.json',
+    'reviews-lite.js', 'data/reviews-text.json',
 }
 
 def allowed(path):

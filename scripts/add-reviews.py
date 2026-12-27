@@ -3,6 +3,7 @@
 Creates reviews/<id>.html, appends the card record to reviews-more.js (HA_MORE) and lists the page in sitemap.xml.
 Everything else (search index, catalogue, OG cover, feed, archive) is rebuilt by .github/workflows/rebuild.yml.
 Usage: python3 scripts/add-reviews.py scripts/review-batches/batch1.json"""
+import subprocess
 import sys, os, re, json, html, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://horroraesthetic.github.io/horror-aesthetic/'
@@ -125,6 +126,7 @@ def main():
         n += 1
     open(mp, 'w', encoding='utf-8').write(head + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
     open(ROOT + '/sitemap.xml', 'w', encoding='utf-8').write(sm)
+    subprocess.run(['node', ROOT + '/scripts/build-reviews-lite.mjs'], check=True)
     # reviews/index.html directory (kept sorted by English title)
     ip = ROOT + '/reviews/index.html'
     ix = open(ip, encoding='utf-8').read()
