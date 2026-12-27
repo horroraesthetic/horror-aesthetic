@@ -1,0 +1,52 @@
+@font-face {
+  font-family: Playfair;
+  src: url("../app/fonts/playfair-latin.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 700 900;
+}
+@font-face {
+  font-family: Playfair;
+  src: url("../app/fonts/playfair-cyrillic.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 700 900;
+  unicode-range: U+0400-052F;
+}
+html { color-scheme: dark; background: #100d12; scroll-padding-top: 85px }
+body { margin: 0; color: #fff0de; background: radial-gradient(ellipse at 18% 0, #4a1725, transparent 70%) no-repeat 0 0/100% 580px }
+html[lang=ru] #prints span[lang=en], html[lang=en] #prints span[lang=ru] { display: none }
+#prints { max-width: 1260px; margin: auto; padding: 36px clamp(16px,4vw,55px) 110px; font: 15px/1.5 system-ui,sans-serif }
+#prints header { position: relative }
+#prints :is(h1,h2,h3) { font-family: Playfair, Georgia, serif; text-wrap: balance; line-height: 1.15; margin: 0 }
+#prints h1 { font-size: clamp(36px,7vw,86px); letter-spacing: -.035em; margin-top: 12px }
+#prints p { color: #e7ced0; max-width: 60ch; margin: 14px 0 22px }
+#prints :is(.edition,small,.year) { color: #f0bf88; font: 700 13px/1.4 monospace; letter-spacing: .08em }
+#prints .edition { font-size: clamp(10px,2.7vw,14px) }
+#prints a { color: inherit; text-decoration: none }
+#prints button,.programmes a { background: #20151b; color: inherit; border: 1px solid #67424a; font: 600 13px/1.2 system-ui,sans-serif; border-radius: 6px; cursor: pointer; min-height: 44px }
+#prints #locale { position: absolute; right: 0; top: -13px; width: 48px }
+#prints .programmes { display: flex; flex-wrap: wrap; gap: 6px }
+#prints .programmes a { display: flex; align-items: center; padding: 0 12px }
+#prints :is(button:enabled,.programmes a):hover, #prints [aria-pressed=true] { border-color: #fa9b83; color: #ffd1a6; background: #491b27 }
+#prints :focus-visible { outline: 3px solid #ffbc83; outline-offset: 3px }
+#prints section { margin-top: 24px; border-top: 1px solid #59333f; padding-top: 18px }
+#prints h2 { font-size: clamp(23px,3vw,36px); display: flex; align-items: center; gap: 12px; margin-bottom: 20px }
+#prints small { font-size: 15px; border: 1px solid #7d4a47; padding: 5px 8px; border-radius: 50% }
+#prints .shelf { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 22px 14px }
+#prints article { display: flex; flex-direction: column; gap: 12px }
+#prints article a { flex: 1 }
+#prints article img { display: block; width: 100%; height: auto; border-radius: 5px; background: #28181d; box-shadow: 0 5px 14px #0008 }
+#prints article a:hover { color: #ffb59b }
+#prints article a:hover img { outline: 1px solid #ffb59b }
+#prints .year { display: flex; justify-content: space-between; margin: 12px 0 6px; letter-spacing: 0; color: #d3bcb9 }
+#prints b { color: #ffbf78 }
+#prints h3 { font-size: clamp(17px,1.52vw,22px); overflow-wrap: anywhere }
+#prints button:disabled { color: #beadae; cursor: default }
+#prints .top { display: block; width: fit-content; margin: 10px 0 0 auto; padding: 12px 0; color: #ffb9af; font-size: 14px }
+#notice:not(:empty) { position: fixed; bottom: 96px; padding: 12px; background: #591024; z-index: 3; max-width: 80vw }
+@media (max-width: 1020px) { #prints .shelf { grid-template-columns: repeat(3,minmax(0,1fr)) } }
+@media (max-width: 610px) {
+  #prints .shelf { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 12px }
+  #prints .programmes { flex-wrap: nowrap; overflow-x: auto; padding: 5px 0 10px }
+  #prints .programmes a { flex: none }
+  #prints article button { font-size: 12px; padding-inline: 3px }
+}
