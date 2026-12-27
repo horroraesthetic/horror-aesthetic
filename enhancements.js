@@ -1228,3 +1228,27 @@ if (!document.querySelector('script[src*="site-navigation.js"]')) {
  function label(){var el=document.querySelector(".ha-shelf-trigger-label");if(!el)return;var s=(root.dataset.l||root.lang||"en").toLowerCase().indexOf("ru")===0?"МОЙ АРХИВ":"MY ARCHIVE";if(el.textContent!==s)el.textContent=s}
  new MutationObserver(label).observe(root,{attributes:true,attributeFilter:["lang","data-l"]});label();setTimeout(label,1500);
 })();
+
+/* Phones: long home sections start folded so the page is not endless. */
+(function(){
+ var LIST='#spot,#about,section[data-cat="reviews"][data-home="1"],#releases,#whatsnew,#mag-soon';
+ var KEY="ha-unfold",open={};
+ try{open=JSON.parse(sessionStorage.getItem(KEY)||"{}")}catch(e){}
+ function id(s){return s.id||s.getAttribute("data-cat")}
+ function unfold(s){if(!s.classList.contains("ha-fold"))return;s.classList.remove("ha-fold");open[id(s)]=1;try{sessionStorage.setItem(KEY,JSON.stringify(open))}catch(e){}}
+ function setup(){
+  if(!document.getElementById("homenav")&&!document.getElementById("spot"))return;
+  [].forEach.call(document.querySelectorAll(LIST),function(s){
+   if(s.dataset.fold||open[id(s)])return;s.dataset.fold="1";s.classList.add("ha-fold");
+   var b=document.createElement("button");b.type="button";b.className="ha-unfold";
+   b.innerHTML='<span class="l-ru">Развернуть раздел ↓</span><span class="l-en">Show the whole section ↓</span>';
+   b.addEventListener("click",function(){unfold(s)});s.appendChild(b);
+   s.addEventListener("focusin",function(e){if(e.target!==b&&e.target.getBoundingClientRect().bottom>s.getBoundingClientRect().bottom-90)unfold(s)});
+  });
+  target();
+ }
+ function target(){var h=location.hash.slice(1),el=h&&document.getElementById(h),s=el&&el.closest(".ha-fold");if(s){unfold(s);el.scrollIntoView()}}
+ addEventListener("hashchange",target);
+ if(document.readyState==="complete")setup();else addEventListener("load",setup);
+ setTimeout(setup,2500);
+})();
