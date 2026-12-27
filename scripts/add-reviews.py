@@ -134,13 +134,18 @@ def main():
         if 'reviews/%s.html"' % r['id'] in ix: continue
         li = '<li data-year="%d"><a href="/horror-aesthetic/reviews/%s.html"><span class="l-ru">%s</span><span class="l-en">%s</span></a> (%d)</li>\n' % (r['year'], r['id'], E(r['ru']), E(r['en']), r['year'])
         lines = ix.split('\n'); out = []; done = False
+        last_item = None
         for ln in lines:
             m = re.match(r'<li data-year="\d+"><a href="[^"]*"><span class="l-ru">.*?</span><span class="l-en">(.*?)</span>', ln)
+            if m: last_item = len(out)
             if m and not done and html.unescape(m.group(1)).lower() > r['en'].lower():
                 out.append(li.rstrip('\n')); done = True
             out.append(ln)
         if not done:
-            raise SystemExit('could not place ' + r['id'])
+            if last_item is None:
+                raise SystemExit('could not place ' + r['id'])
+            # New title sorts after the final entry (e.g. Zombieland).
+            out.insert(last_item + 1, li.rstrip('\n'))
         ix = '\n'.join(out)
     open(ip, 'w', encoding='utf-8').write(ix)
     print('added', n)
