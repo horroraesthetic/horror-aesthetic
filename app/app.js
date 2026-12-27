@@ -235,7 +235,7 @@
    '<div class="hero-actions"><a class="go primary" href="#film/'+esc(f[0])+'">'+T("Открыть фильм","Open film")+' <span class="app-arrow" aria-hidden="true"></span></a><a class="go" href="#random">'+T("Случайный","Random")+' <span aria-hidden="true">↻</span></a></div></div></section>'+
   '<h2 class="sh">'+T("Что посмотреть","What to watch")+'</h2><div class="app-route-grid">'+
     appLink('#lists','Подборки','Collections','list')+
-    appLink('../night-prints/?from=app','60 новых рецензий','60 new reviews','book')+
+    appLink('../night-prints-31/?from=app','60 новых рецензий','60 new reviews','book')+
     appLink('../similar/?mode=ai&from=app','ИИ-подбор','AI picks','film')+
     appLink('../double-feature/?programme=today&from=app','Сеанс дня','Today’s double feature','film')+
     appLink('../blind/?from=app','Слепой сеанс','Blind screening','eye')+
