@@ -4,3 +4,5 @@
 .amb-row button[aria-pressed="true"]{background:#a50f1b;color:#fff;border-color:#ff6a74}
 #amb-s .w{opacity:.35}#amb-s[aria-pressed="true"] .w{animation:ambW 1.2s ease-in-out infinite}
 @keyframes ambW{0%,100%{opacity:.25}50%{opacity:1}}
+.amb-top{justify-content:center;margin:10px 0}
+.amb-top button{min-height:44px;width:100%;justify-content:center;border-radius:8px}

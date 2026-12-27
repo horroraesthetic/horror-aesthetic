@@ -1434,3 +1434,9 @@ html.ha-ff .ha-mobile-firefly{display:none!important}
 .ha-fogglass{position:fixed;inset:0;width:100%;height:100%;z-index:98;pointer-events:none;opacity:0;transition:opacity 6s ease}
 .ha-fogglass.on{opacity:1}
 .ha-fogglass.out{transition:opacity 5s ease;opacity:0}
+
+/* Phones: floating tools slide away while reading down, return on scroll up. */
+@media (max-width:760px){
+ .ha-cinema-toggle,.ha-shelf-trigger,.ha-command-trigger{transition:transform .28s ease,opacity .28s ease}
+ html.ha-reading-down :is(.ha-cinema-toggle,.ha-shelf-trigger,.ha-command-trigger):not(:focus-visible){transform:translateY(160%);opacity:0;pointer-events:none}
+}
