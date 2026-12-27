@@ -300,3 +300,7 @@ ha-winter-scene canvas.ny-flakes {
   :root[data-tone="newyear"] .ha-route-shell .ha-route-open { padding-inline:7px; }
   :root[data-tone="newyear"] .ny-count { font-size:12px; }
 }
+/* Header tool grid gets its own row so the 18+ warning is not squeezed. */
+@media (max-width:760px) {
+  :root[data-tone="newyear"] .strip > span:first-child > #hdtools { grid-column:1/-1; }
+}

@@ -1217,3 +1217,14 @@ if (!document.querySelector('script[src*="site-navigation.js"]')) {
 
 /* comments (giscus) on review and creepypasta pages */
 (function(){try{if(!/\/(reviews|creepypasta)\/[^\/]+\.html$/.test(location.pathname)||/\/index\.html$/.test(location.pathname))return;var l=document.createElement("link");l.rel="stylesheet";l.href="/horror-aesthetic/comments.css?v=2";document.head.appendChild(l);var s=document.createElement("script");s.src="/horror-aesthetic/comments.js?v=2";s.defer=true;document.head.appendChild(s)}catch(e){}})();
+
+/* Hide the floating tools while the visitor scrolls down on a phone. */
+(function(){var last=window.scrollY,root=document.documentElement;
+ addEventListener("scroll",function(){var y=window.scrollY;if(Math.abs(y-last)<8)return;root.classList.toggle("ha-reading-down",y>last&&y>300);last=y},{passive:true});
+})();
+
+/* The archive button is created before the language is applied: keep its label in step. */
+(function(){var root=document.documentElement;
+ function label(){var el=document.querySelector(".ha-shelf-trigger-label");if(!el)return;var s=(root.dataset.l||root.lang||"en").toLowerCase().indexOf("ru")===0?"МОЙ АРХИВ":"MY ARCHIVE";if(el.textContent!==s)el.textContent=s}
+ new MutationObserver(label).observe(root,{attributes:true,attributeFilter:["lang","data-l"]});label();setTimeout(label,1500);
+})();
