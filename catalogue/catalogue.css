@@ -44,7 +44,7 @@
 }
 .wc-totals { margin: 10px 0 0; color: #f7bdc8; font: 600 14px/1.4 system-ui, sans-serif; }
 .wc-switches {
-  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px;
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px;
   margin-block: 10px 12px; scroll-margin-top: 85px;
 }
 .wc-switches button {
@@ -246,6 +246,7 @@
   .wc-controls, .wc-filters { gap:8px; }
   .wc-controls { padding:10px; }
   .wc-toggle, .wc-footer button { padding-inline:9px; font-size:13px; }
+  .wc-switches { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .wc-switches button { font-size: clamp(11px,3.15vw,14px); }
   .wc-switches strong { font-size: 20px; }
   .wc-site-tools { padding-block:6px; }

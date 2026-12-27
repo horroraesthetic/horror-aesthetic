@@ -78,6 +78,7 @@ const titleKey = title => normalize(title.replace(/\s*\(\d{4}\)\s*$/, ''));
 const keysFor = (...titles) => [...new Set(titles.filter(Boolean).map(titleKey).filter(Boolean))];
 const worldTitles = new Map();
 const allWorldTitles = new Map();
+const arrivals = new Set(Object.keys(world.arrivals?.films || {}));
 const supplements = new Set(world.letterboxdAdded || []);
 const dated = new Map();
 const undated = new Map();
@@ -95,6 +96,8 @@ for (const row of films.values()) {
   }
 }
 for (const [qid, en, ru, , , , , , original] of world.films) {
+  // Later additions must not make a legacy undated match ambiguous.
+  if (arrivals.has(qid)) continue;
   for (const key of keysFor(en, ru, original)) {
     if (!supplements.has(qid)) index(worldTitles, key, qid);
     index(allWorldTitles, key, qid);
@@ -117,7 +120,11 @@ for (const [qid, en, ru, year, director, directorRu, countries, genres, original
   const metadata = [qid, countries.map(id => [id, ...world.countries[id]]),
     genres.map(id => [id, ...world.genres[id]]), original, directorRu];
   if (world.letterboxd?.[qid]) metadata.push(world.letterboxd[qid]);
-  for (const key of keys) {
+  if (arrivals.has(qid)) {
+    metadata[5] ||= '';
+    metadata[6] = 1;
+  }
+  for (const key of arrivals.has(qid) ? [] : keys) {
     if (key.length < 9 || knownTitles.get(key).size !== 1) continue;
     for (const row of undated.get(key) || []) {
       if (!row[6] && keysFor(row[1], row[2]).every(alias => !knownTitles.has(alias) ||
@@ -180,7 +187,7 @@ for (const [id, expected, qid, year, director, countries, genres, original, dire
     throw new Error('Check release year for ' + id);
   }
   film[3] = release;
-  film[5] ||= known?.[5] || director;
+  film[5] ||= director || known?.[5];
   if (known) film[6] = known[6];
   else {
     film[6] = [qid, originLabels(countries), genres.map(code => [code, ...world.genres[code]]), original, directorRu];
@@ -188,6 +195,11 @@ for (const [id, expected, qid, year, director, countries, genres, original, dire
   }
 }
 
+for (const qid of arrivals) {
+  if (films.get('wd' + qid.slice(1))?.[6]?.[0] !== qid) {
+    throw new Error('Review new film identity ' + qid);
+  }
+}
 const rows = [...films.values()];
 if (!rows.length || rows.some(([id, en, ru, year]) => !/^[a-z0-9_-]+$/i.test(id) || !en || !ru || !Number.isInteger(year))) {
   throw new Error('Invalid film catalogue entry');

@@ -1,4 +1,4 @@
-import {letterboxdFilmURL, loadCatalogue, matchTitles, normalize} from '../film-library.js?v=4';
+import {letterboxdFilmURL, loadCatalogue, matchTitles, catalogueFilms, filmName} from '../film-library.js?v=5';
 import {mountCatalogueAI} from './ai-picks.js?v=3';
 
 const base = '/horror-aesthetic/';
@@ -25,26 +25,6 @@ function link(label, href, className) {
 export function letterboxdLink(film, language, className = 'wc-secondary') {
   const url = letterboxdFilmURL(film);
   return url ? link(language === 'ru' ? 'На Letterboxd' : 'On Letterboxd', url, className) : null;
-}
-
-// Group only after filtering so a diary mark or translated title on another
-// card can still lead to that specific record. Undated homonyms stay separate.
-function catalogueFilms(rows) {
-  const films = new Map();
-  for (const film of rows) {
-    const identity = film.source || (!film.year ? 'unknown:' + film.id :
-      normalize(filmName(film, 'en').replace(/^the /i, '')) + ':' + film.year);
-    const existing = films.get(identity);
-    if (!existing || (film.review && !existing.review) ||
-        (!film.review && !existing.review && film.id.startsWith('wd') && /^x\d+$/.test(existing.id))) {
-      films.set(identity, film);
-    }
-  }
-  return [...films.values()];
-}
-
-function filmName(film, language) {
-  return film[language].replace(/\s*\(\d{4}\)\s*$/, '');
 }
 
 function credits(film, language) {
@@ -181,10 +161,11 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
     `${format.format(uniqueCount)} ${filmLabel[plurals.select(uniqueCount)]} · ${countries.size} стран и территорий`,
     `${format.format(uniqueCount)} films · ${countries.size} countries and territories`
   );
-  let coverage = ['editorial','records'].includes(state.coverage) ? state.coverage : '';
+  let coverage = ['editorial','records','arrivals'].includes(state.coverage) ? state.coverage : '';
   for (const [mode, title, size] of [
     ['', t('Все фильмы','All films'), uniqueCount],
     ['editorial', t('С рецензией','Reviewed'), films.filter(film => film.review).length],
+    ['arrivals', t('Недавно добавлены','Recently added'), films.filter(film => film.arrival).length],
     ['records', t('Все записи','All records'), films.length]
   ]) {
     const button = node('button', '', title);
@@ -334,6 +315,7 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
       (!decade || Math.floor(film.year / 10) * 10 === Number(decade)) &&
       (!year || (year === 'unknown' ? !film.year : film.year === Number(year))) &&
       (!genre || film.genres.some(label => label[0] === genre)) &&
+      (coverage !== 'arrivals' || film.arrival) &&
       (coverage !== 'editorial' || film.review) &&
       (!source || film.letterboxd) &&
       (!activity || activityPredicates[activity](entryFor(film))));

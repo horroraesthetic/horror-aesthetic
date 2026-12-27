@@ -1,0 +1,14 @@
+# Replace the sample QIDs with a batch from arrivals.films in world-catalogue.json.
+SELECT DISTINCT ?film ?kind ?date ?en ?ru ?original ?country ?director ?directorRu ?genre ?imdb ?letterboxd WHERE {
+  VALUES ?film { wd:Q222040 wd:Q49729 }
+  VALUES ?kind { wd:Q11424 wd:Q24862 wd:Q506240 wd:Q17517379 }
+  ?film wdt:P31 ?kind; wdt:P577 ?date; wdt:P495 ?country; wdt:P57 ?person.
+  OPTIONAL { ?person rdfs:label ?director FILTER(LANG(?director)="en") }
+  OPTIONAL { ?person rdfs:label ?directorRu FILTER(LANG(?directorRu)="ru") }
+  OPTIONAL { ?film rdfs:label ?en FILTER(LANG(?en)="en") }
+  OPTIONAL { ?film rdfs:label ?ru FILTER(LANG(?ru)="ru") }
+  OPTIONAL { ?film wdt:P1476 ?original }
+  OPTIONAL { ?film wdt:P6127 ?letterboxd }
+  OPTIONAL { ?film wdt:P345 ?imdb }
+  OPTIONAL { ?film wdt:P136 ?genre }
+}

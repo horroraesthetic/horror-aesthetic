@@ -6,6 +6,11 @@
   const notice = document.getElementById('notice');
   const app = new URLSearchParams(location.search).get('from') === 'app' ||
     navigator.userAgent.includes('HorrorAestheticApp');
+  if (app) {
+    for (const link of document.querySelectorAll('#prints [data-arrivals]')) {
+      link.href = '../app/#catalogue/coverage=arrivals';
+    }
+  }
   const text = (ru, en) => root.lang === 'ru' ? ru : en;
   let saved;
   try { saved = localStorage.getItem('ha-lang'); } catch {}

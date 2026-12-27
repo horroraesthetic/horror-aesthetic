@@ -15,6 +15,41 @@ export function normalize(value) {
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 
+// Group only after filtering so a diary mark or translated title on another
+// card can still lead to that specific record. Undated homonyms stay separate.
+export function catalogueFilms(rows) {
+  const films = new Map();
+  for (const film of rows) {
+    const identity = film.source || (!film.year ? 'unknown:' + film.id :
+      normalize(filmName(film, 'en').replace(/^the /i, '')) + ':' + film.year);
+    const existing = films.get(identity);
+    if (!existing || (film.review && !existing.review) ||
+        (!film.review && !existing.review && film.id.startsWith('wd') && /^x\d+$/.test(existing.id))) {
+      films.set(identity, film);
+    }
+  }
+  return [...films.values()];
+}
+
+export function filmName(film, language) {
+  return film[language].replace(/\s*\(\d{4}\)\s*$/, '');
+}
+
+// Share the catalogue inputs and grouping rules with the editorial report.
+export function catalogueRecords(rows, updates) {
+  const films = new Map(rows.map(([id, en, ru, year, review, director, metadata = []]) => [
+    id, {id, en, ru, year, review, director, aliases: filmAliases(id),
+      source: metadata[0], countries: metadata[1] || [], genres: metadata[2] || [],
+      original: metadata[3] || '', directorRu: metadata[4] || '',
+      letterboxd: metadata[5] || '', arrival: metadata[6] === 1},
+  ]));
+  for (const {id, ru, en, y} of updates.films || []) {
+    if (!id || !en || !y || films.has(id)) continue;
+    films.set(id, {id, ru: ru || en, en, year: Number(y), aliases: [], countries: [], genres: []});
+  }
+  return [...films.values()];
+}
+
 let catalogue;
 export function loadCatalogue() {
   if (!catalogue) {
@@ -28,19 +63,7 @@ export function loadCatalogue() {
       } finally { clearTimeout(timer); }
     };
     catalogue = Promise.all([read('catalogue.json'), read('updates.json').catch(() => ({}))])
-      .then(([rows, updates]) => {
-        const films = new Map(rows.map(([id, en, ru, year, review, director, metadata = []]) => [
-          id, {id, en, ru, year, review, director, aliases: filmAliases(id),
-            source: metadata[0], countries: metadata[1] || [], genres: metadata[2] || [],
-            original: metadata[3] || '', directorRu: metadata[4] || '',
-            letterboxd: metadata[5] || ''},
-        ]));
-        for (const {id, ru, en, y} of updates.films || []) {
-          if (!id || !en || !y || films.has(id)) continue;
-          films.set(id, {id, ru: ru || en, en, year: Number(y), aliases: [], countries: [], genres: []});
-        }
-        return [...films.values()];
-      })
+      .then(([rows, updates]) => catalogueRecords(rows, updates))
       .catch(error => { catalogue = null; throw error; });
   }
   return catalogue;

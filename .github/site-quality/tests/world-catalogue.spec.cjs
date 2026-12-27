@@ -231,3 +231,22 @@ test('recovered dates and undated records stay searchable without a year zero', 
   await expect(year).toHaveValue('');
   await expect(first.locator('.wc-credits')).toContainText(/199\d/);
 });
+
+for (const app of [false, true]) {
+  test(`new arrivals can be searched and opened from Night Prints in the ${app ? 'app' : 'site'}`, async ({page}) => {
+    await page.goto('./night-prints-32/' + (app ? '?from=app' : ''));
+    await page.locator('header [data-arrivals]').click();
+    await expect(page.locator('[data-coverage=arrivals]')).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('searchbox').fill('2LDK');
+    const card = page.locator('.wc-results .wc-film');
+    await expect(card).toHaveCount(1);
+    await expect(card).toContainText('Юкихико Цуцуми');
+    await card.click();
+    await expect(page.getByRole('heading', {name:'2LDK', exact:true})).toBeVisible();
+    await (app ? page.getByRole("link", {name: "В мировой каталог"}) : page.locator(".wc-back")).click();
+    await expect(page.getByRole('searchbox')).toHaveValue('2LDK');
+    await expect(page.locator('[data-coverage=arrivals]')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('[data-coverage=editorial]').click();
+    await expect(card).toHaveCount(0);
+  });
+}

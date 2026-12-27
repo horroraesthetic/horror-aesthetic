@@ -1,4 +1,5 @@
 import {readFileSync} from 'node:fs';
+import {catalogueRecords, catalogueFilms} from '../film-library.js';
 
 const load = name => JSON.parse(readFileSync(new URL('../data/' + name + '.json', import.meta.url), 'utf8'));
 const catalogue = load('catalogue');
@@ -6,13 +7,18 @@ const posters = load('posters');
 const guides = load('viewing-guides');
 const imports = load('world-catalogue').weeklyImports || {};
 const reviews = new Set(catalogue.map(row => row[4]).filter(Boolean));
-const withoutReview = catalogue.filter(row => !row[4]);
+const records = catalogueRecords(catalogue, load('updates'));
+const films = catalogueFilms(records);
+const withoutReview = films.filter(film => !film.review);
 const withoutPoster = [...reviews].filter(id => !posters[id]);
 const withGuide = [...reviews].filter(id => Object.hasOwn(guides, id));
 
 console.log('## Catalogue coverage\n');
-console.log('- Catalogue entries: ' + catalogue.length);
-console.log('- Entries without an editorial review: ' + withoutReview.length);
+console.log('- All films: ' + films.length);
+console.log('- Reviewed films: ' + (films.length - withoutReview.length));
+console.log('- Latest catalogue batch: ' + films.filter(film => film.arrival).length);
+console.log('- All records including aliases: ' + records.length);
+console.log('- Films without an editorial review: ' + withoutReview.length);
 console.log('- Reviews without a poster: ' + withoutPoster.length);
 console.log('- Reviewed films with a verified viewing guide: ' + withGuide.length);
 if (withoutPoster.length) {
@@ -22,8 +28,7 @@ if (withoutPoster.length) {
   }
 }
 
-const pendingImports = catalogue.flatMap(([id, title, , year, review, , metadata]) => {
-  const source = metadata?.[0];
+const pendingImports = films.flatMap(({id, en: title, year, review, source}) => {
   if (!Object.hasOwn(imports, source)) return [];
   const needs = [];
   if (!review) needs.push('review');
