@@ -250,3 +250,24 @@ for (const app of [false, true]) {
     await expect(card).toHaveCount(0);
   });
 }
+
+for (const app of [false, true]) {
+  test('world releases by format and batch in ' + (app ? 'app' : 'site'), async ({ page, isMobile }) => {
+    if (isMobile) await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto(app ? './app/#catalogue/batch=2&format=short' : './catalogue/?batch=2&format=short');
+    const format = page.locator('select[name=format]');
+    const search = page.getByRole('searchbox');
+    const result = page.locator('.wc-results .wc-film');
+    await expect(format).toHaveValue('short');
+    await expect(page.locator('select[name=batch]')).toHaveValue('2');
+    await search.fill('Photographing a Ghost');
+    await expect(result).toHaveCount(1);
+    await expect(result).toContainText('1898');
+    await search.clear();
+    await format.selectOption('tv');
+    await search.fill('Annihilator 1986');
+    await expect(result).toHaveCount(1);
+    await expect(result).toContainText('Телефильм');
+    if (isMobile) expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  });
+}
