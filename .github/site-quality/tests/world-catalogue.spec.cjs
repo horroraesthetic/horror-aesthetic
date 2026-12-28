@@ -271,3 +271,31 @@ for (const app of [false, true]) {
     if (isMobile) expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   });
 }
+
+for (const app of [false, true]) {
+  test('Screamfest filters, source credits and diary in ' + (app ? 'app' : 'site'), async ({ page, isMobile }) => {
+    if (isMobile) await page.setViewportSize({ width: 320, height: 800 });
+    const query = 'batch=4&festival=screamfest&format=short';
+    await page.goto(app ? './app/#catalogue/' + query : './catalogue/?' + query);
+    await expect(page.locator('select[name=festival]')).toHaveValue('screamfest');
+    await expect(page.locator('select[name=batch]')).toHaveValue('4');
+    const search = page.getByRole('searchbox');
+    await search.fill('Black Gulch');
+    const card = page.locator('.wc-results .wc-film');
+    await expect(card).toHaveCount(1);
+    await expect(card).toContainText('Screamfest');
+    await expect(card).toContainText('Michael Strode');
+    await card.click();
+    await expect(page).toHaveURL(/sf-tt0383218/);
+    const credit = page.locator('.wc-facets a[href*="screamfestla.com"]');
+    await expect(credit).toHaveAttribute('href', 'https://screamfestla.com/2003/film/black-gulch');
+    const save = page.getByRole('button', { name: app ? 'Хочу' : 'Хочу посмотреть', exact: true });
+    await save.click();
+    await page.reload();
+    await expect(save).toHaveAttribute('aria-pressed', 'true');
+    if (isMobile) expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await page.locator('.wc-facets').getByRole('link', {name:'Screamfest', exact:true}).click();
+    await expect(page.locator('select[name=festival]')).toHaveValue('screamfest');
+    await expect(page.locator('select[name=batch]')).toHaveValue('');
+  });
+}

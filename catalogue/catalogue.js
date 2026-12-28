@@ -1,9 +1,9 @@
-import {letterboxdFilmURL, loadCatalogue, matchTitles, catalogueFilms, filmName} from '../film-library.js?v=6';
+import {letterboxdFilmURL, loadCatalogue, matchTitles, catalogueFilms, filmName} from '../film-library.js?v=7';
 import {mountCatalogueAI} from './ai-picks.js?v=3';
 
 const base = '/horror-aesthetic/';
 const pageSize = 30;
-const filterKeys = ['q', 'country', 'decade', 'year', 'genre', 'format', 'batch', 'coverage', 'source', 'diary', 'sort'];
+const filterKeys = ['q', 'country', 'decade', 'year', 'genre', 'format', 'batch', 'festival', 'coverage', 'source', 'diary', 'sort'];
 
 export function catalogueFilters(params) {
   return Object.fromEntries(filterKeys.map(key => [key, params.get(key) || '']));
@@ -42,6 +42,7 @@ export function catalogueFacets(film, language, hrefFor = params => base + 'cata
   const ru = language === 'ru';
   const title = ru ? 'Открыть в каталоге' : 'Explore the catalogue';
   const items = [];
+  if (film.screening) items.push(['festival', 'screamfest', 'Screamfest']);
   if (film.format) items.push(['format', film.format, formatName(film.format, language)]);
   if (film.year) items.push(['year', String(film.year), String(film.year)]);
   for (const [id, en, localized] of film.countries) items.push(['country', id, ru ? localized : en]);
@@ -55,6 +56,10 @@ export function catalogueFacets(film, language, hrefFor = params => base + 'cata
   const links = node('div', 'wc-facet-links');
   for (const [key, value, label] of items) {
     links.append(link(label, hrefFor(new URLSearchParams({[key]: value})), 'wc-chip'));
+  }
+  if (film.screening) {
+    const label = ru ? 'Страница фильма на Screamfest ↗' : 'Film at Screamfest ↗';
+    links.append(link(label, 'https://screamfestla.com' + film.screening, 'wc-source'));
   }
   section.append(links);
   return section;
@@ -212,7 +217,9 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
   select('genre', t('Поджанр', 'Subgenre'), [['', t('Все поджанры', 'All subgenres')], ...sortLabels(genres)]);
   select('format', t('Формат', 'Format'), [['', t('Все форматы', 'All formats')],
     ['short', t('Короткометражки', 'Short films')], ['tv', t('Телефильмы', 'TV films')]]);
+  select('festival', t('Фестиваль', 'Festival'), [['', t('Все фильмы', 'All films')], ['screamfest', 'Screamfest']]);
   select('batch', t('Поступления', 'Added'), [['', t('За всё время', 'Any time')],
+    ['4', t('Фестивали и архив', 'Festivals and archives')],
     ['3', t('Автопополнение', 'Automatic imports')], ['2', t('28 декабря 2026', '28 December 2026')], ['1', t('27 декабря 2026', '27 December 2026')]]);
   select('source', t('Кинобаза', 'Film database'), [['', t('Все карточки', 'All films')],
     ['letterboxd', t('Есть на Letterboxd', 'Listed on Letterboxd')]]);
@@ -289,6 +296,7 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
       if (alternate && alternate !== title) copy.append(node('span', 'wc-alt', alternate));
       copy.append(node('span', 'wc-credits', credits(film, language)));
       const tags = film.genres.map(label => label[language === 'ru' ? 2 : 1]);
+      if (film.screening) tags.unshift('Screamfest');
       if (film.format) tags.unshift(formatName(film.format, language));
       if (tags.length) copy.append(node('span', 'wc-tags', tags.join(' · ')));
       if (film.review) copy.append(node('span', 'wc-reviewed', t('Рецензия редакции', 'Editorial review')));
@@ -331,6 +339,7 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
       (coverage !== 'arrivals' || film.arrival) &&
       (coverage !== 'editorial' || film.review) &&
       (!criteria.format || film.format === criteria.format) &&
+      (!criteria.festival || film.screening) &&
       (!criteria.batch || String(film.batch) === criteria.batch) &&
       (!source || film.letterboxd) &&
       (!activity || activityPredicates[activity](entryFor(film))));
