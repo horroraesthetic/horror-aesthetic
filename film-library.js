@@ -41,7 +41,8 @@ export function catalogueRecords(rows, updates) {
     id, {id, en, ru, year, review, director, aliases: filmAliases(id),
       source: metadata[0], countries: metadata[1] || [], genres: metadata[2] || [],
       original: metadata[3] || '', directorRu: metadata[4] || '',
-      letterboxd: metadata[5] || '', arrival: metadata[6] === 1},
+      letterboxd: metadata[5] || '', arrival: Boolean(metadata[6]),
+      batch: metadata[6] || 0, format: metadata[7] || '', omdb: metadata[8] || ''},
   ]));
   for (const {id, ru, en, y} of updates.films || []) {
     if (!id || !en || !y || films.has(id)) continue;
@@ -70,7 +71,7 @@ export function loadCatalogue() {
 }
 
 export function catalogueLink(id) {
-  if (/^(?:wd\d+$|winter-)/.test(id)) return base + 'catalogue/?film=' + encodeURIComponent(id);
+  if (/^(?:wd\d+$|omdb-\d+$|winter-)/.test(id)) return base + 'catalogue/?film=' + encodeURIComponent(id);
   return base + '?film=' + encodeURIComponent(id) + '#catalog';
 }
 

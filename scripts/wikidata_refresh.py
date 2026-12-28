@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Discover recent horror films and append verified Wikidata records."""
+"""Discover recent and older horror films and append verified Wikidata records."""
 import argparse
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
@@ -19,6 +19,9 @@ ROOT = Path(__file__).resolve().parents[1]
 WORLD_PATH = 'data/world-catalogue.json'
 MAX_ADDITIONS = 25
 MAX_RESULTS = 1600
+ARCHIVE_RESULTS = 30000
+ARCHIVE_WINDOW = 100
+FILM_TYPES = {'Q11424', 'Q24862', 'Q17517379', 'Q506240'}
 LOOKBACK = timedelta(days=730)
 QID = re.compile(r'Q[1-9][0-9]*')
 IMDB = re.compile(r'tt[0-9]{7,12}')
@@ -63,9 +66,27 @@ SELECT DISTINCT ?film ?genre ?date WHERE {{
     return response['results']['bindings']
 
 
-def candidates_from(rows, known):
+def archive_candidates(world, known, today):
+    # A film released decades ago can receive a new Wikidata record today.
+    # Rotate through missing identities without requesting every entity weekly.
+    genres = ' '.join('wd:' + key for key in ['Q200092', *world['genres']] if QID.fullmatch(key))
+    query = f"""SELECT DISTINCT ?film ?genre WHERE {{
+ VALUES ?kind {{wd:Q11424 wd:Q24862 wd:Q17517379 wd:Q506240}}
+ VALUES ?genre {{{genres}}}
+ ?film wdt:P136 ?genre; wdt:P31 ?kind; wdt:P495 [].
+}} LIMIT {ARCHIVE_RESULTS + 1}"""
+    response = request_json('https://query.wikidata.org/sparql', query=query, format='json')
+    missing = candidates_from(response['results']['bindings'], known, ARCHIVE_RESULTS)
+    ids = sorted(missing)
+    if not ids:
+        return {}
+    start = (today.toordinal() // 7 * ARCHIVE_WINDOW) % len(ids)
+    return {qid: missing[qid] for qid in (ids[start:] + ids[:start])[:ARCHIVE_WINDOW]}
+
+
+def candidates_from(rows, known, maximum=MAX_RESULTS):
     candidates = defaultdict(set)
-    if not rows or len(rows) > MAX_RESULTS:
+    if not rows or len(rows) > maximum:
         raise ValueError(f'Unexpected Wikidata result size: {len(rows)}')
     for row in rows:
         qid = row['film']['value'].rsplit('/', 1)[-1]
@@ -133,22 +154,23 @@ def film_names(entity):
     return en, ru, original if original not in {en, ru} else '', labels | original_titles | aliases
 
 
-def release_date(entity, today):
+def release_date(entity, today, *, historical=False):
     dates = claims(entity, 'P577')
     exact = [date.fromisoformat(value['time'][1:11]) for value in dates
              if value['precision'] >= 11 and re.fullmatch(r'\+\d{4}-\d{2}-\d{2}T.*', value['time'])]
     if not exact:
         raise ValueError('missing an exact release date')
     first = min(exact)
-    if not today - LOOKBACK <= first <= today or any(
+    start = date(1888, 1, 1) if historical else today - LOOKBACK
+    if not start <= first <= today or any(
         re.match(r'^\+\d{4}-', value['time']) and int(value['time'][1:5]) < first.year
         for value in dates
     ):
-        raise ValueError('older release or upcoming film')
+        raise ValueError('inconsistent or out-of-range release date')
     return first
 
 
-def append_candidates(world, catalogue, candidates, movies, credits, today):
+def append_candidates(world, catalogue, candidates, movies, credits, today, *, archive=(), expansion=()):
     known_names = set()
     for _, en, ru, year, _, _, _, _, original in world['films']:
         known_names.update((year, name_key(title)) for title in (en, ru, original) if title)
@@ -162,16 +184,19 @@ def append_candidates(world, catalogue, candidates, movies, credits, today):
     imdb_ids.update(excluded.values())
     imdb_ids.update(imdb for imdb, _ in world.get('arrivals', {}).get('films', {}).values() if imdb)
     letterboxd_ids = set(world.get('letterboxd', {}).values())
+    imdb_ids.update(row[10] for row in expansion)
+    letterboxd_ids.update(row[9] for row in expansion if row[9])
     accepted, deferred = [], []
 
     for qid, matched_genres in candidates.items():
         try:
             entity = movies.get(qid, {})
             genres = matched_genres & ids_for(entity, 'P136')
-            if 'Q11424' not in ids_for(entity, 'P31') or not genres:
+            types = ids_for(entity, 'P31')
+            if not (types & FILM_TYPES) or 'Q21191270' in types or not genres:
                 raise ValueError('film type or genre needs confirmation')
             en, ru, original, aliases = film_names(entity)
-            released = release_date(entity, today)
+            released = release_date(entity, today, historical=qid in archive)
             names = {name_key(title) for title in {en, ru, original, *aliases}} - {''}
             identifiers = set(claims(entity, 'P345'))
             if len(identifiers) != 1 or not IMDB.fullmatch(next(iter(identifiers))):
@@ -180,7 +205,7 @@ def append_candidates(world, catalogue, candidates, movies, credits, today):
             slugs = set(claims(entity, 'P6127'))
             if imdb in imdb_ids or slugs & letterboxd_ids or any(
                 (year, name) in known_names for name in names
-                for year in range(released.year - 1, released.year + 2)
+                for year in (0, released.year - 1, released.year, released.year + 1)
             ):
                 raise ValueError('possible duplicate')
 
@@ -209,7 +234,12 @@ def append_candidates(world, catalogue, candidates, movies, credits, today):
             qid, en, ru, released.year, ', '.join(director_names), ', '.join(director_ru)
             if director_ru != director_names else '', countries, sorted(genres & world['genres'].keys()), original,
         ])
-        world.setdefault('weeklyImports', {})[qid] = {'imdb': imdb, 'release': str(released)}
+        record = {'imdb': imdb, 'release': str(released)}
+        if types & {'Q24862', 'Q17517379'}:
+            record['format'] = 'short'
+        elif 'Q506240' in types:
+            record['format'] = 'tv'
+        world.setdefault('weeklyImports', {})[qid] = record
         known_names.update((released.year, name) for name in names)
         imdb_ids.add(imdb)
         letterboxd_ids.update(slugs)
@@ -252,7 +282,8 @@ def validate_append(before, after):
             raise ValueError('catalogue source contains an invalid country label')
     for qid, en, ru, year, director, director_ru, country, genres, original in additions:
         record = imports[qid]
-        if not (QID.fullmatch(qid) and en and director and country and type(year) is int
+        if not (set(record) <= {'imdb', 'release', 'format'} and record.get('format', '') in ('', 'short', 'tv')
+                and QID.fullmatch(qid) and en and director and country and type(year) is int
                 and all(part == text(part) for part in (en, ru, director, director_ru, original))
                 and set(genres) <= before['genres'].keys() and IMDB.fullmatch(record['imdb'])
                 and date.fromisoformat(record['release']).year == year):
@@ -271,12 +302,23 @@ def main():
     source = ROOT / WORLD_PATH
     world = read_json(source)
     known = {row[0] for row in world['films']} | world.get('excludedImports', {}).keys()
+    catalogue = read_json(ROOT / 'data/catalogue.json')
+    additions = read_json(ROOT / 'data/global-films.json')
+    known.update(additions['heldForReview'])
+    expansion = additions['films']
+    known.update(row[6][0] for row in catalogue if len(row) > 6 and row[6])
     candidates = candidates_from(discover(world, today), known)
+    try:
+        archive = archive_candidates(world, known | candidates.keys(), today)
+    except (ValueError, KeyError, OSError) as exc:
+        print(f'Archive discovery unavailable this week: {exc}', file=sys.stderr)
+        archive = {}
+    candidates.update(archive)
     movies = entities(candidates, 'labels|aliases|claims')
     related = set().union(*(ids_for(entity, prop) for entity in movies.values() for prop in ('P495', 'P57')))
     credits = entities(sorted(related), 'labels')
-    accepted, deferred = append_candidates(world, read_json(ROOT / 'data/catalogue.json'),
-                                           candidates, movies, credits, today)
+    accepted, deferred = append_candidates(world, catalogue, candidates, movies, credits, today,
+                                           archive=archive, expansion=expansion)
     if accepted:
         validate_append(read_json(source), world)
         if args.apply:
@@ -284,7 +326,7 @@ def main():
             pending.write_text(json.dumps(world, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
             pending.replace(source)
     print('## Weekly Wikidata refresh\n')
-    print(f'{len(candidates)} candidates · {len(accepted)} {"accepted" if args.apply else "eligible"} · {len(deferred)} held\n')
+    print(f'{len(candidates)} candidates ({len(archive)} from the archive) · {len(accepted)} {"accepted" if args.apply else "eligible"} · {len(deferred)} held\n')
     for qid, title, year in accepted:
         print(f'- [{qid}](https://www.wikidata.org/wiki/{qid}) · {html.escape(title)} ({year})')
     if deferred:

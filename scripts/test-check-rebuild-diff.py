@@ -6,8 +6,37 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import date, timedelta
+from unittest.mock import patch
+
+from wikidata_refresh import archive_candidates, release_date
 
 GUARD = pathlib.Path(__file__).with_name('check-rebuild-diff.py').resolve()
+
+
+class ArchiveTests(unittest.TestCase):
+    def test_exact_past_dates_are_accepted_only_in_the_archive(self):
+        today = date(2026, 12, 28)
+        value = {'precision': 11, 'time': '+1986-08-01T00:00:00Z'}
+        movie = {'claims': {'P577': [{'rank': 'normal', 'mainsnak': {'datavalue': {'value': value}}}]}}
+        with self.assertRaises(ValueError):
+            release_date(movie, today)
+        self.assertEqual(release_date(movie, today, historical=True), date(1986, 8, 1))
+        value['precision'] = 9
+        with self.assertRaises(ValueError):
+            release_date(movie, today, historical=True)
+        value.update(precision=11, time='+2027-01-01T00:00:00Z')
+        with self.assertRaises(ValueError):
+            release_date(movie, today, historical=True)
+
+    @patch('wikidata_refresh.request_json')
+    def test_archive_rotates_over_unknown_ids(self, request):
+        rows = [{'film': {'value': 'Q' + str(i)}, 'genre': {'value': 'Q200092'}} for i in range(1, 202)]
+        request.return_value = {'results': {'bindings': rows}}
+        today = date(2026, 12, 28)
+        first, second = [archive_candidates({'genres': {}}, {'Q1'}, today + timedelta(days=n)) for n in (0, 7)]
+        self.assertEqual(len(first), 100)
+        self.assertEqual(set(first) | set(second), {'Q' + str(i) for i in range(2, 202)})
 
 
 class GuardTests(unittest.TestCase):

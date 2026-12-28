@@ -200,6 +200,46 @@ for (const qid of arrivals) {
     throw new Error('Review new film identity ' + qid);
   }
 }
+// These additions have already been matched against the legacy cards. Keep
+// their IDs stable when new reviews are published or weekly imports run.
+const expansion = JSON.parse(read('data/global-films.json'));
+const origin = {...expansion.countries, ...world.countries};
+const imdbIds = new Set([...Object.values(world.weeklyImports || {}).map(row => row.imdb),
+  ...Object.values(world.arrivals?.films || {}).map(row => row[0]), ...Object.values(world.excludedImports || {})]);
+const slugs = new Set(Object.values(world.letterboxd || {}));
+for (const [source, en, ru, year, director, directorRu, countries, genres, original, slug, imdb, omdb] of expansion.films) {
+  const id = source.startsWith('Q') ? 'wd' + source.slice(1) : source;
+  const prior = films.get(id);
+  if (!/^Q[1-9]\d*$/.test(source) && (!omdb || source !== 'omdb-' + omdb) ||
+      omdb && !/^[1-9]\d*$/.test(omdb) || bySource.has(source) || !en ||
+      !Number.isInteger(year) || year < 1888 || year > Number(expansion.retrieved.slice(0,4)) ||
+      !countries.length || !countries.every(key => origin[key]) || !genres.every(key => world.genres[key]) ||
+      !/^tt\d{7,12}$/.test(imdb) || imdbIds.has(imdb) ||
+      slug && (slugs.has(slug) || !/^[a-z0-9][a-z0-9-]*$/.test(slug)) ||
+      prior && (prior[4] !== id || prior[6] || prior[3] !== year || normalize(prior[1]) !== normalize(en))) {
+    throw new Error('Review global film ' + source);
+  }
+  imdbIds.add(imdb);
+  if (slug) slugs.add(slug);
+  const metadata = [source, countries.map(key => [key, ...origin[key]]),
+    genres.map(key => [key, ...world.genres[key]]), original, directorRu, slug, 2];
+  if (omdb) metadata.push('', omdb);
+  films.set(id, [id, en, prior?.[2] || ru || en, year, prior?.[4] || '', prior?.[5] || director, metadata]);
+}
+for (const film of films.values()) {
+  const metadata = film[6];
+  if (!metadata?.[0]) continue;
+  if (world.weeklyImports?.[metadata[0]]) {
+    metadata[5] ||= '';
+    metadata[6] = 3;
+  }
+  const format = expansion.formats[metadata[0]] || world.weeklyImports?.[metadata[0]]?.format;
+  if (format) {
+    if (!['short','tv'].includes(format)) throw new Error('Unknown format ' + film[0]);
+    while (metadata.length < 7) metadata.push('');
+    metadata[7] = format;
+  }
+}
 const rows = [...films.values()];
 if (!rows.length || rows.some(([id, en, ru, year]) => !/^[a-z0-9_-]+$/i.test(id) || !en || !ru || !Number.isInteger(year))) {
   throw new Error('Invalid film catalogue entry');
