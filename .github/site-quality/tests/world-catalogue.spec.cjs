@@ -299,3 +299,37 @@ for (const app of [false, true]) {
     await expect(page.locator('select[name=batch]')).toHaveValue('');
   });
 }
+
+for (const app of [false, true]) {
+  test('one diary identity across international festivals in ' + (app ? 'app' : 'site'), async ({ page, isMobile }) => {
+    if (isMobile) await page.setViewportSize({width: 320, height: 800});
+    const route = app ? './app/#catalogue/' : './catalogue/?';
+    await page.goto(route + 'batch=5&festival=lovecraft&format=short');
+    const festival = page.locator('select[name=festival]');
+    await expect(festival).toHaveValue('lovecraft');
+    await page.getByRole('searchbox').fill('Dead Enders 2023');
+    const card = page.locator('.wc-results .wc-film');
+    await expect(card).toHaveCount(1);
+    for (const id of ['bifan', 'filmquest', 'all']) {
+      await festival.selectOption(id);
+      await expect(card).toHaveCount(1);
+      await expect(card).toContainText('Dead Enders');
+      await expect(card).toContainText('FilmQuest');
+    }
+    await card.click();
+    await expect(page).toHaveURL(/fest-tt26222456/);
+    const facets = page.locator('.wc-facets');
+    await expect(facets.locator('a[href*="hplfilmfestival.com"]')).toHaveAttribute('href', /\/films\/dead-enders$/);
+    await expect(facets.locator('a[href*="filmquestfest.com"]')).toHaveAttribute('href', /short-films-c-d-2023\/$/);
+    await expect(facets.locator('a[href*="bifan.kr"]')).toHaveAttribute('href', /sc_year=2023&pk_seq=6533$/);
+    const save = page.getByRole('button', {name: app ? 'Хочу' : 'Хочу посмотреть', exact: true});
+    await save.click();
+    await expect(save).toHaveAttribute('aria-pressed', 'true');
+    if (isMobile) expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await facets.getByRole('link', {name: 'BIFAN', exact: true}).click();
+    await expect(festival).toHaveValue('bifan');
+    await page.locator('select[name=diary]').selectOption('want');
+    await expect(card).toHaveCount(1);
+    await expect(card).toContainText('Dead Enders');
+  });
+}
