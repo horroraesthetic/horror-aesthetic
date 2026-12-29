@@ -52,9 +52,11 @@ export function catalogueRecords(rows, updates) {
   return [...films.values()];
 }
 
-let catalogue;
+// The diary, catalogue and related films can import different versioned
+// URLs on the same page. Share the in-flight request and parsed records.
+const catalogueKey = Symbol.for('horror-aesthetic.catalogue.records.v7');
 export function loadCatalogue() {
-  if (!catalogue) {
+  if (!globalThis[catalogueKey]) {
     const read = async file => {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), file === 'updates.json' ? 5000 : 15000);
@@ -64,11 +66,11 @@ export function loadCatalogue() {
         return await response.json();
       } finally { clearTimeout(timer); }
     };
-    catalogue = Promise.all([read('catalogue.json'), read('updates.json').catch(() => ({}))])
+    globalThis[catalogueKey] = Promise.all([read('catalogue.json'), read('updates.json').catch(() => ({}))])
       .then(([rows, updates]) => catalogueRecords(rows, updates))
-      .catch(error => { catalogue = null; throw error; });
+      .catch(error => { delete globalThis[catalogueKey]; throw error; });
   }
-  return catalogue;
+  return globalThis[catalogueKey];
 }
 
 export function catalogueLink(id) {
