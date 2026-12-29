@@ -42,7 +42,8 @@ export function catalogueRecords(rows, updates) {
       source: metadata[0], countries: metadata[1] || [], genres: metadata[2] || [],
       original: metadata[3] || '', directorRu: metadata[4] || '',
       letterboxd: metadata[5] || '', arrival: Boolean(metadata[6]),
-      batch: metadata[6] || 0, format: metadata[7] || '', omdb: metadata[8] || ''},
+      batch: metadata[6] || 0, format: metadata[7] || '', omdb: metadata[8] || '',
+      screening: metadata[9] || ''},
   ]));
   for (const {id, ru, en, y} of updates.films || []) {
     if (!id || !en || !y || films.has(id)) continue;
@@ -51,9 +52,11 @@ export function catalogueRecords(rows, updates) {
   return [...films.values()];
 }
 
-let catalogue;
+// The diary, catalogue and related films can import different versioned
+// URLs on the same page. Share the in-flight request and parsed records.
+const catalogueKey = Symbol.for('horror-aesthetic.catalogue.records.v7');
 export function loadCatalogue() {
-  if (!catalogue) {
+  if (!globalThis[catalogueKey]) {
     const read = async file => {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), file === 'updates.json' ? 5000 : 15000);
@@ -63,15 +66,15 @@ export function loadCatalogue() {
         return await response.json();
       } finally { clearTimeout(timer); }
     };
-    catalogue = Promise.all([read('catalogue.json'), read('updates.json').catch(() => ({}))])
+    globalThis[catalogueKey] = Promise.all([read('catalogue.json'), read('updates.json').catch(() => ({}))])
       .then(([rows, updates]) => catalogueRecords(rows, updates))
-      .catch(error => { catalogue = null; throw error; });
+      .catch(error => { delete globalThis[catalogueKey]; throw error; });
   }
-  return catalogue;
+  return globalThis[catalogueKey];
 }
 
 export function catalogueLink(id) {
-  if (/^(?:wd\d+$|omdb-\d+$|winter-)/.test(id)) return base + 'catalogue/?film=' + encodeURIComponent(id);
+  if (/^(?:wd\d+$|omdb-\d+$|sf-tt\d+$|winter-)/.test(id)) return base + 'catalogue/?film=' + encodeURIComponent(id);
   return base + '?film=' + encodeURIComponent(id) + '#catalog';
 }
 

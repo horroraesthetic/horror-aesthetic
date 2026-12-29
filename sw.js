@@ -1,5 +1,5 @@
 /* HORROR AESTHETIC — offline-first shell, network-first pages */
-const CACHE_VERSION = 'ha-v401';
+const CACHE_VERSION = 'ha-v402';
 const MAX_RUNTIME_ENTRIES = 180;
 const BASE = '/horror-aesthetic/';
 const OFFLINE_URL = BASE + 'offline.html';
@@ -23,9 +23,9 @@ const SHELL = [
   BASE + 'enhancements.js', BASE + 'enhancements.css',
   BASE + 'journeys.css?v=1', BASE + 'share-links.js?v=1',
   BASE + 'apk-card.css?v=2', BASE + 'apk-card.js?v=1', BASE + 'img/brand/android-launcher.webp',
-  BASE + 'app/', BASE + 'app/index.html', BASE + 'app/app.css?v=19', BASE + 'app/app.js?v=59', BASE + 'diary.js?v=14', BASE + 'diary.js?v=15',
-  BASE + 'catalogue/', BASE + 'catalogue/index.html', BASE + 'catalogue/catalogue.js?v=13', BASE + 'catalogue/ai-picks.js?v=3',
-  BASE + 'catalogue/catalogue.css?v=6', BASE + 'img/mag/tv-ghost.webp', BASE + 'film-library.js?v=4', BASE + 'film-library.js?v=6',
+  BASE + 'app/', BASE + 'app/index.html', BASE + 'app/app.css?v=19', BASE + 'app/app.js?v=60', BASE + 'diary.js?v=14', BASE + 'diary.js?v=15', BASE + 'diary.js?v=16',
+  BASE + 'catalogue/', BASE + 'catalogue/index.html', BASE + 'catalogue/catalogue.js?v=14', BASE + 'catalogue/ai-picks.js?v=3',
+  BASE + 'catalogue/catalogue.css?v=6', BASE + 'img/mag/tv-ghost.webp', BASE + 'film-library.js?v=4', BASE + 'film-library.js?v=7',
   BASE + 'related-films.js?v=1', BASE + 'related-films.css?v=1', BASE + 'diary.js?v=11', BASE + 'data/curated-collections.json',
   BASE + 'collections/', BASE + 'collections/world-horror.html', BASE + 'collections/world-horror.css?v=2',
   BASE + 'collections/world-horror-filter.js?v=1', BASE + 'data/world-horror-filters.json',

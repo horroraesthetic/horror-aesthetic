@@ -207,13 +207,15 @@ const origin = {...expansion.countries, ...world.countries};
 const imdbIds = new Set([...Object.values(world.weeklyImports || {}).map(row => row.imdb),
   ...Object.values(world.arrivals?.films || {}).map(row => row[0]), ...Object.values(world.excludedImports || {})]);
 const slugs = new Set(Object.values(world.letterboxd || {}));
-for (const [source, en, ru, year, director, directorRu, countries, genres, original, slug, imdb, omdb] of expansion.films) {
+for (const [source, en, ru, year, director, directorRu, countries, genres, original, slug, imdb, omdb, batch = 2] of expansion.films) {
   const id = source.startsWith('Q') ? 'wd' + source.slice(1) : source;
   const prior = films.get(id);
-  if (!/^Q[1-9]\d*$/.test(source) && (!omdb || source !== 'omdb-' + omdb) ||
+  const festivalOnly = source === 'sf-' + imdb && expansion.screamfest[source] && director;
+  if (![2, 4].includes(batch) || !director && !slug ||
+      !/^Q[1-9]\d*$/.test(source) && !festivalOnly && (!omdb || source !== 'omdb-' + omdb) ||
       omdb && !/^[1-9]\d*$/.test(omdb) || bySource.has(source) || !en ||
       !Number.isInteger(year) || year < 1888 || year > Number(expansion.retrieved.slice(0,4)) ||
-      !countries.length || !countries.every(key => origin[key]) || !genres.every(key => world.genres[key]) ||
+      !countries.length && !festivalOnly || !countries.every(key => origin[key]) || !genres.every(key => world.genres[key]) ||
       !/^tt\d{7,12}$/.test(imdb) || imdbIds.has(imdb) ||
       slug && (slugs.has(slug) || !/^[a-z0-9][a-z0-9-]*$/.test(slug)) ||
       prior && (prior[4] !== id || prior[6] || prior[3] !== year || normalize(prior[1]) !== normalize(en))) {
@@ -222,13 +224,25 @@ for (const [source, en, ru, year, director, directorRu, countries, genres, origi
   imdbIds.add(imdb);
   if (slug) slugs.add(slug);
   const metadata = [source, countries.map(key => [key, ...origin[key]]),
-    genres.map(key => [key, ...world.genres[key]]), original, directorRu, slug, 2];
+    genres.map(key => [key, ...world.genres[key]]), original, directorRu, slug, batch];
   if (omdb) metadata.push('', omdb);
   films.set(id, [id, en, prior?.[2] || ru || en, year, prior?.[4] || '', prior?.[5] || director, metadata]);
 }
+const festivalSources = new Set(Object.keys(expansion.screamfest));
+const festivalPaths = new Set(Object.values(expansion.screamfest));
+if (festivalPaths.size !== festivalSources.size) throw new Error('Duplicate Screamfest path');
 for (const film of films.values()) {
   const metadata = film[6];
   if (!metadata?.[0]) continue;
+  const screening = expansion.screamfest[metadata[0]];
+  if (screening) {
+    if (!/^\/20\d{2}\/film\/[a-zA-Z0-9_-]+$/.test(screening) || Number(screening.slice(1,5)) !== film[3]) {
+      throw new Error('Invalid Screamfest credit ' + metadata[0]);
+    }
+    festivalSources.delete(metadata[0]);
+    while (metadata.length < 9) metadata.push('');
+    metadata[9] = screening;
+  }
   if (world.weeklyImports?.[metadata[0]]) {
     metadata[5] ||= '';
     metadata[6] = 3;
@@ -240,6 +254,7 @@ for (const film of films.values()) {
     metadata[7] = format;
   }
 }
+if (festivalSources.size) throw new Error('Unknown Screamfest film ' + [...festivalSources][0]);
 const rows = [...films.values()];
 if (!rows.length || rows.some(([id, en, ru, year]) => !/^[a-z0-9_-]+$/i.test(id) || !en || !ru || !Number.isInteger(year))) {
   throw new Error('Invalid film catalogue entry');
