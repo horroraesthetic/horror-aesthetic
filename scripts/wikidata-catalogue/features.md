@@ -1,0 +1,11 @@
+# Feature film selection
+
+Batch 6 adds 529 films from 1919–2025. It includes the 228 films on the initial shortlist. These are additions to the catalogue, including older films and genre crossovers. The weekly import remains independent.
+
+* [Open Media Database contributors](https://www.omdb.org/en/us/content/Help:DataDownload) provide 298 records under [CC BY 2.0 DE](https://creativecommons.org/licenses/by/2.0/de/). The catalogue selects display titles, extracts years, normalizes credit punctuation, combines directors and maps supported countries and genre tags. Follow each numeric record ID at https://www.omdb.org/en/us/movie/ or use the source link on the film page.
+* [Wikidata](https://www.wikidata.org/wiki/Wikidata:Data_access) provides the other 231 records under CC0. Match on the IMDb identifier and normalized title, including original titles and multilingual labels. Match the year to a release date or, where absent, a unique year from the item descriptions confirmed by the title index. The latter IDs appear in the descriptionYears list. Use confirmed director credits or keep the field blank. For missing country data, require a director. Do not assign production countries from language, location or festival.
+* Cross-check years, alternate names, movie type, horror classification, running time and available director credits against the IMDb title and credit indexes. Exclude prior IDs, nearby title collisions and undated conflicts. The film index can include genre hybrids. No artwork, reviews or ratings are imported.
+
+The format filter uses the existing metadata field at index 7. A feature here means a confirmed movie with a running time of at least 60 minutes. Earlier cards are marked only on matching ID, normalized title and release year. Keep television films and shorts separate. Unknown formats remain available in the unfiltered catalogue. Multiple local IDs for a single source can share its tag. Use the grouped counts from `node scripts/catalogue-coverage.mjs`.
+
+Rebuild using `node scripts/build-catalogue.mjs` and verify using `node scripts/build-catalogue.mjs --check`. The world-catalogue Playwright suite covers the format and arrival filters, source credits and navigation from the film card on desktop and mobile layouts.

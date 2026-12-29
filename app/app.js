@@ -189,7 +189,7 @@
    "../yokai.js?v=12","../yokai-hd.js?v=12","../yokai.css?v=4",
    "../related-films.js?v=1","../related-films.css?v=1","../similar-films.js?v=3","../similar/ai-picker.js?v=3",
    "../film-finder.js?v=1","../film-library.js?v=2","../similar-films.js?v=4","../film-finder.css?v=1",
-   "../film-library.js?v=4","../film-library.js?v=8","../data/catalogue.json","../catalogue/catalogue.js?v=15","../catalogue/catalogue.css?v=6","../img/mag/tv-ghost.webp",
+   "../film-library.js?v=4","../film-library.js?v=8","../data/catalogue.json","../catalogue/catalogue.js?v=16","../catalogue/catalogue.css?v=6","../img/mag/tv-ghost.webp",
    "../catalogue/ai-picks.js?v=3","../similar/ai-picker.js?v=4","../similar/ai-picker.js?v=5",
    "../viewing-data.js?v=1","../viewing-guide.js?v=2","../viewing-guide.css?v=1","../data/viewing-guides.json","../similar-films.js?v=5",
    "../img/ha-film-database-hero.webp","../journeys.css?v=1","../share-links.js?v=1",
@@ -432,12 +432,19 @@
   if(guide&&BY[reviewId])import("../viewing-guide.js?v=2").then(function(module){
    return module.mountViewingGuide(guide,{id:reviewId,language:lang(),fromApp:true,gore:BY[reviewId][8]??GR[reviewId]});
   }).catch(function(){});
-  if(metadata&&facetHost)import("../catalogue/catalogue.js?v=15").then(function(module){
+  if(metadata&&facetHost)import("../catalogue/catalogue.js?v=16").then(function(module){
    if(!facetHost.isConnected)return;
    var facets=module.catalogueFacets(metadata,lang(),function(params){return "#catalogue/"+params});
    if(facets)facetHost.append(facets);
    var external=module.letterboxdLink(metadata,lang(),"btn");
    if(external)facetHost.append(external);
+   if(/^Q[1-9]\d*$/.test(metadata.source)){
+    var wikiCredit=document.createElement("a");
+    wikiCredit.className="wc-source";
+    wikiCredit.href="https://www.wikidata.org/wiki/"+metadata.source;
+    wikiCredit.textContent=T("Данные о фильме на Wikidata","Film metadata on Wikidata");
+    facetHost.append(wikiCredit);
+   }
    if(metadata.omdb){
     var credit=document.createElement("a");
     credit.className="wc-source";
@@ -596,7 +603,7 @@
    A.innerHTML='<div id="app-catalogue" class="world-catalogue"><p role="status">'+
     T("Загружаем каталог…","Loading the catalogue…")+'</p></div>';
    var catalogueHost=$("#app-catalogue");
-   viewLoad=import("../catalogue/catalogue.js?v=15").then(function(module){
+   viewLoad=import("../catalogue/catalogue.js?v=16").then(function(module){
     if(!catalogueHost.isConnected)return;
     if(arg&&!catalogueEntries.has(entry.id)){
      catalogueEntries.set(entry.id,module.catalogueFilters(new URLSearchParams(arg)));
