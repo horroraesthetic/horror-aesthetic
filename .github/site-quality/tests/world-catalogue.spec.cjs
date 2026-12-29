@@ -333,3 +333,34 @@ for (const app of [false, true]) {
     await expect(card).toContainText('Dead Enders');
   });
 }
+
+for (const app of [false, true]) {
+  test('feature films across batches and sources in ' + (app ? 'app' : 'site'), async ({ page, isMobile }) => {
+    if (isMobile) await page.setViewportSize({width: 320, height: 800});
+    const route = app ? './app/#catalogue/' : './catalogue/?';
+    await page.goto(route + 'batch=6&format=feature');
+    const format = page.locator('select[name=format]');
+    const search = page.getByRole('searchbox');
+    const result = page.locator('.wc-results .wc-film');
+    await expect(format).toHaveValue('feature');
+    await expect(page.locator('select[name=batch]')).toHaveValue('6');
+    await search.fill('Beezel 2024');
+    await expect(result).toHaveCount(1);
+    await expect(result).toContainText('Aaron Fradkin');
+    await expect(result).toContainText('Полный метр');
+    await format.selectOption('short');
+    await expect(result).toHaveCount(0);
+    await format.selectOption('feature');
+    await result.click();
+    await expect(page).toHaveURL(/omdb-294487/);
+    await expect(page.locator('a[href$="/movie/294487"]')).toBeVisible();
+    if (isMobile) expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await page.locator('.wc-facets').getByRole('link', {name: 'Полный метр', exact: true}).click();
+    await expect(format).toHaveValue('feature');
+    await expect(page.locator('select[name=batch]')).toHaveValue('');
+    await search.fill('The Phantom Honeymoon 1919');
+    await expect(result).toHaveCount(1);
+    await result.click();
+    await expect(page.locator('a[href$="/wiki/Q110465362"]')).toBeVisible();
+  });
+}

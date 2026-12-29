@@ -33,6 +33,7 @@ function credits(film, language) {
 }
 
 function formatName(format, language) {
+  if (format === 'feature') return language === 'ru' ? 'Полный метр' : 'Feature film';
   if (format === 'short') return language === 'ru' ? 'Короткометражка' : 'Short film';
   if (format === 'tv') return language === 'ru' ? 'Телефильм' : 'TV film';
   return '';
@@ -228,10 +229,12 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
     ...[...years].sort((a, b) => b - a).map(year => [String(year), String(year)])]);
   select('genre', t('Поджанр', 'Subgenre'), [['', t('Все поджанры', 'All subgenres')], ...sortLabels(genres)]);
   select('format', t('Формат', 'Format'), [['', t('Все форматы', 'All formats')],
+    ['feature', t('Полнометражные', 'Feature films')],
     ['short', t('Короткометражки', 'Short films')], ['tv', t('Телефильмы', 'TV films')]]);
   select('festival', t('Фестиваль', 'Festival'), [['', t('Все фильмы', 'All films')],
     ['all', t('Все фестивали', 'All festivals')], ...Object.entries(festivalNames)]);
   select('batch', t('Поступления', 'Added'), [['', t('За всё время', 'Any time')],
+    ['6', t('Новое · полный метр', 'Feature film arrivals')],
     ['5', t('Мировые фестивали', 'World festivals')],
     ['4', t('Фестивали и архив', 'Festivals and archives')],
     ['3', t('Автопополнение', 'Automatic imports')], ['2', t('28 декабря 2026', '28 December 2026')], ['1', t('27 декабря 2026', '27 December 2026')]]);

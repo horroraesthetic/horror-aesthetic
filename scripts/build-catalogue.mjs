@@ -213,11 +213,14 @@ for (const [source, en, ru, year, director, directorRu, countries, genres, origi
   const prior = films.get(id);
   const archiveEntry = source === 'fest-' + imdb && expansion.programmes[source]?.length && director;
   const festivalOnly = archiveEntry || (source === 'sf-' + imdb && expansion.screamfest[source] && director);
-  if (![2, 4, 5].includes(batch) || (batch === 5) !== Boolean(archiveEntry) || !director && !slug ||
+  // A verified feature can have a country but no known director, or vice versa.
+  const feature = batch === 6 && expansion.formats[source] === 'feature';
+  if (![2, 4, 5, 6].includes(batch) || (batch === 5) !== Boolean(archiveEntry) ||
+      (batch === 6 && !feature) || (!director && !slug && !(feature && countries.length)) ||
       !/^Q[1-9]\d*$/.test(source) && !festivalOnly && (!omdb || source !== 'omdb-' + omdb) ||
       omdb && !/^[1-9]\d*$/.test(omdb) || bySource.has(source) || !en ||
       !Number.isInteger(year) || year < 1888 || year > Number(expansion.retrieved.slice(0,4)) ||
-      !countries.length && !festivalOnly || !countries.every(key => origin[key]) || !genres.every(key => world.genres[key]) ||
+      !countries.length && !festivalOnly && !(feature && director) || !countries.every(key => origin[key]) || !genres.every(key => world.genres[key]) ||
       !/^tt\d{7,12}$/.test(imdb) || imdbIds.has(imdb) ||
       slug && (slugs.has(slug) || !/^[a-z0-9][a-z0-9-]*$/.test(slug)) ||
       prior && (prior[4] !== id || prior[6] || prior[3] !== year || normalize(prior[1]) !== normalize(en))) {
@@ -267,7 +270,7 @@ for (const film of films.values()) {
   }
   const format = expansion.formats[metadata[0]] || world.weeklyImports?.[metadata[0]]?.format;
   if (format) {
-    if (!['short','tv'].includes(format)) throw new Error('Unknown format ' + film[0]);
+    if (!['short','tv','feature'].includes(format)) throw new Error('Unknown format ' + film[0]);
     while (metadata.length < 7) metadata.push('');
     metadata[7] = format;
   }
