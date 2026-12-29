@@ -1,4 +1,4 @@
-import {letterboxdFilmURL, loadCatalogue, matchTitles, catalogueFilms, filmName} from '../film-library.js?v=7';
+import {festivalNames, programmeURL, letterboxdFilmURL, loadCatalogue, matchTitles, catalogueFilms, filmName} from '../film-library.js?v=8';
 import {mountCatalogueAI} from './ai-picks.js?v=3';
 
 const base = '/horror-aesthetic/';
@@ -38,11 +38,17 @@ function formatName(format, language) {
   return '';
 }
 
+function festivalsOf(film) {
+  const keys = (film.programmes || []).map(([id]) => id);
+  if (film.screening) keys.unshift('screamfest');
+  return keys;
+}
+
 export function catalogueFacets(film, language, hrefFor = params => base + 'catalogue/?' + params) {
   const ru = language === 'ru';
   const title = ru ? 'Открыть в каталоге' : 'Explore the catalogue';
   const items = [];
-  if (film.screening) items.push(['festival', 'screamfest', 'Screamfest']);
+  for (const key of festivalsOf(film)) items.push(['festival', key, festivalNames[key]]);
   if (film.format) items.push(['format', film.format, formatName(film.format, language)]);
   if (film.year) items.push(['year', String(film.year), String(film.year)]);
   for (const [id, en, localized] of film.countries) items.push(['country', id, ru ? localized : en]);
@@ -60,6 +66,12 @@ export function catalogueFacets(film, language, hrefFor = params => base + 'cata
   if (film.screening) {
     const label = ru ? 'Страница фильма на Screamfest ↗' : 'Film at Screamfest ↗';
     links.append(link(label, 'https://screamfestla.com' + film.screening, 'wc-source'));
+  }
+  for (const entry of film.programmes || []) {
+    const url = programmeURL(entry);
+    if (!url) continue;
+    const label = (ru ? 'Архив ' : 'Archive · ') + festivalNames[entry[0]] + ' ↗';
+    links.append(link(label, url, 'wc-source'));
   }
   section.append(links);
   return section;
@@ -217,8 +229,10 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
   select('genre', t('Поджанр', 'Subgenre'), [['', t('Все поджанры', 'All subgenres')], ...sortLabels(genres)]);
   select('format', t('Формат', 'Format'), [['', t('Все форматы', 'All formats')],
     ['short', t('Короткометражки', 'Short films')], ['tv', t('Телефильмы', 'TV films')]]);
-  select('festival', t('Фестиваль', 'Festival'), [['', t('Все фильмы', 'All films')], ['screamfest', 'Screamfest']]);
+  select('festival', t('Фестиваль', 'Festival'), [['', t('Все фильмы', 'All films')],
+    ['all', t('Все фестивали', 'All festivals')], ...Object.entries(festivalNames)]);
   select('batch', t('Поступления', 'Added'), [['', t('За всё время', 'Any time')],
+    ['5', t('Мировые фестивали', 'World festivals')],
     ['4', t('Фестивали и архив', 'Festivals and archives')],
     ['3', t('Автопополнение', 'Automatic imports')], ['2', t('28 декабря 2026', '28 December 2026')], ['1', t('27 декабря 2026', '27 December 2026')]]);
   select('source', t('Кинобаза', 'Film database'), [['', t('Все карточки', 'All films')],
@@ -296,7 +310,7 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
       if (alternate && alternate !== title) copy.append(node('span', 'wc-alt', alternate));
       copy.append(node('span', 'wc-credits', credits(film, language)));
       const tags = film.genres.map(label => label[language === 'ru' ? 2 : 1]);
-      if (film.screening) tags.unshift('Screamfest');
+      tags.unshift(...festivalsOf(film).map(key => festivalNames[key]));
       if (film.format) tags.unshift(formatName(film.format, language));
       if (tags.length) copy.append(node('span', 'wc-tags', tags.join(' · ')));
       if (film.review) copy.append(node('span', 'wc-reviewed', t('Рецензия редакции', 'Editorial review')));
@@ -339,7 +353,8 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
       (coverage !== 'arrivals' || film.arrival) &&
       (coverage !== 'editorial' || film.review) &&
       (!criteria.format || film.format === criteria.format) &&
-      (!criteria.festival || film.screening) &&
+      (!criteria.festival || (criteria.festival === 'all'
+        ? film.screening || film.programmes?.length : festivalsOf(film).includes(criteria.festival))) &&
       (!criteria.batch || String(film.batch) === criteria.batch) &&
       (!source || film.letterboxd) &&
       (!activity || activityPredicates[activity](entryFor(film))));

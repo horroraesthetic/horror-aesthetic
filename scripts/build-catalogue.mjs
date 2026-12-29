@@ -1,6 +1,7 @@
 /* Export the homepage film registry and match it to the published review archive. */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import { programmeURL } from '../film-library.js';
 
 const read = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8');
 const home = read('home.js');
@@ -210,8 +211,9 @@ const slugs = new Set(Object.values(world.letterboxd || {}));
 for (const [source, en, ru, year, director, directorRu, countries, genres, original, slug, imdb, omdb, batch = 2] of expansion.films) {
   const id = source.startsWith('Q') ? 'wd' + source.slice(1) : source;
   const prior = films.get(id);
-  const festivalOnly = source === 'sf-' + imdb && expansion.screamfest[source] && director;
-  if (![2, 4].includes(batch) || !director && !slug ||
+  const archiveEntry = source === 'fest-' + imdb && expansion.programmes[source]?.length && director;
+  const festivalOnly = archiveEntry || (source === 'sf-' + imdb && expansion.screamfest[source] && director);
+  if (![2, 4, 5].includes(batch) || (batch === 5) !== Boolean(archiveEntry) || !director && !slug ||
       !/^Q[1-9]\d*$/.test(source) && !festivalOnly && (!omdb || source !== 'omdb-' + omdb) ||
       omdb && !/^[1-9]\d*$/.test(omdb) || bySource.has(source) || !en ||
       !Number.isInteger(year) || year < 1888 || year > Number(expansion.retrieved.slice(0,4)) ||
@@ -228,12 +230,28 @@ for (const [source, en, ru, year, director, directorRu, countries, genres, origi
   if (omdb) metadata.push('', omdb);
   films.set(id, [id, en, prior?.[2] || ru || en, year, prior?.[4] || '', prior?.[5] || director, metadata]);
 }
+const programmeSources = new Set(Object.keys(expansion.programmes));
 const festivalSources = new Set(Object.keys(expansion.screamfest));
 const festivalPaths = new Set(Object.values(expansion.screamfest));
 if (festivalPaths.size !== festivalSources.size) throw new Error('Duplicate Screamfest path');
 for (const film of films.values()) {
   const metadata = film[6];
   if (!metadata?.[0]) continue;
+  const programmes = expansion.programmes[metadata[0]];
+  if (programmes) {
+    const festivals = new Set();
+    for (const entry of programmes) {
+      const [festival, year] = entry;
+      if (entry.length !== 3 || !programmeURL(entry) || festivals.has(festival) ||
+          year < film[3] || year > film[3] + 1 || year > Number(expansion.retrieved.slice(0,4))) {
+        throw new Error('Review festival entry ' + film[0] + ' ' + entry);
+      }
+      festivals.add(festival);
+    }
+    programmeSources.delete(metadata[0]);
+    while (metadata.length < 10) metadata.push('');
+    metadata[10] = programmes;
+  }
   const screening = expansion.screamfest[metadata[0]];
   if (screening) {
     if (!/^\/20\d{2}\/film\/[a-zA-Z0-9_-]+$/.test(screening) || Number(screening.slice(1,5)) !== film[3]) {
@@ -254,6 +272,7 @@ for (const film of films.values()) {
     metadata[7] = format;
   }
 }
+if (programmeSources.size) throw new Error('Unknown festival film ' + [...programmeSources][0]);
 if (festivalSources.size) throw new Error('Unknown Screamfest film ' + [...festivalSources][0]);
 const rows = [...films.values()];
 if (!rows.length || rows.some(([id, en, ru, year]) => !/^[a-z0-9_-]+$/i.test(id) || !en || !ru || !Number.isInteger(year))) {

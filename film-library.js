@@ -43,7 +43,8 @@ export function catalogueRecords(rows, updates) {
       original: metadata[3] || '', directorRu: metadata[4] || '',
       letterboxd: metadata[5] || '', arrival: Boolean(metadata[6]),
       batch: metadata[6] || 0, format: metadata[7] || '', omdb: metadata[8] || '',
-      screening: metadata[9] || ''},
+      screening: metadata[9] || '',
+      programmes: metadata[10] || []},
   ]));
   for (const {id, ru, en, y} of updates.films || []) {
     if (!id || !en || !y || films.has(id)) continue;
@@ -54,7 +55,7 @@ export function catalogueRecords(rows, updates) {
 
 // The diary, catalogue and related films can import different versioned
 // URLs on the same page. Share the in-flight request and parsed records.
-const catalogueKey = Symbol.for('horror-aesthetic.catalogue.records.v7');
+const catalogueKey = Symbol.for('horror-aesthetic.catalogue.records.v8');
 export function loadCatalogue() {
   if (!globalThis[catalogueKey]) {
     const read = async file => {
@@ -73,8 +74,40 @@ export function loadCatalogue() {
   return globalThis[catalogueKey];
 }
 
+// Source records store only official archive paths, never arbitrary URLs.
+export const festivalNames = {
+  screamfest: 'Screamfest', bifan: 'BIFAN', filmquest: 'FilmQuest',
+  lovecraft: 'H. P. Lovecraft', bits: 'Blood in the Snow', portland: 'Portland Horror',
+  nyc: 'NYC Horror',
+};
+
+export function programmeURL([festival, year, key]) {
+  if (typeof key !== 'string' || !Number.isInteger(year)) return '';
+  switch (festival) {
+    case 'bifan':
+      return /^\d+$/.test(key)
+        ? 'https://www.bifan.kr/eng/bifan/history_program_view.asp?sc_category1=&sc_year=' + year + '&pk_seq=' + key : '';
+    case 'filmquest':
+      if (key === 'guide-' + year && year >= 2014 && year <= 2019) {
+        return 'https://www.filmquestfest.com/' + (year === 2015 ? '' : year + '-') + 'program-guide-pdf/';
+      }
+      return /^[a-z0-9-]+$/.test(key) && key.endsWith('-' + year) ? 'https://www.filmquestfest.com/speakers/' + key + '/' : '';
+    case 'lovecraft':
+      return /^\/(?:films\/(?:[a-zA-Z0-9_-]|%[89A-F][0-9A-F])+|node\/\d+)$/.test(key)
+        ? 'https://hplfilmfestival.com' + key : '';
+    case 'portland':
+      return /^[a-z0-9-]+$/.test(key) ? 'https://portlandhorrorfilmfestival.com/film/' + key + '/' : '';
+    case 'nyc':
+      return /^[a-z0-9-]+$/.test(key) && key.includes(String(year)) ? 'https://nychorrorfest.com/' + key + '/' : '';
+    case 'bits':
+      if (key !== '') return '';
+      return 'https://bloodinthesnow.ca/' + (year === 2026 ? '' : 'BITS' + year + '.html');
+    default: return '';
+  }
+}
+
 export function catalogueLink(id) {
-  if (/^(?:wd\d+$|omdb-\d+$|sf-tt\d+$|winter-)/.test(id)) return base + 'catalogue/?film=' + encodeURIComponent(id);
+  if (/^(?:wd\d+$|omdb-\d+$|(?:sf|fest)-tt\d+$|winter-)/.test(id)) return base + 'catalogue/?film=' + encodeURIComponent(id);
   return base + '?film=' + encodeURIComponent(id) + '#catalog';
 }
 
