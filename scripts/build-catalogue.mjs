@@ -1,7 +1,7 @@
 /* Export the homepage film registry and match it to the published review archive. */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { programmeURL } from '../film-library.js';
+import { programmeURL, referenceURL } from '../film-library.js';
 
 const read = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8');
 const home = read('home.js');
@@ -207,20 +207,37 @@ const expansion = JSON.parse(read('data/global-films.json'));
 const origin = {...expansion.countries, ...world.countries};
 const imdbIds = new Set([...Object.values(world.weeklyImports || {}).map(row => row.imdb),
   ...Object.values(world.arrivals?.films || {}).map(row => row[0]), ...Object.values(world.excludedImports || {})]);
+const referenceSources = new Set(Object.keys(expansion.references));
+const usedReferences = new Set();
 const slugs = new Set(Object.values(world.letterboxd || {}));
 for (const [source, en, ru, year, director, directorRu, countries, genres, original, slug, imdb, omdb, batch = 2] of expansion.films) {
   const id = source.startsWith('Q') ? 'wd' + source.slice(1) : source;
   const prior = films.get(id);
+  const references = expansion.references[source];
+  if (batch === 7) {
+    if (source !== 'ref-' + imdb || expansion.formats[source] !== 'feature' ||
+        !Array.isArray(references) || !references.length) throw new Error('Missing feature reference ' + source);
+    const publishers = new Set();
+    for (const entry of references) {
+      const url = referenceURL(entry);
+      if (!url || publishers.has(entry[0]) || usedReferences.has(url)) {
+        throw new Error('Check film reference ' + source + ' ' + entry);
+      }
+      publishers.add(entry[0]);
+      usedReferences.add(url);
+    }
+    referenceSources.delete(source);
+  }
   const archiveEntry = source === 'fest-' + imdb && expansion.programmes[source]?.length && director;
   const festivalOnly = archiveEntry || (source === 'sf-' + imdb && expansion.screamfest[source] && director);
   // A verified feature can have a country but no known director, or vice versa.
   const feature = batch === 6 && expansion.formats[source] === 'feature';
-  if (![2, 4, 5, 6].includes(batch) || (batch === 5) !== Boolean(archiveEntry) ||
-      (batch === 6 && !feature) || (!director && !slug && !(feature && countries.length)) ||
-      !/^Q[1-9]\d*$/.test(source) && !festivalOnly && (!omdb || source !== 'omdb-' + omdb) ||
+  if (![2, 4, 5, 6, 7].includes(batch) || (batch === 5) !== Boolean(archiveEntry) ||
+      (batch === 6 && !feature) || (batch !== 7 && !director && !slug && !(feature && countries.length)) ||
+      !/^Q[1-9]\d*$/.test(source) && batch !== 7 && !festivalOnly && (!omdb || source !== 'omdb-' + omdb) ||
       omdb && !/^[1-9]\d*$/.test(omdb) || bySource.has(source) || !en ||
       !Number.isInteger(year) || year < 1888 || year > Number(expansion.retrieved.slice(0,4)) ||
-      !countries.length && !festivalOnly && !(feature && director) || !countries.every(key => origin[key]) || !genres.every(key => world.genres[key]) ||
+      !countries.length && batch !== 7 && !festivalOnly && !(feature && director) || !countries.every(key => origin[key]) || !genres.every(key => world.genres[key]) ||
       !/^tt\d{7,12}$/.test(imdb) || imdbIds.has(imdb) ||
       slug && (slugs.has(slug) || !/^[a-z0-9][a-z0-9-]*$/.test(slug)) ||
       prior && (prior[4] !== id || prior[6] || prior[3] !== year || normalize(prior[1]) !== normalize(en))) {
@@ -230,9 +247,11 @@ for (const [source, en, ru, year, director, directorRu, countries, genres, origi
   if (slug) slugs.add(slug);
   const metadata = [source, countries.map(key => [key, ...origin[key]]),
     genres.map(key => [key, ...world.genres[key]]), original, directorRu, slug, batch];
+  if (batch === 7) metadata.push('feature', '', '', [], references);
   if (omdb) metadata.push('', omdb);
   films.set(id, [id, en, prior?.[2] || ru || en, year, prior?.[4] || '', prior?.[5] || director, metadata]);
 }
+if (referenceSources.size) throw new Error('Unknown reference source ' + [...referenceSources][0]);
 const programmeSources = new Set(Object.keys(expansion.programmes));
 const festivalSources = new Set(Object.keys(expansion.screamfest));
 const festivalPaths = new Set(Object.values(expansion.screamfest));

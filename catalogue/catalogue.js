@@ -1,4 +1,4 @@
-import {festivalNames, programmeURL, letterboxdFilmURL, loadCatalogue, matchTitles, catalogueFilms, filmName} from '../film-library.js?v=8';
+import {filmReferences, referenceURL, festivalNames, programmeURL, letterboxdFilmURL, loadCatalogue, matchTitles, catalogueFilms, filmName} from '../film-library.js?v=9';
 import {mountCatalogueAI} from './ai-picks.js?v=3';
 
 const base = '/horror-aesthetic/';
@@ -73,6 +73,10 @@ export function catalogueFacets(film, language, hrefFor = params => base + 'cata
     if (!url) continue;
     const label = (ru ? 'Архив ' : 'Archive · ') + festivalNames[entry[0]] + ' ↗';
     links.append(link(label, url, 'wc-source'));
+  }
+  for (const entry of film.references || []) {
+    const url = referenceURL(entry);
+    if (url) links.append(link(filmReferences[entry[0]][0] + ' ↗', url, 'wc-source'));
   }
   section.append(links);
   return section;
@@ -234,12 +238,14 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
   select('festival', t('Фестиваль', 'Festival'), [['', t('Все фильмы', 'All films')],
     ['all', t('Все фестивали', 'All festivals')], ...Object.entries(festivalNames)]);
   select('batch', t('Поступления', 'Added'), [['', t('За всё время', 'Any time')],
-    ['6', t('Новое · полный метр', 'Feature film arrivals')],
+    ['7', t('Архивы хоррора', 'Horror archives')],
+    ['6', t('Полный метр · 29 декабря', 'Feature film arrivals')],
     ['5', t('Мировые фестивали', 'World festivals')],
     ['4', t('Фестивали и архив', 'Festivals and archives')],
     ['3', t('Автопополнение', 'Automatic imports')], ['2', t('28 декабря 2026', '28 December 2026')], ['1', t('27 декабря 2026', '27 December 2026')]]);
   select('source', t('Кинобаза', 'Film database'), [['', t('Все карточки', 'All films')],
-    ['letterboxd', t('Есть на Letterboxd', 'Listed on Letterboxd')]]);
+    ['letterboxd', t('Есть на Letterboxd', 'Listed on Letterboxd')],
+    ...Object.entries(filmReferences).map(([id, [label]]) => [id, label])]);
   select('diary', t('Мои отметки', 'My activity'), [['', t('Любые отметки', 'Any activity')],
     ['unseen', t('Не смотрел', 'Unwatched')], ['seen', t('Смотрел', 'Watched')],
     ['want', t('Хочу посмотреть', 'Watchlist')], ['liked', t('Нравится', 'Liked')],
@@ -359,7 +365,7 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
       (!criteria.festival || (criteria.festival === 'all'
         ? film.screening || film.programmes?.length : festivalsOf(film).includes(criteria.festival))) &&
       (!criteria.batch || String(film.batch) === criteria.batch) &&
-      (!source || film.letterboxd) &&
+      (!source || (source === 'letterboxd' ? film.letterboxd : film.references?.some(([id]) => id === source))) &&
       (!activity || activityPredicates[activity](entryFor(film))));
     if (q) {
       const candidateIds = new Set(candidates.map(film => film.id));

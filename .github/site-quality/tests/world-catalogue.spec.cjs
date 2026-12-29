@@ -364,3 +364,33 @@ for (const app of [false, true]) {
     await expect(page.locator('a[href$="/wiki/Q110465362"]')).toBeVisible();
   });
 }
+
+for (const app of [false, true]) {
+  test('horror archive links share a film across sources in ' + (app ? 'app' : 'site'), async ({ page, isMobile }) => {
+    if (isMobile) await page.setViewportSize({width: 320, height: 800});
+    const route = app ? './app/#catalogue/' : './catalogue/?';
+    await page.goto(route + 'batch=7&source=moviefone');
+    const source = page.locator('select[name=source]');
+    const card = page.locator('.wc-results .wc-film');
+    await expect(source).toHaveValue('moviefone');
+    await expect(page.locator('select[name=batch]')).toHaveValue('7');
+    await page.getByRole('searchbox').fill('825 Forest Road');
+    await expect(card).toHaveCount(1);
+    await expect(card).toContainText('Stephen Cognetti');
+    await source.selectOption('pan');
+    await expect(card).toHaveCount(1);
+    await source.selectOption('uncorked');
+    await expect(card).toHaveCount(0);
+    await source.selectOption('moviefone');
+    await card.click();
+    await expect(page).toHaveURL(/ref-tt15173952/);
+    const facets = page.locator('.wc-facets');
+    await expect(facets.locator('a[href^="https://www.moviefone.com/movie/825-forest-road/"]')).toBeVisible();
+    await expect(facets.locator('a[href^="https://pophorror.com/"]')).toHaveAttribute('href', /825-forest-road-2025-review/);
+    const save = page.getByRole('button', {name:app ? 'Хочу' : 'Хочу посмотреть', exact:true});
+    await save.click();
+    await page.reload();
+    await expect(save).toHaveAttribute('aria-pressed', 'true');
+    if (isMobile) expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  });
+}
