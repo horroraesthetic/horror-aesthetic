@@ -44,7 +44,7 @@ export function catalogueRecords(rows, updates) {
       letterboxd: metadata[5] || '', arrival: Boolean(metadata[6]),
       batch: metadata[6] || 0, format: metadata[7] || '', omdb: metadata[8] || '',
       screening: metadata[9] || '',
-      programmes: metadata[10] || []},
+      programmes: metadata[10] || [], references: metadata[11] || []},
   ]));
   for (const {id, ru, en, y} of updates.films || []) {
     if (!id || !en || !y || films.has(id)) continue;
@@ -55,7 +55,7 @@ export function catalogueRecords(rows, updates) {
 
 // The diary, catalogue and related films can import different versioned
 // URLs on the same page. Share the in-flight request and parsed records.
-const catalogueKey = Symbol.for('horror-aesthetic.catalogue.records.v8');
+const catalogueKey = Symbol.for('horror-aesthetic.catalogue.records.v9');
 export function loadCatalogue() {
   if (!globalThis[catalogueKey]) {
     const read = async file => {
@@ -106,8 +106,32 @@ export function programmeURL([festival, year, key]) {
   }
 }
 
+// Never accept a raw destination URL from an imported film record.
+export const filmReferences = {
+  gh1: ['Grave Noise Media', 'www.gravenoisemedia.com', /^\/(?:horror-)?(?:film|movie)-review-[a-z0-9-]+\/$/],
+  horrorp: ['Heaven of Horror', 'www.heavenofhorror.com', /^\/reviews\/[a-z0-9-]+\/$/],
+  horrornews: ['HorrorNews', 'horrornews.net', /^\/\d+\/[a-z0-9-]+\/$/],
+  mania: ['Movies & Mania', 'moviesandmania.com', /^\/\d{4}\/\d{2}\/\d{2}\/[a-z0-9-]+\/$/],
+  ml: ['MovieLens', 'movielens.org', /^\/movies\/\d+$/],
+  mm: ['MovieMeter', 'www.moviemeter.com', /^\/movies\/horror\/[a-z0-9-]+$/],
+  moviefone: ['Moviefone', 'www.moviefone.com', /^\/movie\/[a-z0-9-]+\/[a-zA-Z0-9]+\/main\/$/],
+  ofdb: ['OFDb', 'www.ofdb.de', /^\/film\/\d+,[\p{L}0-9,-]+\/$/u],
+  pan: ['PopHorror', 'pophorror.com', /^\/[a-z0-9-]+\/$/],
+  rt: ['Rotten Tomatoes', 'www.rottentomatoes.com', /^\/m\/[a-z0-9_-]+$/],
+  screambox: ['Screambox', 'www.screambox.com', /^\/watch\/(?:CEG)?\d+\/[a-zA-Z0-9-]+$/],
+  uncorked: ['Uncork’d Entertainment', 'uncorkedentertainment.com', /^\/film\/[a-z0-9-]+\/$/],
+};
+
+export function referenceURL(entry) {
+  if (!Array.isArray(entry) || entry.length !== 2) return '';
+  const [key, path] = entry;
+  if (typeof key !== 'string' || typeof path !== 'string' || !Object.hasOwn(filmReferences, key)) return '';
+  const [, host, pattern] = filmReferences[key];
+  return pattern.test(path) ? 'https://' + host + path : '';
+}
+
 export function catalogueLink(id) {
-  if (/^(?:wd\d+$|omdb-\d+$|(?:sf|fest)-tt\d+$|winter-)/.test(id)) return base + 'catalogue/?film=' + encodeURIComponent(id);
+  if (/^(?:wd\d+$|omdb-\d+$|(?:sf|fest|ref)-tt\d+$|winter-)/.test(id)) return base + 'catalogue/?film=' + encodeURIComponent(id);
   return base + '?film=' + encodeURIComponent(id) + '#catalog';
 }
 
