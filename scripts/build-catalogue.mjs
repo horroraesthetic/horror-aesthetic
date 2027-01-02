@@ -232,7 +232,9 @@ for (const [source, en, ru, year, director, directorRu, countries, genres, origi
   const festivalOnly = archiveEntry || (source === 'sf-' + imdb && expansion.screamfest[source] && director);
   // A verified feature can have a country but no known director, or vice versa.
   const feature = batch === 6 && expansion.formats[source] === 'feature';
-  if (![2, 4, 5, 6, 7].includes(batch) || (batch === 5) !== Boolean(archiveEntry) ||
+  if (batch === 8 && (!director || !countries.length || !expansion.formats[source] ||
+      expansion.heldForReview.includes(source) || world.excludedImports?.[source])) throw new Error('Review world cinema addition ' + source);
+  if (![2, 4, 5, 6, 7, 8].includes(batch) || (batch === 5) !== Boolean(archiveEntry) ||
       (batch === 6 && !feature) || (batch !== 7 && !director && !slug && !(feature && countries.length)) ||
       !/^Q[1-9]\d*$/.test(source) && batch !== 7 && !festivalOnly && (!omdb || source !== 'omdb-' + omdb) ||
       omdb && !/^[1-9]\d*$/.test(omdb) || bySource.has(source) || !en ||

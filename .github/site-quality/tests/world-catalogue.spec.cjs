@@ -394,3 +394,26 @@ for (const app of [false, true]) {
     if (isMobile) expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   });
 }
+
+for (const app of [false, true]) {
+  test('world cinema arrivals filter by format and Russian title in ' + (app ? 'app' : 'site'), async ({page, isMobile}) => {
+    if (isMobile) await page.setViewportSize({width:320, height:800});
+    await page.goto((app ? './app/#catalogue/' : './catalogue/?') + 'batch=8');
+    const count = page.locator('.wc-results-count');
+    await expect(page.locator('select[name=batch]')).toHaveValue('8');
+    await expect(count).toHaveText('Найдено фильмов: 100');
+    const format = page.locator('select[name=format]');
+    for (const [type, total] of [['feature', 51], ['tv', 12], ['short', 37]]) {
+      await format.selectOption(type);
+      await expect(count).toHaveText('Найдено фильмов: ' + total);
+    }
+    await page.getByRole('searchbox').fill('Костница');
+    const result = page.locator('.wc-results .wc-film');
+    await expect(result).toHaveCount(1);
+    await expect(result).toContainText('The Ossuary');
+    await result.click();
+    await expect(page).toHaveURL(/wd112869500/);
+    await expect(page.locator('a[href$="/wiki/Q112869500"]')).toBeVisible();
+    if (isMobile) expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  });
+}
