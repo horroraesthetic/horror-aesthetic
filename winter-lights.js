@@ -42,8 +42,11 @@ function platform(canvas, gold, ice) {
     ctx.setTransform(density,0,0,density,0,0);
     // Match background-size: cover and the focal point in new-year.css.
     art = station;
-    scale = Math.max(width / art.width, height * (phone.matches ? .64 : 1) / art.height);
-    left = (width - art.width * scale) * (phone.matches ? .88 : .7);
+    const style = getComputedStyle(canvas);
+    const fraction = Number(style.getPropertyValue('--station-height')) || (phone.matches ? .64 : 1);
+    const focus = Number(style.getPropertyValue('--station-position')) || (phone.matches ? .88 : .7);
+    scale = Math.max(width / art.width, height * fraction / art.height);
+    left = (width - art.width * scale) * focus;
     top = 0;
   }
 

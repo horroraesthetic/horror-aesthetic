@@ -55,6 +55,7 @@
       const preload = document.createElement('link');
       preload.rel = 'preload';
       preload.as = 'image';
+      preload.fetchPriority = 'high';
       preload.href = base + 'express/platform.webp';
       document.head.append(preload);
     } else ensureStyles();
@@ -74,7 +75,7 @@
     if (effects || !document.body) return;
     ensureStyles();
     try {
-      const {startWinter} = await import('./winter-lights.js?v=4');
+      const {startWinter} = await import('./winter-lights.js?v=5');
       if (active() && !effects) {
         effects = startWinter();
         effects?.setScene(scene);
