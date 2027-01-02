@@ -119,3 +119,27 @@ test.describe('offline shell', () => {
     await expect(page.locator('.ft h1')).toContainText('Обратный отсчёт');
   });
 });
+
+test('the encyclopedia waits for first use and preserves the candle game', async ({page}) => {
+  await page.goto('./', {waitUntil:'domcontentloaded'});
+  await expect(page.locator('.ga-invite')).toBeVisible();
+  await expect(page.locator('#wiki-host .wk-tabs, #wk-defs')).toHaveCount(0);
+
+  const visit = hash => page.evaluate(value => { location.hash = value; }, hash);
+  await visit('wiki');
+  await page.locator('.wk-tabs [data-w="ka"]').click();
+  const candles = page.locator('#wk-cg');
+  await candles.press('Enter');
+  await expect(page.locator('#wk-cn b')).toHaveText('99');
+  await visit('home');
+  await expect(candles).toBeHidden();
+  await page.locator('.lang button[data-l=en]').first().click();
+  await visit('wiki');
+  await expect(candles).toBeVisible();
+  await expect(page.locator('#wk-cn b')).toHaveText('99');
+  await expect(page.locator('#wk-defs')).toHaveCount(1);
+
+  await page.reload({waitUntil:'domcontentloaded'});
+  await expect(candles).toBeVisible();
+  await expect(page.locator('#wk-cn b')).toHaveText('100');
+});

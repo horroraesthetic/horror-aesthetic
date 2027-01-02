@@ -1,5 +1,5 @@
 /* HORROR AESTHETIC — offline-first shell, network-first pages */
-const CACHE_VERSION = 'ha-v405';
+const CACHE_VERSION = 'ha-v407';
 const MAX_RUNTIME_ENTRIES = 180;
 const BASE = '/horror-aesthetic/';
 const OFFLINE_URL = BASE + 'offline.html';
@@ -9,9 +9,9 @@ const SHELL = [
   BASE + 'home.css?v=210', BASE + 'enhancements.css?v=198', BASE + 'visual-refresh.css?v=3', BASE + 'enhancements.js?v=208',
   BASE + 'site-navigation.css?v=1', BASE + 'site-navigation.js?v=1', BASE + 'site-navigation.js?v=2', BASE + 'site-navigation.js?v=3', BASE + 'site-navigation.js?v=4', BASE + 'site-navigation.js?v=6',
   BASE + 'vote/', BASE + 'vote/index.html', BASE + 'vote/night.css?v=1', BASE + 'vote/night.js?v=1',
-  BASE + 'main-site-upgrade.css?v=4', BASE + 'creator-profile.css?v=1', BASE + 'verified-badge.css?v=1', BASE + 'reviews-lite.js?v=4', BASE + 'home.js?v=227',
-  BASE + 'lollipop.js?v=4', BASE + 'footer-scene.js?v=1', BASE + 'ambient.js?v=3', BASE + 'psy-banner.js?v=1', BASE + 'yokai.js?v=12', BASE + 'yokai-hd.js?v=12', BASE + 'yokai.css?v=4', BASE + 'daily.js?v=5', BASE + 'front-reel.js?v=2', BASE + 'home-picks.js?v=1', BASE + 'front-reel.css?v=5', BASE + 'diary.js?v=7', BASE + 'data/updates.json', BASE + 'data/daily.json', BASE + 'data/films.json', BASE + 'data/posters.json', BASE + 'data/gore.json', BASE + 'data/collections.json', BASE + 'listen.js?v=1', BASE + 'story-sound.js?v=1', BASE + 'daily.css?v=3', BASE + 'psy-banner.css?v=1', BASE + 'ambient.css?v=4', BASE + 'footer-scene.css?v=1', BASE + 'guide-yokai.js?v=1', BASE + 'assistant.js?v=7', BASE + 'assistant.css?v=7', BASE + 'tone-fixes.css?v=3', BASE + 'mag-gallery.css?v=1', BASE + 'lollipop.css?v=1', BASE + 'flashlight.css?v=1', BASE + 'flashlight.js?v=2', BASE + 'ha-effects.css?v=5', BASE + 'ha-effects.js?v=4', BASE + 'mobile-dock-fix.css?v=5',
-  BASE + 'new-year.js?v=6', BASE + 'new-year.css?v=5', BASE + 'winter-lights.js?v=4', BASE + 'new-year.css?v=5',
+  BASE + 'main-site-upgrade.css?v=4', BASE + 'creator-profile.css?v=1', BASE + 'verified-badge.css?v=1', BASE + 'reviews-lite.js?v=4', BASE + 'home.js?v=228',
+  BASE + 'lollipop.js?v=4', BASE + 'footer-scene.js?v=1', BASE + 'ambient.js?v=4', BASE + 'psy-banner.js?v=1', BASE + 'yokai.js?v=12', BASE + 'yokai-hd.js?v=12', BASE + 'yokai.css?v=4', BASE + 'daily.js?v=6', BASE + 'front-reel.js?v=3', BASE + 'home-picks.js?v=1', BASE + 'front-reel.css?v=6', BASE + 'diary.js?v=7', BASE + 'data/updates.json', BASE + 'data/daily.json', BASE + 'data/films.json', BASE + 'data/posters.json', BASE + 'data/gore.json', BASE + 'data/collections.json', BASE + 'listen.js?v=1', BASE + 'story-sound.js?v=1', BASE + 'daily.css?v=3', BASE + 'psy-banner.css?v=1', BASE + 'ambient.css?v=4', BASE + 'footer-scene.css?v=1', BASE + 'guide-yokai.js?v=1', BASE + 'assistant.js?v=7', BASE + 'assistant.css?v=7', BASE + 'tone-fixes.css?v=3', BASE + 'mag-gallery.css?v=1', BASE + 'lollipop.css?v=1', BASE + 'flashlight.css?v=1', BASE + 'flashlight.js?v=2', BASE + 'ha-effects.css?v=5', BASE + 'ha-effects.js?v=4', BASE + 'mobile-dock-fix.css?v=5',
+  BASE + 'new-year.js?v=7', BASE + 'new-year.css?v=5', BASE + 'winter-lights.js?v=4', BASE + 'new-year.css?v=5',
   BASE + 'site-navigation.js?v=5', BASE + 'data/posters.json',
   BASE + 'night-prints-32/', BASE + 'night-prints-31/', BASE + 'night-prints/', BASE + 'night-prints/prints.css?v=3', BASE + 'night-prints/prints.js?v=2',
   BASE + 'express/', BASE + 'express/index.html', BASE + 'express/express.css?v=1',

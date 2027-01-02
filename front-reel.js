@@ -40,6 +40,7 @@ export function mountReel(host, films, posters, day) {
   // One stable shuffle for the day. Do not fetch the full catalogue on startup.
   const pool=shuffled(films.filter(row=>posters[row[0]] && Array.isArray(row[6])),day);
   if (!pool.length) { host.classList.add('fr-unavailable'); return; }
+  const night=mountNightPick(document.querySelector('#night-pick'),pool,diary,t,posters);
   const bySlug=new Map(pool.map(row=>[row[0],row]));
   const byKey=new Map(pool.map(row=>[filmKeys.get(row[0])||row[0],row]));
   const tabs=make('div','fr-tabs');
@@ -248,6 +249,7 @@ export function mountReel(host, films, posters, day) {
     next.disabled=list.scrollWidth-list.clientWidth-list.scrollLeft<=1;
   }
   function draw(reset=true) {
+    night?.updateSave();
     const entries=diary?.all()||{};
     const left=reset ? 0 : list.scrollLeft;
     for(const [index,button] of Array.from(tabs.children).entries()) {
@@ -275,6 +277,7 @@ export function mountReel(host, films, posters, day) {
     pages();
   }
   function updateMarks() {
+    night?.updateSave();
     const entries=diary?.all();
     for(const button of list.querySelectorAll('.fr-save')) mark(button,diary.get(button.dataset.slug,entries));
   }
@@ -316,9 +319,89 @@ export function mountReel(host, films, posters, day) {
     if(e.key===sessionKey || !e.key) refresh();
     else if(e.key===diary?.storageKey('ha-diary-v1')) draw(false);
   });
-  new MutationObserver(()=>draw(false)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  new MutationObserver(()=>{night?.render();draw(false)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   if (genres.children[moods.indexOf(mood)].disabled) mood=moods[0];
   draw();
   const active=genres.querySelector('[aria-pressed=true]');
   if (active) genres.scrollLeft=active.offsetLeft-genres.offsetLeft-16;
+}
+
+// The daily feed, compact review summaries and posters are already on the homepage.
+// Rotate through distinct unwatched films without sending diary data to a server.
+function mountNightPick(host,pool,diary,t,posters) {
+  if (!host) return;
+  const titles=new Map((window.HA_MORE||[]).map(r=>[r.id,r.s]));
+  const candidates=pool.filter(([id,,,,,rating])=>{
+    const summary=titles.get(id);
+    return +rating>=4 && summary?.ru && summary.en;
+  });
+  // The reel starts at the front of the same daily shuffle.
+  const sequence=(candidates.length ? candidates : pool).slice().reverse();
+  const next=host.querySelector('.np-next');
+  const body=host.querySelector('.np-body');
+  const save=host.querySelector('.np-save');
+  const read=host.querySelector('.np-read');
+  const status=host.querySelector('[role=status]');
+  let index=-1;
+
+  function choose() {
+    const entries=diary?.all();
+    const available=sequence.filter(row=>!diary?.get(row[0],entries).w);
+    const choices=available.length ? available : sequence;
+    const current=choices.indexOf(sequence[index]);
+    index=sequence.indexOf(choices[(current+1)%choices.length]);
+    next.hidden=choices.length===1;
+    render();
+  }
+
+  function updateSave() {
+    save.hidden=!diary;
+    if (!diary) return;
+    const entry=diary.get(sequence[index][0]);
+    save.disabled=!!entry.w;
+    save.setAttribute('aria-pressed',String(!!entry.wl));
+    save.textContent=entry.w ? t('Просмотрен','Watched') :
+      entry.wl ? t('✓ В списке','✓ Saved') : t('＋ В список','＋ Watchlist');
+  }
+
+  function render() {
+    const [slug,en,ru,year,dir,score,,,,dirRu]=sequence[index];
+    const title=t(ru||en,en);
+    const copy=titles.get(slug);
+    status.textContent='';
+    const path='reviews/'+encodeURIComponent(slug)+'.html';
+    const cover=make('a','np-cover');
+    cover.href=read.href=path;
+    cover.setAttribute('aria-label',title);
+    const image=make('img');
+    image.width=200;
+    image.height=300;
+    image.alt='';
+    image.onerror=()=>{cover.textContent=title};
+    image.src='img/posters/'+encodeURIComponent(posters[slug]);
+    cover.append(image);
+    const info=make('div','np-info');
+    const meta=make('div','np-meta',year);
+    if (+score) meta.append(make('span','','★ '+score+' / 5'));
+    const heading=make('a','np-name',title);
+    heading.href=path;
+    info.append(meta,heading,make('div','np-director',t(dirRu||dir,dir)));
+    if (copy?.ru && copy.en) info.append(make('div','np-summary',t(copy.ru,copy.en)));
+    body.replaceChildren(cover,info);
+    host.querySelector('.np-actions').hidden=false;
+    updateSave();
+  }
+
+  save.onclick=()=>{
+    const slug=sequence[index][0];
+    const entry=diary.get(slug);
+    if (entry.w) return;
+    const result=diary.set(slug,{wl:entry.wl?0:1});
+    status.textContent=!result ? t('Не удалось сохранить','Could not save') :
+      result.wl ? t('Добавлено в список','Saved to watchlist') : t('Убрано из списка','Removed from watchlist');
+    updateSave();
+  };
+  next.onclick=choose;
+  choose();
+  return {render,updateSave};
 }

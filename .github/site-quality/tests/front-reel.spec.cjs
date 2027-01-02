@@ -143,3 +143,34 @@ test('community panels hide spoilers, resolve catalogue keys and clear on logout
   await expect(page.locator('.fr-post')).toHaveCount(0);
   await expect(page.locator('.fr-context')).toContainText('Войти');
 });
+
+test('night pick changes film, follows language and saves without losing diary notes', async ({page,isMobile}) => {
+  if(isMobile) await page.setViewportSize({width:320,height:780});
+  await page.goto('./',{waitUntil:'domcontentloaded'});
+  const pick=page.locator('#night-pick');
+  const review=pick.locator('.np-read');
+  const save=pick.locator('.np-save');
+  await expect(save).toBeVisible();
+  await expect(pick.locator('.np-summary')).not.toBeEmpty();
+  await expect(page.locator('#bigs')).toBeInViewport();
+  const first=await review.getAttribute('href');
+  expect(first).toMatch(/^reviews\/[a-z0-9_-]+\.html$/);
+  const slug=first.split('/')[1].slice(0,-5);
+  await page.evaluate(id=>window.HA_DIARY.set(id,{note:'Пятница'}),slug);
+  await save.click();
+  await expect(save).toHaveAttribute('aria-pressed','true');
+  await page.locator('.lang [data-l=en]').first().click();
+  await expect(save).toContainText('Saved');
+  await expect(review).toHaveAttribute('href',first);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await expect(save).toHaveAttribute('aria-pressed','true');
+  await save.click();
+  expect(await page.evaluate(id=>window.HA_DIARY.get(id),slug)).toMatchObject({note:'Пятница',wl:0});
+  await pick.locator('.np-next').click();
+  await expect(review).not.toHaveAttribute('href',first);
+  await expect.poll(()=>pick.locator('img').evaluate(i=>i.naturalWidth)).toBeGreaterThan(0);
+  await expect(pick.locator('.np-cover')).toHaveAttribute('href',await review.getAttribute('href'));
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(await page.evaluate(()=>innerWidth));
+  await review.click();
+  await expect(page.locator('h1').first()).toBeVisible();
+});
