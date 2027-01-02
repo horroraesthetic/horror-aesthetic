@@ -16,7 +16,7 @@ const withGuide = [...reviews].filter(id => Object.hasOwn(guides, id));
 console.log('## Catalogue coverage\n');
 console.log('- All films: ' + films.length);
 console.log('- Reviewed films: ' + (films.length - withoutReview.length));
-console.log('- Latest catalogue batch: ' + films.filter(film => film.batch === 7).length);
+console.log('- Latest catalogue batch: ' + films.filter(film => film.batch === 8).length);
 console.log('- Festival films: ' + films.filter(film => film.screening || film.programmes?.length).length);
 console.log('- Screamfest films: ' + films.filter(film => film.screening).length);
 console.log('- Confirmed feature films: ' + films.filter(film => film.format === 'feature').length);

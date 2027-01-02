@@ -238,6 +238,7 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
   select('festival', t('Фестиваль', 'Festival'), [['', t('Все фильмы', 'All films')],
     ['all', t('Все фестивали', 'All festivals')], ...Object.entries(festivalNames)]);
   select('batch', t('Поступления', 'Added'), [['', t('За всё время', 'Any time')],
+    ['8', t('100 фильмов из 24 стран', '100 films from 24 countries')],
     ['7', t('Архивы хоррора', 'Horror archives')],
     ['6', t('Полный метр · 29 декабря', 'Feature film arrivals')],
     ['5', t('Мировые фестивали', 'World festivals')],
@@ -280,6 +281,7 @@ export async function mountCatalogue(host, {language, state = {}, fromApp = fals
   const attribution = node('p', 'wc-attribution', t('Источник части сведений о фильмах — ', 'Some film metadata comes from '));
   attribution.append(source, ' · ', link('Open Media Database', 'https://www.omdb.org/en/us/content/Help:DataDownload', 'wc-source'),
     ' (', link('CC BY 2.0 DE', 'https://creativecommons.org/licenses/by/2.0/de/', 'wc-source'), ')');
+  if (language === 'ru') attribution.append(' В каталоге встречаются редакционные переводы названий.');
   host.append(attribution);
 
   let matches = [];
