@@ -1961,7 +1961,7 @@ function renderShelves(){
 // on return, and refresh translated content when the language changes.
 var sectionViews=new Map(Object.entries({
   stats:function(){renderKpis();renderBars();renderScatter();renderDecades();renderDuel()},
-  lists:renderLists, start:renderStarter, library:renderLibrary, dirs:renderDirectors,
+  wiki:renderEncyclopedia, lists:renderLists, start:renderStarter, library:renderLibrary, dirs:renderDirectors,
   shelves:renderShelves, art:renderGal, subs:renderSubs, news:renderNews,
   genres:renderGenres, calendar:renderCal, "play-sec":renderPlay
 }));
@@ -5164,8 +5164,9 @@ try {
  if(!red)document.addEventListener("pointerdown",function(e){if(document.documentElement.dataset.tone==="newyear"||(e.pointerType==="mouse"&&e.button))return;var N=7,k;for(k=0;k<N;k++){var p=document.createElement("i");p.className="jx-p";p.style.left=e.clientX+"px";p.style.top=e.clientY+"px";p.style.setProperty("--a",(k*360/N+R()*30-15).toFixed(0)+"deg");p.style.setProperty("--d",(26+R()*26).toFixed(0)+"px");document.body.appendChild(p);(function(q){setTimeout(function(){q.remove()},900)})(p)}},{passive:true});
 })();
 /* ===== v147 ENCYCLOPEDIA OF J-HORROR ===== */
-(function(){
- var host=document.getElementById("wiki-host");if(!host)return;
+function renderEncyclopedia(){
+ // Both languages share the same controls. Keep the selected tab and candle count.
+ var host=document.getElementById("wiki-host");if(!host||host.querySelector(".wk-tabs"))return;
  var red=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
  function B(ru,en){return '<span class="l-ru">'+ru+'</span><span class="l-en">'+en+'</span>'}
  function P(ru,en){return '<p>'+B(ru,en)+'</p>'}
@@ -5322,7 +5323,7 @@ try {
  cg.addEventListener("click",snuff);cg.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();snuff()}});
  document.getElementById("wk-rs").addEventListener("click",function(){left=100;for(var j=0;j<100;j++)cds[j].classList.remove("off");cg.classList.remove("dead");dk.hidden=true;ct.innerHTML="";upd()});
  upd();
-})();
+}
 
 /* Full review text is fetched once, the first time a card is opened. */
 (function(){var texts=null,wait=null;

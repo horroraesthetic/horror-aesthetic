@@ -42,16 +42,23 @@
 
   window.HASeason = {choose, initialTone};
   function ensureStyles() {
-    if (document.querySelector('link[href$="new-year.css?v=4"]')) return;
+    if (document.querySelector('link[href*="new-year.css"]')) return;
     const css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = base + 'new-year.css?v=4';
+    css.href = base + 'new-year.css?v=5';
     document.head.append(css);
   }
   if (initialTone() === 'newyear') {
     root.dataset.tone = 'newyear';
     if (themeColor) themeColor.content = '#060f1c';
-    ensureStyles();
+    if (location.pathname === base || location.pathname === base + 'index.html') {
+      const preload = document.createElement('link');
+      preload.rel = 'preload';
+      preload.as = 'image';
+      preload.fetchPriority = 'high';
+      preload.href = base + 'express/platform.webp';
+      document.head.append(preload);
+    } else ensureStyles();
   }
 
   // The weather belongs to the document. Only the station comes and goes
@@ -68,7 +75,7 @@
     if (effects || !document.body) return;
     ensureStyles();
     try {
-      const {startWinter} = await import('./winter-lights.js?v=4');
+      const {startWinter} = await import('./winter-lights.js?v=5');
       if (active() && !effects) {
         effects = startWinter();
         effects?.setScene(scene);

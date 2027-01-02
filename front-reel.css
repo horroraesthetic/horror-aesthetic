@@ -240,3 +240,134 @@ body.ha-route-ready:has(#front-reel) :is(.ha-cinema-toggle,.ha-shelf-trigger) { 
   .fr-foot a:nth-child(2){grid-column:1/-1;grid-row:2}
   .fr-foot a:last-child {justify-self:end}
 }
+
+/* The mast keeps its original illustration, with one featured review alongside. */
+.mast.night-mast {
+  display:grid; grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);
+  column-gap:14px; align-items:start;
+}
+.mast.night-mast>* { grid-column:1/-1; min-width:0 }
+.mast.night-mast>.hero { grid-area:1/1; width:100%; align-self:center; border-radius:11px; overflow:hidden }
+:root[data-tone="newyear"] .mast .hero ha-winter-scene { min-height:300px; aspect-ratio:2.35 }
+.mast #night-pick {
+  grid-area:1/2; align-self:stretch; position:relative; isolation:isolate;
+  display:flex; flex-direction:column; justify-content:space-between; gap:12px;
+  --pick-accent:#a3e6d9; --pick-line:#345353;
+  color:#fff6e6; border-radius:11px; border:1px solid var(--pick-line);
+  background:radial-gradient(ellipse at left top,#25414288,transparent 70%),#10151b;
+  text-align:left; font:500 14px/1.35 system-ui,sans-serif; padding:10px 18px 17px;
+}
+:root[data-tone="newyear"] .mast #night-pick {
+  --pick-accent:#ffdb9f; --pick-line:#665039;
+  background:radial-gradient(ellipse at left top,#7033265e,transparent 78%),#131a24;
+}
+#night-pick [hidden] {display:none!important}
+#night-pick a {color:inherit;text-decoration:none}
+#night-pick button {cursor:pointer;background:none;letter-spacing:normal;text-transform:none;
+  color:inherit; border:0; font:inherit; padding:0}
+#night-pick .np-head,#night-pick .np-next,#night-pick .np-meta {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+}
+#night-pick .np-head {border-bottom:1px solid #fff2}
+.np-head strong {font:700 12px/1.4 system-ui,sans-serif; text-transform:uppercase; letter-spacing:.14em; color:var(--pick-accent)}
+#night-pick .np-next {min-height:42px;font-size:13px;font-weight:650}
+.np-next svg {color:var(--pick-accent)}
+.np-body {display:flex;align-items:center;gap:16px;flex:auto;min-height:132px}
+.np-cover {aspect-ratio:2/3;flex:0 0 32%;border-radius:5px;overflow:hidden;box-shadow:0 6px 20px #0007}
+.mast .np-cover img {width:100%;height:auto;display:block;margin:0}
+.np-info {min-width:0;overflow-wrap:anywhere}
+#night-pick .np-meta {justify-content:start;gap:13px;color:#d4cacc;font:600 13px/1.3 system-ui,sans-serif}
+.np-meta span {color:var(--pick-accent)}
+#night-pick .np-name {display:block;font:800 clamp(21px,1.8vw,27px)/1.13 "Midnight Display",Georgia,serif;letter-spacing:-.02em;margin:6px 0}
+.np-director {font-size:13px;color:#d9ccca}
+.np-summary {margin-top:9px;color:#f1e9e3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:13px}
+.np-actions {display:flex;gap:9px}
+#night-pick .np-actions>* {display:flex;align-items:center;justify-content:center;flex:1;
+  min-height:44px;font:700 14px/1.2 system-ui,sans-serif;text-align:center;border-radius:7px;
+  border:1px solid #fff4;padding:5px}
+#night-pick .np-read {background:var(--pick-accent);color:#17111a;border-color:transparent}
+#night-pick .np-save[aria-pressed=true] {border-color:var(--pick-accent);color:var(--pick-accent)}
+#night-pick .np-save:disabled {cursor:default}
+#night-pick :is(button,a):focus-visible {outline:3px solid #fff;outline-offset:3px}
+#night-pick :is(.np-name,.np-next):hover {text-decoration:underline}
+#night-pick .np-actions>*:hover {box-shadow:inset 0 0 0 1px #fff}
+.mast.night-mast .front-reel {width:100%;margin-top:22px}
+.mast.night-mast .night-pass {margin:0}
+.mast.night-mast .front-launch {grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr)}
+.mast.night-mast .front-launch .ha-start-links a {justify-content:center;font-size:13px}
+@media(min-width:901px){
+  .mast.night-mast .night-pass {grid-column:1;align-self:stretch}
+  .mast.night-mast .amb-top {grid-column:2;align-self:stretch;margin:0}
+  .mast.night-mast .ny-extra {margin-top:12px}
+}
+@media(max-width:900px){
+  .mast.night-mast {grid-template-columns:minmax(0,1fr)}
+  .mast #night-pick {grid-area:auto/1;margin-top:12px;display:grid;grid-template-columns:1fr auto;gap:10px 16px}
+  .np-head {grid-column:1/-1}
+  .np-actions {flex-direction:column;min-width:136px;align-self:center}
+  .np-body {min-height:110px}
+  .np-cover {flex-basis:82px}
+  .mast.night-mast .front-launch {grid-template-columns:minmax(0,1fr) minmax(270px,.68fr)}
+  .mast.night-mast .ha-start-links a {font-size:12px}
+}
+@media(max-width:760px){
+  .wrap:has(#night-pick) .strip {padding:5px 0;align-items:center}
+  .wrap:has(#night-pick) .strip>span:first-child {display:grid;width:100%;grid-template-columns:auto minmax(0,1fr) auto;gap:7px;align-items:center;font-size:9px;letter-spacing:.02em}
+  .wrap:has(#night-pick) .strip>span:first-child b {margin:0}
+  .wrap:has(#night-pick) .strip .lang {margin:0;width:auto}
+  .wrap:has(#night-pick) .strip>:is(.l-en,.l-ru) {display:none}
+  .mast.night-mast {padding-top:8px}
+  :root[data-tone="newyear"] .mast .hero ha-winter-scene {
+    --station-height:1;--station-position:.75;
+    height:auto;min-height:255px;padding:74px 8px 12px;aspect-ratio:auto;align-items:flex-end;
+  }
+  :root[data-tone="newyear"] .mast ha-winter-scene::before {
+    inset:0;background:linear-gradient(0deg,#040b15 0%,#040b1585 48%,transparent 84%),
+      url('express/platform.webp') 75% top/cover no-repeat;
+  }
+  .mast ha-winter-scene .ny-edition {font-size:10px}
+  .mast ha-winter-scene .ny-logo {font-size:clamp(24px,8cqw,35px);margin:5px 0}
+  .mast ha-winter-scene .ny-count {font-size:12px}
+  .mast ha-winter-scene .ny-actions {flex-flow:row wrap;justify-content:center;gap:0 12px;margin-top:8px}
+  .mast ha-winter-scene button.ny-ride {min-width:0;padding:7px 10px;font-size:13px}
+  .mast ha-winter-scene a.ny-watch {font-size:12px}
+  .mast.night-mast .front-launch {grid-template-columns:1fr;grid-template-areas:"search" "links" "guide"}
+  .mast.night-mast .ga-invite {min-height:66px;grid-template-columns:68px 1fr 30px}
+  .mast.night-mast .ga-copy {padding-block:7px}
+}
+@media(max-width:560px){
+  .mast #night-pick {grid-template-columns:1fr;min-height:235px;margin-top:10px;padding:0 12px 12px;gap:9px}
+  .np-actions {flex-direction:row}
+  .np-body {gap:13px;min-height:117px}
+  .np-cover {flex-basis:78px}
+  .np-summary {-webkit-line-clamp:2;margin-top:5px}
+  #night-pick .np-name {font-size:20px;margin:4px 0}
+  #night-pick .np-actions>* {font-size:13px}
+  .np-head strong {font-size:11px}
+}
+@media(min-width:901px){
+  .mast.night-mast>.hero {align-self:stretch;min-height:274px}
+  .mast.night-mast .hslides, :root[data-tone="newyear"] .mast .hero ha-winter-scene {height:100%}
+}
+@media(min-width:761px) and (max-width:1000px){
+  .wrap:has(#night-pick) .strip>:is(.l-en,.l-ru) {display:none}
+  .wrap:has(#night-pick) .strip>span:first-child {white-space:normal;display:flex;align-items:center;gap:8px;width:100%}
+  .wrap:has(#night-pick) .strip .lang {margin-left:auto;flex:none}
+  body:has(#night-pick) .ha-route-main a {font-size:12px;gap:4px}
+}
+@media(max-width:760px) {
+  body.ha-route-ready:has(#night-pick) #toast:has(.badge-toast) {top:calc(147px + env(safe-area-inset-top,0px))}
+  body:has(#night-pick) .ha-skip-link:not(:focus) {
+    position:absolute!important;width:1px;height:1px;overflow:hidden;
+    clip-path:inset(50%);white-space:nowrap;margin:0;padding:0;
+  }
+}
+@media(max-width:360px) {
+  .mast ha-winter-scene .ny-actions {gap:5px}
+  .mast ha-winter-scene .ny-ride svg {display:none}
+  .mast ha-winter-scene a.ny-watch {font-size:11px}
+  .mast #night-pick .np-body {gap:10px}
+  .np-cover {flex-basis:68px}
+  #night-pick .np-name {font-size:18px}
+  .np-summary {font-size:12px}
+}

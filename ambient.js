@@ -38,7 +38,7 @@
  function top(){var hero=document.querySelector("ha-winter-scene");if(!hero||document.getElementById("amb-top"))return;
   var row=document.createElement("div");row.id="amb-top";row.className="amb-row amb-top";
   row.innerHTML='<button type="button" aria-pressed="false"><span aria-hidden="true">♪</span><span class="l-ru">Звук ночи: дождь, фурин, поезд</span><span class="l-en">Night sound: rain, wind chime, train</span></button>';
-  row.firstChild.addEventListener("click",toggle);var box=hero.closest(".hero")||hero;box.parentNode.insertBefore(row,box.nextSibling);sync();
+  row.firstChild.addEventListener("click",toggle);var box=document.querySelector(".mast .night-pass")||hero.closest(".hero")||hero;box.parentNode.insertBefore(row,box.nextSibling);sync();
  }
  function init(){
   top();
